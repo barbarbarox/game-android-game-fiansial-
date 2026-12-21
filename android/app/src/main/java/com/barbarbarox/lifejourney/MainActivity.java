@@ -16,6 +16,8 @@ public class MainActivity extends BridgeActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+        // Switch away from splash launch theme IMMEDIATELY so Android dialogs/popups NEVER inherit splash drawable!
+        setTheme(R.style.AppTheme_NoActionBar);
         super.onCreate(savedInstanceState);
 
         // Enforce landscape gameplay & keep screen awake while playing

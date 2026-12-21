@@ -25,6 +25,12 @@ export class CharacterCreate extends Phaser.Scene {
   }
 
   create() {
+    const { width, height } = this.scale;
+    if (this.textures.exists('bg_main_menu')) {
+      this.add.image(width / 2, height / 2, 'bg_main_menu')
+        .setDisplaySize(width, height)
+        .setDepth(0);
+    }
     const container = document.getElementById('ui-container') || document.body;
 
     createCharacterModal(container, (charData) => {

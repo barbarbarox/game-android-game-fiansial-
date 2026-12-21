@@ -1,11 +1,10 @@
 /**
- * MainMenu.js — Main menu scene for Life Journey v7 ("Era Kehidupan & Cerita").
+ * MainMenu.js — Bright Sunlit Stardew Valley x Citampi Stories Main Menu (Life Journey v9.0).
  * Features:
- *  - Cozy twilight town diorama with glowing streetlamps, fireflies & Masjid/School/Home
- *  - Detailed Continue button preview (Name, Age, Stage, Day/Month)
- *  - New "Galeri Cerita (16:9 Anime)" button to replay unlocked story cutscenes anytime
- *  - Location-aware BGM hook via AudioManager
- *  - Keyboard + Pointer navigation, Anti-XSS.
+ *  - Sunlit 16:9 pixel-art Indonesian neighborhood morning panorama (`bg_main_menu`)
+ *  - Animated drifting pixel clouds, warm sunlit motes & breathing/blinking Male & Female sprites
+ *  - Clean Citampi-style warm cream parchment + wood plaque + leafy emerald & cream buttons
+ *  - Detailed Continue button preview, 16:9 Story Gallery, Audio/Settings modal, Anti-XSS.
  */
 
 import { hasValidSave, loadGame } from '../../state/persistence.js';
@@ -21,30 +20,41 @@ export class MainMenu extends Phaser.Scene {
     this._buttons = [];
     this._selectedIndex = 0;
     this._cursor = null;
-    this._fireflies = [];
+    this._motes = [];
+    this._clouds = [];
   }
 
   create() {
     const { width, height } = this.scale;
     this._buttons = [];
     this._selectedIndex = 0;
-    this._fireflies = [];
+    this._motes = [];
+    this._clouds = [];
+
+    // Smoothly dismiss HTML pixel-skyline boot loader once MainMenu is mounted
+    if (typeof window.__LJ_HIDE_LOADER__ === 'function') {
+      window.__LJ_HIDE_LOADER__();
+    }
 
     audioManager.playTrack('main_menu');
 
     const meta = this.cache.json.get('meta') || {
       gameTitle: 'Life Journey',
       subtitle: 'Simulasi Kehidupan, Kemampuan & Literasi Finansial',
-      version: '2.0.0-v7'
+      version: '9.0'
     };
 
     this._createScenicBackground(width, height);
     this._createTitleBanner(width, height, meta);
     this._createMenuPanel(width, height);
 
-    this.add.text(width - 16, height - 14, `v7.0 · Life Journey — Era Kehidupan & Cerita`, {
-      font: '11px sans-serif',
-      fill: '#B8A88A',
+    // Subtle version pill on bottom-right
+    const verBg = this.add.rectangle(width - 12, height - 10, 212, 20, 0x4E3018, 0.72)
+      .setOrigin(1, 1).setStrokeStyle(1, 0xD8B074, 0.8).setDepth(19);
+    verBg.setVisible(true);
+    this.add.text(width - 20, height - 14, 'v9.0 · Life Journey — Kota Harmoni', {
+      font: 'bold 10px sans-serif',
+      fill: '#FFF5DC',
     }).setOrigin(1, 1).setDepth(20);
 
     this.input.keyboard.on('keydown-UP', () => this._moveCursor(-1));
@@ -55,85 +65,51 @@ export class MainMenu extends Phaser.Scene {
     this.input.keyboard.on('keydown-SPACE', () => this._activateSelected());
   }
 
-  update(time) {
+  update(time, delta) {
     const sec = time / 1000;
-    for (const f of this._fireflies) {
-      f.dot.x = f.bx + Math.sin(sec * f.sx + f.px) * 18;
-      f.dot.y = f.by + Math.cos(sec * f.sy + f.py) * 12;
-      const blink = Math.max(0, Math.sin(sec * f.sb + f.pb));
-      f.dot.setAlpha(0.15 + 0.85 * blink * blink);
+    const dt = Math.min(delta || 16, 100) / 1000;
+    for (const c of this._clouds) {
+      c.gfx.x += c.speed * dt;
+      if (c.gfx.x > 1060) c.gfx.x = -120;
+    }
+    for (const m of this._motes) {
+      m.dot.x = m.bx + Math.sin(sec * m.sx + m.px) * 16;
+      m.dot.y = m.by + Math.cos(sec * m.sy + m.py) * 10;
+      const shimmer = 0.45 + 0.55 * Math.sin(sec * m.sb + m.pb);
+      m.dot.setAlpha(0.2 + 0.5 * shimmer);
     }
   }
 
   _createScenicBackground(width, height) {
-    const sky = this.add.graphics();
-    sky.fillGradientStyle(0x0B132B, 0x0B132B, 0x241E3A, 0x3A2942, 1);
-    sky.fillRect(0, 0, width, height);
+    // 1. Crisp 16:9 Sunlit Pixel-Art Morning Panorama (Stardew x Citampi style)
+    if (this.textures.exists('bg_main_menu')) {
+      this.add.image(width / 2, height / 2, 'bg_main_menu')
+        .setDisplaySize(width, height)
+        .setDepth(0);
+    } else {
+      const sky = this.add.graphics();
+      sky.fillGradientStyle(0x6BC4F5, 0x6BC4F5, 0xFFE9B8, 0xFFD994, 1);
+      sky.fillRect(0, 0, width, height);
+    }
 
-    // Stars & crescent moon
-    const stars = this.add.graphics();
-    stars.fillStyle(0xF7EEDA, 0.55);
-    const starCoords = [
-      [55, 36], [135, 65], [235, 28], [345, 58], [625, 42],
-      [735, 76], [845, 32], [912, 62], [175, 108], [805, 118],
-      [485, 22], [545, 62], [685, 30]
+    // 2. Soft drifting pixel-art clouds across the bright morning sky
+    const cloudDefs = [
+      { x: 110, y: 66, s: 1.0, speed: 6.5 },
+      { x: 790, y: 54, s: 0.85, speed: 5.0 },
+      { x: 460, y: 112, s: 0.72, speed: 4.0 },
     ];
-    for (const [sx, sy] of starCoords) {
-      stars.fillRect(sx, sy, 2, 2);
-    }
-    stars.fillStyle(0xFFEFA8, 0.9);
-    stars.fillCircle(865, 58, 16);
-    stars.fillStyle(0x0B132B, 1);
-    stars.fillCircle(873, 53, 14);
-
-    // Sidewalk & road
-    const ground = this.add.graphics();
-    ground.fillStyle(0x28344F, 1);
-    ground.fillRect(0, 405, width, 45);
-    ground.fillStyle(0x3D4F7A, 1);
-    ground.fillRect(0, 405, width, 3);
-    ground.fillStyle(0x162038, 1);
-    ground.fillRect(0, 450, width, 90);
-    ground.fillStyle(0xD9A441, 0.72);
-    for (let rx = 20; rx < width; rx += 60) {
-      ground.fillRect(rx, 492, 36, 4);
+    for (const cd of cloudDefs) {
+      const g = this.add.graphics().setDepth(1);
+      g.fillStyle(0xFFFFFF, 0.72);
+      g.fillRect(-32 * cd.s, -6 * cd.s, 64 * cd.s, 14 * cd.s);
+      g.fillRect(-20 * cd.s, -14 * cd.s, 40 * cd.s, 10 * cd.s);
+      g.fillStyle(0xFFF6DE, 0.65);
+      g.fillRect(-28 * cd.s, 4 * cd.s, 56 * cd.s, 4 * cd.s);
+      g.setPosition(cd.x, cd.y);
+      this._clouds.push({ gfx: g, speed: cd.speed });
     }
 
-    const groundY = 408;
-
-    // Scenic Buildings: Sekolah (left), Masjid (mid-left), Rumah (right), Apartemen silhouette (mid-right)
-    if (this.textures.exists('bld_sekolah')) {
-      this.add.image(118, groundY, 'bld_sekolah').setOrigin(0.5, 1.0).setScale(0.68).setAlpha(0.92).setDepth(2);
-    }
-    if (this.textures.exists('bld_masjid')) {
-      this.add.image(270, groundY, 'bld_masjid').setOrigin(0.5, 1.0).setScale(0.66).setAlpha(0.92).setDepth(2);
-    }
-    if (this.textures.exists('bld_apartemen')) {
-      this.add.image(700, groundY, 'bld_apartemen').setOrigin(0.5, 1.0).setScale(0.66).setAlpha(0.9).setDepth(2);
-    }
-    if (this.textures.exists('bld_rumah_pemain')) {
-      this.add.image(855, groundY, 'bld_rumah_pemain').setOrigin(0.5, 1.0).setScale(0.75).setAlpha(0.92).setDepth(2);
-    }
-
-    if (this.textures.exists('prop_tree_large')) {
-      this.add.image(35, groundY, 'prop_tree_large').setOrigin(0.5, 1.0).setDepth(3);
-      this.add.image(930, groundY, 'prop_tree_large').setOrigin(0.5, 1.0).setDepth(3);
-    }
-
-    // Glowing Streetlamps
-    if (this.textures.exists('prop_street_lamp')) {
-      const lampXs = [55, 295, 665, 905];
-      const glow = this.add.graphics().setDepth(3);
-      for (const lx of lampXs) {
-        this.add.image(lx, groundY + 4, 'prop_street_lamp').setOrigin(0.5, 1.0).setDepth(4);
-        glow.fillStyle(0xFFD97D, 0.16);
-        glow.fillCircle(lx, groundY - 40, 44);
-        glow.fillStyle(0xFFEFA8, 0.25);
-        glow.fillCircle(lx, groundY - 40, 18);
-      }
-    }
-
-    // Characters standing on sidewalk with crisp v8.6 Stardew x Citampi idle breathing & blinking!
+    // 3. Breathing & blinking Stardew x Citampi Male & Female Pixel Sprites on the sunny brick road!
     const attachMenuIdle = (sprite, offsetMs) => {
       const period = 1900;
       let nextBlink = (this.time?.now || 0) + 2400 + offsetMs;
@@ -145,11 +121,11 @@ export class MainMenu extends Phaser.Scene {
           if (!sprite || !sprite.active) return;
           const t = this.time.now;
           if (t >= nextBlink) {
-            blinkEnd = t + 150;
+            blinkEnd = t + 145;
             nextBlink = t + 3200 + Math.random() * 2400;
           }
           if (t < blinkEnd) {
-            sprite.setFrame(2); // Blink
+            sprite.setFrame(2); // Brief blink
           } else {
             const ph = ((t + offsetMs) % period) / period;
             sprite.setFrame(ph >= 0.48 && ph < 0.92 ? 1 : 0); // Gentle chest/head inhale
@@ -157,29 +133,31 @@ export class MainMenu extends Phaser.Scene {
         },
       });
     };
+
+    const charY = 478;
     if (this.textures.exists('char_player_m_casual')) {
-      this.add.ellipse(195, groundY + 25, 28, 10, 0x0A1020, 0.42).setDepth(4);
-      const charM = this.add.sprite(195, groundY + 26, 'char_player_m_casual', 0)
-        .setOrigin(0.5, 1.0).setScale(1.25).setDepth(5);
+      this.add.ellipse(196, charY - 2, 34, 11, 0x3A2210, 0.34).setDepth(4);
+      const charM = this.add.sprite(196, charY, 'char_player_m_casual', 0)
+        .setOrigin(0.5, 1.0).setScale(1.45).setDepth(5);
       attachMenuIdle(charM, 0);
     }
     if (this.textures.exists('char_player_f_casual')) {
-      this.add.ellipse(775, groundY + 25, 28, 10, 0x0A1020, 0.42).setDepth(4);
-      const charF = this.add.sprite(775, groundY + 26, 'char_player_f_casual', 0)
-        .setOrigin(0.5, 1.0).setScale(1.25).setDepth(5);
+      this.add.ellipse(764, charY - 2, 34, 11, 0x3A2210, 0.34).setDepth(4);
+      const charF = this.add.sprite(764, charY, 'char_player_f_casual', 0)
+        .setOrigin(0.5, 1.0).setScale(1.45).setDepth(5);
       attachMenuIdle(charF, 850);
     }
 
-    // Gentle glowing night fireflies
-    for (let i = 0; i < 16; i++) {
-      const bx = 40 + Math.random() * (width - 80);
-      const by = 220 + Math.random() * 195;
-      const dot = this.add.circle(bx, by, 2 + Math.random() * 1.5, 0xE8FF8A, 0.7).setDepth(6);
-      this._fireflies.push({
+    // 4. Gentle warm golden morning sunlight motes drifting softly
+    for (let i = 0; i < 14; i++) {
+      const bx = 50 + Math.random() * (width - 100);
+      const by = 80 + Math.random() * 340;
+      const dot = this.add.rectangle(bx, by, 3, 3, 0xFFF7C2, 0.55).setDepth(6);
+      this._motes.push({
         dot, bx, by,
-        sx: 0.5 + Math.random() * 0.6,
-        sy: 0.4 + Math.random() * 0.5,
-        sb: 1.2 + Math.random() * 1.3,
+        sx: 0.45 + Math.random() * 0.5,
+        sy: 0.35 + Math.random() * 0.45,
+        sb: 1.0 + Math.random() * 1.1,
         px: Math.random() * 6.28,
         py: Math.random() * 6.28,
         pb: Math.random() * 6.28
@@ -189,48 +167,70 @@ export class MainMenu extends Phaser.Scene {
 
   _createTitleBanner(width, height, meta) {
     const bannerX = width / 2;
-    const bannerY = 66;
-    const bannerW = 560;
+    const bannerY = 74;
+    const bannerW = 470;
     const bannerH = 92;
 
-    this.add.rectangle(bannerX, bannerY, bannerW, bannerH, 0x121A2E, 0.94)
-      .setOrigin(0.5).setStrokeStyle(2, 0xD9A441, 1).setDepth(10);
+    // Citampi x Stardew Warm Wooden & Cream Parchment Title Plaque
+    const plaque = this.add.graphics().setDepth(10);
+    // Warm drop shadow
+    plaque.fillStyle(0x4A2B13, 0.36);
+    plaque.fillRoundedRect(bannerX - bannerW / 2, bannerY - bannerH / 2 + 5, bannerW, bannerH, 16);
+    // Outer wood frame
+    plaque.fillStyle(0x7A4B26, 1);
+    plaque.fillRoundedRect(bannerX - bannerW / 2, bannerY - bannerH / 2, bannerW, bannerH, 16);
+    // Inner warm honey trim
+    plaque.fillStyle(0xE8B968, 1);
+    plaque.fillRoundedRect(bannerX - bannerW / 2 + 4, bannerY - bannerH / 2 + 4, bannerW - 8, bannerH - 8, 13);
+    // Crisp ivory-cream parchment face
+    plaque.fillStyle(0xFFFBF0, 1);
+    plaque.fillRoundedRect(bannerX - bannerW / 2 + 7, bannerY - bannerH / 2 + 7, bannerW - 14, bannerH - 14, 10);
 
-    this.add.text(bannerX, bannerY - 30, 'SIMULASI KEHIDUPAN · KEMAMPUAN · LITERASI FINANSIAL', {
+    // Subtle green leaf ribbon pill above title
+    const tagG = this.add.graphics().setDepth(11);
+    tagG.fillStyle(0x46A84E, 1);
+    tagG.fillRoundedRect(bannerX - 150, bannerY - 40, 300, 19, 9);
+
+    this.add.text(bannerX, bannerY - 30.5, 'SIMULASI KEHIDUPAN · LITERASI FINANSIAL', {
       font: 'bold 10px sans-serif',
-      fill: '#D9A441',
-    }).setOrigin(0.5).setDepth(11);
+      fill: '#FFFFFF',
+    }).setOrigin(0.5).setDepth(12);
 
-    this.add.text(bannerX, bannerY - 3, meta.gameTitle || 'Life Journey', {
+    this.add.text(bannerX, bannerY + 1, meta.gameTitle || 'Life Journey', {
       font: 'bold 34px sans-serif',
-      fill: '#F7EEDA',
-      stroke: '#121A2E',
-      strokeThickness: 5,
-    }).setOrigin(0.5).setDepth(11);
+      fill: '#4C2B14',
+      stroke: '#FFE499',
+      strokeThickness: 4,
+    }).setOrigin(0.5).setDepth(12);
 
-    this.add.text(bannerX, bannerY + 26, 'Dari Bangku SMA Menuju Karier, Kuliah & Kemandirian Masa Depan', {
-      font: '12px sans-serif',
-      fill: '#B8A88A',
-    }).setOrigin(0.5).setDepth(11);
+    this.add.text(bannerX, bannerY + 29, 'Dari Bangku SMA Menuju Karier & Kemandirian Masa Depan', {
+      font: 'bold 11px sans-serif',
+      fill: '#7B5434',
+    }).setOrigin(0.5).setDepth(12);
   }
 
   _createMenuPanel(width, height) {
     const panelX = width / 2;
-    const panelY = 296;
-    const panelW = 376;
-    const panelH = 294;
+    const panelY = 306;
+    const panelW = 368;
+    const panelH = 286;
 
-    this.add.rectangle(panelX, panelY, panelW, panelH, 0x121A2E, 0.95)
-      .setOrigin(0.5).setStrokeStyle(2, 0x34456B, 1).setDepth(10);
+    // Clean Citampi Cream Parchment Panel with Soft Wooden Frame
+    const panelG = this.add.graphics().setDepth(10);
+    panelG.fillStyle(0x4A2B13, 0.34);
+    panelG.fillRoundedRect(panelX - panelW / 2, panelY - panelH / 2 + 5, panelW, panelH, 18);
+    panelG.fillStyle(0x7A4B26, 1);
+    panelG.fillRoundedRect(panelX - panelW / 2, panelY - panelH / 2, panelW, panelH, 18);
+    panelG.fillStyle(0xFFF9EC, 0.97);
+    panelG.fillRoundedRect(panelX - panelW / 2 + 4, panelY - panelH / 2 + 4, panelW - 8, panelH - 8, 14);
 
-    this.add.rectangle(panelX, panelY - panelH / 2 + 16, panelW - 40, 1, 0x34456B, 1)
-      .setOrigin(0.5).setDepth(11);
+    // Header badge pill
+    panelG.fillStyle(0xF1DFC0, 1);
+    panelG.fillRoundedRect(panelX - 66, panelY - panelH / 2 + 12, 132, 20, 10);
 
-    this.add.text(panelX, panelY - panelH / 2 + 10, 'MENU UTAMA', {
+    this.add.text(panelX, panelY - panelH / 2 + 22, 'MENU UTAMA', {
       font: 'bold 10px sans-serif',
-      fill: '#D9A441',
-      backgroundColor: '#121A2E',
-      padding: { x: 8, y: 0 }
+      fill: '#6E4220',
     }).setOrigin(0.5).setDepth(12);
 
     const hasSave = hasValidSave();
@@ -276,28 +276,30 @@ export class MainMenu extends Phaser.Scene {
       {
         id: 'settings',
         label: 'Pengaturan & Bantuan',
-        sublabel: 'Audio BGM/SFX, tema, panduan singkat & kredit',
+        sublabel: 'Audio BGM/SFX, panduan singkat & kredit',
         action: () => this._openSettings(),
         enabled: true,
         primary: false,
       },
     ];
 
-    const startY = panelY - 88;
-    const btnGap = 60;
+    const startY = panelY - 78;
+    const btnGap = 58;
 
     buttonDefs.forEach((def, i) => {
       this._addButton(panelX, startY + i * btnGap, def, i);
     });
 
-    this._cursor = this.add.text(panelX - 176, startY, '►', {
-      font: 'bold 17px sans-serif',
-      fill: '#D9A441'
+    this._cursor = this.add.text(panelX - 172, startY, '▶', {
+      font: 'bold 14px sans-serif',
+      fill: '#46A84E',
+      stroke: '#FFFFFF',
+      strokeThickness: 3,
     }).setOrigin(0.5).setDepth(15);
 
     this.tweens.add({
       targets: this._cursor,
-      x: panelX - 170,
+      x: panelX - 166,
       duration: 450,
       yoyo: true,
       repeat: -1,
@@ -307,27 +309,46 @@ export class MainMenu extends Phaser.Scene {
     this._updateButtonHighlight();
   }
 
+  _drawCitampiButton(gfx, w, h, style) {
+    gfx.clear();
+    const x = -w / 2;
+    const y = -h / 2;
+    // Bottom 3D tactile ledge
+    gfx.fillStyle(style.ledge, 1);
+    gfx.fillRoundedRect(x, y + 3, w, h, 11);
+    // Border
+    gfx.fillStyle(style.border, 1);
+    gfx.fillRoundedRect(x, y, w, h, 11);
+    // Main clean face
+    gfx.fillStyle(style.fill, 1);
+    gfx.fillRoundedRect(x + 2, y + 2, w - 4, h - 5, 9);
+    // Subtle top sheen
+    if (style.sheen) {
+      gfx.fillStyle(style.sheen, 0.35);
+      gfx.fillRoundedRect(x + 6, y + 4, w - 12, 6, 4);
+    }
+  }
+
   _addButton(x, y, def, index) {
-    const btnW = 326;
+    const btnW = 318;
     const btnH = 48;
     const enabled = def.enabled;
 
-    const bgColor = enabled ? (def.primary ? 0x2A3654 : 0x1F2A44) : 0x161E2E;
-    const strokeColor = enabled ? (def.primary ? 0xD9A441 : 0x34456B) : 0x26334D;
+    const container = this.add.container(x, y).setDepth(12);
+    const gfx = this.add.graphics();
+    container.add(gfx);
 
-    const bg = this.add.rectangle(x, y, btnW, btnH, bgColor)
-      .setOrigin(0.5).setStrokeStyle(enabled ? (def.primary ? 2 : 1) : 1, strokeColor, 1).setDepth(11);
-
-    const prefix = enabled ? '▶  ' : '   ';
-    const text = this.add.text(x - btnW / 2 + 16, y - 9, `${prefix}${def.label}`, {
+    const text = this.add.text(-btnW / 2 + 16, -9, def.label, {
       font: 'bold 13px sans-serif',
-      fill: enabled ? (def.primary ? '#D9A441' : '#F7EEDA') : '#64748B',
-    }).setOrigin(0, 0.5).setDepth(12);
+      fill: '#3C2412',
+    }).setOrigin(0, 0.5);
 
-    const subtext = this.add.text(x - btnW / 2 + 16, y + 10, def.sublabel, {
+    const subtext = this.add.text(-btnW / 2 + 16, 9, def.sublabel, {
       font: '10px sans-serif',
-      fill: enabled ? '#B8A88A' : '#475569',
-    }).setOrigin(0, 0.5).setDepth(12);
+      fill: '#7D5C3E',
+    }).setOrigin(0, 0.5);
+
+    container.add([text, subtext]);
 
     const hitZone = this.add.rectangle(x, y, btnW, btnH, 0x000000, 0)
       .setOrigin(0.5).setDepth(14);
@@ -339,16 +360,17 @@ export class MainMenu extends Phaser.Scene {
         this._updateButtonHighlight();
       });
       hitZone.on('pointerdown', () => {
-        this._clickFeedback(bg, () => def.action());
+        audioManager.playSfx('ui_click');
+        this._clickFeedback(container, () => def.action());
       });
     }
 
-    this._buttons.push({ bg, text, subtext, hitZone, def, enabled, x, y });
+    this._buttons.push({ container, gfx, btnW, btnH, text, subtext, hitZone, def, enabled, x, y });
   }
 
-  _clickFeedback(bg, callback) {
+  _clickFeedback(target, callback) {
     this.tweens.add({
-      targets: bg, scaleX: 0.98, scaleY: 0.96, duration: 60, yoyo: true,
+      targets: target, scaleX: 0.97, scaleY: 0.94, duration: 55, yoyo: true,
       onComplete: () => { if (callback) callback(); }
     });
   }
@@ -364,20 +386,38 @@ export class MainMenu extends Phaser.Scene {
 
   _updateButtonHighlight() {
     this._buttons.forEach((btn, i) => {
-      if (!btn.enabled) return;
+      if (!btn.enabled) {
+        this._drawCitampiButton(btn.gfx, btn.btnW, btn.btnH, {
+          fill: 0xECE4D4, border: 0xC6B79E, ledge: 0xBEB098, sheen: null
+        });
+        btn.text.setStyle({ fill: '#9A8B76' });
+        btn.subtext.setStyle({ fill: '#ADA08D' });
+        return;
+      }
+
       const isSelected = i === this._selectedIndex;
-      if (isSelected) {
-        btn.bg.setFillStyle(0xD9A441, 1);
-        btn.bg.setStrokeStyle(2, 0xF7EEDA, 1);
-        btn.text.setStyle({ fill: '#121A2E' });
-        btn.subtext.setStyle({ fill: '#2A1F1A' });
+      if (btn.def.primary) {
+        // Fresh Citampi Leafy Emerald Primary Button!
+        this._drawCitampiButton(btn.gfx, btn.btnW, btn.btnH, isSelected
+          ? { fill: 0x56C25E, border: 0x266B2C, ledge: 0x1E5623, sheen: 0xB8F5BC }
+          : { fill: 0x45AB4D, border: 0x29692F, ledge: 0x215726, sheen: 0x9DE8A2 }
+        );
+        btn.text.setStyle({ fill: '#FFFFFF' });
+        btn.subtext.setStyle({ fill: '#E5FFE8' });
+      } else if (isSelected) {
+        // Warm Sunny Honey-Cream Highlight (clean, soft & inviting!)
+        this._drawCitampiButton(btn.gfx, btn.btnW, btn.btnH, {
+          fill: 0xFFE99A, border: 0x8F5E24, ledge: 0xC6903B, sheen: 0xFFF8D6
+        });
+        btn.text.setStyle({ fill: '#3B220E' });
+        btn.subtext.setStyle({ fill: '#6E461F' });
       } else {
-        const bgCol = btn.def.primary ? 0x2A3654 : 0x1F2A44;
-        const strCol = btn.def.primary ? 0xD9A441 : 0x34456B;
-        btn.bg.setFillStyle(bgCol, 1);
-        btn.bg.setStrokeStyle(btn.def.primary ? 2 : 1, strCol, 1);
-        btn.text.setStyle({ fill: btn.def.primary ? '#D9A441' : '#F7EEDA' });
-        btn.subtext.setStyle({ fill: '#B8A88A' });
+        // Clean Warm Cream Paper Button
+        this._drawCitampiButton(btn.gfx, btn.btnW, btn.btnH, {
+          fill: 0xFFFFFF, border: 0xB38B61, ledge: 0xD2B592, sheen: 0xFFFFFF
+        });
+        btn.text.setStyle({ fill: '#432A16' });
+        btn.subtext.setStyle({ fill: '#826040' });
       }
     });
 
@@ -389,7 +429,7 @@ export class MainMenu extends Phaser.Scene {
 
   _activateSelected() {
     const btn = this._buttons[this._selectedIndex];
-    if (btn?.enabled) this._clickFeedback(btn.bg, () => btn.def.action());
+    if (btn?.enabled) this._clickFeedback(btn.container, () => btn.def.action());
   }
 
   _startNew() {
@@ -411,30 +451,29 @@ export class MainMenu extends Phaser.Scene {
     if (existing) existing.remove();
 
     const unlocked = new Set(savedState?.story?.unlockedGallery || ['ch0_prolog']);
-    unlocked.add('ch0_prolog'); // Prolog preview always watchable from Gallery!
+    unlocked.add('ch0_prolog');
 
     const backdrop = document.createElement('div');
     backdrop.className = 'lj-modal-backdrop lj-gallery-backdrop';
 
     const modal = document.createElement('div');
     modal.className = 'lj-panel lj-gallery-panel';
-    modal.setAttribute('role', 'dialog');
-    modal.setAttribute('aria-modal', 'true');
 
     const header = document.createElement('div');
     header.className = 'panel-header';
     const title = document.createElement('h2');
     title.className = 'panel-title';
-    title.appendChild(createSvgIcon('film', 18));
-    title.appendChild(Object.assign(document.createElement('span'), { textContent: 'Galeri Cerita Anime (16:9)' }));
+    title.appendChild(createSvgIcon('book', 16));
+    const titleSpan = document.createElement('span');
+    titleSpan.textContent = 'Galeri Adegan Cerita (Anime 16:9)';
+    title.appendChild(titleSpan);
     const closeBtn = document.createElement('button');
     closeBtn.type = 'button';
     closeBtn.className = 'btn-close';
-    closeBtn.textContent = '✕';
+    closeBtn.appendChild(createSvgIcon('close', 14));
     closeBtn.addEventListener('click', () => backdrop.remove());
     header.appendChild(title);
     header.appendChild(closeBtn);
-    modal.appendChild(header);
 
     const grid = document.createElement('div');
     grid.className = 'lj-gallery-grid';
@@ -442,40 +481,45 @@ export class MainMenu extends Phaser.Scene {
     STORY_CHAPTERS.forEach(ch => {
       const isOpen = unlocked.has(ch.id);
       const card = document.createElement('div');
-      card.className = `lj-gallery-card ${isOpen ? '' : 'locked'}`;
+      card.className = `lj-gallery-card ${isOpen ? 'unlocked' : 'locked'}`;
 
       const thumb = document.createElement('img');
-      thumb.className = 'lj-gallery-thumb';
-      const savedGender = (savedState?.character?.gender === 'f' || savedState?.gender === 'f') ? 'f' : 'm';
-      thumb.src = savedGender === 'f' ? ch.thumbnail.replace('_m.png', '_f.png') : ch.thumbnail;
+      thumb.src = ch.thumbnail;
       thumb.alt = ch.title;
+      thumb.className = 'lj-gallery-thumb';
+      if (!isOpen) thumb.style.filter = 'grayscale(1) brightness(0.45)';
 
       const info = document.createElement('div');
       info.className = 'lj-gallery-info';
-      const num = document.createElement('span');
-      num.className = 'lj-gallery-num';
-      num.textContent = ch.number;
-      const ttl = document.createElement('strong');
-      ttl.textContent = ch.title;
-      const sub = document.createElement('p');
-      sub.textContent = isOpen ? ch.subtitle : 'Buka chapter ini di dalam gameplay untuk memutarnya.';
+      const chTitle = document.createElement('strong');
+      chTitle.textContent = ch.title;
+      const chSub = document.createElement('div');
+      chSub.className = 'lj-gallery-sub';
+      chSub.textContent = isOpen ? ch.subtitle : 'Mainkan cerita di gameplay untuk membuka';
 
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = `btn btn-sm ${isOpen ? 'btn-primary' : 'btn-tertiary'}`;
+      const playBtn = document.createElement('button');
+      playBtn.type = 'button';
+      playBtn.className = `btn btn-sm ${isOpen ? 'btn-primary' : 'btn-secondary'}`;
+      playBtn.disabled = !isOpen;
+      playBtn.appendChild(createSvgIcon(isOpen ? 'play' : 'lock', 12));
+      const pLbl = document.createElement('span');
+      pLbl.textContent = isOpen ? 'Putar Ulang' : 'Terkunci';
+      playBtn.appendChild(pLbl);
       if (isOpen) {
-        btn.appendChild(createSvgIcon('play', 12));
-        btn.appendChild(Object.assign(document.createElement('span'), { textContent: 'Putar Scene' }));
-      } else {
-        btn.appendChild(createSvgIcon('lock', 12));
-        btn.appendChild(Object.assign(document.createElement('span'), { textContent: 'Terkunci' }));
-      }
-      btn.disabled = !isOpen;
-      if (isOpen) {
-        btn.addEventListener('click', () => {
+        playBtn.addEventListener('click', () => {
           backdrop.remove();
-          const mockStore = savedState ? { getState: () => savedState } : {
-            getState: () => ({ character: { name: 'Raka', gender: 'm' } })
+          const mockStore = {
+            getState: () => savedState || {
+              character: { name: 'Raka', gender: 'm' },
+              housing: 'rumah_ortu',
+              lifeStage: { stage: 'sma', age: 17 },
+              stats: { kekuatan: 15, kepintaran: 15, komunikasi: 15, penampilan: 15, kerjaTim: 15, finansial: 15 },
+              blessing: { statBoostCharges: 0 },
+              affinity: {},
+              story: { seenChapters: [] },
+              clock: { day: 1, month: 1, timeOfDay: 480 }
+            },
+            setState: () => {}
           };
           playStoryChapter(ch.file, mockStore, () => {
             audioManager.playTrack('main_menu');
@@ -483,19 +527,18 @@ export class MainMenu extends Phaser.Scene {
         });
       }
 
-      info.appendChild(num);
-      info.appendChild(ttl);
-      info.appendChild(sub);
-      info.appendChild(btn);
+      info.appendChild(chTitle);
+      info.appendChild(chSub);
+      info.appendChild(playBtn);
       card.appendChild(thumb);
       card.appendChild(info);
       grid.appendChild(card);
     });
 
+    modal.appendChild(header);
     modal.appendChild(grid);
     backdrop.appendChild(modal);
     container.appendChild(backdrop);
-    backdrop.addEventListener('click', (e) => { if (e.target === backdrop) backdrop.remove(); });
   }
 
   _openSettings() {

@@ -324,7 +324,7 @@
     },
     {
       "id": "bg_mainmenu_town",
-      "file": "assets/backgrounds/bg_mainmenu_town.png",
+      "file": "assets/backgrounds/bg_mainmenu_town.webp",
       "type": "image",
       "status": "placeholder",
       "source": "ai-generated",

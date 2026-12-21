@@ -95,37 +95,43 @@ def make_round(im):
 
 
 def build_landscape_splash(w=1280, h=720):
-    """Build a crisp 16:9 landscape splash screen using warm story artwork + title badge."""
-    bg_p = WEB_ROOT / "assets" / "stories" / "ch0_scene3_town_m.png"
+    """Build a bright sunlit Citampi x Stardew 16:9 pixel-art splash screen."""
+    bg_p = WEB_ROOT / "assets" / "backgrounds" / "bg_main_menu.png"
     if not bg_p.exists():
-        bg_p = WEB_ROOT / "assets" / "stories" / "ch0_scene1_room_m.png"
+        bg_p = WEB_ROOT / "assets" / "stories" / "ch0_scene3_town_m.png"
 
     if bg_p.exists():
         im = Image.open(bg_p).convert("RGBA").resize((w, h), Image.Resampling.LANCZOS)
-        # Elegant dark twilight vignette so title pops cleanly
-        overlay = Image.new("RGBA", (w, h), (12, 18, 34, 150))
+        # Subtle warm sunlit veil so Citampi wooden plaque pops cleanly
+        overlay = Image.new("RGBA", (w, h), (42, 26, 12, 58))
         im.alpha_composite(overlay)
     else:
-        im = Image.new("RGBA", (w, h), (18, 26, 46, 255))
+        im = Image.new("RGBA", (w, h), (107, 196, 245, 255))
 
     draw = ImageDraw.Draw(im)
-    # Center card
-    cw, ch = 760, 230
-    x0, y0 = (w - cw) // 2, (h - ch) // 2 - 10
-    draw.rounded_rectangle([x0, y0, x0 + cw, y0 + ch], radius=24, fill=(16, 24, 44, 225), outline=(228, 178, 72, 245), width=4)
+    cw, ch = 820, 214
+    x0, y0 = (w - cw) // 2, (h - ch) // 2 - 42
+    # Warm Citampi wooden plaque + ivory cream parchment card
+    draw.rounded_rectangle([x0, y0 + 8, x0 + cw, y0 + ch + 8], radius=26, fill=(74, 43, 19, 140))
+    draw.rounded_rectangle([x0, y0, x0 + cw, y0 + ch], radius=24, fill=(122, 75, 38, 255))
+    draw.rounded_rectangle([x0 + 6, y0 + 6, x0 + cw - 6, y0 + ch - 6], radius=20, fill=(232, 185, 104, 255))
+    draw.rounded_rectangle([x0 + 11, y0 + 11, x0 + cw - 11, y0 + ch - 11], radius=16, fill=(255, 251, 240, 255))
 
-    f_sub = load_font(22, bold=True)
-    f_big = load_font(68, bold=True)
-    f_tag = load_font(24, bold=False)
+    # Leafy green top badge pill
+    draw.rounded_rectangle([w // 2 - 250, y0 + 22, w // 2 + 250, y0 + 54], radius=16, fill=(70, 168, 78, 255))
+
+    f_sub = load_font(19, bold=True)
+    f_big = load_font(66, bold=True)
+    f_tag = load_font(19, bold=True)
 
     def center_text(text, y, font, color):
         bb = draw.textbbox((0, 0), text, font=font)
         tw = bb[2] - bb[0]
         draw.text(((w - tw) // 2, y), text, font=font, fill=color)
 
-    center_text("SIMULASI KEHIDUPAN · LITERASI FINANSIAL", y0 + 26, f_sub, (226, 178, 78, 255))
-    center_text("Life Journey", y0 + 64, f_big, (250, 242, 222, 255))
-    center_text("Dari Bangku SMA Menuju Karier & Kemandirian Masa Depan", y0 + 162, f_tag, (198, 210, 232, 255))
+    center_text("SIMULASI KEHIDUPAN · LITERASI FINANSIAL", y0 + 27, f_sub, (255, 255, 255, 255))
+    center_text("Life Journey", y0 + 66, f_big, (76, 43, 20, 255))
+    center_text("Dari Bangku SMA Menuju Karier & Kemandirian Masa Depan", y0 + 154, f_tag, (123, 84, 52, 255))
     return im.convert("RGB")
 
 

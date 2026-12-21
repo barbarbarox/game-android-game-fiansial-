@@ -12,29 +12,25 @@ export class Preload extends Phaser.Scene {
   }
 
   preload() {
-    const { width, height } = this.scale;
-
-    // Loading UI
-    const barBg = this.add.rectangle(width / 2, height / 2, 400, 24, 0x1F2A44);
-    barBg.setOrigin(0.5);
-
-    const bar = this.add.rectangle(width / 2 - 200, height / 2, 0, 20, 0xD9A441);
-    bar.setOrigin(0, 0.5);
-
-    const loadText = this.add.text(width / 2, height / 2 - 28, 'Memuat aset Life Journey...', {
-      font: '16px sans-serif',
-      fill: '#F7EEDA',
-    });
-    loadText.setOrigin(0.5);
+    // Drive the animated Kota Harmoni pixel-skyline boot loader directly!
+    if (typeof window.__LJ_SET_LOAD_PROGRESS__ === 'function') {
+      window.__LJ_SET_LOAD_PROGRESS__(0.08, 'Menyiapkan Kota Harmoni...');
+    }
 
     this.load.on('progress', (value) => {
-      bar.width = 400 * value;
+      if (typeof window.__LJ_SET_LOAD_PROGRESS__ === 'function') {
+        window.__LJ_SET_LOAD_PROGRESS__(value, 'Memuat peta & karakter...');
+      }
     });
 
     this.load.on('complete', () => {
-      loadText.setText('Selesai!');
-      bar.width = 400;
+      if (typeof window.__LJ_SET_LOAD_PROGRESS__ === 'function') {
+        window.__LJ_SET_LOAD_PROGRESS__(1, 'Siap berpetualang!');
+      }
     });
+
+    // Bright Sunlit Pixel-Art Main Menu Background (Stardew x Citampi)
+    this.load.image('bg_main_menu', 'assets/backgrounds/bg_main_menu.webp');
 
     // Load JSON data
     this.load.json('phase1config', 'data/phase1.config.json');

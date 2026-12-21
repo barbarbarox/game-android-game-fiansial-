@@ -85,6 +85,9 @@ export class World extends Phaser.Scene {
   }
 
   create() {
+    if (typeof window.__LJ_HIDE_LOADER__ === 'function') {
+      window.__LJ_HIDE_LOADER__();
+    }
     const config = this.cache.json.get('phase1config') || {};
     const store = this.game.registry.get('store');
 

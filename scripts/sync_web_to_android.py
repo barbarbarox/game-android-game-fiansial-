@@ -60,6 +60,7 @@ def optimize_stories_and_portraits():
     targets = [
         (WWW / "assets" / "stories", 85, False),
         (WWW / "assets" / "portraits", 86, True),
+        (WWW / "assets" / "backgrounds", 88, False),
     ]
     for folder, quality, keep_alpha in targets:
         if not folder.exists():
@@ -79,7 +80,7 @@ def optimize_stories_and_portraits():
             converted += 1
 
     # Update references in www/src, www/data, www/assets/asset-manifest.json
-    pat_path = re.compile(r"(assets/(?:stories|portraits)/[^\"'`\s?]+)\.png\b")
+    pat_path = re.compile(r"(assets/(?:stories|portraits|backgrounds)/[^\"'`\s?]+)\.png\b")
     pat_expr = re.compile(r"(_\$\{expr\})\.png\b")
     pat_fb = re.compile(r"replace\('_f\.png',\s*'_m\.png'\)")
     pat_inc = re.compile(r"includes\('_f\.png'\)")
