@@ -157,14 +157,29 @@ export class LightingSystem {
       }
     }
 
-    // 3. Interior warm indoor lamps
+    // 3. Interior warm indoor lamps (ceiling LEDs keep commercial interiors cozy & bright!)
     if (!this._isExterior) {
-      for (const fl of layout.floors || []) {
-        const cx = (fl.x + fl.w / 2) * ts;
-        const cy = (fl.y + fl.h / 2) * ts;
-        const rad = Math.max(fl.w, fl.h) * ts * 0.65;
-        this._addLightSource(cx, cy, rad, 0xFFE9B0, 0.16, 'interior_lamp', null, { cutout: true });
+      this._brightInterior = Boolean(layout.interiorTheme?.brightInterior);
+      if (Array.isArray(layout.indoorLights) && layout.indoorLights.length > 0) {
+        for (const il of layout.indoorLights) {
+          const lx = il.x * ts;
+          const ly = il.y * ts;
+          const rad = il.radius || 170;
+          const col = typeof il.color === 'string'
+            ? parseInt(il.color.replace('#', '').replace('0x', ''), 16)
+            : (il.color || 0xFFF2CC);
+          this._addLightSource(lx, ly, rad, col, il.intensity ?? 0.14, 'interior_lamp', null, { cutout: true });
+        }
+      } else {
+        for (const fl of layout.floors || []) {
+          const cx = (fl.x + fl.w / 2) * ts;
+          const cy = (fl.y + fl.h / 2) * ts;
+          const rad = Math.max(fl.w, fl.h) * ts * 0.65;
+          this._addLightSource(cx, cy, rad, 0xFFE9B0, 0.16, 'interior_lamp', null, { cutout: true });
+        }
       }
+    } else {
+      this._brightInterior = false;
     }
 
     // 4. Night Fireflies on exterior maps
@@ -267,6 +282,23 @@ export class LightingSystem {
   _evaluateCycle(timeOfDay) {
     const hours = ((timeOfDay / 60) % 24 + 24) % 24;
 
+    // Indoors: well-lit rooms stay bright & pleasant! Only add subtle cozy evening LED warmth after 17:30.
+    if (!this._isExterior) {
+      const maxIndoorShade = this._brightInterior ? 0.06 : 0.14;
+      if (hours >= 6.5 && hours < 17.5) {
+        return { color: 0x000000, alpha: 0, lampPower: 0, fireflyPower: 0 };
+      }
+      if (hours >= 17.5 && hours < 19.0) {
+        const t = (hours - 17.5) / 1.5;
+        return { color: 0x262038, alpha: t * maxIndoorShade, lampPower: t * 0.85, fireflyPower: 0 };
+      }
+      if (hours >= 19.0 || hours < 5.0) {
+        return { color: 0x1A2238, alpha: maxIndoorShade, lampPower: 0.9, fireflyPower: 0 };
+      }
+      const t = (hours - 5.0) / 1.5;
+      return { color: 0x262038, alpha: Math.max(0, (1 - t) * maxIndoorShade), lampPower: Math.max(0, 1 - t), fireflyPower: 0 };
+    }
+
     if (hours >= 7 && hours < 15.75) {
       return { color: 0x000000, alpha: 0, lampPower: 0, fireflyPower: 0 };
     }
@@ -292,7 +324,7 @@ export class LightingSystem {
     if (hours >= 19.5 || hours < 4.75) {
       return {
         color: 0x081026,
-        alpha: this._isExterior ? 0.62 : 0.26,
+        alpha: 0.62,
         lampPower: 1.0,
         fireflyPower: 1.0
       };
@@ -300,7 +332,7 @@ export class LightingSystem {
     const t = (hours - 4.75) / 2.25;
     return {
       color: t < 0.5 ? 0x162244 : 0xB8783C,
-      alpha: Math.max(0, (1 - t) * (this._isExterior ? 0.56 : 0.22)),
+      alpha: Math.max(0, (1 - t) * 0.56),
       lampPower: Math.max(0, 1 - t * 1.5),
       fireflyPower: Math.max(0, 1 - t * 2.5)
     };

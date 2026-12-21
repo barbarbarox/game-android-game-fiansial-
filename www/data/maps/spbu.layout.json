@@ -1,8 +1,25 @@
 {
-  "version": 2,
+  "version": 3,
   "id": "spbu",
-  "displayName": "Kios SPBU Harmoni",
+  "displayName": "SPBU Harmoni",
   "type": "interior",
+  "interiorTheme": {
+    "brightInterior": true,
+    "voidColor": "#273447",
+    "wallCrown": "#D9382E",
+    "wallUpper": "#F5F8FB",
+    "wallStripe": "#E03C31",
+    "wallStripe2": "#2C82C9",
+    "wallLower": "#DDE6F0",
+    "wallBase": "#5A6E85",
+    "wallSide": "#C4D1DF"
+  },
+  "indoorLights": [
+    { "x": 8,  "y": 5,  "radius": 210, "color": "#FFF6DB", "intensity": 0.14 },
+    { "x": 16, "y": 5,  "radius": 210, "color": "#FFF6DB", "intensity": 0.14 },
+    { "x": 8,  "y": 11, "radius": 220, "color": "#FFF4D0", "intensity": 0.16 },
+    { "x": 16, "y": 11, "radius": 220, "color": "#FFF4D0", "intensity": 0.16 }
+  ],
   "world": {
     "widthTiles": 24,
     "heightTiles": 18,
@@ -24,76 +41,160 @@
       "x": 2,
       "y": 2,
       "w": 20,
-      "h": 14
+      "h": 15
+    },
+    {
+      "type": "lantai_spbu_kios",
+      "x": 2,
+      "y": 2,
+      "w": 11,
+      "h": 4.5
+    },
+    {
+      "type": "lantai_spbu_tunggu",
+      "x": 13,
+      "y": 2,
+      "w": 9,
+      "h": 4.5
+    },
+    {
+      "type": "lantai_spbu_jalur",
+      "x": 5,
+      "y": 7.2,
+      "w": 6,
+      "h": 7.4
+    },
+    {
+      "type": "lantai_spbu_jalur",
+      "x": 13,
+      "y": 7.2,
+      "w": 6,
+      "h": 7.4
+    },
+    {
+      "type": "lantai_spbu_pulau",
+      "x": 6.4,
+      "y": 8.1,
+      "w": 3.2,
+      "h": 3.4
+    },
+    {
+      "type": "lantai_spbu_pulau",
+      "x": 14.4,
+      "y": 8.1,
+      "w": 3.2,
+      "h": 3.4
     }
   ],
+  "floorDetails": [
+    { "kind": "sunbeam", "x": 12.6, "y": 2.0, "w": 3.0, "h": 4.2, "color": "#FFF9DE", "alpha": 0.24, "slantTiles": 0.9 },
+    { "kind": "sunbeam", "x": 16.6, "y": 2.0, "w": 3.0, "h": 4.2, "color": "#FFF9DE", "alpha": 0.24, "slantTiles": 0.9 },
+    { "kind": "rect", "x": 2.0, "y": 6.45, "w": 20.0, "h": 0.18, "color": "#E03C31", "alpha": 0.85 },
+    { "kind": "rect", "x": 2.0, "y": 6.63, "w": 20.0, "h": 0.14, "color": "#2C82C9", "alpha": 0.85 },
+    { "kind": "stripe_curb", "x": 6.4, "y": 8.1, "w": 3.2, "h": 3.4, "colorA": "#E03C31", "colorB": "#FFFFFF", "segmentPx": 16, "thickPx": 5 },
+    { "kind": "stripe_curb", "x": 14.4, "y": 8.1, "w": 3.2, "h": 3.4, "colorA": "#2C82C9", "colorB": "#FFFFFF", "segmentPx": 16, "thickPx": 5 },
+    { "kind": "stripe_curb", "x": 2.1, "y": 10.6, "w": 2.0, "h": 4.2, "colorA": "#F5BE33", "colorB": "#384457", "segmentPx": 14, "thickPx": 4, "alpha": 0.9 },
+    { "kind": "dashed_line", "orientation": "vertical", "x": 11.95, "y": 7.3, "w": 0.1, "h": 7.4, "color": "#FFFFFF", "dashPx": 14, "gapPx": 10, "thickPx": 3, "alpha": 0.8 },
+    { "kind": "dashed_line", "orientation": "horizontal", "x": 5.2, "y": 14.55, "w": 5.6, "h": 0.1, "color": "#F5BE33", "dashPx": 12, "gapPx": 8, "thickPx": 3, "alpha": 0.85 },
+    { "kind": "dashed_line", "orientation": "horizontal", "x": 13.2, "y": 14.55, "w": 5.6, "h": 0.1, "color": "#F5BE33", "dashPx": 12, "gapPx": 8, "thickPx": 3, "alpha": 0.85 },
+    { "kind": "zebra", "x": 11.0, "y": 16.05, "w": 3.0, "h": 0.65, "color": "#FFFFFF", "barPx": 10, "gapPx": 8, "alpha": 0.82 },
+    { "kind": "text", "x": 8.0,  "y": 12.1, "label": "POMPA 1 · PERTALITE", "fontSize": 9, "color": "#FFFFFF", "stroke": "#2A3A4E" },
+    { "kind": "text", "x": 16.0, "y": 12.1, "label": "POMPA 2 · PERTAMAX",  "fontSize": 9, "color": "#FFFFFF", "stroke": "#2A3A4E" },
+    { "kind": "text", "x": 3.1,  "y": 15.2, "label": "ANGIN & N2",          "fontSize": 8, "color": "#1E5E35", "stroke": "#FFFFFF", "strokeThickness": 2 },
+    { "kind": "text", "x": 12.0, "y": 15.5, "label": "▲  JALUR MASUK  ▲",   "fontSize": 8, "color": "#334155", "stroke": "#F8FAFC", "strokeThickness": 2 }
+  ],
   "walls": [
+    { "x": 1,  "y": 0,  "w": 22, "h": 2, "role": "back_wall" },
+    { "x": 1,  "y": 0,  "w": 1,  "h": 17 },
+    { "x": 22, "y": 0,  "w": 1,  "h": 17 },
+    { "x": 1,  "y": 17, "w": 10, "h": 1 },
+    { "x": 14, "y": 17, "w": 9,  "h": 1 }
+  ],
+  "doorways": [
     {
-      "x": 1,
-      "y": 1,
-      "w": 22,
-      "h": 1
-    },
-    {
-      "x": 1,
-      "y": 1,
-      "w": 1,
-      "h": 16
-    },
-    {
-      "x": 22,
-      "y": 1,
-      "w": 1,
-      "h": 16
-    },
-    {
-      "x": 1,
+      "id": "door_exit_spbu",
+      "type": "entrance",
+      "orientation": "horizontal",
+      "x": 11,
       "y": 17,
-      "w": 22,
-      "h": 1
+      "w": 3,
+      "h": 1,
+      "label": "Jalan Raya"
     }
   ],
   "colliders": [
-    {
-      "name": "batas_luar_atas",
-      "x": 0,
-      "y": 0,
-      "w": 24,
-      "h": 2
-    },
-    {
-      "name": "batas_luar_bawah",
-      "x": 0,
-      "y": 17,
-      "w": 24,
-      "h": 1
-    },
-    {
-      "name": "batas_luar_kiri",
-      "x": 0,
-      "y": 0,
-      "w": 2,
-      "h": 18
-    },
-    {
-      "name": "batas_luar_kanan",
-      "x": 22,
-      "y": 0,
-      "w": 2,
-      "h": 18
-    }
+    { "name": "batas_luar_atas",        "x": 0,  "y": 0,  "w": 24, "h": 2 },
+    { "name": "batas_luar_bawah_kiri",  "x": 0,  "y": 17, "w": 11, "h": 1 },
+    { "name": "batas_luar_bawah_kanan", "x": 14, "y": 17, "w": 10, "h": 1 },
+    { "name": "batas_luar_kiri",        "x": 0,  "y": 0,  "w": 2,  "h": 18 },
+    { "name": "batas_luar_kanan",       "x": 22, "y": 0,  "w": 2,  "h": 18 }
   ],
   "furniture": [
+    {
+      "id": "slot_spbu_rambu_wall",
+      "assetId": "furn_rambu_keselamatan",
+      "label": "Rambu Keselamatan SPBU",
+      "class_": "wall_decor",
+      "x": 2.4,
+      "y": 0.3,
+      "w": 2,
+      "h": 1.5,
+      "collidable": false
+    },
+    {
+      "id": "slot_spbu_header_banner",
+      "assetId": "furn_papan_spbu_header",
+      "label": "Papan Nama SPBU Harmoni",
+      "class_": "wall_decor",
+      "x": 6.5,
+      "y": 0.4,
+      "w": 4,
+      "h": 1.25,
+      "collidable": false
+    },
+    {
+      "id": "slot_spbu_jendela_1",
+      "assetId": "furn_jendela_spbu",
+      "label": "Jendela Kaca Terang 1",
+      "class_": "wall_decor",
+      "x": 12.6,
+      "y": 0.25,
+      "w": 3,
+      "h": 1.5,
+      "collidable": false
+    },
+    {
+      "id": "slot_spbu_jendela_2",
+      "assetId": "furn_jendela_spbu",
+      "label": "Jendela Kaca Terang 2",
+      "class_": "wall_decor",
+      "x": 16.6,
+      "y": 0.25,
+      "w": 3,
+      "h": 1.5,
+      "collidable": false
+    },
+    {
+      "id": "slot_spbu_kulkas",
+      "assetId": "furn_kulkas_spbu",
+      "label": "Kulkas Minuman Dingin SPBU",
+      "class_": "wall_back",
+      "x": 2.2,
+      "y": 2.0,
+      "w": 2,
+      "h": 2.5,
+      "collidable": true
+    },
     {
       "id": "slot_spbu_rak_oli",
       "assetId": "furn_rak_oli_v4",
       "fallbackAssetId": "fur_rak_oli",
       "label": "Rak Oli & Pelumas Motor",
       "class_": "wall_back",
-      "x": 3,
-      "y": 2.5,
+      "x": 4.3,
+      "y": 2.3,
       "w": 2,
-      "h": 2.5,
+      "h": 2.0,
       "collidable": true
     },
     {
@@ -102,43 +203,87 @@
       "fallbackAssetId": "fur_counter_spbu",
       "label": "Kiosk Kasir SPBU",
       "class_": "wall_back",
-      "x": 6,
-      "y": 2,
+      "x": 6.5,
+      "y": 2.0,
       "w": 4,
-      "h": 3,
+      "h": 2.5,
       "collidable": true
     },
     {
-      "id": "slot_spbu_bangku",
-      "assetId": "furn_bangku_spbu_v4",
-      "label": "Bangku Tunggu SPBU",
+      "id": "slot_spbu_rak_snack",
+      "assetId": "furn_rak_snack_spbu",
+      "label": "Rak Camilan Pengendara",
       "class_": "wall_back",
-      "x": 12,
-      "y": 4,
+      "x": 10.7,
+      "y": 2.3,
       "w": 2,
-      "h": 1,
+      "h": 2.0,
       "collidable": true
     },
     {
-      "id": "slot_spbu_pemadam",
-      "assetId": "furn_tong_pemadam_v4",
-      "label": "Tabung Pemadam Api",
+      "id": "slot_spbu_bangku_1",
+      "assetId": "furn_bangku_spbu_v4",
+      "label": "Bangku Tunggu SPBU 1",
       "class_": "wall_back",
-      "x": 16,
-      "y": 3.5,
-      "w": 1,
+      "x": 13.2,
+      "y": 2.8,
+      "w": 2,
+      "h": 1.0,
+      "collidable": true
+    },
+    {
+      "id": "slot_spbu_meja_kopi",
+      "assetId": "furn_meja_kopi_spbu",
+      "label": "Meja Istirahat & Kopi",
+      "class_": "free",
+      "x": 15.5,
+      "y": 2.7,
+      "w": 2,
       "h": 1.5,
       "collidable": true
     },
     {
-      "id": "slot_spbu_sampah",
-      "assetId": "furn_tempat_sampah_v4",
-      "label": "Tempat Sampah",
+      "id": "slot_spbu_bangku_2",
+      "assetId": "furn_bangku_spbu_v4",
+      "label": "Bangku Tunggu SPBU 2",
+      "class_": "wall_back",
+      "x": 17.7,
+      "y": 2.8,
+      "w": 2,
+      "h": 1.0,
+      "collidable": true
+    },
+    {
+      "id": "slot_spbu_wastafel",
+      "assetId": "furn_wastafel_spbu",
+      "label": "Pojok Cuci Tangan SPBU",
+      "class_": "wall_back",
+      "x": 19.9,
+      "y": 2.1,
+      "w": 2,
+      "h": 2.0,
+      "collidable": true
+    },
+    {
+      "id": "slot_spbu_sampah_1",
+      "assetId": "furn_tempat_sampah_spbu",
+      "label": "Tempat Sampah Kios",
       "class_": "free",
-      "x": 18,
-      "y": 4,
+      "x": 20.8,
+      "y": 4.7,
       "w": 1,
-      "h": 1,
+      "h": 1.0,
+      "collidable": true
+    },
+    {
+      "id": "slot_spbu_tanaman_kiri",
+      "assetId": "furn_tanaman_spbu",
+      "label": "Planter Bunga Kiri",
+      "class_": "free",
+      "x": 2.1,
+      "y": 7.3,
+      "w": 2,
+      "h": 1.25,
       "collidable": true
     },
     {
@@ -146,10 +291,10 @@
       "assetId": "furn_tiang_kanopi_v4",
       "label": "Tiang Kanopi Barat Laut",
       "class_": "free",
-      "x": 5,
-      "y": 7,
+      "x": 4.2,
+      "y": 6.4,
       "w": 1,
-      "h": 3,
+      "h": 3.0,
       "collidable": true
     },
     {
@@ -157,10 +302,10 @@
       "assetId": "furn_tiang_kanopi_v4",
       "label": "Tiang Kanopi Timur Laut",
       "class_": "free",
-      "x": 16,
-      "y": 7,
+      "x": 18.8,
+      "y": 6.4,
       "w": 1,
-      "h": 3,
+      "h": 3.0,
       "collidable": true
     },
     {
@@ -168,10 +313,10 @@
       "assetId": "furn_dispenser_bbm_v4",
       "label": "Dispenser BBM Pompa 1",
       "class_": "free",
-      "x": 8,
-      "y": 8,
-      "w": 1.5,
-      "h": 3,
+      "x": 7.0,
+      "y": 8.5,
+      "w": 2,
+      "h": 2.5,
       "collidable": true
     },
     {
@@ -179,10 +324,21 @@
       "assetId": "furn_dispenser_bbm_v4",
       "label": "Dispenser BBM Pompa 2",
       "class_": "free",
-      "x": 13,
-      "y": 8,
+      "x": 15.0,
+      "y": 8.5,
+      "w": 2,
+      "h": 2.5,
+      "collidable": true
+    },
+    {
+      "id": "slot_spbu_motor_antre",
+      "assetId": "furn_motor_antre_spbu",
+      "label": "Motor Pengendara Antre BBM",
+      "class_": "free",
+      "x": 17.5,
+      "y": 9.8,
       "w": 1.5,
-      "h": 3,
+      "h": 1.5,
       "collidable": true
     },
     {
@@ -190,10 +346,10 @@
       "assetId": "furn_tiang_kanopi_v4",
       "label": "Tiang Kanopi Barat Daya",
       "class_": "free",
-      "x": 5,
-      "y": 12,
+      "x": 4.2,
+      "y": 12.0,
       "w": 1,
-      "h": 3,
+      "h": 3.0,
       "collidable": true
     },
     {
@@ -201,22 +357,121 @@
       "assetId": "furn_tiang_kanopi_v4",
       "label": "Tiang Kanopi Timur Daya",
       "class_": "free",
-      "x": 16,
-      "y": 12,
+      "x": 18.8,
+      "y": 12.0,
       "w": 1,
-      "h": 3,
+      "h": 3.0,
+      "collidable": true
+    },
+    {
+      "id": "slot_spbu_papan_n2",
+      "assetId": "furn_papan_nitrogen",
+      "label": "Papan Layanan Nitrogen",
+      "class_": "free",
+      "x": 2.3,
+      "y": 10.7,
+      "w": 1.5,
+      "h": 1.5,
       "collidable": true
     },
     {
       "id": "slot_spbu_kompresor",
       "assetId": "furn_kompresor_angin_v4",
       "fallbackAssetId": "fur_kompresor_angin",
-      "label": "Mesin Pompa Angin Ban",
+      "label": "Mesin Pompa Angin & Nitrogen",
       "class_": "free",
-      "x": 3,
-      "y": 13,
+      "x": 2.5,
+      "y": 12.9,
       "w": 1,
       "h": 1.5,
+      "collidable": true
+    },
+    {
+      "id": "slot_spbu_papan_harga",
+      "assetId": "furn_papan_harga_bbm",
+      "label": "Papan Harga BBM Digital",
+      "class_": "free",
+      "x": 19.9,
+      "y": 7.4,
+      "w": 2,
+      "h": 3.0,
+      "collidable": true
+    },
+    {
+      "id": "slot_spbu_pemadam",
+      "assetId": "furn_tong_pemadam_v4",
+      "label": "Tabung Pemadam Api (APAR)",
+      "class_": "free",
+      "x": 20.6,
+      "y": 11.1,
+      "w": 1,
+      "h": 1.5,
+      "collidable": true
+    },
+    {
+      "id": "slot_spbu_bak_pasir",
+      "assetId": "furn_bak_pasir_spbu",
+      "label": "Bak Pasir & Sekop Keselamatan",
+      "class_": "free",
+      "x": 20.2,
+      "y": 13.2,
+      "w": 1.5,
+      "h": 1.25,
+      "collidable": true
+    },
+    {
+      "id": "slot_spbu_tanaman_depan_1",
+      "assetId": "furn_tanaman_spbu",
+      "label": "Planter Bunga Depan Kiri",
+      "class_": "free",
+      "x": 5.6,
+      "y": 15.3,
+      "w": 2,
+      "h": 1.25,
+      "collidable": true
+    },
+    {
+      "id": "slot_spbu_sampah_2",
+      "assetId": "furn_tempat_sampah_spbu",
+      "label": "Tempat Sampah Depan",
+      "class_": "free",
+      "x": 8.0,
+      "y": 15.5,
+      "w": 1,
+      "h": 1.0,
+      "collidable": true
+    },
+    {
+      "id": "slot_spbu_cone_1",
+      "assetId": "furn_cone_spbu",
+      "label": "Traffic Cone Kiri",
+      "class_": "free",
+      "x": 9.8,
+      "y": 15.2,
+      "w": 1,
+      "h": 1.0,
+      "collidable": true
+    },
+    {
+      "id": "slot_spbu_cone_2",
+      "assetId": "furn_cone_spbu",
+      "label": "Traffic Cone Kanan",
+      "class_": "free",
+      "x": 14.2,
+      "y": 15.2,
+      "w": 1,
+      "h": 1.0,
+      "collidable": true
+    },
+    {
+      "id": "slot_spbu_tanaman_depan_2",
+      "assetId": "furn_tanaman_spbu",
+      "label": "Planter Bunga Depan Kanan",
+      "class_": "free",
+      "x": 16.0,
+      "y": 15.3,
+      "w": 2,
+      "h": 1.25,
       "collidable": true
     }
   ],
@@ -225,10 +480,10 @@
       "id": "int_isi_bensin",
       "type": "activity",
       "activityId": "isi_bensin",
-      "x": 8,
-      "y": 8,
-      "w": 2,
-      "h": 2,
+      "x": 6.5,
+      "y": 8.5,
+      "w": 3.2,
+      "h": 3.0,
       "prompt": "Tekan [E] Isi Bensin Motor (+100% Bensin, Rp25.000)",
       "action": "refuel"
     },
@@ -236,11 +491,11 @@
       "id": "int_isi_angin",
       "type": "activity",
       "activityId": "isi_angin",
-      "x": 3,
-      "y": 13,
-      "w": 2,
-      "h": 1,
-      "prompt": "Tekan [E] Pompa Angin Ban Motor",
+      "x": 2.3,
+      "y": 12.8,
+      "w": 2.4,
+      "h": 2.0,
+      "prompt": "Tekan [E] Pompa Angin & Nitrogen Ban Motor",
       "action": "tire_pump"
     },
     {
@@ -251,10 +506,11 @@
         28,
         23
       ],
-      "x": 12,
+      "x": 11,
       "y": 16,
-      "w": 2,
-      "h": 1
+      "w": 3,
+      "h": 1,
+      "prompt": "Tekan [E] Keluar ke Kawasan Awal"
     }
   ],
   "npcs": [

@@ -27,10 +27,18 @@ const FLOOR_COLORS = {
   lantai_kantin: { base: 0xA89878, line: 0x887858 },
   keramik_minimarket: { base: 0xE0E0D8, line: 0xB8B8B0 },
   keramik_kosmetik_pastel: { base: 0xD8B8C8, line: 0xB898A8 },
-  lantai_kios_spbu: { base: 0x888890, line: 0x686870 },
+  // v9.1 Bright SPBU Harmoni Multi-Zone Flooring
+  lantai_kios_spbu: { base: 0xD4DAE2, line: 0xBAC3CE },
+  lantai_spbu_jalur: { base: 0xBCC5D2, line: 0xA4AFBF },
+  lantai_spbu_kios: { base: 0xF7F2E6, alt: 0xECE4D2, line: 0xD8CEB8, checker: true },
+  lantai_spbu_tunggu: { base: 0xEFEBE0, alt: 0xE6E0D2, line: 0xCFC8B8, checker: true },
+  lantai_spbu_pulau: { base: 0xE6EBF2, line: 0xC6CFD9 },
   lantai_arcade_neon: { base: 0x221833, line: 0x3D2855 },
-  // v7 New Interiors
-  lantai_gym: { base: 0x383E4C, line: 0x262B36 },
+  // v9.1 Bright Sunlit Gym Harmoni Multi-Zone Flooring
+  lantai_gym: { base: 0xE2C498, line: 0xC7A372, plank: true },
+  lantai_gym_turf: { base: 0x7BC680, line: 0x62AC68 },
+  lantai_gym_karet: { base: 0xC4D1DE, line: 0xA8B8C8 },
+  lantai_gym_resepsi: { base: 0xF6EFE2, alt: 0xECE2D0, line: 0xD8CBB4, checker: true },
   lantai_masjid: { base: 0xD8D4C2, line: 0xB4AE98 },
   lantai_masjid_karpet: { base: 0x2E7D5E, line: 0x215E46 },
   lantai_kos: { base: 0xB8A68E, line: 0x96846E },
@@ -279,14 +287,26 @@ export class MapManager {
 
   // ── Interior rendering ───────────────────────────────────────────────────
 
+  _parseHexColor(val, fallback) {
+    if (typeof val === 'number') return val;
+    if (typeof val === 'string') {
+      const cleaned = val.trim().replace(/^#/, '').replace(/^0x/i, '');
+      const parsed = parseInt(cleaned, 16);
+      if (!Number.isNaN(parsed)) return parsed;
+    }
+    return fallback;
+  }
+
   _renderInterior(layout) {
     const tileSize = layout.world?.tileSize || 32;
     const mapW = (layout.world?.widthTiles || 24) * tileSize;
     const mapH = (layout.world?.heightTiles || 18) * tileSize;
+    const iTheme = layout.interiorTheme || null;
 
-    // Full void background — covers any exterior tiles underneath and margin padding
+    // Full void background — warm/soft ambient frame for themed interiors instead of pitch black
     const bg = this.scene.add.graphics();
-    bg.fillStyle(0x0a0f1a, 1.0);
+    const voidCol = this._parseHexColor(iTheme?.voidColor, 0x0a0f1a);
+    bg.fillStyle(voidCol, 1.0);
     bg.fillRect(-2000, -2000, mapW + 4000, mapH + 4000);
     bg.setDepth(-200);
     this._mapObjects.push(bg);
@@ -295,28 +315,144 @@ export class MapManager {
     gfx.setDepth(-10);
     this._mapObjects.push(gfx);
 
-    // Floor tiles
+    // Floor tiles (supports solid grid, cozy checkered ceramic, & warm oak wood planks!)
     for (const fl of layout.floors || []) {
       const theme = FLOOR_COLORS[fl.type] || { base: 0x8D6346, line: 0x6E4C33 };
+      const fx = fl.x * tileSize;
+      const fy = fl.y * tileSize;
+      const fw = fl.w * tileSize;
+      const fh = fl.h * tileSize;
+
       gfx.fillStyle(theme.base, 1.0);
-      gfx.fillRect(fl.x * tileSize, fl.y * tileSize, fl.w * tileSize, fl.h * tileSize);
-      gfx.lineStyle(1, theme.line, 0.4);
-      for (let x = fl.x; x <= fl.x + fl.w; x++) {
-        gfx.lineBetween(x * tileSize, fl.y * tileSize, x * tileSize, (fl.y + fl.h) * tileSize);
-      }
-      for (let y = fl.y; y <= fl.y + fl.h; y++) {
-        gfx.lineBetween(fl.x * tileSize, y * tileSize, (fl.x + fl.w) * tileSize, y * tileSize);
+      gfx.fillRect(fx, fy, fw, fh);
+
+      if (theme.checker && theme.alt != null) {
+        gfx.fillStyle(theme.alt, 1.0);
+        const rows = Math.ceil(fl.h);
+        const cols = Math.ceil(fl.w);
+        for (let ty = 0; ty < rows; ty++) {
+          for (let tx = 0; tx < cols; tx++) {
+            if ((tx + ty) % 2 === 1) {
+              const cx = (fl.x + tx) * tileSize;
+              const cy = (fl.y + ty) * tileSize;
+              const cw = Math.min(tileSize, fx + fw - cx);
+              const ch = Math.min(tileSize, fy + fh - cy);
+              if (cw > 0 && ch > 0) gfx.fillRect(cx, cy, cw, ch);
+            }
+          }
+        }
+        gfx.lineStyle(1, theme.line, 0.35);
+        for (let x = fl.x; x <= fl.x + fl.w; x++) {
+          gfx.lineBetween(x * tileSize, fy, x * tileSize, fy + fh);
+        }
+        for (let y = fl.y; y <= fl.y + fl.h; y++) {
+          gfx.lineBetween(fx, y * tileSize, fx + fw, y * tileSize);
+        }
+      } else if (theme.plank) {
+        // Warm horizontal wood floorboards (Stardew x Citampi studio oak!)
+        const plankH = 16;
+        const rows = Math.ceil(fh / plankH);
+        for (let r = 0; r < rows; r++) {
+          const py = fy + r * plankH;
+          if (r % 2 === 1) {
+            gfx.fillStyle(theme.line, 0.14);
+            gfx.fillRect(fx, py, fw, Math.min(plankH, fy + fh - py));
+          }
+          gfx.lineStyle(1, theme.line, 0.42);
+          gfx.lineBetween(fx, py, fx + fw, py);
+          // Staggered vertical plank seams
+          const offset = (r % 2) * 32;
+          for (let px = fx + offset + 32; px < fx + fw; px += 64) {
+            gfx.lineBetween(px, py, px, Math.min(py + plankH, fy + fh));
+          }
+        }
+      } else {
+        gfx.lineStyle(1, theme.line, 0.36);
+        for (let x = fl.x; x <= fl.x + fl.w; x++) {
+          gfx.lineBetween(x * tileSize, fy, x * tileSize, fy + fh);
+        }
+        for (let y = fl.y; y <= fl.y + fl.h; y++) {
+          gfx.lineBetween(fx, y * tileSize, fx + fw, y * tileSize);
+        }
       }
     }
 
-    // Walls
-    for (const w of layout.walls || []) {
-      gfx.fillStyle(0x34456B, 1.0);
-      gfx.fillRect(w.x * tileSize, w.y * tileSize, w.w * tileSize, w.h * tileSize);
-      gfx.fillStyle(0x1F2A44, 1.0);
-      gfx.fillRect(w.x * tileSize, w.y * tileSize, w.w * tileSize, 6);
-      gfx.fillStyle(0x121A2E, 1.0);
-      gfx.fillRect(w.x * tileSize, (w.y + w.h) * tileSize - 4, w.w * tileSize, 4);
+    // Walls (supports crisp 2-tone bright Stardew/Citampi architectural walls via interiorTheme!)
+    if (iTheme) {
+      const wallCrown  = this._parseHexColor(iTheme.wallCrown, 0x7A4E2D);
+      const wallUpper  = this._parseHexColor(iTheme.wallUpper, 0xF5EFE2);
+      const wallLower  = this._parseHexColor(iTheme.wallLower, 0xD2A97B);
+      const wallBase   = this._parseHexColor(iTheme.wallBase, 0x6B4326);
+      const wallSide   = this._parseHexColor(iTheme.wallSide, 0x8F6844);
+      const wallStripe = iTheme.wallStripe ? this._parseHexColor(iTheme.wallStripe, 0x4AB266) : null;
+      const wallStripe2 = iTheme.wallStripe2 ? this._parseHexColor(iTheme.wallStripe2, 0x2C82C9) : null;
+
+      for (const w of layout.walls || []) {
+        const wx = w.x * tileSize;
+        const wy = w.y * tileSize;
+        const ww = w.w * tileSize;
+        const wh = w.h * tileSize;
+        const isBackWall = (w.role === 'back_wall') || (w.h >= 1.5 && w.w > w.h);
+
+        if (isBackWall) {
+          // 1. Bright upper plaster wall
+          gfx.fillStyle(wallUpper, 1.0);
+          gfx.fillRect(wx, wy, ww, wh);
+          // 2. Top architectural crown cap
+          gfx.fillStyle(wallCrown, 1.0);
+          gfx.fillRect(wx, wy, ww, 7);
+          gfx.fillStyle(0xFFFFFF, 0.16);
+          gfx.fillRect(wx, wy + 7, ww, 2);
+          // 3. Lower wainscoting / ceramic dado band (bottom ~36%)
+          const wainscotH = Math.max(16, Math.round(wh * 0.36));
+          const wainscotY = wy + wh - wainscotH;
+          gfx.fillStyle(wallLower, 1.0);
+          gfx.fillRect(wx, wainscotY, ww, wainscotH);
+          // Subtle vertical panel groove lines on wainscoting
+          gfx.lineStyle(1, wallBase, 0.22);
+          for (let px = wx + 24; px < wx + ww; px += 24) {
+            gfx.lineBetween(px, wainscotY + 3, px, wy + wh - 4);
+          }
+          // 4. Optional crisp brand/sport accent stripe(s) along chair rail
+          if (wallStripe !== null) {
+            gfx.fillStyle(wallStripe, 1.0);
+            gfx.fillRect(wx, wainscotY - 5, ww, 5);
+          }
+          if (wallStripe2 !== null) {
+            gfx.fillStyle(wallStripe2, 1.0);
+            gfx.fillRect(wx, wainscotY, ww, 4);
+          }
+          // 5. Baseboard trim & soft floor contact shadow
+          gfx.fillStyle(wallBase, 1.0);
+          gfx.fillRect(wx, wy + wh - 4, ww, 4);
+          gfx.fillStyle(0x000000, 0.12);
+          gfx.fillRect(wx, wy + wh, ww, 5);
+        } else {
+          // Crisp clean side/front perimeter walls matching room palette
+          gfx.fillStyle(wallSide, 1.0);
+          gfx.fillRect(wx, wy, ww, wh);
+          gfx.fillStyle(wallCrown, 1.0);
+          gfx.fillRect(wx, wy, ww, 5);
+          gfx.fillStyle(wallBase, 1.0);
+          gfx.fillRect(wx, wy + wh - 4, ww, 4);
+          gfx.lineStyle(1, wallBase, 0.35);
+          gfx.strokeRect(wx, wy, ww, wh);
+        }
+      }
+    } else {
+      for (const w of layout.walls || []) {
+        gfx.fillStyle(0x34456B, 1.0);
+        gfx.fillRect(w.x * tileSize, w.y * tileSize, w.w * tileSize, w.h * tileSize);
+        gfx.fillStyle(0x1F2A44, 1.0);
+        gfx.fillRect(w.x * tileSize, w.y * tileSize, w.w * tileSize, 6);
+        gfx.fillStyle(0x121A2E, 1.0);
+        gfx.fillRect(w.x * tileSize, (w.y + w.h) * tileSize - 4, w.w * tileSize, 4);
+      }
+    }
+
+    // Painted Floor Details (lanes, safety curbs, turf ticks, daylight shafts, subtle signage!)
+    if (Array.isArray(layout.floorDetails) && layout.floorDetails.length > 0) {
+      this._renderFloorDetails(layout.floorDetails, tileSize);
     }
 
     // Doorways & Archways (Rule 73: clear visual doorways, thresholds & archway frames)
@@ -331,6 +467,93 @@ export class MapManager {
       { font: 'bold 11px monospace', fill: '#D9A441', stroke: '#121A2E', strokeThickness: 2 }
     ).setScrollFactor(0).setDepth(3000);
     this._mapObjects.push(nameLabel);
+  }
+
+  _renderFloorDetails(details, tileSize) {
+    const gfx = this.scene.add.graphics();
+    gfx.setDepth(-6);
+    this._mapObjects.push(gfx);
+
+    for (const fd of details) {
+      const x = fd.x * tileSize;
+      const y = fd.y * tileSize;
+      const w = (fd.w || 1) * tileSize;
+      const h = (fd.h || 1) * tileSize;
+      const alpha = fd.alpha ?? 1.0;
+
+      if (fd.kind === 'rect') {
+        gfx.fillStyle(this._parseHexColor(fd.color, 0xFFFFFF), alpha);
+        gfx.fillRect(x, y, w, h);
+        if (fd.borderColor) {
+          gfx.lineStyle(fd.borderWidth || 2, this._parseHexColor(fd.borderColor, 0x444444), fd.borderAlpha ?? 0.85);
+          gfx.strokeRect(x, y, w, h);
+        }
+      } else if (fd.kind === 'stripe_curb') {
+        // Painted red-white or yellow-black alternating safety curb around islands/zones
+        const colA = this._parseHexColor(fd.colorA, 0xE03C31);
+        const colB = this._parseHexColor(fd.colorB, 0xF8F9FA);
+        const seg = fd.segmentPx || 16;
+        const thick = fd.thickPx || 6;
+        // Top & bottom borders
+        for (let px = 0, idx = 0; px < w; px += seg, idx++) {
+          const sw = Math.min(seg, w - px);
+          gfx.fillStyle(idx % 2 === 0 ? colA : colB, alpha);
+          gfx.fillRect(x + px, y, sw, thick);
+          gfx.fillRect(x + px, y + h - thick, sw, thick);
+        }
+        // Left & right borders
+        for (let py = 0, idx = 0; py < h; py += seg, idx++) {
+          const sh = Math.min(seg, h - py);
+          gfx.fillStyle(idx % 2 === 0 ? colA : colB, alpha);
+          gfx.fillRect(x, y + py, thick, sh);
+          gfx.fillRect(x + w - thick, y + py, thick, sh);
+        }
+      } else if (fd.kind === 'dashed_line') {
+        const col = this._parseHexColor(fd.color, 0xFFFFFF);
+        const dash = fd.dashPx || 14;
+        const gap = fd.gapPx || 10;
+        const thick = fd.thickPx || 3;
+        gfx.fillStyle(col, alpha);
+        if (fd.orientation === 'horizontal') {
+          for (let px = x; px < x + w; px += dash + gap) {
+            gfx.fillRect(px, y, Math.min(dash, x + w - px), thick);
+          }
+        } else {
+          for (let py = y; py < y + h; py += dash + gap) {
+            gfx.fillRect(x, py, thick, Math.min(dash, y + h - py));
+          }
+        }
+      } else if (fd.kind === 'zebra') {
+        const col = this._parseHexColor(fd.color, 0xF7F8FA);
+        const barW = fd.barPx || 10;
+        const gap = fd.gapPx || 8;
+        gfx.fillStyle(col, alpha);
+        for (let px = x; px < x + w; px += barW + gap) {
+          gfx.fillRect(px, y, Math.min(barW, x + w - px), h);
+        }
+      } else if (fd.kind === 'sunbeam') {
+        // Warm sunlit window shaft streaming diagonally down onto floor!
+        const col = this._parseHexColor(fd.color, 0xFFF7D6);
+        const slant = (fd.slantTiles ?? 1.2) * tileSize;
+        gfx.fillStyle(col, fd.alpha ?? 0.22);
+        gfx.beginPath();
+        gfx.moveTo(x, y);
+        gfx.lineTo(x + w, y);
+        gfx.lineTo(x + w + slant, y + h);
+        gfx.lineTo(x + slant, y + h);
+        gfx.closePath();
+        gfx.fillPath();
+      } else if (fd.kind === 'text') {
+        const lbl = this.scene.add.text(x, y, fd.label || '', {
+          font: `bold ${fd.fontSize || 9}px monospace`,
+          fill: fd.color || '#FFFFFF',
+          stroke: fd.stroke || '#334155',
+          strokeThickness: fd.strokeThickness ?? 2,
+          align: 'center'
+        }).setOrigin(0.5, 0.5).setAlpha(alpha).setDepth(-5);
+        this._mapObjects.push(lbl);
+      }
+    }
   }
 
   /**
@@ -551,7 +774,7 @@ export class MapManager {
       const fw = f.w * tileSize;
       const fh = f.h * tileSize;
       const isDecal = f.class_ === 'floor_decal' || f.type?.includes('karpet') || f.type?.includes('keset');
-      const depth = isDecal ? 2 : (py + fh);
+      const depth = isDecal ? 2 : (f.class_ === 'wall_decor' ? 4 : (py + fh));
 
       const container = this.scene.add.container(px, py);
       container.setDepth(depth);

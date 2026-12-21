@@ -1,8 +1,24 @@
 {
-  "version": 1,
+  "version": 2,
   "id": "gym",
   "displayName": "Gym Harmoni",
   "type": "interior",
+  "interiorTheme": {
+    "brightInterior": true,
+    "voidColor": "#362E27",
+    "wallCrown": "#8C5B32",
+    "wallUpper": "#F8F3E8",
+    "wallStripe": "#4BB569",
+    "wallLower": "#CFA372",
+    "wallBase": "#6B4323",
+    "wallSide": "#B98D5E"
+  },
+  "indoorLights": [
+    { "x": 6,  "y": 5,  "radius": 210, "color": "#FFF7DF", "intensity": 0.14 },
+    { "x": 16, "y": 5,  "radius": 210, "color": "#FFF7DF", "intensity": 0.14 },
+    { "x": 7,  "y": 11, "radius": 200, "color": "#FFF5D8", "intensity": 0.13 },
+    { "x": 15, "y": 11, "radius": 200, "color": "#FFF5D8", "intensity": 0.13 }
+  ],
   "world": {
     "widthTiles": 22,
     "heightTiles": 16,
@@ -13,35 +29,85 @@
     }
   },
   "floors": [
-    { "type": "lantai_gym", "x": 2, "y": 2, "w": 18, "h": 13 }
+    { "type": "lantai_gym",         "x": 2,    "y": 2,    "w": 18,  "h": 13 },
+    { "type": "lantai_gym_karet",   "x": 2.2,  "y": 2.2,  "w": 6.6, "h": 3.4 },
+    { "type": "lantai_gym_karet",   "x": 13.2, "y": 2.2,  "w": 6.6, "h": 3.4 },
+    { "type": "lantai_gym_turf",    "x": 5.5,  "y": 7.5,  "w": 4.4, "h": 4.2 },
+    { "type": "lantai_gym_turf",    "x": 12.4, "y": 7.5,  "w": 4.6, "h": 4.2 },
+    { "type": "lantai_gym_resepsi", "x": 2,    "y": 11.8, "w": 6.8, "h": 3.2 },
+    { "type": "lantai_gym_resepsi", "x": 13.5, "y": 11.8, "w": 6.5, "h": 3.2 }
+  ],
+  "floorDetails": [
+    { "kind": "sunbeam", "x": 3.2,  "y": 2.0, "w": 3.0, "h": 5.2, "color": "#FFF8D8", "alpha": 0.24, "slantTiles": 1.0 },
+    { "kind": "sunbeam", "x": 15.0, "y": 2.0, "w": 3.0, "h": 5.2, "color": "#FFF8D8", "alpha": 0.24, "slantTiles": 1.0 },
+    { "kind": "rect", "x": 2.2,  "y": 2.2, "w": 6.6, "h": 3.4, "color": "#FFFFFF", "alpha": 0.0, "borderColor": "#7E94AB", "borderWidth": 2, "borderAlpha": 0.75 },
+    { "kind": "rect", "x": 13.2, "y": 2.2, "w": 6.6, "h": 3.4, "color": "#FFFFFF", "alpha": 0.0, "borderColor": "#7E94AB", "borderWidth": 2, "borderAlpha": 0.75 },
+    { "kind": "rect", "x": 5.5,  "y": 7.5, "w": 4.4, "h": 4.2, "color": "#FFFFFF", "alpha": 0.0, "borderColor": "#FFFFFF", "borderWidth": 2, "borderAlpha": 0.65 },
+    { "kind": "rect", "x": 12.4, "y": 7.5, "w": 4.6, "h": 4.2, "color": "#FFFFFF", "alpha": 0.0, "borderColor": "#FFFFFF", "borderWidth": 2, "borderAlpha": 0.65 },
+    { "kind": "dashed_line", "orientation": "horizontal", "x": 5.7,  "y": 9.6, "w": 4.0, "h": 0.1, "color": "#FFFFFF", "dashPx": 10, "gapPx": 8, "thickPx": 2, "alpha": 0.6 },
+    { "kind": "dashed_line", "orientation": "horizontal", "x": 12.6, "y": 9.6, "w": 4.2, "h": 0.1, "color": "#FFFFFF", "dashPx": 10, "gapPx": 8, "thickPx": 2, "alpha": 0.6 },
+    { "kind": "text", "x": 5.5,  "y": 5.9, "label": "ZONA KARDIO",         "fontSize": 9, "color": "#4A5B6E", "stroke": "#FAF6EE", "strokeThickness": 2 },
+    { "kind": "text", "x": 16.5, "y": 5.9, "label": "ZONA LATIHAN BEBAN",  "fontSize": 9, "color": "#4A5B6E", "stroke": "#FAF6EE", "strokeThickness": 2 },
+    { "kind": "text", "x": 7.7,  "y": 7.85,"label": "YOGA & STRETCH",      "fontSize": 8, "color": "#FFFFFF", "stroke": "#336B3D", "strokeThickness": 2 },
+    { "kind": "text", "x": 14.7, "y": 7.85,"label": "BOXING & CORE",       "fontSize": 8, "color": "#FFFFFF", "stroke": "#336B3D", "strokeThickness": 2 }
   ],
   "walls": [
-    { "x": 1, "y": 1, "w": 20, "h": 1 },
-    { "x": 1, "y": 1, "w": 1, "h": 14 },
-    { "x": 20, "y": 1, "w": 1, "h": 14 },
-    { "x": 1, "y": 15, "w": 9, "h": 1 },
-    { "x": 12, "y": 15, "w": 9, "h": 1 }
+    { "x": 1,  "y": 0,  "w": 20, "h": 2, "role": "back_wall" },
+    { "x": 1,  "y": 0,  "w": 1,  "h": 15 },
+    { "x": 20, "y": 0,  "w": 1,  "h": 15 },
+    { "x": 1,  "y": 15, "w": 9,  "h": 1 },
+    { "x": 12, "y": 15, "w": 9,  "h": 1 }
   ],
   "doorways": [
     { "id": "door_exit_gym", "type": "entrance", "orientation": "horizontal", "x": 10, "y": 15, "w": 2, "h": 1, "label": "Keluar" }
   ],
   "colliders": [
-    { "name": "batas_atas", "x": 0, "y": 0, "w": 22, "h": 2 },
-    { "name": "batas_kiri", "x": 0, "y": 0, "w": 2, "h": 16 },
-    { "name": "batas_kanan", "x": 20, "y": 0, "w": 2, "h": 16 },
-    { "name": "batas_bawah_kiri", "x": 0, "y": 15, "w": 10, "h": 1 },
+    { "name": "batas_atas",        "x": 0,  "y": 0,  "w": 22, "h": 2 },
+    { "name": "batas_kiri",        "x": 0,  "y": 0,  "w": 2,  "h": 16 },
+    { "name": "batas_kanan",       "x": 20, "y": 0,  "w": 2,  "h": 16 },
+    { "name": "batas_bawah_kiri",  "x": 0,  "y": 15, "w": 10, "h": 1 },
     { "name": "batas_bawah_kanan", "x": 12, "y": 15, "w": 10, "h": 1 }
   ],
   "furniture": [
-    { "id": "gym_treadmill_1", "assetId": "furn_treadmill", "label": "Treadmill 1", "x": 3, "y": 2.5, "w": 2, "h": 2.5, "collidable": true },
-    { "id": "gym_treadmill_2", "assetId": "furn_treadmill", "label": "Treadmill 2", "x": 6, "y": 2.5, "w": 2, "h": 2.5, "collidable": true },
-    { "id": "gym_dumbbell",    "assetId": "furn_rak_dumbbell", "label": "Rak Dumbbell", "x": 9.5, "y": 2.2, "w": 3, "h": 2, "collidable": true },
-    { "id": "gym_bench_1",     "assetId": "furn_bench_press", "label": "Bench Press 1", "x": 14, "y": 2.5, "w": 2, "h": 2.5, "collidable": true },
-    { "id": "gym_bench_2",     "assetId": "furn_bench_press", "label": "Bench Press 2", "x": 17, "y": 2.5, "w": 2, "h": 2.5, "collidable": true },
-    { "id": "gym_loker",       "assetId": "furn_loker_gym", "label": "Loker Gym", "x": 2.5, "y": 9, "w": 2, "h": 2.5, "collidable": true },
-    { "id": "gym_matras_1",    "assetId": "furn_matras_gym", "label": "Matras Peregangan", "x": 6, "y": 8.5, "w": 2, "h": 3, "class_": "floor_decal", "collidable": false },
-    { "id": "gym_matras_2",    "assetId": "furn_matras_gym", "label": "Matras Peregangan", "x": 14.5, "y": 8.5, "w": 2, "h": 3, "class_": "floor_decal", "collidable": false },
-    { "id": "gym_dispenser",   "assetId": "furn_dispenser_galon", "label": "Air Minum Gym", "x": 18, "y": 9.5, "w": 1, "h": 2, "collidable": true }
+    { "id": "gym_jendela_1",    "assetId": "furn_jendela_gym",      "label": "Jendela Studio Pagi 1",     "class_": "wall_decor",  "x": 3.2,  "y": 0.22, "w": 3,   "h": 1.62, "collidable": false },
+    { "id": "gym_poster_1",     "assetId": "furn_poster_gym",       "label": "Poster Motivasi Kebugaran", "class_": "wall_decor",  "x": 6.8,  "y": 0.3,  "w": 1.5, "h": 1.5,  "collidable": false },
+    { "id": "gym_cermin_main",  "assetId": "furn_cermin_gym",       "label": "Cermin Besar Dinding Gym",  "class_": "wall_decor",  "x": 9.5,  "y": 0.18, "w": 3,   "h": 1.75, "collidable": false },
+    { "id": "gym_jam_timer",    "assetId": "furn_jam_gym",          "label": "Timer Interval Digital",    "class_": "wall_decor",  "x": 13.0, "y": 0.45, "w": 1.5, "h": 1.0,  "collidable": false },
+    { "id": "gym_jendela_2",    "assetId": "furn_jendela_gym",      "label": "Jendela Studio Pagi 2",     "class_": "wall_decor",  "x": 15.0, "y": 0.22, "w": 3,   "h": 1.62, "collidable": false },
+    { "id": "gym_poster_2",     "assetId": "furn_poster_gym",       "label": "Jadwal Kelas Gym",          "class_": "wall_decor",  "x": 18.3, "y": 0.3,  "w": 1.5, "h": 1.5,  "collidable": false },
+
+    { "id": "gym_treadmill_1",  "assetId": "furn_treadmill",        "label": "Treadmill 1",               "x": 2.4,  "y": 2.3,  "w": 2,   "h": 2.5,  "collidable": true },
+    { "id": "gym_treadmill_2",  "assetId": "furn_treadmill",        "label": "Treadmill 2",               "x": 4.5,  "y": 2.3,  "w": 2,   "h": 2.5,  "collidable": true },
+    { "id": "gym_sepeda_1",     "assetId": "furn_sepeda_statis",    "label": "Sepeda Statis Spinning",    "x": 6.6,  "y": 2.3,  "w": 2,   "h": 2.5,  "collidable": true },
+
+    { "id": "gym_dumbbell",     "assetId": "furn_rak_dumbbell",     "label": "Rak Dumbbell & Kettlebell", "x": 9.5,  "y": 2.4,  "w": 3,   "h": 2.0,  "collidable": true },
+
+    { "id": "gym_bench_1",      "assetId": "furn_bench_press",      "label": "Bench Press 1",             "x": 13.4, "y": 2.3,  "w": 2,   "h": 2.5,  "collidable": true },
+    { "id": "gym_bench_2",      "assetId": "furn_bench_press",      "label": "Bench Press 2",             "x": 15.6, "y": 2.3,  "w": 2,   "h": 2.5,  "collidable": true },
+    { "id": "gym_pullup_1",     "assetId": "furn_pullup_rack",      "label": "Power Rack & Pull-Up",      "x": 17.7, "y": 2.3,  "w": 2,   "h": 2.5,  "collidable": true },
+
+    { "id": "gym_speaker_1",    "assetId": "furn_speaker_gym",      "label": "Speaker Musik Kiri",        "x": 2.2,  "y": 6.0,  "w": 1,   "h": 2.0,  "collidable": true },
+    { "id": "gym_loker_1",      "assetId": "furn_loker_gym",        "label": "Loker Gym Utama",           "x": 2.2,  "y": 8.5,  "w": 2,   "h": 2.5,  "collidable": true },
+    { "id": "gym_timbangan",    "assetId": "furn_timbangan_gym",    "label": "Timbangan & Pengukur",      "x": 4.3,  "y": 9.0,  "w": 1,   "h": 2.0,  "collidable": true },
+
+    { "id": "gym_matras_1",     "assetId": "furn_matras_gym",       "label": "Matras Yoga & Peregangan",  "class_": "floor_decal", "x": 5.8,  "y": 8.3,  "w": 2,   "h": 3.0,  "collidable": false },
+    { "id": "gym_bola_yoga",    "assetId": "furn_bola_yoga",        "label": "Rak Bola Gym & Roller",     "x": 7.9,  "y": 8.2,  "w": 2,   "h": 1.5,  "collidable": true },
+
+    { "id": "gym_matras_2",     "assetId": "furn_matras_gym",       "label": "Matras Functional",         "class_": "floor_decal", "x": 12.8, "y": 8.3,  "w": 2,   "h": 3.0,  "collidable": false },
+    { "id": "gym_samsak_1",     "assetId": "furn_samsak_tinju",     "label": "Samsak Tinju & Sarung",     "x": 15.2, "y": 8.0,  "w": 1.5, "h": 2.5,  "collidable": true },
+
+    { "id": "gym_speaker_2",    "assetId": "furn_speaker_gym",      "label": "Speaker Musik Kanan",       "x": 18.8, "y": 6.0,  "w": 1,   "h": 2.0,  "collidable": true },
+    { "id": "gym_kulkas_prot",  "assetId": "furn_kulkas_protein",   "label": "Kulkas Isotonik & Protein", "x": 17.8, "y": 8.5,  "w": 2,   "h": 2.5,  "collidable": true },
+
+    { "id": "gym_tanaman_1",    "assetId": "furn_tanaman_gym",      "label": "Tanaman Monstera Kiri",     "x": 2.2,  "y": 12.6, "w": 1.5, "h": 2.0,  "collidable": true },
+    { "id": "gym_bangku_loker", "assetId": "furn_bangku_loker",     "label": "Bangku Ganti & Handuk",     "x": 4.3,  "y": 13.4, "w": 2,   "h": 1.15, "collidable": true },
+    { "id": "gym_loker_2",      "assetId": "furn_loker_gym",        "label": "Loker Member Tambahan",     "x": 6.6,  "y": 12.2, "w": 2,   "h": 2.5,  "collidable": true },
+
+    { "id": "gym_karpet_masuk", "assetId": "furn_karpet_masuk_gym", "label": "Keset Selamat Datang",      "class_": "floor_decal", "x": 9.5,  "y": 13.6, "w": 3,   "h": 1.25, "collidable": false },
+
+    { "id": "gym_resepsionis",  "assetId": "furn_resepsionis_gym",  "label": "Meja Resepsionis & Juice",  "x": 13.8, "y": 12.6, "w": 3,   "h": 2.0,  "collidable": true },
+    { "id": "gym_dispenser",    "assetId": "furn_dispenser_galon",  "label": "Air Minum Gym",             "x": 17.1, "y": 12.6, "w": 1,   "h": 2.0,  "collidable": true },
+    { "id": "gym_tanaman_2",    "assetId": "furn_tanaman_gym",      "label": "Tanaman Monstera Kanan",    "x": 18.3, "y": 12.6, "w": 1.5, "h": 2.0,  "collidable": true }
   ],
   "interactables": [
     {
@@ -50,8 +116,8 @@
       "activityId": "gym_kardio",
       "cost": 10000,
       "categoryId": "gym",
-      "x": 3, "y": 4.5, "w": 5, "h": 1.5,
-      "prompt": "Tekan [E] Latihan Kardio Treadmill (Rp10.000 · +4 💪 Kekuatan)"
+      "x": 2.4, "y": 4.7, "w": 6.2, "h": 1.5,
+      "prompt": "Tekan [E] Latihan Kardio Treadmill & Sepeda (Rp10.000 · +4 💪 Kekuatan)"
     },
     {
       "id": "int_gym_beban",
@@ -59,8 +125,8 @@
       "activityId": "gym_beban",
       "cost": 15000,
       "categoryId": "gym",
-      "x": 14, "y": 4.5, "w": 5, "h": 1.5,
-      "prompt": "Tekan [E] Latihan Beban Intensif (Rp15.000 · +6 💪 Kekuatan)"
+      "x": 13.4, "y": 4.7, "w": 6.2, "h": 1.5,
+      "prompt": "Tekan [E] Latihan Beban & Power Rack (Rp15.000 · +6 💪 Kekuatan)"
     },
     {
       "id": "int_gym_coach_session",
@@ -68,7 +134,7 @@
       "activityId": "gym_coach",
       "cost": 25000,
       "categoryId": "gym",
-      "x": 9.5, "y": 4, "w": 3, "h": 1.5,
+      "x": 9.5, "y": 4.3, "w": 3, "h": 1.5,
       "prompt": "Tekan [E] Latihan Bareng Coach (Rp25.000 · +7 💪 Kekuatan, +2 🤝 Kerja Tim)"
     },
     {
@@ -77,7 +143,7 @@
       "targetMap": "town_hub",
       "targetSpawn": [26, 30],
       "x": 10, "y": 14, "w": 2, "h": 1,
-      "prompt": "Tekan [E] Keluar ke Kota Harmoni"
+      "prompt": "Tekan [E] Keluar ke Kawasan Awal"
     }
   ],
   "npcs": [

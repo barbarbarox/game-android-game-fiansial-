@@ -222,7 +222,7 @@ export class Preload extends Phaser.Scene {
       ['furn_sofa_tunggu', 'assets/furniture/kosmetik/furn_sofa_tunggu.png'],
       ['furn_tanaman_pot', 'assets/furniture/kosmetik/furn_tanaman_pot.png'],
 
-      // SPBU
+      // SPBU (v9.1 Bright Modern Indonesian Station — 21 Assets!)
       ['furn_dispenser_bbm', 'assets/furniture/spbu/furn_dispenser_bbm.png'],
       ['furn_kiosk_spbu', 'assets/furniture/spbu/furn_kiosk_spbu.png'],
       ['furn_rak_oli', 'assets/furniture/spbu/furn_rak_oli.png'],
@@ -230,6 +230,20 @@ export class Preload extends Phaser.Scene {
       ['furn_kompresor_angin', 'assets/furniture/spbu/furn_kompresor_angin.png'],
       ['furn_tong_pemadam', 'assets/furniture/spbu/furn_tong_pemadam.png'],
       ['furn_tiang_kanopi', 'assets/furniture/spbu/furn_tiang_kanopi.png'],
+      ['furn_tempat_sampah_spbu', 'assets/furniture/spbu/furn_tempat_sampah.png'],
+      ['furn_papan_harga_bbm', 'assets/furniture/spbu/furn_papan_harga_bbm.png'],
+      ['furn_kulkas_spbu', 'assets/furniture/spbu/furn_kulkas_spbu.png'],
+      ['furn_rak_snack_spbu', 'assets/furniture/spbu/furn_rak_snack_spbu.png'],
+      ['furn_rambu_keselamatan', 'assets/furniture/spbu/furn_rambu_keselamatan.png'],
+      ['furn_papan_spbu_header', 'assets/furniture/spbu/furn_papan_spbu_header.png'],
+      ['furn_cone_spbu', 'assets/furniture/spbu/furn_cone_spbu.png'],
+      ['furn_bak_pasir_spbu', 'assets/furniture/spbu/furn_bak_pasir_spbu.png'],
+      ['furn_meja_kopi_spbu', 'assets/furniture/spbu/furn_meja_kopi_spbu.png'],
+      ['furn_tanaman_spbu', 'assets/furniture/spbu/furn_tanaman_spbu.png'],
+      ['furn_wastafel_spbu', 'assets/furniture/spbu/furn_wastafel_spbu.png'],
+      ['furn_jendela_spbu', 'assets/furniture/spbu/furn_jendela_spbu.png'],
+      ['furn_motor_antre_spbu', 'assets/furniture/spbu/furn_motor_antre_spbu.png'],
+      ['furn_papan_nitrogen', 'assets/furniture/spbu/furn_papan_nitrogen.png'],
 
       // Game Center
       ['furn_arcade_a', 'assets/furniture/game_center/furn_arcade_a.png'],
@@ -241,12 +255,27 @@ export class Preload extends Phaser.Scene {
       ['furn_tv_besar', 'assets/furniture/game_center/furn_tv_besar.png'],
       ['furn_sofa_nonton', 'assets/furniture/game_center/furn_sofa_nonton.png'],
 
-      // v7 Gym Harmoni
+      // v9.1 Gym Harmoni (Sunlit Modern Citampi x Stardew Studio — 20 Assets!)
       ['furn_treadmill', 'assets/furniture/gym/furn_treadmill.png'],
       ['furn_bench_press', 'assets/furniture/gym/furn_bench_press.png'],
       ['furn_rak_dumbbell', 'assets/furniture/gym/furn_rak_dumbbell.png'],
       ['furn_matras_gym', 'assets/furniture/gym/furn_matras_gym.png'],
       ['furn_loker_gym', 'assets/furniture/gym/furn_loker_gym.png'],
+      ['furn_resepsionis_gym', 'assets/furniture/gym/furn_resepsionis_gym.png'],
+      ['furn_sepeda_statis', 'assets/furniture/gym/furn_sepeda_statis.png'],
+      ['furn_samsak_tinju', 'assets/furniture/gym/furn_samsak_tinju.png'],
+      ['furn_pullup_rack', 'assets/furniture/gym/furn_pullup_rack.png'],
+      ['furn_bola_yoga', 'assets/furniture/gym/furn_bola_yoga.png'],
+      ['furn_cermin_gym', 'assets/furniture/gym/furn_cermin_gym.png'],
+      ['furn_jendela_gym', 'assets/furniture/gym/furn_jendela_gym.png'],
+      ['furn_poster_gym', 'assets/furniture/gym/furn_poster_gym.png'],
+      ['furn_jam_gym', 'assets/furniture/gym/furn_jam_gym.png'],
+      ['furn_kulkas_protein', 'assets/furniture/gym/furn_kulkas_protein.png'],
+      ['furn_bangku_loker', 'assets/furniture/gym/furn_bangku_loker.png'],
+      ['furn_speaker_gym', 'assets/furniture/gym/furn_speaker_gym.png'],
+      ['furn_tanaman_gym', 'assets/furniture/gym/furn_tanaman_gym.png'],
+      ['furn_timbangan_gym', 'assets/furniture/gym/furn_timbangan_gym.png'],
+      ['furn_karpet_masuk_gym', 'assets/furniture/gym/furn_karpet_masuk_gym.png'],
 
       // v7 Masjid Al-Harmoni
       ['furn_karpet_sajadah', 'assets/furniture/masjid/furn_karpet_sajadah.png'],
