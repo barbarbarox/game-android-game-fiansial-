@@ -1,0 +1,1308 @@
+/**
+ * smartphoneMenu.js — HarmoniOS All-In-One Pastel Smartphone UI (Life Journey v8.0).
+ *
+ * Every single menu app renders 100% INSIDE the Uiverse.io-inspired pastel cream-pink
+ * smartphone chassis (never clipped, unified light-pastel mobile theme, zero pure emojis!):
+ *   1. Beranda (App Launcher Grid)
+ *   2. Info Karakter (Profil, Umur, Tahap, 6 Kemampuan & Berkah Masjid)
+ *   3. Kontak (12 NPC, Keakraban, Hadiah Favorit & Lokasi Real-Time)
+ *   4. Peta Dunia (Harmoni Maps — Peta Interaktif Kawasan Awal & Pusat Kota + Info Gedung)
+ *   5. Tabungan (Buku Kas, Saldo Kas/Tabungan & Riwayat Transaksi)
+ *   6. Anggaran (Perencana Pos Bulanan Interaktif)
+ *   7. Karier & Kos (Jalur Kuliah/Kerja Pasca-SMA & Sewa Kos vs Apartemen)
+ *   8. Pengaturan (Simpan, Audio, Lewati Tutorial Sepenuhnya, Panduan, Keluar & Reset)
+ *
+ * Anti-XSS: DOM creation + textContent only.
+ */
+
+import { AccountId } from '../domain/accounts.js';
+import { getCash, getSavings, addEntry, createRentEntry } from '../domain/ledger.js';
+import { STAT_DEFINITIONS, normalizeStats, getStatRank, getAverageStat, getEffectiveMaxEnergy } from '../domain/characterStats.js';
+import { NPC_REGISTRY, normalizeAffinity, getAffinityStageInfo, XP_PER_STAGE } from '../domain/affinity.js';
+import { formatNpcWhereabouts, getNPCsAtMap } from '../domain/npcSchedule.js';
+import { normalizeBlessing } from '../domain/blessing.js';
+import { normalizeLifeStage, getLifeStageLabel } from '../domain/lifeStage.js';
+import { getHousingInfo, getPostSmaHousingOptions, normalizeHousing } from '../domain/housing.js';
+import { COLLEGE_TIERS, FULL_TIME_JOBS, PART_TIME_JOBS, normalizeCareer, meetsRequirements, getBestCollegeTier } from '../domain/career.js';
+import { WORLD_AREAS, resolveAreaForMap } from '../domain/worldAtlas.js';
+import { getOjekAreaContext, canOrderOjek, pickOjekDriver, OJEK_FLAT_FARE, OJEK_RIDE_MINUTES } from '../domain/ojekOnline.js';
+import { ITEMS_MAP } from '../domain/itemsCatalog.js';
+import { emit, DOMAIN_EVENTS } from '../domain/events.js';
+import { saveGame, resetSave } from '../state/persistence.js';
+import { audioManager } from '../game/audioManager.js';
+import { createSvgIcon } from './icons.js';
+
+let activePhoneBackdrop = null;
+let activeEscHandler = null;
+
+export function isSmartphoneOpen() {
+  return activePhoneBackdrop !== null;
+}
+
+export function closeSmartphoneMenu() {
+  if (activeEscHandler) {
+    window.removeEventListener('keydown', activeEscHandler);
+    activeEscHandler = null;
+  }
+  if (activePhoneBackdrop) {
+    activePhoneBackdrop.remove();
+    activePhoneBackdrop = null;
+  }
+}
+
+const DAY_SHORT = ['SEN', 'SEL', 'RAB', 'KAM', 'JUM', 'SAB', 'MIN'];
+const rp = (n) => `Rp${Math.round(n || 0).toLocaleString('id-ID')}`;
+
+/**
+ * Open HarmoniOS Smartphone right on Home or directly inside any app!
+ * @param {HTMLElement} container
+ * @param {object} store
+ * @param {object} [options] - { initialApp?: string, onExitToMainMenu?: fn, onSkipAllTutorial?: fn, onFeedback?: fn }
+ */
+export function openSmartphoneMenu(container, store, options = {}) {
+  const initialApp = options.initialApp || 'home';
+  if (isSmartphoneOpen()) {
+    closeSmartphoneMenu();
+    if (initialApp === 'home') return;
+  }
+  audioManager.playSfx('phone_open');
+
+  let currentApp = initialApp;
+  let phoneToastTimer = null;
+
+  const backdrop = document.createElement('div');
+  backdrop.className = 'lj-phone-backdrop';
+  backdrop.setAttribute('role', 'dialog');
+  backdrop.setAttribute('aria-modal', 'true');
+  backdrop.setAttribute('aria-label', 'Menu Smartphone HarmoniOS');
+  activePhoneBackdrop = backdrop;
+
+  backdrop.addEventListener('click', (e) => {
+    if (e.target === backdrop) closeSmartphoneMenu();
+  });
+
+  // Uiverse.io inspired pastel smartphone chassis (sized cleanly to fit 960x540 with zero clipping)
+  const phoneCard = document.createElement('div');
+  phoneCard.className = 'lj-phone-card';
+
+  const phone = document.createElement('div');
+  phone.className = 'lj-phone';
+
+  const frontCam = document.createElement('div');
+  frontCam.className = 'lj-phone-front-cam';
+
+  const sideButtons = document.createElement('div');
+  sideButtons.className = 'lj-phone-side-buttons';
+  const sideTop = document.createElement('button');
+  sideTop.type = 'button';
+  sideTop.className = 'lj-phone-side-btn top';
+  sideTop.title = 'Kunci / Tutup HP';
+  sideTop.addEventListener('click', closeSmartphoneMenu);
+  const sideBottom = document.createElement('div');
+  sideBottom.className = 'lj-phone-side-btn bottom';
+  sideButtons.appendChild(sideTop);
+  sideButtons.appendChild(sideBottom);
+
+  const screen = document.createElement('div');
+  screen.className = 'lj-phone-screen';
+  requestAnimationFrame(() => screen.classList.add('is-awake'));
+
+  // 1. Fixed Top Status Bar
+  const statusBar = document.createElement('div');
+  statusBar.className = 'lj-phone-statusbar';
+  const sbTime = document.createElement('span');
+  sbTime.className = 'lj-phone-sb-time';
+  const sbDay = document.createElement('span');
+  sbDay.className = 'lj-phone-sb-day';
+  const sbBat = document.createElement('span');
+  sbBat.className = 'lj-phone-sb-bat';
+  statusBar.appendChild(sbTime);
+  statusBar.appendChild(sbDay);
+  statusBar.appendChild(sbBat);
+  screen.appendChild(statusBar);
+
+  // 2. Dynamic App Header Bar (visible when inside an app)
+  const appHeader = document.createElement('div');
+  appHeader.className = 'lj-phone-app-header hidden';
+  const backBtn = document.createElement('button');
+  backBtn.type = 'button';
+  backBtn.className = 'lj-phone-back-btn';
+  backBtn.appendChild(createSvgIcon('back', 14));
+  backBtn.appendChild(Object.assign(document.createElement('span'), { textContent: 'Beranda' }));
+  backBtn.addEventListener('click', () => navigateTo('home', true));
+  const appTitleEl = document.createElement('strong');
+  appTitleEl.className = 'lj-phone-app-title';
+  appHeader.appendChild(backBtn);
+  appHeader.appendChild(appTitleEl);
+  screen.appendChild(appHeader);
+
+  // 3. Inline Pastel Toast inside phone
+  const toastEl = document.createElement('div');
+  toastEl.className = 'lj-phone-toast hidden';
+  screen.appendChild(toastEl);
+
+  function showPhoneToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.remove('hidden');
+    clearTimeout(phoneToastTimer);
+    phoneToastTimer = setTimeout(() => toastEl.classList.add('hidden'), 2600);
+    if (options.onFeedback) options.onFeedback(msg, 3000);
+  }
+
+  // 4. Main Scrollable Viewport Body (strictly contained inside phone screen!)
+  const bodyEl = document.createElement('div');
+  bodyEl.className = 'lj-phone-body';
+  screen.appendChild(bodyEl);
+
+  // 5. Fixed Bottom Home Indicator Bar
+  const homeBarWrap = document.createElement('button');
+  homeBarWrap.type = 'button';
+  homeBarWrap.className = 'lj-phone-home-wrap';
+  const homeHint = document.createElement('span');
+  homeHint.className = 'lj-phone-home-hint';
+  const homePill = document.createElement('span');
+  homePill.className = 'lj-phone-home-pill';
+  homeBarWrap.appendChild(homeHint);
+  homeBarWrap.appendChild(homePill);
+  homeBarWrap.addEventListener('click', () => {
+    if (currentApp !== 'home') navigateTo('home');
+    else closeSmartphoneMenu();
+  });
+  screen.appendChild(homeBarWrap);
+
+  phone.appendChild(frontCam);
+  phone.appendChild(sideButtons);
+  phone.appendChild(screen);
+  phoneCard.appendChild(phone);
+  backdrop.appendChild(phoneCard);
+  container.appendChild(backdrop);
+
+  function updateStatusBar() {
+    const state = store?.getState?.() || {};
+    const clock = state.clock || {};
+    const day = clock.day || 1;
+    const totalMin = (clock.gameMinutes !== undefined) ? (clock.gameMinutes % 1440) : (clock.timeOfDay ?? 480);
+    const hh = String(Math.floor(totalMin / 60) % 24).padStart(2, '0');
+    const mm = String(Math.floor(totalMin % 60)).padStart(2, '0');
+    const dayCode = DAY_SHORT[(day - 1) % 7] || 'SEN';
+    const energyPct = Math.max(0, Math.min(100, Math.round(((state.energy?.current ?? 100) / (state.energy?.max ?? 100)) * 100)));
+
+    sbTime.textContent = `${hh}:${mm}`;
+    sbDay.textContent = `${dayCode} · H${day}`;
+    sbBat.textContent = `EN ${energyPct}%`;
+  }
+
+  const APP_TITLES = {
+    profil: 'Info Karakter',
+    kontak: 'Kontak & Keakraban',
+    peta: 'Harmoni Maps',
+    ojek: 'HarJek · Ojek Online',
+    tabungan: 'Dompet & Tabungan',
+    anggaran: 'Anggaran Bulanan',
+    karier: 'Karier & Hunian',
+    setelan: 'Pengaturan Game'
+  };
+
+  function navigateTo(appId, playClick = false) {
+    if (playClick) audioManager.playSfx('ui_click');
+    currentApp = appId;
+    updateStatusBar();
+    bodyEl.scrollTop = 0;
+    bodyEl.replaceChildren();
+
+    if (appId === 'home') {
+      appHeader.classList.add('hidden');
+      homeHint.textContent = 'Tutup HP [M / Esc]';
+      renderHome();
+    } else {
+      appHeader.classList.remove('hidden');
+      appTitleEl.textContent = APP_TITLES[appId] || 'Aplikasi';
+      homeHint.textContent = 'Kembali ke Beranda';
+      if (appId === 'profil') renderProfil();
+      else if (appId === 'kontak') renderKontak();
+      else if (appId === 'peta') renderPeta();
+      else if (appId === 'ojek') renderOjek();
+      else if (appId === 'tabungan') renderTabungan();
+      else if (appId === 'anggaran') renderAnggaran();
+      else if (appId === 'karier') renderKarier();
+      else if (appId === 'setelan') renderSetelan();
+    }
+  }
+
+  // ── APP 0: BERANDA (HOME LAUNCHER) ──────────────────────────────────────
+  function renderHome() {
+    const state = store?.getState?.() || {};
+    const cash = getCash(state.ledger);
+    const savings = getSavings(state.ledger);
+    const charName = state.character?.name || state.playerName || 'Pemain';
+    const ls = normalizeLifeStage(state.lifeStage);
+    const stageShort = ls.stage === 'post_sma'
+      ? (ls.pathway === 'kuliah' ? 'Mahasiswa' : (ls.pathway === 'kerja' ? 'Pekerja' : 'Pasca-SMA'))
+      : 'Kelas 12 SMA';
+
+    // Compact Identity & Balance Card
+    const widget = document.createElement('div');
+    widget.className = 'lj-phone-widget';
+
+    const wTop = document.createElement('div');
+    wTop.className = 'lj-phone-w-top';
+    const wName = document.createElement('strong');
+    wName.className = 'lj-phone-w-name';
+    wName.textContent = charName;
+    const wStage = document.createElement('span');
+    wStage.className = 'lj-phone-w-stage';
+    wStage.textContent = `${ls.age} Thn · ${stageShort}`;
+    wTop.appendChild(wName);
+    wTop.appendChild(wStage);
+
+    const wFin = document.createElement('div');
+    wFin.className = 'lj-phone-w-fin';
+    [
+      ['Kas', rp(cash)],
+      ['Tabungan', rp(savings)]
+    ].forEach(([lbl, val]) => {
+      const pill = document.createElement('div');
+      pill.className = 'lj-phone-w-pill';
+      pill.appendChild(Object.assign(document.createElement('span'), { textContent: lbl }));
+      pill.appendChild(Object.assign(document.createElement('strong'), { textContent: val }));
+      wFin.appendChild(pill);
+    });
+    widget.appendChild(wTop);
+    widget.appendChild(wFin);
+    bodyEl.appendChild(widget);
+
+    // 8-App Pastel Squircle Launcher Grid
+    const appGrid = document.createElement('div');
+    appGrid.className = 'lj-phone-app-grid';
+
+    const apps = [
+      { id: 'profil', label: 'Profil', icon: 'profile', theme: 'app-sky' },
+      { id: 'kontak', label: 'Kontak', icon: 'contacts', theme: 'app-rose' },
+      { id: 'peta', label: 'Peta Dunia', icon: 'map', theme: 'app-teal' },
+      { id: 'ojek', label: 'Ojek Online', icon: 'ojek', theme: 'app-ojek' },
+      { id: 'tabungan', label: 'Tabungan', icon: 'wallet', theme: 'app-mint' },
+      { id: 'anggaran', label: 'Anggaran', icon: 'budget', theme: 'app-amber' },
+      { id: 'karier', label: 'Karier & Kos', icon: 'career', theme: 'app-violet' },
+      { id: 'setelan', label: 'Setelan', icon: 'settings', theme: 'app-slate' },
+    ];
+
+    apps.forEach(app => {
+      const tile = document.createElement('button');
+      tile.type = 'button';
+      tile.className = 'lj-phone-app-tile';
+      tile.setAttribute('data-app', app.id);
+
+      const iconBox = document.createElement('span');
+      iconBox.className = `lj-phone-app-icon ${app.theme}`;
+      iconBox.appendChild(createSvgIcon(app.icon, 20));
+
+      const label = document.createElement('span');
+      label.className = 'lj-phone-app-label';
+      label.textContent = app.label;
+
+      tile.appendChild(iconBox);
+      tile.appendChild(label);
+      tile.addEventListener('click', () => navigateTo(app.id, true));
+      appGrid.appendChild(tile);
+    });
+    bodyEl.appendChild(appGrid);
+
+    // Quick Skip Tutorial shortcut pill right on Home if tutorial still active
+    const tut = state.tutorial;
+    if (tut && tut.active && !tut.completed && typeof options.onSkipAllTutorial === 'function') {
+      const quickSkip = document.createElement('button');
+      quickSkip.type = 'button';
+      quickSkip.className = 'lj-phone-quick-skip';
+      quickSkip.appendChild(createSvgIcon('fastForward', 13));
+      quickSkip.appendChild(Object.assign(document.createElement('span'), { textContent: 'Lewati Semua Tutorial (Siap Main)' }));
+      quickSkip.addEventListener('click', () => {
+        closeSmartphoneMenu();
+        options.onSkipAllTutorial();
+      });
+      bodyEl.appendChild(quickSkip);
+    }
+  }
+
+  // ── APP 1: INFO KARAKTER & 6 KEMAMPUAN ─────────────────────────────────
+  function renderProfil() {
+    const state = store?.getState?.() || {};
+    const char = state.character || {};
+    const isFemale = char.gender === 'f' || state.gender === 'f';
+    const ls = normalizeLifeStage(state.lifeStage);
+    const stats = normalizeStats(state.stats);
+    const housing = getHousingInfo(state.housing);
+    const bless = normalizeBlessing(state.blessing);
+    const maxE = getEffectiveMaxEnergy(stats, housing.id);
+
+    // Hero Profile Card
+    const card = document.createElement('div');
+    card.className = 'ph-card ph-profile-hero';
+    const avatar = document.createElement('img');
+    avatar.className = 'ph-avatar-lg';
+    avatar.src = isFemale ? 'assets/portraits/portrait_player_f.webp' : 'assets/portraits/portrait_player_m.webp';
+    avatar.alt = char.name || 'Pemain';
+
+    const info = document.createElement('div');
+    info.className = 'ph-profile-info';
+    const nm = document.createElement('strong');
+    nm.textContent = char.name || state.playerName || 'Pemain';
+    const stg = document.createElement('div');
+    stg.className = 'ph-pill-sky';
+    stg.textContent = `${ls.age} Tahun · ${getLifeStageLabel(ls)}`;
+    const meta1 = document.createElement('div');
+    meta1.className = 'ph-meta-line';
+    meta1.textContent = `Hunian: ${housing.name}`;
+    const meta2 = document.createElement('div');
+    meta2.className = 'ph-meta-line';
+    meta2.textContent = `Rata-rata Stat: ${getAverageStat(stats)}/100 · Maks Energi: ${maxE}`;
+    info.append(nm, stg, meta1, meta2);
+    card.append(avatar, info);
+    bodyEl.appendChild(card);
+
+    // Active Masjid Blessing card
+    if (bless.statBoostCharges > 0 || bless.pendingRezeki) {
+      const bCard = document.createElement('div');
+      bCard.className = 'ph-card ph-buff-card';
+      const bIcon = createSvgIcon('sparkle', 15);
+      const bTxt = document.createElement('span');
+      const parts = [];
+      if (bless.statBoostCharges > 0) parts.push(`Berkah Ilmu 2x Stat (${bless.statBoostCharges}/3 sisa)`);
+      if (bless.pendingRezeki) parts.push('Doa Rezeki Aktif — pulang ke rumah untuk klaim');
+      bTxt.textContent = parts.join(' · ');
+      bCard.append(bIcon, bTxt);
+      bodyEl.appendChild(bCard);
+    }
+
+    // 6 Skill Bars
+    const secTitle = document.createElement('div');
+    secTitle.className = 'ph-section-title';
+    secTitle.textContent = 'Kemampuan & Bakat';
+    bodyEl.appendChild(secTitle);
+
+    const list = document.createElement('div');
+    list.className = 'ph-stack';
+    STAT_DEFINITIONS.forEach(def => {
+      const val = stats[def.id] || 0;
+      const rankObj = getStatRank(val);
+      const rankLabel = typeof rankObj === 'string' ? rankObj : (rankObj?.label || 'Pemula');
+      const row = document.createElement('div');
+      row.className = 'ph-card ph-stat-row';
+
+      const top = document.createElement('div');
+      top.className = 'ph-row-between';
+      const lbl = document.createElement('strong');
+      lbl.textContent = def.label;
+      const score = document.createElement('span');
+      score.className = 'ph-stat-score';
+      score.textContent = `${val}/100 · ${rankLabel}`;
+      top.append(lbl, score);
+
+      const track = document.createElement('div');
+      track.className = 'ph-bar-track';
+      const fill = document.createElement('div');
+      fill.className = 'ph-bar-fill';
+      fill.style.width = `${Math.min(100, val)}%`;
+      fill.style.background = def.color || '#4f8ef7';
+      track.appendChild(fill);
+
+      const hint = document.createElement('div');
+      hint.className = 'ph-sub-hint';
+      hint.textContent = def.howToTrain || def.description || '';
+
+      row.append(top, track, hint);
+      list.appendChild(row);
+    });
+    bodyEl.appendChild(list);
+  }
+
+  // ── APP 2: KONTAK & KEAKRABAN NPC ──────────────────────────────────────
+  function renderKontak() {
+    const state = store?.getState?.() || {};
+    const aff = normalizeAffinity(state.affinity);
+    const clock = state.clock || { day: 1, timeOfDay: 480 };
+
+    const intro = document.createElement('div');
+    intro.className = 'ph-info-banner';
+    intro.textContent = 'Ngobrol rutin atau beri item favorit saat berdialog untuk menaikkan tahap keakraban.';
+    bodyEl.appendChild(intro);
+
+    const list = document.createElement('div');
+    list.className = 'ph-stack';
+
+    Object.values(NPC_REGISTRY).forEach(npc => {
+      const data = aff[npc.id] || { stage: 3, xp: 30 };
+      const stInfo = getAffinityStageInfo(data.stage);
+      const favNames = (npc.favorites || npc.favoriteItems || [])
+        .slice(0, 3)
+        .map(id => ITEMS_MAP[id]?.label || ITEMS_MAP[id]?.name || id.replace(/_/g, ' '))
+        .join(', ');
+      const whereabouts = formatNpcWhereabouts(npc.id, clock, {
+        seenChapters: state.story?.seenChapters || []
+      });
+
+      const card = document.createElement('div');
+      card.className = 'ph-card ph-contact-card';
+
+      const av = document.createElement('img');
+      av.className = 'ph-avatar-sm';
+      av.src = npc.portrait;
+      av.alt = npc.name;
+
+      const right = document.createElement('div');
+      right.className = 'ph-contact-body';
+
+      const top = document.createElement('div');
+      top.className = 'ph-row-between';
+      const nameWrap = document.createElement('div');
+      const nm = document.createElement('strong');
+      nm.textContent = npc.name;
+      const rl = document.createElement('span');
+      rl.className = 'ph-contact-role';
+      rl.textContent = ` · ${npc.role}`;
+      nameWrap.append(nm, rl);
+
+      const pill = document.createElement('span');
+      pill.className = 'ph-stage-pill';
+      pill.style.background = stInfo.color || '#3b82f6';
+      pill.textContent = `T${data.stage}`;
+      top.append(nameWrap, pill);
+
+      const track = document.createElement('div');
+      track.className = 'ph-bar-track sm';
+      const fill = document.createElement('div');
+      fill.className = 'ph-bar-fill';
+      fill.style.width = `${Math.min(100, Math.round((data.xp / XP_PER_STAGE) * 100))}%`;
+      fill.style.background = stInfo.color || '#f47296';
+      track.appendChild(fill);
+
+      const favEl = document.createElement('div');
+      favEl.className = 'ph-sub-hint';
+      favEl.textContent = `XP ${data.xp}/${XP_PER_STAGE} (${stInfo.label}) · Suka: ${favNames || 'Makanan'}`;
+
+      const locEl = document.createElement('div');
+      locEl.className = 'ph-loc-line';
+      locEl.appendChild(createSvgIcon('mapPin', 11));
+      locEl.appendChild(Object.assign(document.createElement('span'), { textContent: whereabouts }));
+
+      right.append(top, track, favEl, locEl);
+      card.append(av, right);
+      list.appendChild(card);
+    });
+
+    bodyEl.appendChild(list);
+  }
+
+  // ── APP 3: HARMONI MAPS (PETA DUNIA INTERAKTIF) ────────────────────────
+  function renderPeta() {
+    const state = store?.getState?.() || {};
+    const currentMapId = state.currentMap || 'home';
+    const playerArea = resolveAreaForMap(currentMapId);
+    const clock = state.clock || { day: 1, timeOfDay: 480 };
+    const isPostSma = state.lifeStage?.stage === 'post_sma';
+
+    let selectedAreaId = playerArea;
+    let selectedBldId = null;
+
+    const wrap = document.createElement('div');
+    wrap.className = 'ph-stack';
+    bodyEl.appendChild(wrap);
+
+    function drawMapApp() {
+      wrap.replaceChildren();
+      const area = WORLD_AREAS[selectedAreaId] || WORLD_AREAS.town_hub;
+      if (!selectedBldId || !area.buildings.some(b => b.id === selectedBldId)) {
+        const matchCurrent = area.buildings.find(b => b.id === currentMapId);
+        selectedBldId = matchCurrent ? matchCurrent.id : area.buildings[0].id;
+      }
+
+      // Area Segmented Switcher (Kawasan Awal | Pusat Kota)
+      const seg = document.createElement('div');
+      seg.className = 'ph-seg-tabs';
+      ['town_hub', 'kota_pusat'].forEach(aid => {
+        const a = WORLD_AREAS[aid];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `ph-seg-btn ${aid === selectedAreaId ? 'active' : ''}`;
+        btn.textContent = aid === playerArea ? `${a.name} (Anda)` : a.name;
+        btn.addEventListener('click', () => {
+          selectedAreaId = aid;
+          selectedBldId = null;
+          drawMapApp();
+        });
+        seg.appendChild(btn);
+      });
+      wrap.appendChild(seg);
+
+      // Interactive Vector Mini-Map Blueprint
+      const mapBox = document.createElement('div');
+      mapBox.className = `ph-minimap-canvas ${selectedAreaId}`;
+
+      // Draw parks & roads proportionally (%)
+      area.parks.forEach(pk => {
+        const el = document.createElement('div');
+        el.className = 'ph-mm-park';
+        el.style.left = `${(pk.x / area.widthTiles) * 100}%`;
+        el.style.top = `${(pk.y / area.heightTiles) * 100}%`;
+        el.style.width = `${(pk.w / area.widthTiles) * 100}%`;
+        el.style.height = `${(pk.h / area.heightTiles) * 100}%`;
+        mapBox.appendChild(el);
+      });
+      area.roads.forEach(rd => {
+        const el = document.createElement('div');
+        el.className = 'ph-mm-road';
+        el.style.left = `${(rd.x / area.widthTiles) * 100}%`;
+        el.style.top = `${(rd.y / area.heightTiles) * 100}%`;
+        el.style.width = `${(rd.w / area.widthTiles) * 100}%`;
+        el.style.height = `${(rd.h / area.heightTiles) * 100}%`;
+        mapBox.appendChild(el);
+      });
+
+      // Clickable Building Pins on Mini-Map
+      area.buildings.forEach(b => {
+        const pin = document.createElement('button');
+        pin.type = 'button';
+        const isSel = b.id === selectedBldId;
+        const isHere = b.id === currentMapId;
+        pin.className = `ph-mm-pin ${isSel ? 'selected' : ''} ${isHere ? 'here' : ''}`;
+        pin.style.left = `${(b.x / area.widthTiles) * 100}%`;
+        pin.style.top = `${(b.y / area.heightTiles) * 100}%`;
+        pin.style.setProperty('--pin-col', b.color);
+        pin.title = b.name;
+        pin.textContent = b.short;
+        pin.addEventListener('click', () => {
+          selectedBldId = b.id;
+          drawMapApp();
+        });
+        mapBox.appendChild(pin);
+      });
+
+      // If player is walking on the exterior street of this area, show pulsing You dot
+      if (currentMapId === selectedAreaId) {
+        const you = document.createElement('div');
+        you.className = 'ph-mm-you-badge';
+        you.textContent = 'Posisimu: Jalanan Area Ini';
+        mapBox.appendChild(you);
+      }
+
+      wrap.appendChild(mapBox);
+
+      // Selected Building Detail Card
+      const bld = area.buildings.find(b => b.id === selectedBldId) || area.buildings[0];
+      const detail = document.createElement('div');
+      detail.className = 'ph-card ph-map-detail';
+
+      const dTop = document.createElement('div');
+      dTop.className = 'ph-row-between';
+      const dTitle = document.createElement('strong');
+      dTitle.textContent = bld.name;
+      const dCat = document.createElement('span');
+      dCat.className = 'ph-pill-sky';
+      dCat.style.background = `${bld.color}22`;
+      dCat.style.color = bld.color;
+      dCat.textContent = bld.category;
+      dTop.append(dTitle, dCat);
+
+      const dMeta = document.createElement('div');
+      dMeta.className = 'ph-meta-line';
+      const statusText = bld.postSmaOnly
+        ? (isPostSma ? 'Terbuka (Sudah Lulus SMA)' : 'Terkunci sampai Lulus SMA')
+        : bld.access;
+      dMeta.textContent = `Jam: ${bld.hours} · Status: ${statusText}`;
+
+      const dDesc = document.createElement('p');
+      dDesc.className = 'ph-map-desc';
+      dDesc.textContent = bld.desc;
+
+      detail.append(dTop, dMeta, dDesc);
+
+      // Show NPCs currently inside this building (live schedule!)
+      const npcsHere = (!bld.decorative && bld.id !== 'halte_awal' && bld.id !== 'halte_kota')
+        ? getNPCsAtMap(bld.id, clock, { seenChapters: state.story?.seenChapters || [] })
+        : [];
+      if (npcsHere.length > 0) {
+        const npcLine = document.createElement('div');
+        npcLine.className = 'ph-loc-line';
+        npcLine.appendChild(createSvgIcon('profile', 11));
+        npcLine.appendChild(Object.assign(document.createElement('span'), {
+          textContent: `Ada di sini sekarang: ${npcsHere.map(n => n.name).join(', ')}`
+        }));
+        detail.appendChild(npcLine);
+      }
+      // Quick Ojek Online shortcut right from Harmoni Maps when viewing current district!
+      if (selectedAreaId === playerArea && typeof options.onOrderOjek === 'function') {
+        const chk = canOrderOjek(state, bld.id);
+        const ojekBtn = document.createElement('button');
+        ojekBtn.type = 'button';
+        ojekBtn.className = chk.ok ? 'ph-btn-sm ojek' : 'ph-btn-sm locked';
+        ojekBtn.disabled = !chk.ok;
+        if (chk.destination?.isCurrentBuilding) {
+          ojekBtn.textContent = 'Kamu sedang di dalam gedung ini';
+        } else if (!chk.ok) {
+          ojekBtn.textContent = `Ojek Online (${rp(OJEK_FLAT_FARE)} · Kas kurang)`;
+        } else {
+          ojekBtn.appendChild(createSvgIcon('ojek', 13));
+          ojekBtn.appendChild(Object.assign(document.createElement('span'), {
+            textContent: `Pesan Ojek ke Depan Sini (${rp(OJEK_FLAT_FARE)})`
+          }));
+          ojekBtn.addEventListener('click', () => {
+            const drv = pickOjekDriver(state.clock, chk.destination.id);
+            options.onOrderOjek(chk.destination, drv);
+          });
+        }
+        detail.appendChild(ojekBtn);
+      }
+
+      wrap.appendChild(detail);
+
+      // Bus Connection Note
+      const busTip = document.createElement('div');
+      busTip.className = 'ph-bus-tip-bar';
+      busTip.appendChild(createSvgIcon('bus', 13));
+      busTip.appendChild(Object.assign(document.createElement('span'), { textContent: area.busInfo }));
+      wrap.appendChild(busTip);
+
+      // Quick Tap Directory List
+      const dirTitle = document.createElement('div');
+      dirTitle.className = 'ph-section-title';
+      dirTitle.textContent = `Daftar Bangunan (${area.buildings.length})`;
+      wrap.appendChild(dirTitle);
+
+      const dirList = document.createElement('div');
+      dirList.className = 'ph-dir-grid';
+      area.buildings.forEach(b => {
+        const item = document.createElement('button');
+        item.type = 'button';
+        item.className = `ph-dir-chip ${b.id === selectedBldId ? 'active' : ''}`;
+        const dot = document.createElement('span');
+        dot.className = 'ph-dir-dot';
+        dot.style.background = b.color;
+        const lbl = document.createElement('span');
+        lbl.textContent = b.name;
+        item.append(dot, lbl);
+        item.addEventListener('click', () => {
+          selectedBldId = b.id;
+          drawMapApp();
+        });
+        dirList.appendChild(item);
+      });
+      wrap.appendChild(dirList);
+    }
+
+    drawMapApp();
+  }
+
+  // ── APP 3b: HARJEK — OJEK ONLINE (TARIF FLAT DALAM 1 KAWASAN) ──────────
+  function renderOjek() {
+    const state = store?.getState?.() || {};
+    const cash = getCash(state.ledger);
+    const ctx = getOjekAreaContext(state.currentMap || 'home');
+    const isPostSma = state.lifeStage?.stage === 'post_sma';
+
+    // Emerald Hero Card (Tarif Flat, Titik Jemput & Saldo)
+    const hero = document.createElement('div');
+    hero.className = 'ph-card ph-ojek-hero';
+
+    const hTop = document.createElement('div');
+    hTop.className = 'ph-row-between';
+    const brand = document.createElement('div');
+    brand.className = 'ph-ojek-brand';
+    brand.appendChild(createSvgIcon('ojek', 15));
+    brand.appendChild(Object.assign(document.createElement('strong'), { textContent: 'HarJek · Ojek Online' }));
+    const areaBadge = document.createElement('span');
+    areaBadge.className = 'ph-ojek-area-pill';
+    areaBadge.textContent = ctx.areaName;
+    hTop.append(brand, areaBadge);
+
+    const pickup = document.createElement('div');
+    pickup.className = 'ph-ojek-pickup';
+    pickup.appendChild(createSvgIcon('mapPin', 11));
+    pickup.appendChild(Object.assign(document.createElement('span'), { textContent: `Jemput: ${ctx.pickupLabel}` }));
+
+    const metaGrid = document.createElement('div');
+    metaGrid.className = 'ph-ojek-meta';
+    [
+      ['Tarif Flat', `${rp(ctx.flatFare)}`],
+      ['Estimasi', `${ctx.rideMinutes} Menit · 0 Energi`],
+      ['Kas Kamu', rp(cash)]
+    ].forEach(([lbl, val]) => {
+      const cell = document.createElement('div');
+      cell.className = 'ph-ojek-cell';
+      cell.appendChild(Object.assign(document.createElement('span'), { textContent: lbl }));
+      cell.appendChild(Object.assign(document.createElement('strong'), { textContent: val }));
+      metaGrid.appendChild(cell);
+    });
+
+    hero.append(hTop, pickup, metaGrid);
+    bodyEl.appendChild(hero);
+
+    // Note on scope & cross-district bus
+    const tip = document.createElement('div');
+    tip.className = 'ph-info-banner ok';
+    tip.textContent = 'Ongkos tetap Rp7.000 ke tujuan mana pun dalam kawasan ini — bisa pesan dari dalam ruangan dan langsung diantar ke depan pintu bangunan! Untuk pindah kawasan, pesan ke Halte Bus.';
+    bodyEl.appendChild(tip);
+
+    // Destinations list
+    const sec = document.createElement('div');
+    sec.className = 'ph-section-title';
+    sec.textContent = `Pilih Tujuan di ${ctx.areaName} (${ctx.destinations.length})`;
+    bodyEl.appendChild(sec);
+
+    const list = document.createElement('div');
+    list.className = 'ph-stack';
+
+    ctx.destinations.forEach(dest => {
+      const chk = canOrderOjek(state, dest.id);
+      const row = document.createElement('div');
+      row.className = `ph-card ph-ojek-row ${dest.isCurrentBuilding ? 'is-here' : ''}`;
+
+      const left = document.createElement('div');
+      left.className = 'ph-ojek-dest';
+      const titleLine = document.createElement('div');
+      titleLine.className = 'ph-ojek-dest-title';
+      const dot = document.createElement('span');
+      dot.className = 'ph-dir-dot';
+      dot.style.background = dest.color;
+      titleLine.append(dot, Object.assign(document.createElement('strong'), { textContent: dest.name }));
+
+      const sub = document.createElement('span');
+      sub.className = 'ph-sub-hint';
+      const note = dest.postSmaOnly && !isPostSma ? ' · Lihat depan gedung (Pasca-SMA)' : '';
+      sub.textContent = `${dest.category}${note}`;
+      left.append(titleLine, sub);
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.setAttribute('data-ojek-dest', dest.id);
+      if (dest.isCurrentBuilding) {
+        btn.className = 'ph-ojek-btn muted';
+        btn.disabled = true;
+        btn.textContent = 'Di Sini';
+      } else if (!chk.ok) {
+        btn.className = 'ph-ojek-btn muted';
+        btn.disabled = true;
+        btn.textContent = 'Kas Kurang';
+      } else {
+        btn.className = 'ph-ojek-btn go';
+        btn.textContent = 'Pesan · Rp7rb';
+        btn.addEventListener('click', () => {
+          if (typeof options.onOrderOjek === 'function') {
+            const drv = pickOjekDriver(state.clock, dest.id);
+            options.onOrderOjek(dest, drv);
+          } else {
+            showPhoneToast('Layanan Ojek Online belum siap di layar ini.');
+          }
+        });
+      }
+
+      row.append(left, btn);
+      list.appendChild(row);
+    });
+
+    bodyEl.appendChild(list);
+  }
+
+  // ── APP 4: TABUNGAN & BUKU KAS ─────────────────────────────────────────
+  function renderTabungan() {
+    const state = store?.getState?.() || {};
+    const cash = getCash(state.ledger);
+    const savings = getSavings(state.ledger);
+    const entries = state.ledger?.entries || [];
+
+    let totalIn = 0;
+    let totalOut = 0;
+
+    function parseLedgerEntry(e) {
+      const lines = Array.isArray(e.lines) ? e.lines : [];
+      const kasD = lines.filter(l => l.accountId === AccountId.KAS_PRIBADI && l.side === 'D').reduce((s, l) => s + l.amount, 0);
+      const kasK = lines.filter(l => l.accountId === AccountId.KAS_PRIBADI && l.side === 'K').reduce((s, l) => s + l.amount, 0);
+      const tabD = lines.filter(l => l.accountId === AccountId.TABUNGAN && l.side === 'D').reduce((s, l) => s + l.amount, 0);
+      const tabK = lines.filter(l => l.accountId === AccountId.TABUNGAN && l.side === 'K').reduce((s, l) => s + l.amount, 0);
+      const amt = Math.max(kasD, kasK, tabD, tabK, lines[0]?.amount || 0);
+      if (kasD > 0 && tabK === 0) return { type: 'inc', sign: '+', amount: kasD };
+      if (tabD > 0 && kasK > 0) return { type: 'sav', sign: '→ ', amount: tabD };
+      if (kasD > 0 && tabK > 0) return { type: 'sav', sign: '← ', amount: kasD };
+      return { type: 'exp', sign: '-', amount: kasK || amt };
+    }
+
+    entries.forEach(e => {
+      const info = parseLedgerEntry(e);
+      if (info.type === 'inc') totalIn += info.amount;
+      else if (info.type === 'exp') totalOut += info.amount;
+    });
+
+    const hero = document.createElement('div');
+    hero.className = 'ph-card ph-wallet-hero';
+    hero.appendChild(Object.assign(document.createElement('span'), { className: 'ph-wh-sub', textContent: 'Total Kekayaan (Kas + Tabungan)' }));
+    hero.appendChild(Object.assign(document.createElement('strong'), { className: 'ph-wh-total', textContent: rp(cash + savings) }));
+    const split = document.createElement('div');
+    split.className = 'ph-wh-split';
+    [
+      ['Uang Kas', rp(cash)],
+      ['Celengan', rp(savings)],
+      ['Pemasukan', rp(totalIn)],
+      ['Pengeluaran', rp(totalOut)]
+    ].forEach(([l, v]) => {
+      const box = document.createElement('div');
+      box.className = 'ph-wh-cell';
+      box.appendChild(Object.assign(document.createElement('span'), { textContent: l }));
+      box.appendChild(Object.assign(document.createElement('strong'), { textContent: v }));
+      split.appendChild(box);
+    });
+    hero.appendChild(split);
+    bodyEl.appendChild(hero);
+
+    const sec = document.createElement('div');
+    sec.className = 'ph-section-title';
+    sec.textContent = `Riwayat Transaksi (${entries.length})`;
+    bodyEl.appendChild(sec);
+
+    if (entries.length === 0) {
+      const empty = document.createElement('div');
+      empty.className = 'ph-card ph-empty-msg';
+      empty.textContent = 'Belum ada transaksi. Ambil uang saku ke Ibu di rumah untuk memulai!';
+      bodyEl.appendChild(empty);
+      return;
+    }
+
+    const list = document.createElement('div');
+    list.className = 'ph-stack';
+    [...entries].reverse().slice(0, 25).forEach(e => {
+      const row = document.createElement('div');
+      row.className = 'ph-card ph-tx-row';
+      const info = parseLedgerEntry(e);
+
+      const left = document.createElement('div');
+      left.className = 'ph-tx-left';
+      left.appendChild(Object.assign(document.createElement('strong'), { textContent: e.description || 'Transaksi' }));
+      left.appendChild(Object.assign(document.createElement('span'), { textContent: `Bln ${e.month || 1} · Hari ${e.day || 1}` }));
+
+      const amt = document.createElement('strong');
+      amt.className = `ph-tx-amt ${info.type}`;
+      amt.textContent = `${info.sign}${rp(info.amount)}`;
+
+      row.append(left, amt);
+      list.appendChild(row);
+    });
+    bodyEl.appendChild(list);
+  }
+
+  // ── APP 5: ANGGARAN BULANAN INTERAKTIF ─────────────────────────────────
+  function renderAnggaran() {
+    const state = store?.getState?.() || {};
+    const TARGET = 1000000;
+    const saved = state.budget || {};
+    const cats = [
+      { key: 'makan', label: 'Makan & Jajan', def: saved.makan ?? 300000 },
+      { key: 'transport', label: 'Transport & Bensin', def: saved.transport ?? 150000 },
+      { key: 'pendidikan', label: 'Pendidikan & Buku', def: saved.pendidikan ?? 150000 },
+      { key: 'hiburan', label: 'Hiburan & Gym', def: saved.hiburan ?? 100000 },
+      { key: 'tabungan', label: 'Target Tabungan', def: saved.tabungan ?? 300000 },
+    ];
+    const draft = {};
+    cats.forEach(c => { draft[c.key] = Number(c.def) || 0; });
+
+    const sumCard = document.createElement('div');
+    sumCard.className = 'ph-card ph-budget-sum';
+    const sumTop = document.createElement('div');
+    sumTop.className = 'ph-row-between';
+    const sumLbl = document.createElement('span');
+    sumLbl.textContent = 'Total Alokasi Bulan Ini';
+    const sumVal = document.createElement('strong');
+    sumTop.append(sumLbl, sumVal);
+    const sumRem = document.createElement('div');
+    sumRem.className = 'ph-sub-hint';
+    sumCard.append(sumTop, sumRem);
+    bodyEl.appendChild(sumCard);
+
+    function refreshSummary() {
+      const total = Object.values(draft).reduce((a, b) => a + b, 0);
+      const diff = TARGET - total;
+      sumVal.textContent = `${rp(total)} / ${rp(TARGET)}`;
+      sumVal.style.color = diff < 0 ? '#DC2626' : '#059669';
+      sumRem.textContent = diff >= 0
+        ? `Sisa belum dialokasikan: ${rp(diff)}`
+        : `Melebihi uang saku sebesar ${rp(Math.abs(diff))}!`;
+    }
+
+    const list = document.createElement('div');
+    list.className = 'ph-stack';
+    cats.forEach(c => {
+      const card = document.createElement('div');
+      card.className = 'ph-card ph-budget-row';
+      const top = document.createElement('div');
+      top.className = 'ph-row-between';
+      const lbl = document.createElement('strong');
+      lbl.textContent = c.label;
+      const valSpan = document.createElement('span');
+      valSpan.className = 'ph-stat-score';
+      valSpan.textContent = rp(draft[c.key]);
+      top.append(lbl, valSpan);
+
+      const slider = document.createElement('input');
+      slider.type = 'range';
+      slider.min = '0';
+      slider.max = '600000';
+      slider.step = '25000';
+      slider.value = String(draft[c.key]);
+      slider.className = 'ph-range';
+      slider.addEventListener('input', () => {
+        draft[c.key] = Number(slider.value);
+        valSpan.textContent = rp(draft[c.key]);
+        refreshSummary();
+      });
+
+      card.append(top, slider);
+      list.appendChild(card);
+    });
+    bodyEl.appendChild(list);
+
+    const saveBtn = document.createElement('button');
+    saveBtn.type = 'button';
+    saveBtn.className = 'ph-btn-primary';
+    saveBtn.textContent = 'Simpan Rencana Anggaran';
+    saveBtn.addEventListener('click', () => {
+      const total = Object.values(draft).reduce((a, b) => a + b, 0);
+      if (total > TARGET) {
+        showPhoneToast('Total anggaran melebihi Rp1.000.000!');
+        return;
+      }
+      const cur = store.getState();
+      const missions = (cur.missions || []).map(m => m.id === 'M2' ? { ...m, completed: true } : m);
+      store.setState({ budget: { ...draft }, missions });
+      saveGame(store.getState());
+      emit(DOMAIN_EVENTS.BUDGET_SET, { budget: { ...draft } });
+      emit(DOMAIN_EVENTS.MISSION_CHANGED, { missions });
+      showPhoneToast('Anggaran bulan ini berhasil disimpan!');
+    });
+    bodyEl.appendChild(saveBtn);
+    refreshSummary();
+  }
+
+  // ── APP 6: KARIER, KULIAH & HUNIAN PASCA-SMA ───────────────────────────
+  function renderKarier() {
+    const state = store?.getState?.() || {};
+    const ls = normalizeLifeStage(state.lifeStage);
+    const stats = normalizeStats(state.stats);
+    const housing = normalizeHousing(state.housing);
+    const career = normalizeCareer(state.career);
+    const isPostSma = ls.stage === 'post_sma';
+
+    const banner = document.createElement('div');
+    banner.className = `ph-info-banner ${isPostSma ? 'ok' : 'warn'}`;
+    banner.textContent = isPostSma
+      ? `Status Pasca-SMA Aktif (${ls.age} Thn). Pilih hunian di Pusat Kota serta jalur Kuliah / Kerja sesuai statmu!`
+      : 'Saat ini kamu masih SMA (17 Thn). Naik Bus ke Pusat Kota untuk melihat gedungnya, lalu lulus di Papan Ujian SMA untuk membuka akses penuh!';
+    bodyEl.appendChild(banner);
+
+    // 1. Hunian Sewa (Rumah Ortu vs Kos vs Apartemen)
+    const hTitle = document.createElement('div');
+    hTitle.className = 'ph-section-title';
+    hTitle.textContent = 'Tempat Tinggal & Sewa';
+    bodyEl.appendChild(hTitle);
+
+    const hStack = document.createElement('div');
+    hStack.className = 'ph-stack';
+    const allHousing = [getHousingInfo('rumah_ortu'), ...getPostSmaHousingOptions()];
+    allHousing.forEach(opt => {
+      const isCur = housing.currentHousingId === opt.id;
+      const card = document.createElement('div');
+      card.className = `ph-card ${isCur ? 'ph-card-active' : ''}`;
+
+      const top = document.createElement('div');
+      top.className = 'ph-row-between';
+      top.appendChild(Object.assign(document.createElement('strong'), { textContent: opt.name }));
+      top.appendChild(Object.assign(document.createElement('span'), {
+        className: 'ph-stat-score',
+        textContent: opt.monthlyRent > 0 ? `${rp(opt.monthlyRent)}/bln` : 'Gratis'
+      }));
+
+      const desc = document.createElement('div');
+      desc.className = 'ph-sub-hint';
+      desc.textContent = opt.description;
+      card.append(top, desc);
+
+      if (!isCur && opt.id !== 'rumah_ortu') {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isPostSma ? 'ph-btn-sm primary' : 'ph-btn-sm locked';
+        btn.disabled = !isPostSma;
+        btn.textContent = isPostSma ? `Sewa (${rp(opt.monthlyRent)})` : 'Terkunci (Lulus SMA)';
+        if (isPostSma) {
+          btn.addEventListener('click', () => {
+            const cur = store.getState();
+            if (getCash(cur.ledger) < opt.monthlyRent) {
+              showPhoneToast(`Kas kurang! Butuh ${rp(opt.monthlyRent)}.`);
+              return;
+            }
+            const clk = cur.clock || { day: 1, month: 1, timeOfDay: 480 };
+            const rEntry = createRentEntry(clk.day, clk.month, opt.monthlyRent, `Sewa ${opt.name}`, clk.timeOfDay);
+            const lRes = addEntry(cur.ledger, rEntry);
+            if (!lRes.error) {
+              store.setState({
+                ledger: lRes.ledger,
+                housing: { ...housing, currentHousingId: opt.id, lastRentPaidMonth: clk.month, rentOverdue: false }
+              });
+              emit(DOMAIN_EVENTS.CASH_CHANGED, { cash: getCash(lRes.ledger) });
+              showPhoneToast(`Resmi pindah ke ${opt.name}!`);
+              navigateTo('karier');
+            }
+          });
+        }
+        card.appendChild(btn);
+      } else if (isCur) {
+        const badge = document.createElement('div');
+        badge.className = 'ph-pill-ok';
+        badge.textContent = 'Hunian Aktif Saat Ini';
+        card.appendChild(badge);
+      }
+      hStack.appendChild(card);
+    });
+    bodyEl.appendChild(hStack);
+
+    // 2. Jalur Kuliah & Beasiswa
+    const cTitle = document.createElement('div');
+    cTitle.className = 'ph-section-title';
+    cTitle.textContent = 'Universitas Harmoni (Beasiswa)';
+    bodyEl.appendChild(cTitle);
+
+    const bestTier = getBestCollegeTier(stats);
+    const cCard = document.createElement('div');
+    cCard.className = 'ph-card';
+    cCard.appendChild(Object.assign(document.createElement('strong'), { textContent: `Rekomendasi Jalur: ${bestTier.name}` }));
+    cCard.appendChild(Object.assign(document.createElement('div'), {
+      className: 'ph-sub-hint',
+      textContent: `SPP: ${bestTier.monthlyTuition === 0 ? 'GRATIS (Beasiswa Penuh)' : `${rp(bestTier.monthlyTuition)}/bln`} · Kecerdasan kamu: ${stats.kecerdasan}/100`
+    }));
+    const enrollBtn = document.createElement('button');
+    enrollBtn.type = 'button';
+    const isEnrolled = career.collegeTierId === bestTier.id;
+    enrollBtn.className = isEnrolled ? 'ph-btn-sm ok' : (isPostSma ? 'ph-btn-sm primary' : 'ph-btn-sm locked');
+    enrollBtn.disabled = !isPostSma || isEnrolled;
+    enrollBtn.textContent = isEnrolled ? 'Terdaftar sebagai Mahasiswa' : (isPostSma ? 'Daftar Kuliah Jalur Ini' : 'Lulus SMA Dulu');
+    if (isPostSma && !isEnrolled) {
+      enrollBtn.addEventListener('click', () => {
+        store.setState({
+          lifeStage: { ...ls, pathway: 'kuliah' },
+          career: { ...career, collegeTierId: bestTier.id }
+        });
+        showPhoneToast(`Selamat! Resmi terdaftar di ${bestTier.name}!`);
+        navigateTo('karier');
+      });
+    }
+    cCard.appendChild(enrollBtn);
+    bodyEl.appendChild(cCard);
+
+    // 3. Pekerjaan Penuh Waktu & Sambilan
+    const jTitle = document.createElement('div');
+    jTitle.className = 'ph-section-title';
+    jTitle.textContent = 'Peluang Karier & Kerja Sambilan';
+    bodyEl.appendChild(jTitle);
+
+    const jStack = document.createElement('div');
+    jStack.className = 'ph-stack';
+    [...FULL_TIME_JOBS.slice(0, 3), ...PART_TIME_JOBS.slice(0, 2)].forEach(job => {
+      const isPart = PART_TIME_JOBS.some(p => p.id === job.id);
+      const reqCheck = meetsRequirements(stats, job.requirements);
+      const isActive = (isPart ? career.partTimeJobId : career.jobId) === job.id;
+      const card = document.createElement('div');
+      card.className = `ph-card ${isActive ? 'ph-card-active' : ''}`;
+
+      const top = document.createElement('div');
+      top.className = 'ph-row-between';
+      top.appendChild(Object.assign(document.createElement('strong'), { textContent: job.title }));
+      top.appendChild(Object.assign(document.createElement('span'), { className: 'ph-stat-score', textContent: `${rp(job.shiftPay)}/shift` }));
+
+      const sub = document.createElement('div');
+      sub.className = 'ph-sub-hint';
+      const missingTxt = Array.isArray(reqCheck.missing)
+        ? reqCheck.missing.map(m => `${m.stat} ≥ ${m.required}`).join(', ')
+        : 'tingkatkan stat';
+      sub.textContent = `${isPart ? 'Sambilan' : 'Penuh Waktu'} · ${reqCheck.met ? 'Syarat stat terpenuhi' : `Syarat: ${missingTxt}`}`;
+
+      card.append(top, sub);
+      if (isPostSma && reqCheck.met && !isActive) {
+        const applyBtn = document.createElement('button');
+        applyBtn.type = 'button';
+        applyBtn.className = 'ph-btn-sm primary';
+        applyBtn.textContent = isPart ? 'Ambil Kerja Sambilan' : 'Lamar Pekerjaan Ini';
+        applyBtn.addEventListener('click', () => {
+          store.setState({
+            lifeStage: isPart ? ls : { ...ls, pathway: 'kerja' },
+            career: isPart
+              ? { ...career, partTimeJobId: job.id, partTimeTitle: job.title }
+              : { ...career, pathway: 'kerja', jobId: job.id, jobTitle: job.title }
+          });
+          showPhoneToast(`Diterima sebagai ${job.title}!`);
+          navigateTo('karier');
+        });
+        card.appendChild(applyBtn);
+      } else if (isActive) {
+        card.appendChild(Object.assign(document.createElement('div'), { className: 'ph-pill-ok', textContent: 'Pekerjaan Aktif' }));
+      }
+      jStack.appendChild(card);
+    });
+    bodyEl.appendChild(jStack);
+  }
+
+  // ── APP 7: PENGATURAN GAME ─────────────────────────────────────────────
+  function renderSetelan() {
+    const state = store?.getState?.() || {};
+    const prefs = audioManager.getPrefs();
+
+    // 1. Progres Permainan
+    const s1 = document.createElement('div');
+    s1.className = 'ph-card ph-stack';
+    s1.appendChild(Object.assign(document.createElement('strong'), { textContent: 'Progres Permainan' }));
+
+    const saveBtn = document.createElement('button');
+    saveBtn.type = 'button';
+    saveBtn.className = 'ph-btn-primary';
+    saveBtn.textContent = 'Simpan Permainan Sekarang';
+    saveBtn.addEventListener('click', () => {
+      saveGame(store.getState());
+      showPhoneToast('Progres berhasil disimpan!');
+    });
+    s1.appendChild(saveBtn);
+
+    // Skip Tutorial Completely button (when tutorial is active)
+    const tut = state.tutorial;
+    if (tut && tut.active && !tut.completed && typeof options.onSkipAllTutorial === 'function') {
+      const skipBtn = document.createElement('button');
+      skipBtn.type = 'button';
+      skipBtn.className = 'ph-btn-sm amber';
+      skipBtn.textContent = 'Lewati Tutorial Sepenuhnya (Siap Main)';
+      skipBtn.addEventListener('click', () => {
+        closeSmartphoneMenu();
+        options.onSkipAllTutorial();
+      });
+      s1.appendChild(skipBtn);
+    }
+
+    if (typeof options.onExitToMainMenu === 'function') {
+      const exitBtn = document.createElement('button');
+      exitBtn.type = 'button';
+      exitBtn.className = 'ph-btn-sm secondary';
+      exitBtn.textContent = 'Simpan & Keluar ke Menu Utama';
+      exitBtn.addEventListener('click', () => {
+        saveGame(store.getState());
+        closeSmartphoneMenu();
+        options.onExitToMainMenu();
+      });
+      s1.appendChild(exitBtn);
+    }
+    bodyEl.appendChild(s1);
+
+    // 2. Pengaturan Audio
+    const s2 = document.createElement('div');
+    s2.className = 'ph-card ph-stack';
+    s2.appendChild(Object.assign(document.createElement('strong'), { textContent: 'Audio & Musik' }));
+    s2.appendChild(Object.assign(document.createElement('div'), {
+      className: 'ph-sub-hint',
+      textContent: `Sedang diputar: ${audioManager.getCurrentTrackLabel()}`
+    }));
+
+    const bgmRow = document.createElement('label');
+    bgmRow.className = 'ph-toggle-row';
+    const bgmCb = document.createElement('input');
+    bgmCb.type = 'checkbox';
+    bgmCb.checked = prefs.bgmEnabled;
+    bgmCb.addEventListener('change', () => audioManager.setBgmEnabled(bgmCb.checked));
+    bgmRow.append(Object.assign(document.createElement('span'), { textContent: 'Musik Latar (BGM)' }), bgmCb);
+
+    const sfxRow = document.createElement('label');
+    sfxRow.className = 'ph-toggle-row';
+    const sfxCb = document.createElement('input');
+    sfxCb.type = 'checkbox';
+    sfxCb.checked = prefs.sfxEnabled;
+    sfxCb.addEventListener('change', () => {
+      audioManager.setSfxEnabled(sfxCb.checked);
+      if (sfxCb.checked) audioManager.playSfx('ui_click');
+    });
+    sfxRow.append(Object.assign(document.createElement('span'), { textContent: 'Efek Suara (SFX)' }), sfxCb);
+
+    const volWrap = document.createElement('div');
+    volWrap.className = 'ph-row-between';
+    const volLbl = document.createElement('span');
+    volLbl.className = 'ph-sub-hint';
+    volLbl.textContent = `Volume BGM (${Math.round(prefs.bgmVolume * 100)}%)`;
+    const volRange = document.createElement('input');
+    volRange.type = 'range';
+    volRange.min = '0';
+    volRange.max = '100';
+    volRange.value = String(Math.round(prefs.bgmVolume * 100));
+    volRange.className = 'ph-range sm';
+    volRange.addEventListener('input', () => {
+      volLbl.textContent = `Volume BGM (${volRange.value}%)`;
+      audioManager.setBgmVolume(Number(volRange.value) / 100);
+    });
+    volWrap.append(volLbl, volRange);
+
+    const sfxVolWrap = document.createElement('div');
+    sfxVolWrap.className = 'ph-row-between';
+    const sfxVolLbl = document.createElement('span');
+    sfxVolLbl.className = 'ph-sub-hint';
+    sfxVolLbl.textContent = `Volume SFX (${Math.round(prefs.sfxVolume * 100)}%)`;
+    const sfxVolRange = document.createElement('input');
+    sfxVolRange.type = 'range';
+    sfxVolRange.min = '0';
+    sfxVolRange.max = '100';
+    sfxVolRange.value = String(Math.round(prefs.sfxVolume * 100));
+    sfxVolRange.className = 'ph-range sm';
+    sfxVolRange.addEventListener('input', () => {
+      sfxVolLbl.textContent = `Volume SFX (${sfxVolRange.value}%)`;
+      audioManager.setSfxVolume(Number(sfxVolRange.value) / 100);
+    });
+    sfxVolRange.addEventListener('change', () => audioManager.playSfx('ui_click'));
+    sfxVolWrap.append(sfxVolLbl, sfxVolRange);
+
+    s2.append(bgmRow, sfxRow, volWrap, sfxVolWrap);
+    bodyEl.appendChild(s2);
+
+    // 3. Panduan Singkat Kontrol
+    const s3 = document.createElement('div');
+    s3.className = 'ph-card ph-stack';
+    s3.appendChild(Object.assign(document.createElement('strong'), { textContent: 'Panduan Kontrol' }));
+    [
+      'WASD / Panah / Klik Lantai: Berjalan',
+      'E / Spasi: Interaksi, Pintu, Bicara & Halte Bus',
+      'V: Naik / Turun Motor di area luar ruangan',
+      'M: Buka / Tutup Smartphone HarmoniOS',
+      'C / R: Buka cepat Profil / Kontak di HP'
+    ].forEach(line => {
+      s3.appendChild(Object.assign(document.createElement('div'), { className: 'ph-sub-hint', textContent: line }));
+    });
+    bodyEl.appendChild(s3);
+
+    // 4. Reset Data (2-tap safe confirmation)
+    const s4 = document.createElement('div');
+    s4.className = 'ph-card ph-stack';
+    let armedReset = false;
+    const resetBtn = document.createElement('button');
+    resetBtn.type = 'button';
+    resetBtn.className = 'ph-btn-sm danger';
+    resetBtn.textContent = 'Hapus Save & Mulai Ulang';
+    resetBtn.addEventListener('click', () => {
+      if (!armedReset) {
+        armedReset = true;
+        resetBtn.textContent = 'Ketuk Sekali Lagi untuk Konfirmasi Reset';
+        return;
+      }
+      resetSave();
+      window.location.reload();
+    });
+    s4.appendChild(resetBtn);
+    bodyEl.appendChild(s4);
+  }
+
+  // Keyboard Escape navigates back to phone Home first, then closes phone
+  activeEscHandler = (e) => {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      if (currentApp !== 'home') navigateTo('home');
+      else closeSmartphoneMenu();
+    }
+  };
+  window.addEventListener('keydown', activeEscHandler);
+
+  navigateTo(currentApp);
+}

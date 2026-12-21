@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "id": "masjid",
+  "displayName": "Masjid Al-Harmoni",
+  "type": "interior",
+  "world": {
+    "widthTiles": 22,
+    "heightTiles": 16,
+    "tileSize": 32,
+    "spawns": {
+      "default": { "x": 11, "y": 13 },
+      "from_hub": { "x": 11, "y": 13 }
+    }
+  },
+  "floors": [
+    { "type": "lantai_masjid", "x": 2, "y": 2, "w": 18, "h": 13 },
+    { "type": "lantai_masjid_karpet", "x": 4, "y": 4, "w": 14, "h": 8 }
+  ],
+  "walls": [
+    { "x": 1, "y": 1, "w": 20, "h": 1 },
+    { "x": 1, "y": 1, "w": 1, "h": 14 },
+    { "x": 20, "y": 1, "w": 1, "h": 14 },
+    { "x": 1, "y": 15, "w": 9, "h": 1 },
+    { "x": 12, "y": 15, "w": 9, "h": 1 }
+  ],
+  "doorways": [
+    { "id": "door_exit_masjid", "type": "entrance", "orientation": "horizontal", "x": 10, "y": 15, "w": 2, "h": 1, "label": "Serambi" }
+  ],
+  "colliders": [
+    { "name": "batas_atas", "x": 0, "y": 0, "w": 22, "h": 2 },
+    { "name": "batas_kiri", "x": 0, "y": 0, "w": 2, "h": 16 },
+    { "name": "batas_kanan", "x": 20, "y": 0, "w": 2, "h": 16 },
+    { "name": "batas_bawah_kiri", "x": 0, "y": 15, "w": 10, "h": 1 },
+    { "name": "batas_bawah_kanan", "x": 12, "y": 15, "w": 10, "h": 1 }
+  ],
+  "furniture": [
+    { "id": "msj_mimbar",    "assetId": "furn_mimbar", "label": "Mimbar Masjid", "x": 10, "y": 2, "w": 2, "h": 2.5, "collidable": true },
+    { "id": "msj_jam",       "assetId": "furn_jam_shalat", "label": "Jadwal Shalat", "x": 6, "y": 1.3, "w": 2, "h": 1.5, "class_": "wall_decor", "collidable": false },
+    { "id": "msj_rak_1",     "assetId": "furn_rak_alquran", "label": "Rak Al-Quran", "x": 2.5, "y": 2.2, "w": 2, "h": 2.5, "collidable": true },
+    { "id": "msj_rak_2",     "assetId": "furn_rak_alquran", "label": "Rak Al-Quran", "x": 17.5, "y": 2.2, "w": 2, "h": 2.5, "collidable": true },
+    { "id": "msj_sajadah_1", "assetId": "furn_karpet_sajadah", "label": "Saf Depan Kiri", "x": 4.5, "y": 5.5, "w": 6, "h": 2.5, "class_": "floor_decal", "collidable": false },
+    { "id": "msj_sajadah_2", "assetId": "furn_karpet_sajadah", "label": "Saf Depan Kanan", "x": 11.5, "y": 5.5, "w": 6, "h": 2.5, "class_": "floor_decal", "collidable": false },
+    { "id": "msj_sajadah_3", "assetId": "furn_karpet_sajadah", "label": "Saf Tengah Kiri", "x": 4.5, "y": 8.8, "w": 6, "h": 2.5, "class_": "floor_decal", "collidable": false },
+    { "id": "msj_sajadah_4", "assetId": "furn_karpet_sajadah", "label": "Saf Tengah Kanan", "x": 11.5, "y": 8.8, "w": 6, "h": 2.5, "class_": "floor_decal", "collidable": false },
+    { "id": "msj_kotak",     "assetId": "furn_kotak_amal", "label": "Kotak Amal", "x": 17.5, "y": 12.2, "w": 1, "h": 1.5, "collidable": true }
+  ],
+  "interactables": [
+    {
+      "id": "int_masjid_doa",
+      "type": "masjid_prayer",
+      "action": "open_masjid_prayer",
+      "x": 8, "y": 5.5, "w": 6, "h": 3,
+      "prompt": "Tekan [E] Berdoa & Memohon Berkah (Boost Karakter / Rezeki)"
+    },
+    {
+      "id": "int_kotak_amal",
+      "type": "charity",
+      "action": "donate_charity",
+      "x": 17, "y": 12, "w": 2, "h": 2,
+      "prompt": "Tekan [E] Sedekah Rp10.000 (+2 💰 Finansial & Hati Tenang)"
+    },
+    {
+      "id": "int_exit_masjid",
+      "type": "exit",
+      "targetMap": "town_hub",
+      "targetSpawn": [15, 27],
+      "x": 10, "y": 14, "w": 2, "h": 1,
+      "prompt": "Tekan [E] Keluar ke Kota Harmoni"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "npc_ustadz_farhan",
+      "name": "Ustadz Farhan",
+      "role": "Pengurus Masjid",
+      "assetId": "npc_ustadz_farhan",
+      "x": 14, "y": 4.2,
+      "dialogId": "dia_ustadz_masjid"
+    }
+  ]
+}

@@ -1,0 +1,389 @@
+/**
+ * Preload.js — Preload scene for Life Journey.
+ * Loads all assets and configs, showing an animated loading bar.
+ */
+
+import { loadAssets, createPlaceholders } from '../assetLoader.js';
+import { audioManager } from '../audioManager.js';
+
+export class Preload extends Phaser.Scene {
+  constructor() {
+    super({ key: 'Preload' });
+  }
+
+  preload() {
+    const { width, height } = this.scale;
+
+    // Loading UI
+    const barBg = this.add.rectangle(width / 2, height / 2, 400, 24, 0x1F2A44);
+    barBg.setOrigin(0.5);
+
+    const bar = this.add.rectangle(width / 2 - 200, height / 2, 0, 20, 0xD9A441);
+    bar.setOrigin(0, 0.5);
+
+    const loadText = this.add.text(width / 2, height / 2 - 28, 'Memuat aset Life Journey...', {
+      font: '16px sans-serif',
+      fill: '#F7EEDA',
+    });
+    loadText.setOrigin(0.5);
+
+    this.load.on('progress', (value) => {
+      bar.width = 400 * value;
+    });
+
+    this.load.on('complete', () => {
+      loadText.setText('Selesai!');
+      bar.width = 400;
+    });
+
+    // Load JSON data
+    this.load.json('phase1config', 'data/phase1.config.json');
+    this.load.json('tutorialPhase1', 'data/tutorial.phase1.json');
+    this.load.json('itemsData', 'data/items.phase1.json');
+    this.load.json('eventsData', 'data/events.phase1.json');
+    this.load.json('activitiesData', 'data/activities.phase1.json');
+    this.load.json('mapsIndex', 'data/maps/index.json');
+    this.load.json('townLayout', 'data/maps/town_hub.layout.json');
+    this.load.json('layout_town_hub', 'data/maps/town_hub.layout.json');
+    this.load.json('layout_kota_pusat', 'data/maps/kota_pusat.layout.json');
+    this.load.json('layout_home', 'data/maps/home.layout.json');
+    this.load.json('layout_school', 'data/maps/school.layout.json');
+    this.load.json('layout_minimarket', 'data/maps/minimarket.layout.json');
+    this.load.json('layout_toko_kosmetik', 'data/maps/toko_kosmetik.layout.json');
+    this.load.json('layout_spbu', 'data/maps/spbu.layout.json');
+    this.load.json('layout_game_center', 'data/maps/game_center.layout.json');
+    // v7 New Maps
+    this.load.json('layout_gym', 'data/maps/gym.layout.json');
+    this.load.json('layout_masjid', 'data/maps/masjid.layout.json');
+    this.load.json('layout_hunian_kos', 'data/maps/hunian_kos.layout.json');
+    this.load.json('layout_apartemen', 'data/maps/apartemen.layout.json');
+    this.load.json('layout_kampus', 'data/maps/kampus.layout.json');
+    this.load.json('layout_kantor', 'data/maps/kantor.layout.json');
+    this.load.json('credits', 'assets/credits.json');
+    this.load.json('palette', 'assets/palette.json');
+
+    // v7 New Exterior Buildings
+    this.load.image('bld_masjid', 'assets/buildings/bld_masjid.png');
+    this.load.image('bld_gym', 'assets/buildings/bld_gym.png');
+    this.load.image('bld_kampus', 'assets/buildings/bld_kampus.png');
+    this.load.image('bld_kantor', 'assets/buildings/bld_kantor.png');
+    this.load.image('bld_hunian_kos', 'assets/buildings/bld_hunian_kos.png');
+    this.load.image('bld_apartemen', 'assets/buildings/bld_apartemen.png');
+    // v8 Decorative Metropolitan Downtown Landmarks
+    this.load.image('bld_dekor_kafe', 'assets/buildings/bld_dekor_kafe.png');
+    this.load.image('bld_dekor_bank', 'assets/buildings/bld_dekor_bank.png');
+    this.load.image('bld_dekor_mall', 'assets/buildings/bld_dekor_mall.png');
+    this.load.image('bld_dekor_menara', 'assets/buildings/bld_dekor_menara.png');
+    this.load.image('bld_dekor_taman_air', 'assets/buildings/bld_dekor_taman_air.png');
+    // v8 Vehicles, Bus Stop & Urban Street Props
+    this.load.image('prop_mobil_sedan_merah', 'assets/props/prop_mobil_sedan_merah.png');
+    this.load.image('prop_mobil_suv_biru', 'assets/props/prop_mobil_suv_biru.png');
+    this.load.image('prop_mobil_putih', 'assets/props/prop_mobil_putih.png');
+    this.load.image('prop_motor_merah', 'assets/props/prop_motor_merah.png');
+    this.load.image('prop_motor_biru', 'assets/props/prop_motor_biru.png');
+    this.load.image('prop_motor_hitam', 'assets/props/prop_motor_hitam.png');
+    this.load.image('prop_bus_kota', 'assets/props/prop_bus_kota.png');
+    this.load.image('prop_halte_bus', 'assets/props/prop_halte_bus.png');
+    this.load.image('prop_papan_parkir', 'assets/props/prop_papan_parkir.png');
+    this.load.image('prop_pot_bunga', 'assets/props/prop_pot_bunga.png');
+    this.load.image('prop_lampu_jalan_kota', 'assets/props/prop_lampu_jalan_kota.png');
+    this.load.image('prop_lampu_taman_hias', 'assets/props/prop_lampu_taman_hias.png');
+    this.load.image('prop_lampu_pilar_masjid', 'assets/props/prop_lampu_pilar_masjid.png');
+    this.load.image('prop_lampu_hias_gantung', 'assets/props/prop_lampu_hias_gantung.png');
+    this.load.image('prop_pagar_kayu_h', 'assets/props/prop_pagar_kayu_h.png');
+    this.load.image('prop_kotak_surat', 'assets/props/prop_kotak_surat.png');
+    this.load.image('prop_bunga_taman', 'assets/props/prop_bunga_taman.png');
+    this.load.image('prop_semak_lampu', 'assets/props/prop_semak_lampu.png');
+    this.load.image('prop_gazebo_taman', 'assets/props/prop_gazebo_taman.png');
+    this.load.image('prop_bangku_taman_hias', 'assets/props/prop_bangku_taman_hias.png');
+    this.load.image('prop_tree_bunga', 'assets/props/prop_tree_bunga.png');
+    this.load.image('prop_tiang_bendera', 'assets/props/prop_tiang_bendera.png');
+    this.load.image('prop_papan_sekolah', 'assets/props/prop_papan_sekolah.png');
+    this.load.image('prop_pagar_sekolah', 'assets/props/prop_pagar_sekolah.png');
+
+    // Load E4 furniture and portraits
+    this.load.image('furn_kasur_single', 'assets/furniture/kamar_pemain/furn_kasur_single.png');
+    this.load.image('furn_meja_belajar', 'assets/furniture/kamar_pemain/furn_meja_belajar.png');
+    this.load.image('furn_kursi_belajar', 'assets/furniture/kamar_pemain/furn_kursi_belajar.png');
+    this.load.image('furn_lemari_pakaian', 'assets/furniture/kamar_pemain/furn_lemari_pakaian.png');
+    this.load.image('furn_rak_buku', 'assets/furniture/kamar_pemain/furn_rak_buku.png');
+    this.load.image('furn_nakas_lampu', 'assets/furniture/kamar_pemain/furn_nakas_lampu.png');
+
+    // Home Furniture (Living Room, Kitchen, Bedrooms, Bathroom)
+    const homeFurnitureList = [
+      ['furn_kasur_besar', 'assets/furniture/home/furn_kasur_besar.png'],
+      ['furn_lemari_besar', 'assets/furniture/home/furn_lemari_besar.png'],
+      ['furn_meja_rias', 'assets/furniture/home/furn_meja_rias.png'],
+      ['furn_kipas_berdiri', 'assets/furniture/home/furn_kipas_berdiri.png'],
+      ['furn_sofa_3dudukan', 'assets/furniture/home/furn_sofa_3dudukan.png'],
+      ['furn_sofa_3dudukan_back', 'assets/furniture/home/furn_sofa_3dudukan_back.png'],
+      ['furn_sofa_single', 'assets/furniture/home/furn_sofa_single.png'],
+      ['furn_meja_tamu', 'assets/furniture/home/furn_meja_tamu.png'],
+      ['furn_tv_dan_rak', 'assets/furniture/home/furn_tv_dan_rak.png'],
+      ['furn_rak_pajangan', 'assets/furniture/home/furn_rak_pajangan.png'],
+      ['furn_karpet_tamu', 'assets/furniture/home/furn_karpet_tamu.png'],
+      ['furn_kompor_counter', 'assets/furniture/home/furn_kompor_counter.png'],
+      ['furn_kulkas', 'assets/furniture/home/furn_kulkas.png'],
+      ['furn_meja_makan', 'assets/furniture/home/furn_meja_makan.png'],
+      ['furn_kursi_makan', 'assets/furniture/home/furn_kursi_makan.png'],
+      ['furn_kursi_makan_kiri', 'assets/furniture/home/furn_kursi_makan_kiri.png'],
+      ['furn_kursi_makan_kanan', 'assets/furniture/home/furn_kursi_makan_kanan.png'],
+      ['furn_kursi_makan_depan', 'assets/furniture/home/furn_kursi_makan_depan.png'],
+      ['furn_rak_piring', 'assets/furniture/home/furn_rak_piring.png'],
+      ['furn_wastafel_dapur', 'assets/furniture/home/furn_wastafel_dapur.png'],
+      ['furn_bak_mandi', 'assets/furniture/home/furn_bak_mandi.png'],
+      ['furn_toilet', 'assets/furniture/home/furn_toilet.png'],
+      ['furn_wastafel_cermin', 'assets/furniture/home/furn_wastafel_cermin.png'],
+      ['furn_rak_handuk', 'assets/furniture/home/furn_rak_handuk.png'],
+      ['furn_ember', 'assets/furniture/home/furn_ember.png'],
+      ['furn_pintu_kamar', 'assets/furniture/home/furn_pintu_kamar.png'],
+      ['furn_pintu_depan', 'assets/furniture/home/furn_pintu_depan.png'],
+      ['furn_jendela', 'assets/furniture/home/furn_jendela.png'],
+      ['furn_jendela_dapur_v6', 'assets/furniture/home/furn_rak_piring.png'],
+      ['furn_rak_piring_dinding_v6', 'assets/furniture/home/furn_rak_piring_dinding_v6.png'],
+      ['furn_rak_bumbu_dapur', 'assets/furniture/home/furn_rak_bumbu_dapur.png'],
+      ['furn_meja_makan_panjang', 'assets/furniture/home/furn_meja_makan_panjang.png'],
+      ['furn_kursi_makan_atas', 'assets/furniture/home/furn_kursi_makan_atas.png'],
+      ['furn_kursi_makan_bawah', 'assets/furniture/home/furn_kursi_makan_bawah.png'],
+      ['furn_kursi_makan_kiri_ortho', 'assets/furniture/home/furn_kursi_makan_kiri_ortho.png'],
+      ['furn_kursi_makan_kanan_ortho', 'assets/furniture/home/furn_kursi_makan_kanan_ortho.png'],
+      ['furn_karpet_makan', 'assets/furniture/home/furn_karpet_makan.png'],
+      ['furn_dispenser_galon', 'assets/furniture/home/furn_dispenser_galon.png'],
+      ['furn_kabinet_ricecooker', 'assets/furniture/home/furn_kabinet_ricecooker.png'],
+      ['furn_tempat_sampah', 'assets/furniture/home/furn_tempat_sampah.png'],
+      ['furn_keset_dapur', 'assets/furniture/home/furn_keset_dapur.png'],
+      ['furn_tanaman_dapur', 'assets/furniture/home/furn_tanaman_dapur.png'],
+      ['furn_bak_mandi_v6', 'assets/furniture/home/furn_bak_mandi.png'],
+      ['furn_ember_v6', 'assets/furniture/home/furn_ember.png'],
+      ['furn_toilet_v6', 'assets/furniture/home/furn_toilet.png'],
+      ['furn_rak_handuk_v6', 'assets/furniture/home/furn_rak_handuk.png'],
+      ['furn_wastafel_cermin_v6', 'assets/furniture/home/furn_wastafel_cermin.png'],
+      ['furn_kursi_makan_kiri_v6', 'assets/furniture/home/furn_kursi_makan_kiri.png'],
+      ['furn_kursi_makan_kanan_v6', 'assets/furniture/home/furn_kursi_makan_kanan.png'],
+      ['furn_jam_dinding', 'assets/furniture/home/furn_jam_dinding.png'],
+      ['furn_bingkai_kosong', 'assets/furniture/home/furn_bingkai_kosong.png']
+    ];
+    for (const [key, path] of homeFurnitureList) {
+      this.load.image(key, path);
+      this.load.image(`${key}_v4`, path);
+    }
+
+    // Load Furniture (both base key and _v4 key for seamless compatibility)
+    const furnitureFiles = [
+      // School
+      ['furn_meja_siswa_kursi', 'assets/furniture/school/furn_meja_siswa_kursi.png'],
+      ['furn_meja_guru', 'assets/furniture/school/furn_meja_guru.png'],
+      ['furn_kursi_guru', 'assets/furniture/school/furn_kursi_guru.png'],
+      ['furn_meja_siswa', 'assets/furniture/school/furn_meja_siswa.png'],
+      ['furn_kursi_siswa', 'assets/furniture/school/furn_kursi_siswa.png'],
+      ['furn_papan_tulis', 'assets/furniture/school/furn_papan_tulis.png'],
+      ['furn_lemari_kelas', 'assets/furniture/school/furn_lemari_kelas.png'],
+      ['furn_rak_buku_kelas', 'assets/furniture/school/furn_rak_buku_kelas.png'],
+      ['furn_tempat_sampah_kelas', 'assets/furniture/school/furn_tempat_sampah_kelas.png'],
+      ['furn_tempat_sampah', 'assets/furniture/school/furn_tempat_sampah.png'],
+      ['furn_counter_kantin', 'assets/furniture/school/furn_counter_kantin.png'],
+      ['furn_counter_kantin_etalase', 'assets/furniture/school/furn_counter_kantin_etalase.png'],
+      ['furn_meja_kantin', 'assets/furniture/school/furn_meja_kantin.png'],
+      ['furn_meja_kantin_panjang', 'assets/furniture/school/furn_meja_kantin_panjang.png'],
+      ['furn_bangku_kantin', 'assets/furniture/school/furn_bangku_kantin.png'],
+      ['furn_kulkas_minuman', 'assets/furniture/school/furn_kulkas_minuman.png'],
+      ['furn_dispenser_galon', 'assets/furniture/school/furn_dispenser_galon.png'],
+      ['furn_rak_snack', 'assets/furniture/school/furn_rak_snack.png'],
+      ['furn_rak_buku_perpus', 'assets/furniture/school/furn_rak_buku_perpus.png'],
+      ['furn_meja_baca', 'assets/furniture/school/furn_meja_baca.png'],
+      ['furn_kursi_baca', 'assets/furniture/school/furn_kursi_baca.png'],
+      ['furn_counter_pustakawan', 'assets/furniture/school/furn_counter_pustakawan.png'],
+      ['furn_komputer_meja', 'assets/furniture/school/furn_komputer_meja.png'],
+      ['furn_bangku_tunggu', 'assets/furniture/school/furn_bangku_tunggu.png'],
+      ['furn_papan_pengumuman', 'assets/furniture/school/furn_papan_pengumuman.png'],
+      ['furn_papan_info', 'assets/furniture/school/furn_papan_info.png'],
+      ['furn_papan_menu_kosong', 'assets/furniture/school/furn_papan_menu_kosong.png'],
+      ['furn_rak_piala', 'assets/furniture/school/furn_rak_piala.png'],
+      ['furn_wastafel_cuci_tangan', 'assets/furniture/school/furn_wastafel_cuci_tangan.png'],
+      ['furn_vas_tanaman', 'assets/furniture/school/furn_vas_tanaman.png'],
+      ['furn_poster_kosong', 'assets/furniture/school/furn_poster_kosong.png'],
+
+      // Minimarket
+      ['furn_kasir_counter', 'assets/furniture/minimarket/furn_kasir_counter.png'],
+      ['furn_rak_gondola', 'assets/furniture/minimarket/furn_rak_gondola.png'],
+      ['furn_kulkas_minuman_besar', 'assets/furniture/minimarket/furn_kulkas_minuman_besar.png'],
+      ['furn_rak_alat_tulis', 'assets/furniture/minimarket/furn_rak_alat_tulis.png'],
+      ['furn_mesin_fotokopi', 'assets/furniture/minimarket/furn_mesin_fotokopi.png'],
+      ['furn_keranjang_belanja', 'assets/furniture/minimarket/furn_keranjang_belanja.png'],
+      ['furn_rak_roti', 'assets/furniture/minimarket/furn_rak_roti.png'],
+      ['furn_rak_mie_instan', 'assets/furniture/minimarket/furn_rak_mie_instan.png'],
+      ['furn_rak_dinding_snack', 'assets/furniture/minimarket/furn_rak_dinding_snack.png'],
+      ['furn_etalase_makanan_siap_saji', 'assets/furniture/minimarket/furn_etalase_makanan_siap_saji.png'],
+      ['furn_galon_tumpuk', 'assets/furniture/minimarket/furn_galon_tumpuk.png'],
+
+      // Cosmetics
+      ['furn_etalase_kaca', 'assets/furniture/kosmetik/furn_etalase_kaca.png'],
+      ['furn_kasir_kecil', 'assets/furniture/kosmetik/furn_kasir_kecil.png'],
+      ['furn_meja_cermin', 'assets/furniture/kosmetik/furn_meja_cermin.png'],
+      ['furn_kursi_cermin', 'assets/furniture/kosmetik/furn_kursi_cermin.png'],
+      ['furn_rak_dinding_kosmetik', 'assets/furniture/kosmetik/furn_rak_dinding_kosmetik.png'],
+      ['furn_kursi_tunggu', 'assets/furniture/kosmetik/furn_kursi_tunggu.png'],
+      ['furn_sofa_tunggu', 'assets/furniture/kosmetik/furn_sofa_tunggu.png'],
+      ['furn_tanaman_pot', 'assets/furniture/kosmetik/furn_tanaman_pot.png'],
+
+      // SPBU
+      ['furn_dispenser_bbm', 'assets/furniture/spbu/furn_dispenser_bbm.png'],
+      ['furn_kiosk_spbu', 'assets/furniture/spbu/furn_kiosk_spbu.png'],
+      ['furn_rak_oli', 'assets/furniture/spbu/furn_rak_oli.png'],
+      ['furn_bangku_spbu', 'assets/furniture/spbu/furn_bangku_spbu.png'],
+      ['furn_kompresor_angin', 'assets/furniture/spbu/furn_kompresor_angin.png'],
+      ['furn_tong_pemadam', 'assets/furniture/spbu/furn_tong_pemadam.png'],
+      ['furn_tiang_kanopi', 'assets/furniture/spbu/furn_tiang_kanopi.png'],
+
+      // Game Center
+      ['furn_arcade_a', 'assets/furniture/game_center/furn_arcade_a.png'],
+      ['furn_arcade_b', 'assets/furniture/game_center/furn_arcade_b.png'],
+      ['furn_mesin_capit', 'assets/furniture/game_center/furn_mesin_capit.png'],
+      ['furn_counter_kafe', 'assets/furniture/game_center/furn_counter_kafe.png'],
+      ['furn_meja_kafe', 'assets/furniture/game_center/furn_meja_kafe.png'],
+      ['furn_kursi_kafe', 'assets/furniture/game_center/furn_kursi_kafe.png'],
+      ['furn_tv_besar', 'assets/furniture/game_center/furn_tv_besar.png'],
+      ['furn_sofa_nonton', 'assets/furniture/game_center/furn_sofa_nonton.png'],
+
+      // v7 Gym Harmoni
+      ['furn_treadmill', 'assets/furniture/gym/furn_treadmill.png'],
+      ['furn_bench_press', 'assets/furniture/gym/furn_bench_press.png'],
+      ['furn_rak_dumbbell', 'assets/furniture/gym/furn_rak_dumbbell.png'],
+      ['furn_matras_gym', 'assets/furniture/gym/furn_matras_gym.png'],
+      ['furn_loker_gym', 'assets/furniture/gym/furn_loker_gym.png'],
+
+      // v7 Masjid Al-Harmoni
+      ['furn_karpet_sajadah', 'assets/furniture/masjid/furn_karpet_sajadah.png'],
+      ['furn_mimbar', 'assets/furniture/masjid/furn_mimbar.png'],
+      ['furn_rak_alquran', 'assets/furniture/masjid/furn_rak_alquran.png'],
+      ['furn_jam_shalat', 'assets/furniture/masjid/furn_jam_shalat.png'],
+      ['furn_kotak_amal', 'assets/furniture/masjid/furn_kotak_amal.png'],
+
+      // v7 Post-SMA: Kos, Apartemen, Kampus, Kantor
+      ['furn_ac_dinding', 'assets/furniture/hunian/furn_ac_dinding.png'],
+      ['furn_kasur_apartemen', 'assets/furniture/hunian/furn_kasur_apartemen.png'],
+      ['furn_meja_kerja_modern', 'assets/furniture/hunian/furn_meja_kerja_modern.png'],
+      ['furn_podium_kuliah', 'assets/furniture/kampus/furn_podium_kuliah.png'],
+      ['furn_meja_kantor_pc', 'assets/furniture/kantor/furn_meja_kantor_pc.png'],
+    ];
+
+    for (const [key, path] of furnitureFiles) {
+      this.load.image(key, path);
+      this.load.image(`${key}_v4`, path);
+    }
+
+    // 16 Consumable Item Icons (AI-Generated Pixel Art)
+    this.load.image('item_air_mineral', 'assets/items/item_air_mineral.png');
+    this.load.image('item_teh_kemasan', 'assets/items/item_teh_kemasan.png');
+    this.load.image('item_jus_kotak', 'assets/items/item_jus_kotak.png');
+    this.load.image('item_susu_kotak', 'assets/items/item_susu_kotak.png');
+    this.load.image('item_isotonik', 'assets/items/item_isotonik.png');
+    this.load.image('item_pisang', 'assets/items/item_pisang.png');
+    this.load.image('item_roti_isi', 'assets/items/item_roti_isi.png');
+    this.load.image('item_keripik', 'assets/items/item_keripik.png');
+    this.load.image('item_coklat_batang', 'assets/items/item_coklat_batang.png');
+    this.load.image('item_gorengan', 'assets/items/item_gorengan.png');
+    this.load.image('item_mie_cup', 'assets/items/item_mie_cup.png');
+    this.load.image('item_es_teh', 'assets/items/item_es_teh.png');
+    this.load.image('item_nasi_kuning', 'assets/items/item_nasi_kuning.png');
+    this.load.image('item_nasi_goreng', 'assets/items/item_nasi_goreng.png');
+    this.load.image('item_mie_goreng', 'assets/items/item_mie_goreng.png');
+    this.load.image('item_bakso', 'assets/items/item_bakso.png');
+
+    this.load.image('portrait_player_m', 'assets/portraits/portrait_player_m.webp');
+    this.load.image('portrait_player_f', 'assets/portraits/portrait_player_f.webp');
+    // Explicitly preload 3x3 player walk-cycle spritesheets (48x64) so both Male & Female always render
+    this.load.spritesheet('char_player_m_casual', 'assets/characters/char_player_m_casual.png', { frameWidth: 48, frameHeight: 64 });
+    this.load.spritesheet('char_player_f_casual', 'assets/characters/char_player_f_casual.png', { frameWidth: 48, frameHeight: 64 });
+    this.load.spritesheet('char_rider_m', 'assets/characters/char_rider_m.png', { frameWidth: 48, frameHeight: 64 });
+    this.load.spritesheet('char_rider_f', 'assets/characters/char_rider_f.png', { frameWidth: 48, frameHeight: 64 });
+    this.load.image('icon_motor', 'assets/icons/icon_motor.png');
+    this.load.image('prop_motor_parkir', 'assets/furniture/props/prop_motor_parkir.png');
+
+    // v8.6 Individual Animated 4-Frame Stardew x Citampi NPC Spritesheets (128x64 -> 4 x 32x64)
+    // Frames: 0=Idle, 1=Inhale/Breathe, 2=Blink, 3=Micro-Gesture
+    const npcSheetCfg = { frameWidth: 32, frameHeight: 64 };
+    this.load.spritesheet('npc_ibu', 'assets/npcs/npc_ibu.png', npcSheetCfg);
+    this.load.spritesheet('npc_ayah', 'assets/npcs/npc_ayah.png', npcSheetCfg);
+    this.load.spritesheet('npc_budi', 'assets/npcs/npc_budi.png', npcSheetCfg);
+    this.load.spritesheet('npc_budi_v6', 'assets/npcs/npc_budi_v6.png', npcSheetCfg);
+    this.load.spritesheet('npc_siti', 'assets/npcs/npc_siti.png', npcSheetCfg);
+    this.load.spritesheet('npc_penjual_kantin', 'assets/npcs/npc_penjual_kantin.png', npcSheetCfg);
+    this.load.spritesheet('npc_kasir_minimarket', 'assets/npcs/npc_kasir_minimarket.png', npcSheetCfg);
+    this.load.spritesheet('npc_penjaga_kosmetik', 'assets/npcs/npc_penjaga_kosmetik.png', npcSheetCfg);
+    this.load.spritesheet('npc_petugas_spbu', 'assets/npcs/npc_petugas_spbu.png', npcSheetCfg);
+    this.load.spritesheet('npc_penjaga_game', 'assets/npcs/npc_penjaga_game.png', npcSheetCfg);
+    this.load.spritesheet('npc_coach_tegar', 'assets/npcs/npc_coach_tegar.png', npcSheetCfg);
+    this.load.spritesheet('npc_ustadz_farhan', 'assets/npcs/npc_ustadz_farhan.png', npcSheetCfg);
+    this.load.spritesheet('npc_pak_anto', 'assets/npcs/npc_pak_anto.png', npcSheetCfg);
+    // Ambient decorative school student animated pixel sprites (4-frame idle/breathe/blink)
+    this.load.spritesheet('npc_siswa_1', 'assets/npcs/npc_siswa_1.png', npcSheetCfg);
+    this.load.spritesheet('npc_siswa_2', 'assets/npcs/npc_siswa_2.png', npcSheetCfg);
+    this.load.spritesheet('npc_siswa_3', 'assets/npcs/npc_siswa_3.png', npcSheetCfg);
+    this.load.spritesheet('npc_siswa_4', 'assets/npcs/npc_siswa_4.png', npcSheetCfg);
+    this.load.spritesheet('npc_siswa_5', 'assets/npcs/npc_siswa_5.png', npcSheetCfg);
+    this.load.spritesheet('npc_siswa_6', 'assets/npcs/npc_siswa_6.png', npcSheetCfg);
+
+    // Time-Scheduled Ambient Citizen NPCs (Stardew x Citampi 4-frame animated, non-interactive)
+    this.load.spritesheet('npc_warga_bapak_peci', 'assets/npcs/npc_warga_bapak_peci.png', npcSheetCfg);
+    this.load.spritesheet('npc_warga_ibu_mukena', 'assets/npcs/npc_warga_ibu_mukena.png', npcSheetCfg);
+    this.load.spritesheet('npc_warga_pemuda_koko', 'assets/npcs/npc_warga_pemuda_koko.png', npcSheetCfg);
+    this.load.spritesheet('npc_warga_ibu_belanja', 'assets/npcs/npc_warga_ibu_belanja.png', npcSheetCfg);
+    this.load.spritesheet('npc_warga_bapak_belanja', 'assets/npcs/npc_warga_bapak_belanja.png', npcSheetCfg);
+    this.load.spritesheet('npc_warga_gym_pria', 'assets/npcs/npc_warga_gym_pria.png', npcSheetCfg);
+    this.load.spritesheet('npc_warga_gym_wanita', 'assets/npcs/npc_warga_gym_wanita.png', npcSheetCfg);
+    this.load.spritesheet('npc_warga_remaja_gamer', 'assets/npcs/npc_warga_remaja_gamer.png', npcSheetCfg);
+    this.load.spritesheet('npc_warga_mahasiswi', 'assets/npcs/npc_warga_mahasiswi.png', npcSheetCfg);
+    this.load.spritesheet('npc_warga_pekerja', 'assets/npcs/npc_warga_pekerja.png', npcSheetCfg);
+
+    // Dialogue Portraits (v7 Anime Style)
+    this.load.image('portrait_ibu', 'assets/portraits/portrait_ibu.webp');
+    this.load.image('portrait_ayah', 'assets/portraits/portrait_ayah.webp');
+    this.load.image('portrait_teman_l', 'assets/portraits/portrait_teman_l.webp');
+    this.load.image('portrait_teman_p', 'assets/portraits/portrait_teman_p.webp');
+    this.load.image('portrait_penjual_kantin', 'assets/portraits/portrait_penjual_kantin.webp');
+    this.load.image('portrait_kasir_minimarket', 'assets/portraits/portrait_kasir_minimarket.webp');
+    this.load.image('portrait_penjaga_kosmetik', 'assets/portraits/portrait_penjaga_kosmetik.webp');
+    this.load.image('portrait_petugas_spbu', 'assets/portraits/portrait_petugas_spbu.webp');
+    this.load.image('portrait_penjaga_game', 'assets/portraits/portrait_penjaga_game.webp');
+    this.load.image('portrait_pak_anto', 'assets/portraits/portrait_pak_anto.webp');
+    this.load.image('portrait_coach_tegar', 'assets/portraits/portrait_coach_tegar.webp');
+    this.load.image('portrait_ustadz_farhan', 'assets/portraits/portrait_ustadz_farhan.webp');
+
+    // v8 Dual-District Exterior Terrain Plates
+    this.load.image('terrain_plate_hub', 'assets/terrain/terrain_plate_hub_v8.png');
+    this.load.image('terrain_plate_hub_v7', 'assets/terrain/terrain_plate_hub_v8.png');
+    this.load.image('terrain_plate_hub_v8', 'assets/terrain/terrain_plate_hub_v8.png');
+    this.load.image('terrain_plate_kota_v8', 'assets/terrain/terrain_plate_kota_v8.png');
+
+    // Retrieve asset manifest loaded in Boot scene
+    const manifest = this.cache.json.get('assetManifest');
+    const assets = (manifest?.assets || []).filter((a) => a.type !== 'audio');
+
+    // Queue ready assets for loading
+    loadAssets(this, assets);
+  }
+
+  create() {
+    audioManager.init();
+    const manifest = this.cache.json.get('assetManifest');
+    const assets = (manifest?.assets || []).filter((a) => a.type !== 'audio');
+
+    // Create canvas textures for any placeholder assets
+    createPlaceholders(this, assets);
+
+    // Short delay before transitioning
+    this.time.delayedCall(200, () => {
+      const urlParams = new URLSearchParams(window.location.search);
+      const targetScene = urlParams.get('scene');
+      const targetMap = urlParams.get('map') || 'home';
+      const targetSpawn = urlParams.get('spawn') || 'default';
+
+      if (targetScene === 'World') {
+        this.scene.start('World', { mapId: targetMap, spawnTarget: targetSpawn });
+      } else {
+        this.scene.start('MainMenu');
+      }
+    });
+  }
+}

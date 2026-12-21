@@ -1,0 +1,81 @@
+{
+  "id": "dia_rani_game",
+  "npcId": "npc_rani",
+  "npcName": "Rani",
+  "portrait": "assets/portraits/portrait_teman_p.webp",
+  "timeGreetings": {
+    "pagi": "Hai {player}! Pagi-pagi udah semangat aja nih!",
+    "siang": "Eh {player}! Udah makan siang belum? Jangan telat makan ih!",
+    "sore": "Sore {player}! Langit sore ini cakep banget ya!",
+    "malam": "Malam {player}! Lampu Kota Harmoni aesthetic banget kalau malam!"
+  },
+  "variedChats": [
+    {
+      "text": "Sumpah ya, tiap lewat Distrik Timur aku makin nggak sabar lulus SMA! Pengen banget lolos beasiswa penuh di Universitas Harmoni.",
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Pro-tip dari aku nih: baca buku di Perpustakaan Sekolah naikin Kecerdasan jauh lebih ngebut daripada belajar sendirian di kamar!",
+      "expression": "proud",
+      "playerExpression": "surprised"
+    },
+    {
+      "text": "Kamu udah pernah mampir ke Toko Cantik Mbak Maya belum? Serius deh, rawat penampilan itu ngaruh banget buat percaya diri pas wawancara nanti!",
+      "expression": "happy",
+      "playerExpression": "thinking"
+    },
+    {
+      "text": "Kalau lagi capek mikirin nilai, coba jalan-jalan pas malam dekat Masjid. Kunang-kunangnya bikin mood langsung balik!",
+      "expression": "happy",
+      "playerExpression": "happy"
+    }
+  ],
+  "nodes": {
+    "start": {
+      "id": "start",
+      "speaker": "npc",
+      "text": "Eh {player}! Ketemu juga nih! Aku lagi ngejar skor buat turnamen rhythm antarkelas, tapi tetap bagi waktu buat belajar kok, hehe.",
+      "expression": "surprised",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Wih gokil! Semangat Ran, fix juara satu nih!",
+          "next": "cheer_rani"
+        },
+        {
+          "text": "Keren sih, tapi budget koinnya aman kan Ran?",
+          "next": "budget_advice"
+        },
+        {
+          "text": "Oke deh, aku lanjut keliling dulu ya Ran!",
+          "next": "goodbye"
+        }
+      ]
+    },
+    "cheer_rani": {
+      "id": "cheer_rani",
+      "speaker": "npc",
+      "text": "Aamiin, makasih banyak {player}! Doain ya, kalau menang hadiahnya mau langsung aku masukin celengan buat persiapan kuliah!",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    "budget_advice": {
+      "id": "budget_advice",
+      "speaker": "npc",
+      "text": "Aman dong! Aku udah kunci jatah hiburan cuma Rp20.000 seminggu. Kalau udah habis ya stop, anti boncos club!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "proud"
+    },
+    "goodbye": {
+      "id": "goodbye",
+      "speaker": "npc",
+      "text": "Sip {player}! Jangan lupa istirahat cukup ya, sampai ketemu lagi!",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    }
+  }
+}

@@ -1,0 +1,108 @@
+{
+  "id": "dia_cindy_kosmetik",
+  "npcId": "npc_mbak_maya",
+  "npcName": "Mbak Maya",
+  "portrait": "assets/portraits/portrait_penjaga_kosmetik.webp",
+  "timeGreetings": {
+    "pagi": "Halooo bestie! Pagi-pagi udah glowing aja nih!",
+    "siang": "Siang {player}! Habis panas-panasan ya? Sini adem dulu!",
+    "sore": "Sore {player}! Mau self-care tipis-tipis habis sekolah?",
+    "malam": "Malam {player}! Jangan skip skincare malam ya bestie!"
+  },
+  "variedChats": [
+    {
+      "text": "Rawat diri itu nggak harus bikin dompet nangis kok! Coba deh perawatan di meja cermin sebelah, Penampilanmu langsung naik +5!",
+      "expression": "happy",
+      "playerExpression": "surprised"
+    },
+    {
+      "text": "Percaya deh sama Mbak: pas udah masuk dunia kuliah atau interview kerja nanti, penampilan rapi & percaya diri itu nilai plus gede banget!",
+      "expression": "proud",
+      "playerExpression": "thinking"
+    },
+    {
+      "text": "Tips paling murah tapi ampuh buat kulit sehat: pakai sunscreen tiap pagi sama banyakin minum air putih ya, {player}!",
+      "expression": "happy",
+      "playerExpression": "happy"
+    }
+  ],
+  "nodes": {
+    "start": {
+      "id": "start",
+      "speaker": "npc",
+      "text": "Halooo {player}! Welcome to Toko Cantik! Mau cari skincare ramah kantong pelajar atau pengen konsultasi glow-up tipis-tipis nih?",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Buka katalog produk Toko Cantik dong, Mbak Maya!",
+          "next": null,
+          "effects": [
+            {
+              "type": "open_shop",
+              "shopId": "toko_kosmetik"
+            }
+          ]
+        },
+        {
+          "text": "Beli paket Lip Balm & Sunscreen Remaja (Rp25.000)",
+          "requires": {
+            "minCash": 25000
+          },
+          "disabledReason": "Kas belum cukup (butuh Rp25.000)",
+          "next": "buy_skincare",
+          "effects": [
+            {
+              "type": "ledger_expense",
+              "categoryId": "BEBAN_PRIBADI",
+              "amount": 25000,
+              "description": "Beli lip balm & sunscreen remaja"
+            },
+            {
+              "type": "start_activity",
+              "activityId": "konsultasi_skincare"
+            }
+          ]
+        },
+        {
+          "text": "Coba tester pelembab kulit dulu dong Mbak (Gratis)",
+          "next": "test_product",
+          "effects": [
+            {
+              "type": "start_activity",
+              "activityId": "konsultasi_skincare"
+            }
+          ]
+        },
+        {
+          "text": "Cuma cuci mata lihat etalase dulu ya, Mbak Maya!",
+          "next": "just_browsing"
+        }
+      ]
+    },
+    "buy_skincare": {
+      "id": "buy_skincare",
+      "speaker": "npc",
+      "text": "Best choice banget! Lindungi kulit dari matahari sejak SMA itu investasi jangka panjang. Dijamin makin pede deh!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "test_product": {
+      "id": "test_product",
+      "speaker": "npc",
+      "text": "Silakan oles di punggung tangan ya! Ringan banget kan? Merawat diri nggak harus langsung beli mahal kok!",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    "just_browsing": {
+      "id": "just_browsing",
+      "speaker": "npc",
+      "text": "Bebas bestie, santai aja keliling lihat-lihat! Kalau bingung pilih shade atau produk, langsung colek Mbak Maya ya!",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    }
+  }
+}

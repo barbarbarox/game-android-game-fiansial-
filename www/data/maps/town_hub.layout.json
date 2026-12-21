@@ -1,0 +1,859 @@
+{
+  "version": 4,
+  "id": "town_hub",
+  "displayName": "Kawasan Awal · Kota Harmoni",
+  "type": "exterior",
+  "terrain": {
+    "mode": "plate",
+    "assetId": "terrain_plate_hub_v8"
+  },
+  "world": {
+    "widthTiles": 46,
+    "heightTiles": 32,
+    "tileSize": 32,
+    "spawn": {
+      "x": 6,
+      "y": 27.5
+    },
+    "spawns": {
+      "default": {
+        "x": 6,
+        "y": 27.5
+      },
+      "from_home": {
+        "x": 6,
+        "y": 27.5
+      },
+      "from_masjid": {
+        "x": 15,
+        "y": 27.5
+      },
+      "from_school": {
+        "x": 9,
+        "y": 11.5
+      },
+      "from_minimarket": {
+        "x": 27,
+        "y": 11.2
+      },
+      "from_kosmetik": {
+        "x": 35,
+        "y": 11.2
+      },
+      "from_spbu": {
+        "x": 27.5,
+        "y": 23.5
+      },
+      "from_gym": {
+        "x": 26.5,
+        "y": 30.2
+      },
+      "from_gamecenter": {
+        "x": 35.5,
+        "y": 30.2
+      },
+      "from_bus": {
+        "x": 41.5,
+        "y": 14.4
+      }
+    }
+  },
+  "ground": [
+    {
+      "type": "rumput",
+      "x": 0,
+      "y": 0,
+      "w": 46,
+      "h": 32
+    },
+    {
+      "type": "trotoar",
+      "x": 0,
+      "y": 14,
+      "w": 46,
+      "h": 4
+    },
+    {
+      "type": "jalan",
+      "x": 0,
+      "y": 15,
+      "w": 46,
+      "h": 2
+    },
+    {
+      "type": "trotoar",
+      "x": 19,
+      "y": 0,
+      "w": 4,
+      "h": 32
+    },
+    {
+      "type": "jalan",
+      "x": 20,
+      "y": 0,
+      "w": 2,
+      "h": 32
+    }
+  ],
+  "objects": [
+    {
+      "id": "obj_sekolah",
+      "label": "SMA Negeri 1",
+      "assetId": "bld_sekolah",
+      "x": 9.5,
+      "y": 10.5,
+      "layer": "buildings",
+      "footprint": {
+        "w": 13,
+        "h": 4
+      },
+      "nightLights": [
+        {
+          "dx": -120,
+          "dy": -65
+        },
+        {
+          "dx": 0,
+          "dy": -65
+        },
+        {
+          "dx": 120,
+          "dy": -65
+        }
+      ]
+    },
+    {
+      "id": "obj_minimarket",
+      "label": "Mini Mart Harmoni",
+      "assetId": "bld_minimarket",
+      "x": 27,
+      "y": 10.2,
+      "layer": "buildings",
+      "footprint": {
+        "w": 8,
+        "h": 3.5
+      },
+      "nightLights": [
+        {
+          "dx": -45,
+          "dy": -45
+        },
+        {
+          "dx": 45,
+          "dy": -45
+        }
+      ]
+    },
+    {
+      "id": "obj_kosmetik",
+      "label": "Toko Cantik Kosmetik",
+      "assetId": "bld_toko_kosmetik",
+      "x": 35.2,
+      "y": 10.2,
+      "layer": "buildings",
+      "footprint": {
+        "w": 7,
+        "h": 3.5
+      },
+      "nightLights": [
+        {
+          "dx": 0,
+          "dy": -52,
+          "color": "0xFFAED0"
+        }
+      ]
+    },
+    {
+      "id": "obj_rumah",
+      "label": "Rumah Orang Tua",
+      "assetId": "bld_rumah_pemain",
+      "x": 5.8,
+      "y": 26.5,
+      "layer": "buildings",
+      "footprint": {
+        "w": 8.5,
+        "h": 4
+      },
+      "nightLights": [
+        {
+          "dx": -45,
+          "dy": -56
+        },
+        {
+          "dx": 45,
+          "dy": -56
+        }
+      ]
+    },
+    {
+      "id": "obj_masjid",
+      "label": "Masjid Al-Harmoni",
+      "assetId": "bld_masjid",
+      "x": 15,
+      "y": 26.5,
+      "layer": "buildings",
+      "footprint": {
+        "w": 7,
+        "h": 4
+      },
+      "nightLights": [
+        {
+          "dx": -36,
+          "dy": -56,
+          "color": "0xFFE3A0"
+        },
+        {
+          "dx": 36,
+          "dy": -56,
+          "color": "0xFFE3A0"
+        }
+      ]
+    },
+    {
+      "id": "obj_spbu",
+      "label": "SPBU Harmoni",
+      "assetId": "bld_spbu",
+      "x": 27.5,
+      "y": 22.8,
+      "layer": "buildings",
+      "footprint": {
+        "w": 8.5,
+        "h": 3
+      },
+      "nightLights": [
+        {
+          "dx": -50,
+          "dy": -46
+        },
+        {
+          "dx": 50,
+          "dy": -46
+        }
+      ]
+    },
+    {
+      "id": "obj_gym",
+      "label": "Gym Harmoni",
+      "assetId": "bld_gym",
+      "x": 26.8,
+      "y": 29.4,
+      "layer": "buildings",
+      "footprint": {
+        "w": 7.5,
+        "h": 3.5
+      },
+      "nightLights": [
+        {
+          "dx": 0,
+          "dy": -48,
+          "color": "0xFFD08A"
+        }
+      ]
+    },
+    {
+      "id": "obj_game_center",
+      "label": "Pixel Arena Game Center",
+      "assetId": "bld_game_center",
+      "x": 35.5,
+      "y": 29.4,
+      "layer": "buildings",
+      "footprint": {
+        "w": 7.5,
+        "h": 3.5
+      },
+      "nightLights": [
+        {
+          "dx": -40,
+          "dy": -50,
+          "color": "0xB388FF"
+        },
+        {
+          "dx": 40,
+          "dy": -50,
+          "color": "0x64F5E8"
+        }
+      ]
+    },
+    {
+      "id": "obj_halte_awal",
+      "label": "Halte Bus Trans-Harmoni",
+      "assetId": "prop_halte_bus",
+      "x": 41.8,
+      "y": 13.8,
+      "layer": "buildings",
+      "footprint": {
+        "w": 3.8,
+        "h": 1.6
+      },
+      "nightLights": [
+        {
+          "dx": 0,
+          "dy": -36,
+          "color": "0xBCE6FF"
+        }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "assetId": "prop_bus_kota",
+      "x": 41.5,
+      "y": 15.4
+    },
+    {
+      "assetId": "prop_papan_parkir",
+      "x": 12.6,
+      "y": 11.2
+    },
+    {
+      "assetId": "prop_motor_merah",
+      "x": 13.6,
+      "y": 11.8
+    },
+    {
+      "assetId": "prop_motor_biru",
+      "x": 15.1,
+      "y": 11.8
+    },
+    {
+      "assetId": "prop_motor_hitam",
+      "x": 16.6,
+      "y": 11.8
+    },
+    {
+      "assetId": "prop_papan_parkir",
+      "x": 22.8,
+      "y": 11.2
+    },
+    {
+      "assetId": "prop_mobil_putih",
+      "x": 24.4,
+      "y": 11.7
+    },
+    {
+      "assetId": "prop_motor_merah",
+      "x": 27.6,
+      "y": 11.8
+    },
+    {
+      "assetId": "prop_papan_parkir",
+      "x": 32.6,
+      "y": 11.2
+    },
+    {
+      "assetId": "prop_mobil_sedan_merah",
+      "x": 35.0,
+      "y": 11.7
+    },
+    {
+      "assetId": "prop_pot_bunga",
+      "x": 31.6,
+      "y": 10.5
+    },
+    {
+      "assetId": "prop_pot_bunga",
+      "x": 38.4,
+      "y": 10.5
+    },
+    {
+      "assetId": "prop_papan_parkir",
+      "x": 30.8,
+      "y": 20.2
+    },
+    {
+      "assetId": "prop_mobil_suv_biru",
+      "x": 33.2,
+      "y": 20.7
+    },
+    {
+      "assetId": "prop_motor_hitam",
+      "x": 36.2,
+      "y": 20.8
+    },
+    {
+      "assetId": "prop_motor_biru",
+      "x": 37.3,
+      "y": 20.8
+    },
+    {
+      "assetId": "prop_motor_hitam",
+      "x": 9.8,
+      "y": 25.8
+    },
+    {
+      "assetId": "prop_pot_bunga",
+      "x": 11.2,
+      "y": 26.8
+    },
+    {
+      "assetId": "prop_pot_bunga",
+      "x": 18.6,
+      "y": 26.8
+    },
+    {
+      "assetId": "prop_street_lamp",
+      "x": 4,
+      "y": 13.8
+    },
+    {
+      "assetId": "prop_street_lamp",
+      "x": 11,
+      "y": 13.8
+    },
+    {
+      "assetId": "prop_street_lamp",
+      "x": 17,
+      "y": 13.8
+    },
+    {
+      "assetId": "prop_street_lamp",
+      "x": 24,
+      "y": 13.8
+    },
+    {
+      "assetId": "prop_street_lamp",
+      "x": 31,
+      "y": 13.8
+    },
+    {
+      "assetId": "prop_street_lamp",
+      "x": 37,
+      "y": 13.8
+    },
+    {
+      "assetId": "prop_street_lamp",
+      "x": 44,
+      "y": 13.8
+    },
+    {
+      "assetId": "prop_street_lamp",
+      "x": 7,
+      "y": 17.8
+    },
+    {
+      "assetId": "prop_street_lamp",
+      "x": 15,
+      "y": 17.8
+    },
+    {
+      "assetId": "prop_street_lamp",
+      "x": 26,
+      "y": 17.8
+    },
+    {
+      "assetId": "prop_street_lamp",
+      "x": 35,
+      "y": 17.8
+    },
+    {
+      "assetId": "prop_bench",
+      "x": 8,
+      "y": 13.9
+    },
+    {
+      "assetId": "prop_bench",
+      "x": 28,
+      "y": 13.9
+    },
+    {
+      "assetId": "prop_tree_large",
+      "x": 1.5,
+      "y": 3.5
+    },
+    {
+      "assetId": "prop_tree_large",
+      "x": 17.5,
+      "y": 4.5
+    },
+    {
+      "assetId": "prop_tree_large",
+      "x": 42.5,
+      "y": 5.0
+    },
+    {
+      "assetId": "prop_tree_large",
+      "x": 42.5,
+      "y": 24.5
+    },
+    {
+      "assetId": "prop_tree_large",
+      "x": 1.5,
+      "y": 29.5
+    },
+    {
+      "assetId": "prop_bush",
+      "x": 2.5,
+      "y": 13.8
+    },
+    {
+      "assetId": "prop_bush",
+      "x": 13.5,
+      "y": 13.8
+    },
+    {
+      "assetId": "prop_bush",
+      "x": 25.5,
+      "y": 13.8
+    },
+    {
+      "assetId": "prop_bush",
+      "x": 38.5,
+      "y": 22.0
+    },
+    {
+      "assetId": "prop_bunga_taman",
+      "x": 2.3,
+      "y": 26.5
+    },
+    {
+      "assetId": "prop_pagar_kayu_h",
+      "x": 2.3,
+      "y": 27.3
+    },
+    {
+      "assetId": "prop_lampu_taman_hias",
+      "x": 3.7,
+      "y": 27.1
+    },
+    {
+      "assetId": "prop_kotak_surat",
+      "x": 7.5,
+      "y": 27.2
+    },
+    {
+      "assetId": "prop_lampu_taman_hias",
+      "x": 8.3,
+      "y": 27.1
+    },
+    {
+      "assetId": "prop_pagar_kayu_h",
+      "x": 9.6,
+      "y": 27.3
+    },
+    {
+      "assetId": "prop_semak_lampu",
+      "x": 1.4,
+      "y": 24.4
+    },
+    {
+      "assetId": "prop_bunga_taman",
+      "x": 2.4,
+      "y": 19.6
+    },
+    {
+      "assetId": "prop_lampu_hias_gantung",
+      "x": 5.8,
+      "y": 19.6
+    },
+    {
+      "assetId": "prop_bunga_taman",
+      "x": 9.2,
+      "y": 19.6
+    },
+    {
+      "assetId": "prop_semak_lampu",
+      "x": 11.4,
+      "y": 19.6
+    },
+    {
+      "assetId": "prop_lampu_pilar_masjid",
+      "x": 12.6,
+      "y": 19.6
+    },
+    {
+      "assetId": "prop_lampu_pilar_masjid",
+      "x": 17.0,
+      "y": 19.6
+    },
+    {
+      "assetId": "prop_semak_lampu",
+      "x": 18.2,
+      "y": 19.6
+    },
+    {
+      "assetId": "prop_lampu_pilar_masjid",
+      "x": 12.4,
+      "y": 27.0
+    },
+    {
+      "assetId": "prop_lampu_pilar_masjid",
+      "x": 17.4,
+      "y": 27.0
+    },
+    {
+      "assetId": "prop_bunga_taman",
+      "x": 12.0,
+      "y": 28.4
+    },
+    {
+      "assetId": "prop_bunga_taman",
+      "x": 17.8,
+      "y": 28.4
+    },
+    {
+      "assetId": "prop_bangku_taman_hias",
+      "x": 3.2,
+      "y": 30.3
+    },
+    {
+      "assetId": "prop_lampu_hias_gantung",
+      "x": 5.8,
+      "y": 29.9
+    },
+    {
+      "assetId": "prop_semak_lampu",
+      "x": 8.0,
+      "y": 30.4
+    },
+    {
+      "assetId": "prop_gazebo_taman",
+      "x": 10.4,
+      "y": 30.5
+    },
+    {
+      "assetId": "prop_semak_lampu",
+      "x": 12.8,
+      "y": 30.4
+    },
+    {
+      "assetId": "prop_lampu_hias_gantung",
+      "x": 15.0,
+      "y": 29.9
+    },
+    {
+      "assetId": "prop_bangku_taman_hias",
+      "x": 17.8,
+      "y": 30.3
+    },
+    {
+      "assetId": "prop_lampu_taman_hias",
+      "x": 19.1,
+      "y": 23.6
+    },
+    {
+      "assetId": "prop_lampu_taman_hias",
+      "x": 19.1,
+      "y": 29.0
+    },
+    {
+      "assetId": "prop_semak_lampu",
+      "x": 23.5,
+      "y": 30.6
+    },
+    {
+      "assetId": "prop_semak_lampu",
+      "x": 31.0,
+      "y": 30.6
+    },
+    {
+      "assetId": "prop_lampu_taman_hias",
+      "x": 40.5,
+      "y": 28.6
+    },
+    {
+      "assetId": "prop_bunga_taman",
+      "x": 41.8,
+      "y": 29.8
+    },
+    {
+      "assetId": "prop_tiang_bendera",
+      "x": 5.2,
+      "y": 11.7,
+      "_v84_school": true
+    },
+    {
+      "assetId": "prop_papan_sekolah",
+      "x": 11.5,
+      "y": 10.7,
+      "_v84_school": true
+    },
+    {
+      "assetId": "prop_pot_bunga",
+      "x": 7.5,
+      "y": 10.6,
+      "_v84_school": true
+    },
+    {
+      "assetId": "prop_pot_bunga",
+      "x": 10.6,
+      "y": 10.6,
+      "_v84_school": true
+    },
+    {
+      "assetId": "prop_bunga_taman",
+      "x": 3.5,
+      "y": 10.9,
+      "_v84_school": true
+    },
+    {
+      "assetId": "prop_bunga_taman",
+      "x": 6.4,
+      "y": 10.9,
+      "_v84_school": true
+    },
+    {
+      "assetId": "prop_bangku_taman_hias",
+      "x": 3.3,
+      "y": 12.0,
+      "_v84_school": true
+    },
+    {
+      "assetId": "prop_pagar_sekolah",
+      "x": 3.2,
+      "y": 12.9,
+      "_v84_school": true
+    },
+    {
+      "assetId": "prop_pagar_sekolah",
+      "x": 5.4,
+      "y": 12.9,
+      "_v84_school": true
+    },
+    {
+      "assetId": "prop_lampu_taman_hias",
+      "x": 7.0,
+      "y": 12.8,
+      "_v84_school": true
+    },
+    {
+      "assetId": "prop_lampu_taman_hias",
+      "x": 11.8,
+      "y": 12.8,
+      "_v84_school": true
+    },
+    {
+      "assetId": "prop_semak_lampu",
+      "x": 1.9,
+      "y": 12.6,
+      "_v84_school": true
+    },
+    {
+      "assetId": "prop_tree_bunga",
+      "x": 1.5,
+      "y": 9.2,
+      "_v84_school": true
+    },
+    {
+      "assetId": "prop_tree_bunga",
+      "x": 17.6,
+      "y": 8.4,
+      "_v84_school": true
+    },
+    {
+      "assetId": "prop_tree_bunga",
+      "x": 1.4,
+      "y": 21.8,
+      "_v84_school": true
+    }
+  ],
+  "interactables": [
+    {
+      "id": "int_enter_school",
+      "type": "door",
+      "targetMap": "school",
+      "targetSpawn": "from_hub",
+      "openingHoursId": "school",
+      "x": 8.0,
+      "y": 10.2,
+      "w": 3,
+      "h": 1.5,
+      "prompt": "Tekan [E] Masuk ke SMA Negeri 1"
+    },
+    {
+      "id": "int_enter_minimarket",
+      "type": "door",
+      "targetMap": "minimarket",
+      "targetSpawn": "from_hub",
+      "openingHoursId": "minimarket",
+      "x": 25.5,
+      "y": 9.8,
+      "w": 3,
+      "h": 1.5,
+      "prompt": "Tekan [E] Masuk ke Mini Mart Harmoni"
+    },
+    {
+      "id": "int_enter_kosmetik",
+      "type": "door",
+      "targetMap": "toko_kosmetik",
+      "targetSpawn": "from_hub",
+      "openingHoursId": "toko_kosmetik",
+      "x": 33.8,
+      "y": 9.8,
+      "w": 3,
+      "h": 1.5,
+      "prompt": "Tekan [E] Masuk ke Toko Cantik Kosmetik"
+    },
+    {
+      "id": "int_enter_home",
+      "type": "door",
+      "targetMap": "home",
+      "targetSpawn": "from_hub",
+      "openingHoursId": "home",
+      "x": 4.3,
+      "y": 26.2,
+      "w": 3,
+      "h": 1.5,
+      "prompt": "Tekan [E] Masuk ke Rumah Orang Tua"
+    },
+    {
+      "id": "int_enter_masjid",
+      "type": "door",
+      "targetMap": "masjid",
+      "targetSpawn": "from_hub",
+      "openingHoursId": "masjid",
+      "x": 13.5,
+      "y": 26.2,
+      "w": 3,
+      "h": 1.5,
+      "prompt": "Tekan [E] Masuk ke Masjid Al-Harmoni"
+    },
+    {
+      "id": "int_enter_spbu",
+      "type": "door",
+      "targetMap": "spbu",
+      "targetSpawn": "from_hub",
+      "openingHoursId": "spbu",
+      "x": 26.0,
+      "y": 22.5,
+      "w": 3,
+      "h": 1.5,
+      "prompt": "Tekan [E] Masuk ke SPBU Harmoni"
+    },
+    {
+      "id": "int_enter_gym",
+      "type": "door",
+      "targetMap": "gym",
+      "targetSpawn": "from_hub",
+      "openingHoursId": "gym",
+      "x": 25.3,
+      "y": 29.0,
+      "w": 3,
+      "h": 1.5,
+      "prompt": "Tekan [E] Masuk ke Gym Harmoni"
+    },
+    {
+      "id": "int_enter_game_center",
+      "type": "door",
+      "targetMap": "game_center",
+      "targetSpawn": "from_hub",
+      "openingHoursId": "game_center",
+      "x": 34.0,
+      "y": 29.0,
+      "w": 3,
+      "h": 1.5,
+      "prompt": "Tekan [E] Masuk ke Pixel Arena Game Center"
+    },
+    {
+      "id": "int_halte_awal",
+      "type": "bus_stop",
+      "originArea": "town_hub",
+      "x": 39.8,
+      "y": 13.0,
+      "w": 4.2,
+      "h": 2.2,
+      "prompt": "Tekan [E] Halte Bus Trans-Harmoni (Pilih Tujuan)"
+    }
+  ],
+  "colliders": [],
+  "npcs": []
+}

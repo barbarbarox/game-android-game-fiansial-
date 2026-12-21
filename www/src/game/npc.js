@@ -1,0 +1,373 @@
+/**
+ * npc.js — NPC Manager for Life Journey.
+ * Spawns NPCs at layout positions, handles proximity detection,
+ * floating interaction prompts, and triggers the NPC interaction choices dialog.
+ */
+
+import { createNPCDialog, closeNPCDialog, isNPCDialogOpen } from '../ui/npcDialog.js';
+import { startDialogue, closeDialogue } from '../ui/dialogueBox.js';
+
+export class NPCManager {
+  /**
+   * @param {Phaser.Scene} scene
+   * @param {object[]} npcDefs - from layout.npcs
+   */
+  constructor(scene, npcDefs) {
+    this.scene = scene;
+    this.npcs = [];
+    this.activeNpc = null;
+
+    for (const def of (npcDefs || [])) {
+      this._spawnNPC(def);
+    }
+  }
+
+  setNPCs(npcDefs) {
+    for (const npc of this.npcs) {
+      if (npc.shadow && npc.shadow.destroy) npc.shadow.destroy();
+      if (npc.body && npc.body.destroy) npc.body.destroy();
+      if (npc.label && npc.label.destroy) npc.label.destroy();
+      if (npc.bubble && npc.bubble.destroy) npc.bubble.destroy();
+      if (npc.promptBubble && npc.promptBubble.destroy) npc.promptBubble.destroy();
+    }
+    this.npcs = [];
+    this.activeNpc = null;
+
+    for (const def of (npcDefs || [])) {
+      this._spawnNPC(def);
+    }
+  }
+
+  _resolveAnimatedTexture(def) {
+    const scene = this.scene;
+    const id = def.id;
+    const assetId = def.assetId;
+
+    // 1. Always prefer the individual 4-frame Stardew x Citampi animated spritesheet!
+    const idMap = {
+      npc_ibu: 'npc_ibu',
+      npc_ayah: 'npc_ayah',
+      npc_budi: 'npc_budi',
+      npc_teman: 'npc_budi',
+      npc_siti: 'npc_siti',
+      npc_rani: 'npc_siti',
+      npc_sri: 'npc_penjual_kantin',
+      npc_kantin: 'npc_penjual_kantin',
+      npc_penjual: 'npc_penjual_kantin',
+      npc_penjual_kantin: 'npc_penjual_kantin',
+      npc_kasir_mini: 'npc_kasir_minimarket',
+      npc_kasir_minimarket: 'npc_kasir_minimarket',
+      npc_kasir: 'npc_kasir_minimarket',
+      npc_mbak_maya: 'npc_penjaga_kosmetik',
+      npc_cindy: 'npc_penjaga_kosmetik',
+      npc_penjaga_kosmetik: 'npc_penjaga_kosmetik',
+      npc_petugas_spbu: 'npc_petugas_spbu',
+      npc_doni: 'npc_petugas_spbu',
+      npc_bang_dodi: 'npc_petugas_spbu',
+      npc_pak_anto: 'npc_pak_anto',
+      npc_coach_tegar: 'npc_coach_tegar',
+      npc_ustadz_farhan: 'npc_ustadz_farhan',
+      npc_riko: 'npc_penjaga_game',
+      npc_penjaga_game: 'npc_penjaga_game',
+      npc_operator_game: 'npc_penjaga_game',
+    };
+
+    // Individual assetId (e.g. npc_siswa_1, npc_warga_bapak_peci, npc_budi) takes top priority
+    const isLegacyMultiSheet = assetId === 'npc_sheet_family' || assetId === 'npc_sheet_friends' || assetId === 'npc_sheet_vendors';
+    if (assetId && !isLegacyMultiSheet && scene.textures.exists(assetId)) {
+      return { textureKey: assetId, frame: 0 };
+    }
+
+    const mapped = idMap[id];
+    if (mapped && scene.textures.exists(mapped)) {
+      return { textureKey: mapped, frame: 0 };
+    }
+
+    if (id && scene.textures.exists(id)) {
+      return { textureKey: id, frame: 0 };
+    }
+
+    // Legacy multi-NPC spritesheet fallback
+    if (assetId && scene.textures.exists(assetId)) {
+      let frame = def.frame ?? 0;
+      if (assetId === 'npc_sheet_family') {
+        frame = id === 'npc_ayah' ? 1 : 0;
+      } else if (assetId === 'npc_sheet_friends') {
+        frame = (id === 'npc_siti' || id === 'npc_rani') ? 1 : 0;
+      } else if (assetId === 'npc_sheet_vendors') {
+        if (['npc_kasir_mini', 'npc_kasir_minimarket', 'npc_kasir'].includes(id)) frame = 1;
+        else if (['npc_mbak_maya', 'npc_cindy', 'npc_penjaga_kosmetik'].includes(id)) frame = 2;
+        else if (['npc_bang_dodi', 'npc_doni', 'npc_petugas_spbu', 'npc_pak_anto'].includes(id)) frame = 3;
+        else if (['npc_operator_game', 'npc_riko', 'npc_penjaga_game'].includes(id)) frame = 4;
+        else frame = 0;
+      }
+      return { textureKey: assetId, frame };
+    }
+
+    return { textureKey: null, frame: 0 };
+  }
+
+  _spawnNPC(def) {
+    const scene = this.scene;
+    const ts = 32;
+    const x = def.x * ts + ts / 2;
+    const y = def.y * ts + ts / 2;
+
+    // Grounded Stardew-style soft shadow with proper Y-depth sorting (always 1 layer under body)
+    const shadow = scene.add.ellipse(x, y + 3, 22, 9, 0x121A2E, 0.36);
+    shadow.setDepth(y + 13);
+
+    // NPC Sprite or Figure Container
+    let body;
+    const { textureKey, frame } = this._resolveAnimatedTexture(def);
+    let hasIdleAnim = false;
+
+    if (textureKey) {
+      body = scene.add.sprite(x, y + 4, textureKey, frame);
+      body.setOrigin(0.5, 0.95);
+      body.setDepth(y + 14);
+      const tex = scene.textures.get(textureKey);
+      const totalFrames = tex ? Math.max(1, tex.frameTotal - 1) : 1;
+      // 4-frame Stardew x Citampi idle spritesheet (0=Idle, 1=Inhale, 2=Blink, 3=Micro-Gesture)
+      hasIdleAnim = totalFrames >= 4 && !textureKey.startsWith('npc_sheet_');
+    } else {
+      body = scene.add.container(x, y);
+      body.setDepth(y + 14);
+      const torso = scene.add.rectangle(0, 0, 18, 26, def.color ?? 0xC9A27A);
+      const head = scene.add.circle(0, -18, 8, def.color ?? 0xC9A27A);
+      const outline = scene.add.rectangle(0, 0, 20, 28);
+      outline.setStrokeStyle(1, 0x121A2E);
+      body.add([torso, head, outline]);
+    }
+
+    // Desynchronized per-NPC idle breathing, blink & micro-gesture timers so no two NPCs sync robotically!
+    const nowMs = scene.time?.now || 0;
+    const idleState = {
+      hasIdleAnim,
+      breathPeriodMs: 1750 + Math.random() * 600,
+      breathOffsetMs: Math.random() * 2300,
+      nextBlinkAt: nowMs + 1600 + Math.random() * 3800,
+      blinkUntil: 0,
+      nextGestureAt: nowMs + 4200 + Math.random() * 6800,
+      gestureUntil: 0,
+      lastFrame: frame,
+    };
+
+    if (def.decorative) {
+      // Ambient background pixel character (animated breathing + blinking, no nameplate, non-interactive)
+      if (body && def.flipX && typeof body.setFlipX === 'function') {
+        body.setFlipX(true);
+      }
+      this.npcs.push({
+        def,
+        body,
+        shadow,
+        label: null,
+        promptBubble: null,
+        x,
+        y,
+        decorative: true,
+        inRange: false,
+        autoOpened: false,
+        idleState,
+      });
+      return;
+    }
+
+    // Name label — Diletakkan di atas kepala karakter (Rule 73 §6: validasi bentrok nama pemain vs NPC)
+    const store = scene.game.registry.get('store');
+    const playerName = store?.getState()?.character?.name;
+    let displayName = def.name || def.id || 'NPC';
+    if (playerName && displayName.trim().toLowerCase() === playerName.trim().toLowerCase()) {
+      displayName = def.altName || `${displayName} (NPC)`;
+    }
+
+    const label = scene.add.text(x, y - 64, displayName, {
+      font: 'bold 10px sans-serif',
+      fill: '#FBF6EA',
+      backgroundColor: '#121A2E',
+      padding: { x: 5, y: 2 },
+    });
+    label.setOrigin(0.5, 1);
+    label.setDepth(600);
+
+    // Floating interaction prompt bubble — Melayang di atas label nama (y - 88)
+    const promptBubble = scene.add.container(x, y - 88);
+    promptBubble.setDepth(1500);
+    promptBubble.setVisible(false);
+
+    const promptBg = scene.add.rectangle(0, 0, 96, 20, 0x1F2A44, 0.95);
+    promptBg.setStrokeStyle(1, 0xD9A441);
+    const promptText = scene.add.text(0, 0, '[E] Bicara', {
+      font: 'bold 10px sans-serif',
+      fill: '#D9A441',
+    }).setOrigin(0.5);
+    promptBubble.add([promptBg, promptText]);
+
+    // Subtle floating tween for prompt
+    scene.tweens.add({
+      targets: promptBubble,
+      y: y - 92,
+      duration: 600,
+      yoyo: true,
+      repeat: -1,
+      ease: 'Sine.easeInOut'
+    });
+
+    this.npcs.push({
+      def,
+      body,
+      shadow,
+      label,
+      promptBubble,
+      x,
+      y,
+      inRange: false,
+      autoOpened: false,
+      idleState,
+    });
+  }
+
+  _updateNpcIdle(npc, time) {
+    const st = npc.idleState;
+    if (!st || !st.hasIdleAnim || !npc.body || typeof npc.body.setFrame !== 'function') return;
+
+    // Trigger natural blink every ~3.0 - 6.2s for 140ms
+    if (time >= st.nextBlinkAt) {
+      st.blinkUntil = time + 140;
+      st.nextBlinkAt = time + 3000 + Math.random() * 3200;
+    }
+
+    // Trigger subtle life micro-gesture (frame 3: hand shift / warm smile / glance) every ~6 - 12s
+    if (time >= st.nextGestureAt) {
+      st.gestureUntil = time + 720 + Math.random() * 380;
+      st.nextGestureAt = time + 6000 + Math.random() * 6200;
+    }
+
+    let nextFrame = 0;
+    if (time < st.blinkUntil) {
+      nextFrame = 2; // Soft eye blink
+    } else if (time < st.gestureUntil) {
+      nextFrame = 3; // Warm micro-gesture / gaze
+    } else {
+      const phase = ((time + st.breathOffsetMs) % st.breathPeriodMs) / st.breathPeriodMs;
+      nextFrame = (phase >= 0.48 && phase < 0.92) ? 1 : 0; // Gentle inhale chest/head rise
+    }
+
+    if (nextFrame !== st.lastFrame) {
+      st.lastFrame = nextFrame;
+      npc.body.setFrame(nextFrame);
+      if (npc.shadow && typeof npc.shadow.setScale === 'function') {
+        npc.shadow.setScale(nextFrame === 1 ? 0.94 : 1.0, 1.0);
+      }
+    }
+  }
+
+  /**
+   * Called every frame in World.update
+   * @param {number} time
+   * @param {object} player - PlayerController
+   */
+  update(time, player) {
+    if (!player) return;
+
+    const px = player.x;
+    const py = player.y;
+    const uiContainer = document.getElementById('ui-container') || document.body;
+
+    for (const npc of this.npcs) {
+      // Animate idle breathing, blinking & micro-gestures for ALL NPCs (main + school + ambient citizens!)
+      this._updateNpcIdle(npc, time);
+
+      if (npc.decorative) continue;
+      const dx = px - npc.x;
+      const dy = py - npc.y;
+      const dist = Math.sqrt(dx * dx + dy * dy);
+      const inRange = dist < 54;
+
+      if (inRange) {
+        if (!npc.inRange) {
+          npc.inRange = true;
+          npc.promptBubble.setVisible(true);
+        }
+
+        // Buka dialog HANYA jika pemain menekan tombol interaksi [E] atau [Space]
+        const keyEDown = this.scene.keyE && Phaser.Input.Keyboard.JustDown(this.scene.keyE);
+        const keySpaceDown = this.scene.keySpace && Phaser.Input.Keyboard.JustDown(this.scene.keySpace);
+
+        if ((keyEDown || keySpaceDown) && !isNPCDialogOpen()) {
+          this.openDialog(npc, uiContainer);
+        }
+      } else {
+        if (npc.inRange) {
+          npc.inRange = false;
+          npc.promptBubble.setVisible(false);
+
+          // Jika pemain menjauh (keluar dari jangkauan), tutup dialog otomatis bila aktif untuk NPC ini
+          if (this.activeNpc === npc) {
+            closeNPCDialog();
+            this.activeNpc = null;
+          }
+        }
+      }
+    }
+  }
+
+  _resolveDialogId(npcDef) {
+    if (npcDef.dialogId) return npcDef.dialogId;
+    const id = npcDef.id;
+    if (id === 'npc_ibu') return 'dia_ibu_home';
+    if (id === 'npc_ayah') return 'dia_ayah_home';
+    if (id === 'npc_budi' || id === 'npc_teman') return 'dia_budi_school';
+    if (id === 'npc_sri' || id === 'npc_kantin' || id === 'npc_penjual') return 'dia_sri_kantin';
+    if (id === 'npc_kasir_mini' || id === 'npc_kasir_minimarket' || id === 'npc_kasir') return 'dia_maya_minimarket';
+    if (id === 'npc_mbak_maya' || id === 'npc_cindy' || id === 'npc_penjaga_kosmetik') return 'dia_cindy_kosmetik';
+    if (id === 'npc_bang_dodi' || id === 'npc_doni' || id === 'npc_petugas_spbu') return 'dia_doni_spbu';
+    if (id === 'npc_pak_anto') return 'dia_pak_anto_hub';
+    if (id === 'npc_operator_game' || id === 'npc_riko' || id === 'npc_penjaga_game') return 'dia_riko_game';
+    if (id === 'npc_rani' || id === 'npc_siti') return 'dia_rani_game';
+    if (id === 'npc_coach_tegar') return 'dia_coach_gym';
+    if (id === 'npc_ustadz_farhan') return 'dia_ustadz_masjid';
+    return null;
+  }
+
+  openDialog(npc, container) {
+    this.activeNpc = npc;
+
+    // Charming Stardew-style friendly micro-hop when greeted
+    if (npc?.body && this.scene?.tweens) {
+      const baseY = npc.y + 4;
+      this.scene.tweens.killTweensOf(npc.body);
+      npc.body.y = baseY;
+      this.scene.tweens.add({
+        targets: npc.body,
+        y: baseY - 3,
+        duration: 110,
+        yoyo: true,
+        ease: 'Quad.easeOut',
+        onComplete: () => { if (npc.body) npc.body.y = baseY; },
+      });
+    }
+
+    // Use Rule 71 Dialogue Box with Character Portraits for all NPCs
+    const dialogId = this._resolveDialogId(npc.def);
+    if (dialogId) {
+      startDialogue(dialogId, npc.def.id, () => {
+        this.activeNpc = null;
+      });
+      return;
+    }
+
+    createNPCDialog(
+      container,
+      npc.def,
+      (choiceId) => {
+        // Choice selected
+      },
+      () => {
+        // Closed
+        this.activeNpc = null;
+      }
+    );
+  }
+}

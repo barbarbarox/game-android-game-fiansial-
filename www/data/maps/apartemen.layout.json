@@ -1,0 +1,254 @@
+{
+  "version": 1,
+  "id": "apartemen",
+  "displayName": "Apartemen Studio Harmoni",
+  "type": "interior",
+  "world": {
+    "widthTiles": 22,
+    "heightTiles": 16,
+    "tileSize": 32,
+    "spawns": {
+      "default": {
+        "x": 11,
+        "y": 13
+      },
+      "from_hub": {
+        "x": 11,
+        "y": 13
+      }
+    }
+  },
+  "floors": [
+    {
+      "type": "lantai_apartemen",
+      "x": 2,
+      "y": 2,
+      "w": 18,
+      "h": 13
+    }
+  ],
+  "walls": [
+    {
+      "x": 1,
+      "y": 1,
+      "w": 20,
+      "h": 1
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "w": 1,
+      "h": 14
+    },
+    {
+      "x": 20,
+      "y": 1,
+      "w": 1,
+      "h": 14
+    },
+    {
+      "x": 1,
+      "y": 15,
+      "w": 9,
+      "h": 1
+    },
+    {
+      "x": 12,
+      "y": 15,
+      "w": 9,
+      "h": 1
+    }
+  ],
+  "doorways": [
+    {
+      "id": "door_exit_apt",
+      "type": "entrance",
+      "orientation": "horizontal",
+      "x": 10,
+      "y": 15,
+      "w": 2,
+      "h": 1,
+      "label": "Lobi"
+    }
+  ],
+  "colliders": [
+    {
+      "name": "batas_atas",
+      "x": 0,
+      "y": 0,
+      "w": 22,
+      "h": 2
+    },
+    {
+      "name": "batas_kiri",
+      "x": 0,
+      "y": 0,
+      "w": 2,
+      "h": 16
+    },
+    {
+      "name": "batas_kanan",
+      "x": 20,
+      "y": 0,
+      "w": 2,
+      "h": 16
+    },
+    {
+      "name": "batas_bawah_kiri",
+      "x": 0,
+      "y": 15,
+      "w": 10,
+      "h": 1
+    },
+    {
+      "name": "batas_bawah_kanan",
+      "x": 12,
+      "y": 15,
+      "w": 10,
+      "h": 1
+    }
+  ],
+  "furniture": [
+    {
+      "id": "apt_kasur",
+      "assetId": "furn_kasur_apartemen",
+      "label": "Kasur Apartemen Modern",
+      "x": 3,
+      "y": 2.2,
+      "w": 3,
+      "h": 3.5,
+      "collidable": true
+    },
+    {
+      "id": "apt_ac",
+      "assetId": "furn_ac_dinding",
+      "label": "AC Premium",
+      "x": 7.5,
+      "y": 1.3,
+      "w": 2,
+      "h": 1,
+      "class_": "wall_decor",
+      "collidable": false
+    },
+    {
+      "id": "apt_meja",
+      "assetId": "furn_meja_kerja_modern",
+      "label": "Meja Kerja Studio",
+      "x": 7,
+      "y": 2.6,
+      "w": 3,
+      "h": 2,
+      "collidable": true
+    },
+    {
+      "id": "apt_kulkas",
+      "assetId": "furn_kulkas",
+      "label": "Kulkas Studio",
+      "x": 12,
+      "y": 2.2,
+      "w": 2,
+      "h": 3,
+      "collidable": true
+    },
+    {
+      "id": "apt_kompor",
+      "assetId": "furn_kompor_counter",
+      "label": "Dapur Pribadi",
+      "x": 14.5,
+      "y": 3,
+      "w": 3,
+      "h": 2,
+      "collidable": true
+    },
+    {
+      "id": "apt_tv",
+      "assetId": "furn_tv_dan_rak",
+      "label": "Smart TV",
+      "x": 12,
+      "y": 8.2,
+      "w": 3,
+      "h": 2,
+      "collidable": true
+    },
+    {
+      "id": "apt_karpet",
+      "assetId": "furn_karpet_tamu",
+      "label": "Karpet Studio",
+      "x": 11.5,
+      "y": 10.2,
+      "w": 4,
+      "h": 3,
+      "class_": "floor_decal",
+      "collidable": false
+    },
+    {
+      "id": "apt_sofa",
+      "assetId": "furn_sofa_3dudukan_back",
+      "label": "Sofa Studio",
+      "x": 11.5,
+      "y": 12,
+      "w": 4,
+      "h": 2,
+      "collidable": true
+    }
+  ],
+  "interactables": [
+    {
+      "id": "int_apt_tidur",
+      "type": "activity",
+      "activityId": "tidur",
+      "action": "sleep",
+      "x": 3,
+      "y": 5.2,
+      "w": 3,
+      "h": 1.5,
+      "prompt": "Tekan [E] Tidur Nyenyak di Apartemen (+100% Energi & Fresh Morning)"
+    },
+    {
+      "id": "int_apt_masak",
+      "type": "activity",
+      "activityId": "makan_rumah",
+      "action": "eat_home",
+      "x": 14.5,
+      "y": 4.8,
+      "w": 3,
+      "h": 1.5,
+      "prompt": "Tekan [E] Masak di Dapur Pribadi (+40 Energi Gratis!)"
+    },
+    {
+      "id": "int_apt_kerja",
+      "type": "activity",
+      "activityId": "belajar_mandiri",
+      "x": 7,
+      "y": 4.5,
+      "w": 3,
+      "h": 1.5,
+      "prompt": "Tekan [E] Belajar & Riset Produktif (+15% Bonus Apartemen)"
+    },
+    {
+      "id": "int_apt_sewa",
+      "type": "housing_manage",
+      "action": "open_housing_panel",
+      "x": 3,
+      "y": 9,
+      "w": 3,
+      "h": 2,
+      "prompt": "Tekan [E] Kelola Sewa & Fasilitas Hunian"
+    },
+    {
+      "id": "int_exit_apt",
+      "type": "exit",
+      "targetMap": "kota_pusat",
+      "targetSpawn": [
+        40,
+        27.6
+      ],
+      "x": 10,
+      "y": 14,
+      "w": 2,
+      "h": 1,
+      "prompt": "Tekan [E] Keluar ke Pusat Kota Harmoni"
+    }
+  ],
+  "npcs": []
+}

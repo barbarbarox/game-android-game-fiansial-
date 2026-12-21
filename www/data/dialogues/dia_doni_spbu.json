@@ -1,0 +1,113 @@
+{
+  "id": "dia_doni_spbu",
+  "npcId": "npc_bang_dodi",
+  "npcName": "Bang Dodi",
+  "portrait": "assets/portraits/portrait_petugas_spbu.webp",
+  "timeGreetings": {
+    "pagi": "Pagi bosku! Gaspol tapi tetep santai ya!",
+    "siang": "Siang panas-panas gini tetep semangat bos {player}!",
+    "sore": "Sore bos muda! Tangki bensin masih aman?",
+    "malam": "Malam bos! Hati-hati di jalan, lampu motor nyalain ya!"
+  },
+  "variedChats": [
+    {
+      "text": "Saran dari Abang nih: jangan tunggu indikator bensin kedip merah baru mampir. Dorong motor tuh bikin betis keras tapi malu dilihat gebetan, wkwk!",
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Kota Harmoni makin gede aja nih sampai ke Distrik Timur! Naik motor [V] bikin mobilitasmu jauh lebih sat-set.",
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Abang suka lihat anak-anak habis nge-gym di sebelah langsung nenggak minuman isotonik dingin. Seger bener kayaknya!",
+      "expression": "happy",
+      "playerExpression": "thinking"
+    }
+  ],
+  "nodes": {
+    "start": {
+      "id": "start",
+      "speaker": "npc",
+      "text": "Siap bosku {player}! Mulai dari nol ya~ Mau isi bensin full tank atau sekalian cek angin ban motor?",
+      "expression": "happy",
+      "playerExpression": "neutral",
+      "choices": [
+        {
+          "text": "Isi Bensin (Pilih Nominal / Full Tank)",
+          "next": null,
+          "effects": [
+            {
+              "type": "open_shop",
+              "shopId": "spbu"
+            }
+          ]
+        },
+        {
+          "text": "Isi Pertalite 2 Liter aja Bang (Rp20.000)",
+          "requires": {
+            "minCash": 20000
+          },
+          "disabledReason": "Kas belum cukup (butuh Rp20.000)",
+          "next": "fill_gas",
+          "effects": [
+            {
+              "type": "ledger_expense",
+              "categoryId": "BEBAN_TRANSPORT",
+              "amount": 20000,
+              "description": "Isi bensin motor 2 liter di SPBU"
+            },
+            {
+              "type": "refuel",
+              "percent": 40,
+              "amount": 20000
+            },
+            {
+              "type": "start_activity",
+              "activityId": "isi_bensin_motor"
+            }
+          ]
+        },
+        {
+          "text": "Cek tekanan & tambah angin ban dong Bang (Gratis)",
+          "next": "pump_air",
+          "effects": [
+            {
+              "type": "start_activity",
+              "activityId": "pompa_angin_ban"
+            }
+          ]
+        },
+        {
+          "text": "Bensin masih aman Bang Dodi, numpang lewat doang!",
+          "next": "just_passing"
+        }
+      ]
+    },
+    "fill_gas": {
+      "id": "fill_gas",
+      "speaker": "npc",
+      "text": "Sip, beres bosku! Bensin udah ngisi mantap. Jangan lupa klik helm, jangan ngebut kayak mau balapan MotoGP ya!",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    "pump_air": {
+      "id": "pump_air",
+      "speaker": "npc",
+      "text": "Udah pas 30 psi depan-belakang! Ban yang anginnya pas bikin tarikan enteng dan bensin makin irit lho.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "just_passing": {
+      "id": "just_passing",
+      "speaker": "npc",
+      "text": "Siap bosku! Hati-hati di jalan, kalau bensin udah tipis langsung belok ke sini ya!",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "neutral"
+    }
+  }
+}

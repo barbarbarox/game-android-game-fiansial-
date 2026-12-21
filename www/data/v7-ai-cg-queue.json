@@ -1,0 +1,68 @@
+{
+  "version": "7.7",
+  "purpose": "AI Art, Expressions & Pixel Asset status for Life Journey v7.7.",
+  "completedDirectlyViaAI": {
+    "animePortraits": 14,
+    "aiNativeExpressionSheets2x2": [
+      "player_m (happy, proud, surprised, thinking)",
+      "player_f (happy, proud, surprised, thinking)",
+      "ibu (happy, proud, surprised, thinking)",
+      "ayah (happy, proud, surprised, thinking)"
+    ],
+    "walkCycleSheets": [
+      "assets/characters/char_player_m_casual.png",
+      "assets/characters/char_player_f_casual.png"
+    ],
+    "pixelBuildings2D": [
+      "assets/buildings/bld_masjid.png",
+      "assets/buildings/bld_gym.png",
+      "assets/buildings/bld_kampus.png",
+      "assets/buildings/bld_kantor.png",
+      "assets/buildings/bld_hunian_kos.png",
+      "assets/buildings/bld_apartemen.png",
+      "assets/buildings/bld_spbu.png"
+    ],
+    "storyCutscenes16x9Male": [
+      "assets/stories/ch0_scene1_room_m.webp (putih-abu SMA uniform)",
+      "assets/stories/ch0_scene2_breakfast_m.webp (putih-abu SMA uniform)",
+      "assets/stories/ch0_scene3_town_m.webp (putih-abu SMA uniform)",
+      "assets/stories/ch1_scene1_corridor_m.webp (putih-abu SMA uniform)",
+      "assets/stories/ch1_scene2_future_m.webp (putih-abu SMA uniform)",
+      "assets/stories/ch2_scene1_mosque_dusk.webp",
+      "assets/stories/ch2_scene2_ustadz_m.webp",
+      "assets/stories/ch3_scene1_graduation_m.webp",
+      "assets/stories/ch3_scene2_newchapter_m.webp"
+    ],
+    "storyCutscenes16x9Female": [
+      "assets/stories/ch0_scene1_room_f.webp",
+      "assets/stories/ch0_scene2_breakfast_f.webp",
+      "assets/stories/ch0_scene3_town_f.webp",
+      "assets/stories/ch1_scene1_corridor_f.webp",
+      "assets/stories/ch1_scene2_future_f.webp",
+      "assets/stories/ch2_scene1_mosque_dusk.webp",
+      "assets/stories/ch2_scene2_ustadz_f.webp (white-ivory Indonesian mukena)",
+      "assets/stories/ch3_scene1_graduation_f.webp",
+      "assets/stories/ch3_scene2_newchapter_f.webp"
+    ]
+  },
+  "rebuiltPixelNpcsV77": [
+    "assets/npcs/npc_siswa_1.png",
+    "assets/npcs/npc_siswa_2.png",
+    "assets/npcs/npc_siswa_3.png",
+    "assets/npcs/npc_siswa_4.png",
+    "assets/npcs/npc_siswa_5.png",
+    "assets/npcs/npc_siswa_6.png"
+  ],
+  "queuedAIExpressionSheetsAfterQuotaReset": [
+    "teman_l (Budi)",
+    "teman_p (Rani)",
+    "penjual_kantin (Ibu Sri)",
+    "kasir_minimarket (Rian)",
+    "penjaga_kosmetik (Mbak Maya)",
+    "petugas_spbu (Bang Dodi)",
+    "penjaga_game (Kak Riko)",
+    "pak_anto (Pak Anto)",
+    "coach_tegar (Coach Tegar)",
+    "ustadz_farhan (Ustadz Farhan)"
+  ]
+}

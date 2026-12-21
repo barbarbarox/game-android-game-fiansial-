@@ -1,0 +1,24 @@
+{
+  "name": "life-journey-android",
+  "version": "8.8.0",
+  "description": "Life Journey — Versi Android Offline (Lanskap Fullscreen) berbasis Capacitor",
+  "private": true,
+  "scripts": {
+    "sync:web": "python3 scripts/sync_web_to_android.py",
+    "branding": "python3 scripts/generate_android_branding.py",
+    "cap:sync": "npx cap sync android",
+    "apk:debug": "JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ANDROID_HOME=/usr/lib/android-sdk ANDROID_SDK_ROOT=/usr/lib/android-sdk bash -c 'cd android && ./gradlew assembleDebug --no-daemon && mkdir -p ../dist && cp app/build/outputs/apk/debug/app-debug.apk ../dist/LifeJourney-android.apk'",
+    "apk:release": "JAVA_HOME=/usr/lib/jvm/java-21-openjdk-amd64 ANDROID_HOME=/usr/lib/android-sdk ANDROID_SDK_ROOT=/usr/lib/android-sdk bash -c 'cd android && ./gradlew assembleRelease --no-daemon'",
+    "build:android": "npm run sync:web && npm run branding && npm run cap:sync && npm run apk:debug"
+  },
+  "dependencies": {
+    "@capacitor/android": "^7.4.0",
+    "@capacitor/app": "^7.1.0",
+    "@capacitor/core": "^7.4.0",
+    "@capacitor/splash-screen": "^7.0.3",
+    "@capacitor/status-bar": "^7.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^7.4.0"
+  }
+}

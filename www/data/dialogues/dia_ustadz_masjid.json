@@ -1,0 +1,85 @@
+{
+  "id": "dia_ustadz_masjid",
+  "npcId": "npc_ustadz_farhan",
+  "npcName": "Ustadz Farhan",
+  "portrait": "assets/portraits/portrait_ustadz_farhan.webp",
+  "timeGreetings": {
+    "pagi": "Assalamu'alaikum, {player}. Sejuk sekali pagi ini, alhamdulillah.",
+    "siang": "Assalamu'alaikum, Nak. Yuk teduh dulu di serambi masjid.",
+    "sore": "Assalamu'alaikum, {player}. Indah sekali langit senja hari ini ya.",
+    "malam": "Assalamu'alaikum, Nak. Tenang sekali suasana malam di masjid."
+  },
+  "variedChats": [
+    {
+      "text": "Rezeki yang paling nikmat bukan selalu yang angkanya paling besar, Nak, tapi yang cukup, berkah, dan bikin hati kita tenang.",
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Belajar tekun di sekolah, jaga badan di gym, sampai disiplin menabung itu semua bentuk ikhtiar. Lengkapi dengan doa, insyaAllah jalannya lapang.",
+      "expression": "thinking",
+      "playerExpression": "thinking"
+    },
+    {
+      "text": "Kalau kamu berdoa memohon Kelancaran Ilmu di sini, insyaAllah fokusmu jadi tajam sehingga 3 aktivitas latihan berikutnya hasilnya 2x lipat!",
+      "expression": "proud",
+      "playerExpression": "surprised"
+    },
+    {
+      "text": "Jangan pernah remehkan senyum dan doa orang tua, {player}. Sering-sering mengobrol dengan Ayah dan Ibu di rumah — itu pembuka pintu rezeki paling besar.",
+      "expression": "happy",
+      "playerExpression": "happy"
+    }
+  ],
+  "nodes": {
+    "start": {
+      "id": "start",
+      "speaker": "npc",
+      "text": "Assalamu'alaikum, {player}. Alhamdulillah senang lihat anak muda rajin mampir ke Masjid Al-Harmoni. Lagi ingin berdoa, menenangkan pikiran, atau ngobrol santai bareng Ustadz?",
+      "expression": "happy",
+      "playerExpression": "neutral",
+      "choices": [
+        {
+          "text": "Saya mau berdoa & memohon berkah hari ini, Ustadz.",
+          "next": null,
+          "effects": [
+            {
+              "type": "open_masjid_prayer"
+            }
+          ]
+        },
+        {
+          "text": "Boleh minta wejangan buat persiapan lulus SMA, Ustadz?",
+          "next": "advice",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ustadz_farhan",
+              "points": 10
+            }
+          ]
+        },
+        {
+          "text": "Terima kasih Ustadz, saya pamit lanjut dulu ya.",
+          "next": "bye"
+        }
+      ]
+    },
+    "advice": {
+      "id": "advice",
+      "speaker": "npc",
+      "text": "Nggak usah terlalu cemas sama masa depan, {player}. Fokus aja perbaiki kebiasaan kecil hari ini: ilmu yang manfaat, akhlak yang hangat, sama hidup nggak boros. InsyaAllah kuliah maupun kerjamu nanti dimudahkan.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "bye": {
+      "id": "bye",
+      "speaker": "npc",
+      "text": "Wa'alaikumussalam, hati-hati di jalan ya Nak. Semoga setiap langkahmu hari ini selalu dalam lindungan dan berkah-Nya.",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    }
+  }
+}

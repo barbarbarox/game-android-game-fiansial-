@@ -1,0 +1,223 @@
+{
+  "version": 1,
+  "id": "hunian_kos",
+  "displayName": "Rumah Kos Harmoni",
+  "type": "interior",
+  "world": {
+    "widthTiles": 18,
+    "heightTiles": 15,
+    "tileSize": 32,
+    "spawns": {
+      "default": {
+        "x": 9,
+        "y": 12
+      },
+      "from_hub": {
+        "x": 9,
+        "y": 12
+      }
+    }
+  },
+  "floors": [
+    {
+      "type": "lantai_kos",
+      "x": 2,
+      "y": 2,
+      "w": 14,
+      "h": 11
+    }
+  ],
+  "walls": [
+    {
+      "x": 1,
+      "y": 1,
+      "w": 16,
+      "h": 1
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "w": 1,
+      "h": 13
+    },
+    {
+      "x": 16,
+      "y": 1,
+      "w": 1,
+      "h": 13
+    },
+    {
+      "x": 1,
+      "y": 13,
+      "w": 7,
+      "h": 1
+    },
+    {
+      "x": 10,
+      "y": 13,
+      "w": 7,
+      "h": 1
+    }
+  ],
+  "doorways": [
+    {
+      "id": "door_exit_kos",
+      "type": "entrance",
+      "orientation": "horizontal",
+      "x": 8,
+      "y": 13,
+      "w": 2,
+      "h": 1,
+      "label": "Keluar"
+    }
+  ],
+  "colliders": [
+    {
+      "name": "batas_atas",
+      "x": 0,
+      "y": 0,
+      "w": 18,
+      "h": 2
+    },
+    {
+      "name": "batas_kiri",
+      "x": 0,
+      "y": 0,
+      "w": 2,
+      "h": 15
+    },
+    {
+      "name": "batas_kanan",
+      "x": 16,
+      "y": 0,
+      "w": 2,
+      "h": 15
+    },
+    {
+      "name": "batas_bawah_kiri",
+      "x": 0,
+      "y": 13,
+      "w": 8,
+      "h": 1
+    },
+    {
+      "name": "batas_bawah_kanan",
+      "x": 10,
+      "y": 13,
+      "w": 8,
+      "h": 1
+    }
+  ],
+  "furniture": [
+    {
+      "id": "kos_kasur",
+      "assetId": "furn_kasur_single",
+      "label": "Kasur Kos",
+      "x": 3,
+      "y": 2.2,
+      "w": 2,
+      "h": 3,
+      "collidable": true
+    },
+    {
+      "id": "kos_lemari",
+      "assetId": "furn_lemari_pakaian",
+      "label": "Lemari Kos",
+      "x": 6,
+      "y": 2.2,
+      "w": 2,
+      "h": 3,
+      "collidable": true
+    },
+    {
+      "id": "kos_ac",
+      "assetId": "furn_ac_dinding",
+      "label": "AC Kamar",
+      "x": 9,
+      "y": 1.4,
+      "w": 2,
+      "h": 1,
+      "class_": "wall_decor",
+      "collidable": false
+    },
+    {
+      "id": "kos_meja",
+      "assetId": "furn_meja_kerja_modern",
+      "label": "Meja Belajar / Kerja",
+      "x": 12,
+      "y": 2.5,
+      "w": 3,
+      "h": 2,
+      "collidable": true
+    },
+    {
+      "id": "kos_kipas",
+      "assetId": "furn_kipas_berdiri",
+      "label": "Kipas Angin",
+      "x": 3,
+      "y": 8.5,
+      "w": 1,
+      "h": 2,
+      "collidable": true
+    },
+    {
+      "id": "kos_karpet",
+      "assetId": "furn_karpet_tamu",
+      "label": "Karpet Kamar",
+      "x": 7,
+      "y": 6.5,
+      "w": 4,
+      "h": 3,
+      "class_": "floor_decal",
+      "collidable": false
+    }
+  ],
+  "interactables": [
+    {
+      "id": "int_kos_tidur",
+      "type": "activity",
+      "activityId": "tidur",
+      "action": "sleep",
+      "x": 3,
+      "y": 4.5,
+      "w": 2,
+      "h": 1.5,
+      "prompt": "Tekan [E] Tidur di Kamar Kos"
+    },
+    {
+      "id": "int_kos_belajar",
+      "type": "activity",
+      "activityId": "belajar_mandiri",
+      "x": 12,
+      "y": 4.2,
+      "w": 3,
+      "h": 1.5,
+      "prompt": "Tekan [E] Belajar / Kerjakan Tugas (+2 🧠 Kecerdasan)"
+    },
+    {
+      "id": "int_kos_sewa",
+      "type": "housing_manage",
+      "action": "open_housing_panel",
+      "x": 6,
+      "y": 4.8,
+      "w": 2.5,
+      "h": 1.5,
+      "prompt": "Tekan [E] Kelola Sewa Kos / Pindah Apartemen"
+    },
+    {
+      "id": "int_exit_kos",
+      "type": "exit",
+      "targetMap": "kota_pusat",
+      "targetSpawn": [
+        8,
+        27.6
+      ],
+      "x": 8,
+      "y": 12,
+      "w": 2,
+      "h": 1,
+      "prompt": "Tekan [E] Keluar ke Pusat Kota Harmoni"
+    }
+  ],
+  "npcs": []
+}

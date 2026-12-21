@@ -1,0 +1,251 @@
+{
+  "version": 1,
+  "note": "Gabungkan dengan data belanja yang sudah ada; petakan item lama (mis. camilan) ke item baru dan catat di DECISIONS.md.",
+  "items": [
+    {
+      "id": "air_mineral",
+      "label": "Air mineral",
+      "price": 3000,
+      "energy": 5,
+      "consumeMinutes": 2,
+      "stackMax": 5,
+      "sellAt": [
+        "game_center",
+        "minimarket",
+        "rumah"
+      ],
+      "category": "kebutuhan",
+      "iconAsset": "item_air_mineral",
+      "icon": "assets/items/item_air_mineral.png",
+      "type": "minuman"
+    },
+    {
+      "id": "isotonik",
+      "label": "Minuman isotonik",
+      "price": 8000,
+      "energy": 15,
+      "consumeMinutes": 2,
+      "stackMax": 5,
+      "sellAt": [
+        "game_center",
+        "minimarket"
+      ],
+      "category": "keinginan",
+      "iconAsset": "item_isotonik",
+      "icon": "assets/items/item_isotonik.png",
+      "type": "minuman"
+    },
+    {
+      "id": "nasi_goreng",
+      "label": "Nasi goreng",
+      "price": 15000,
+      "energy": 40,
+      "consumeMinutes": 10,
+      "stackMax": 5,
+      "sellAt": [
+        "minimarket"
+      ],
+      "category": "kebutuhan",
+      "iconAsset": "item_nasi_goreng",
+      "icon": "assets/items/item_nasi_goreng.png",
+      "type": "makanan"
+    },
+    {
+      "id": "mie_goreng",
+      "label": "Mie goreng",
+      "price": 12000,
+      "energy": 35,
+      "consumeMinutes": 10,
+      "stackMax": 5,
+      "sellAt": [
+        "minimarket"
+      ],
+      "category": "kebutuhan",
+      "iconAsset": "item_mie_goreng",
+      "icon": "assets/items/item_mie_goreng.png",
+      "type": "makanan"
+    },
+    {
+      "id": "nasi_kuning",
+      "label": "Nasi kuning",
+      "price": 10000,
+      "energy": 30,
+      "consumeMinutes": 15,
+      "stackMax": 5,
+      "sellAt": [
+        "kantin"
+      ],
+      "category": "kebutuhan",
+      "iconAsset": "item_nasi_kuning",
+      "icon": "assets/items/item_nasi_kuning.png",
+      "type": "makanan"
+    },
+    {
+      "id": "bakso",
+      "label": "Bakso",
+      "price": 12000,
+      "energy": 30,
+      "consumeMinutes": 15,
+      "stackMax": 5,
+      "sellAt": [
+        "kantin"
+      ],
+      "category": "kebutuhan",
+      "iconAsset": "item_bakso",
+      "icon": "assets/items/item_bakso.png",
+      "type": "makanan"
+    },
+    {
+      "id": "roti_isi",
+      "label": "Roti isi",
+      "price": 7000,
+      "energy": 20,
+      "consumeMinutes": 5,
+      "stackMax": 5,
+      "sellAt": [
+        "minimarket"
+      ],
+      "category": "kebutuhan",
+      "iconAsset": "item_roti_isi",
+      "icon": "assets/items/item_roti_isi.png",
+      "type": "makanan"
+    },
+    {
+      "id": "pisang",
+      "label": "Pisang",
+      "price": 5000,
+      "energy": 12,
+      "consumeMinutes": 3,
+      "stackMax": 5,
+      "sellAt": [
+        "minimarket"
+      ],
+      "category": "kebutuhan",
+      "iconAsset": "item_pisang",
+      "icon": "assets/items/item_pisang.png",
+      "type": "makanan"
+    },
+    {
+      "id": "keripik",
+      "label": "Keripik",
+      "price": 8000,
+      "energy": 10,
+      "consumeMinutes": 3,
+      "stackMax": 5,
+      "sellAt": [
+        "game_center",
+        "minimarket"
+      ],
+      "category": "keinginan",
+      "iconAsset": "item_keripik",
+      "icon": "assets/items/item_keripik.png",
+      "type": "snack"
+    },
+    {
+      "id": "gorengan",
+      "label": "Gorengan",
+      "price": 5000,
+      "energy": 10,
+      "consumeMinutes": 3,
+      "stackMax": 5,
+      "sellAt": [
+        "kantin"
+      ],
+      "category": "keinginan",
+      "iconAsset": "item_gorengan",
+      "icon": "assets/items/item_gorengan.png",
+      "type": "snack"
+    },
+    {
+      "id": "mie_cup",
+      "label": "Mie cup",
+      "price": 6000,
+      "energy": 15,
+      "consumeMinutes": 5,
+      "stackMax": 5,
+      "sellAt": [
+        "minimarket"
+      ],
+      "category": "keinginan",
+      "iconAsset": "item_mie_cup",
+      "icon": "assets/items/item_mie_cup.png",
+      "type": "makanan"
+    },
+    {
+      "id": "susu_kotak",
+      "label": "Susu kotak",
+      "price": 6000,
+      "energy": 12,
+      "consumeMinutes": 2,
+      "stackMax": 5,
+      "sellAt": [
+        "minimarket"
+      ],
+      "category": "kebutuhan",
+      "iconAsset": "item_susu_kotak",
+      "icon": "assets/items/item_susu_kotak.png",
+      "type": "minuman"
+    },
+    {
+      "id": "teh_kemasan",
+      "label": "Teh kemasan",
+      "price": 5000,
+      "energy": 8,
+      "consumeMinutes": 2,
+      "stackMax": 5,
+      "sellAt": [
+        "minimarket"
+      ],
+      "category": "keinginan",
+      "iconAsset": "item_teh_kemasan",
+      "icon": "assets/items/item_teh_kemasan.png",
+      "type": "minuman"
+    },
+    {
+      "id": "jus_kotak",
+      "label": "Jus kotak",
+      "price": 7000,
+      "energy": 12,
+      "consumeMinutes": 2,
+      "stackMax": 5,
+      "sellAt": [
+        "minimarket"
+      ],
+      "category": "keinginan",
+      "iconAsset": "item_jus_kotak",
+      "icon": "assets/items/item_jus_kotak.png",
+      "type": "minuman"
+    },
+    {
+      "id": "es_teh",
+      "label": "Es teh",
+      "price": 3000,
+      "energy": 5,
+      "consumeMinutes": 2,
+      "stackMax": 5,
+      "sellAt": [
+        "game_center",
+        "kantin"
+      ],
+      "category": "keinginan",
+      "iconAsset": "item_es_teh",
+      "icon": "assets/items/item_es_teh.png",
+      "type": "minuman"
+    },
+    {
+      "id": "coklat_batang",
+      "label": "Coklat batang",
+      "price": 10000,
+      "energy": 8,
+      "consumeMinutes": 2,
+      "stackMax": 5,
+      "sellAt": [
+        "minimarket"
+      ],
+      "category": "keinginan",
+      "iconAsset": "item_coklat_batang",
+      "icon": "assets/items/item_coklat_batang.png",
+      "type": "snack"
+    }
+  ]
+}

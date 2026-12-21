@@ -1,0 +1,4337 @@
+{
+  "version": 1,
+  "tileSize": 32,
+  "assets": [
+    {
+      "id": "terrain_plate_hub",
+      "file": "assets/terrain/terrain_plate_hub_v8.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v8-dual-district-46x32",
+      "tool": "Life Journey v7 Terrain Synthesizer",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "char_player_m_casual",
+      "file": "assets/characters/char_player_m_casual.png",
+      "type": "spritesheet",
+      "frameWidth": 48,
+      "frameHeight": 64,
+      "frames": {
+        "idle_down": 0,
+        "walk_down_l": 1,
+        "walk_down_r": 2,
+        "idle_up": 3,
+        "walk_up_l": 4,
+        "walk_up_r": 5,
+        "idle_left": 6,
+        "walk_left_l": 7,
+        "walk_left_r": 8,
+        "idle_right": {
+          "mirrorOf": "idle_left"
+        }
+      },
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "ready",
+      "source": "v7-walkcycle-3x3",
+      "tool": "Gemini Image Generator + v7 Walk-Cycle Builder",
+      "generatedAt": "2026-12-17",
+      "qa": {
+        "pass": true
+      },
+      "width": 240,
+      "height": 192
+    },
+    {
+      "id": "char_player_f_casual",
+      "file": "assets/characters/char_player_f_casual.png",
+      "type": "spritesheet",
+      "frameWidth": 48,
+      "frameHeight": 64,
+      "frames": {
+        "idle_down": 0,
+        "walk_down_l": 1,
+        "walk_down_r": 2,
+        "idle_up": 3,
+        "walk_up_l": 4,
+        "walk_up_r": 5,
+        "idle_left": 6,
+        "walk_left_l": 7,
+        "walk_left_r": 8,
+        "idle_right": {
+          "mirrorOf": "idle_left"
+        }
+      },
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "ready",
+      "source": "v7-walkcycle-3x3",
+      "tool": "Gemini Image Generator + v7 Walk-Cycle Builder",
+      "generatedAt": "2026-12-17",
+      "qa": {
+        "pass": true
+      },
+      "width": 240,
+      "height": 192
+    },
+    {
+      "id": "char_rider_m",
+      "file": "assets/characters/char_rider_m.png",
+      "type": "spritesheet",
+      "frameWidth": 48,
+      "frameHeight": 64,
+      "frames": {
+        "idle_down": 0,
+        "idle_up": 1,
+        "idle_left": 2,
+        "idle_right": {
+          "mirrorOf": "idle_left"
+        }
+      },
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      },
+      "width": 144,
+      "height": 128
+    },
+    {
+      "id": "char_rider_f",
+      "file": "assets/characters/char_rider_f.png",
+      "type": "spritesheet",
+      "frameWidth": 48,
+      "frameHeight": 64,
+      "frames": {
+        "idle_down": 0,
+        "idle_up": 1,
+        "idle_left": 2,
+        "idle_right": {
+          "mirrorOf": "idle_left"
+        }
+      },
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      },
+      "width": 144,
+      "height": 128
+    },
+    {
+      "id": "bld_sekolah",
+      "file": "assets/buildings/bld_sekolah.png",
+      "type": "image",
+      "anchor": [
+        0.5,
+        1
+      ],
+      "footprint": {
+        "x": 0.06,
+        "y": 0.65,
+        "w": 0.88,
+        "h": 0.35
+      },
+      "doorAnchor": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-07",
+      "qa": {
+        "pass": true
+      },
+      "frameWidth": 448,
+      "frameHeight": 224,
+      "width": 448,
+      "height": 224
+    },
+    {
+      "id": "bld_rumah_pemain",
+      "file": "assets/buildings/bld_rumah_pemain.png",
+      "type": "image",
+      "anchor": [
+        0.5,
+        1
+      ],
+      "footprint": {
+        "x": 0.06,
+        "y": 0.65,
+        "w": 0.88,
+        "h": 0.35
+      },
+      "doorAnchor": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "frameWidth": 288,
+      "frameHeight": 160,
+      "width": 288,
+      "height": 224
+    },
+    {
+      "id": "bld_minimarket",
+      "file": "assets/buildings/bld_minimarket.png",
+      "type": "image",
+      "anchor": [
+        0.5,
+        1
+      ],
+      "footprint": {
+        "x": 0.06,
+        "y": 0.65,
+        "w": 0.88,
+        "h": 0.35
+      },
+      "doorAnchor": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "frameWidth": 256,
+      "frameHeight": 160,
+      "width": 256,
+      "height": 192
+    },
+    {
+      "id": "bld_toko_kosmetik",
+      "file": "assets/buildings/bld_toko_kosmetik.png",
+      "type": "image",
+      "anchor": [
+        0.5,
+        1
+      ],
+      "footprint": {
+        "x": 0.06,
+        "y": 0.65,
+        "w": 0.88,
+        "h": 0.35
+      },
+      "doorAnchor": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "frameWidth": 224,
+      "frameHeight": 160,
+      "width": 224,
+      "height": 192
+    },
+    {
+      "id": "bld_spbu",
+      "file": "assets/buildings/bld_spbu.png",
+      "type": "image",
+      "anchor": [
+        0.5,
+        1
+      ],
+      "footprint": {
+        "x": 0.06,
+        "y": 0.65,
+        "w": 0.88,
+        "h": 0.35
+      },
+      "doorAnchor": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "frameWidth": 320,
+      "frameHeight": 160,
+      "width": 320,
+      "height": 160
+    },
+    {
+      "id": "bld_game_center",
+      "file": "assets/buildings/bld_game_center.png",
+      "type": "image",
+      "anchor": [
+        0.5,
+        1
+      ],
+      "footprint": {
+        "x": 0.06,
+        "y": 0.65,
+        "w": 0.88,
+        "h": 0.35
+      },
+      "doorAnchor": {
+        "x": 0.5,
+        "y": 1.0
+      },
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "frameWidth": 256,
+      "frameHeight": 160,
+      "width": 256,
+      "height": 160
+    },
+    {
+      "id": "npc_sheet_family",
+      "file": "assets/npcs/npc_sheet_family.png",
+      "type": "spritesheet",
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator"
+    },
+    {
+      "id": "npc_sheet_friends",
+      "file": "assets/npcs/npc_sheet_friends.png",
+      "type": "spritesheet",
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "status": "ready",
+      "source": "v7.6-pixel-rebuild",
+      "tool": "Life Journey v7.6 Pixel NPC Builder",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "bg_mainmenu_town",
+      "file": "assets/backgrounds/bg_mainmenu_town.png",
+      "type": "image",
+      "status": "placeholder",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator"
+    },
+    {
+      "id": "logo_emblem",
+      "file": "assets/icons/logo_emblem.png",
+      "type": "image",
+      "status": "placeholder",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator"
+    },
+    {
+      "id": "icon_sheet_ui",
+      "file": "assets/icons/icon_sheet_ui.png",
+      "type": "spritesheet",
+      "frameWidth": 32,
+      "frameHeight": 32,
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator"
+    },
+    {
+      "id": "npc_sheet_vendors",
+      "file": "assets/npcs/npc_sheet_vendors.png",
+      "type": "spritesheet",
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator"
+    },
+    {
+      "id": "prop_tree_large",
+      "file": "assets/props/prop_tree_large.png",
+      "type": "image",
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "width": 64,
+      "height": 96
+    },
+    {
+      "id": "prop_tree_small",
+      "file": "assets/props/prop_tree_small.png",
+      "type": "image",
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "width": 64,
+      "height": 64
+    },
+    {
+      "id": "prop_bush",
+      "file": "assets/props/prop_bush.png",
+      "type": "image",
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "prop_street_lamp",
+      "file": "assets/props/prop_street_lamp.png",
+      "type": "image",
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "width": 32,
+      "height": 64
+    },
+    {
+      "id": "prop_bench",
+      "file": "assets/props/prop_bench.png",
+      "type": "image",
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "width": 64,
+      "height": 32
+    },
+    {
+      "id": "prop_trashcan",
+      "file": "assets/props/prop_trashcan.png",
+      "type": "image",
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "prop_flowerpot",
+      "file": "assets/props/prop_flowerpot.png",
+      "type": "image",
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "width": 32,
+      "height": 32
+    },
+    {
+      "id": "icon_coin",
+      "type": "image",
+      "file": "assets/icons/icon_coin.png",
+      "status": "ready",
+      "width": 32,
+      "height": 32,
+      "kind": "icon"
+    },
+    {
+      "id": "icon_wallet",
+      "type": "image",
+      "file": "assets/icons/icon_wallet.png",
+      "status": "ready",
+      "width": 32,
+      "height": 32,
+      "kind": "icon"
+    },
+    {
+      "id": "icon_celengan",
+      "type": "image",
+      "file": "assets/icons/icon_celengan.png",
+      "status": "ready",
+      "width": 32,
+      "height": 32,
+      "kind": "icon"
+    },
+    {
+      "id": "icon_makanan",
+      "type": "image",
+      "file": "assets/icons/icon_makanan.png",
+      "status": "ready",
+      "width": 32,
+      "height": 32,
+      "kind": "icon"
+    },
+    {
+      "id": "icon_bensin",
+      "type": "image",
+      "file": "assets/icons/icon_bensin.png",
+      "status": "ready",
+      "width": 32,
+      "height": 32,
+      "kind": "icon"
+    },
+    {
+      "id": "icon_buku",
+      "type": "image",
+      "file": "assets/icons/icon_buku.png",
+      "status": "ready",
+      "width": 32,
+      "height": 32,
+      "kind": "icon"
+    },
+    {
+      "id": "icon_lipstik",
+      "type": "image",
+      "file": "assets/icons/icon_lipstik.png",
+      "status": "ready",
+      "width": 32,
+      "height": 32,
+      "kind": "icon"
+    },
+    {
+      "id": "icon_gamepad",
+      "type": "image",
+      "file": "assets/icons/icon_gamepad.png",
+      "status": "ready",
+      "width": 32,
+      "height": 32,
+      "kind": "icon"
+    },
+    {
+      "id": "icon_kalender",
+      "type": "image",
+      "file": "assets/icons/icon_kalender.png",
+      "status": "ready",
+      "width": 32,
+      "height": 32,
+      "kind": "icon"
+    },
+    {
+      "id": "icon_jam",
+      "type": "image",
+      "file": "assets/icons/icon_jam.png",
+      "status": "ready",
+      "width": 32,
+      "height": 32,
+      "kind": "icon"
+    },
+    {
+      "id": "icon_misi",
+      "type": "image",
+      "file": "assets/icons/icon_misi.png",
+      "status": "ready",
+      "width": 32,
+      "height": 32,
+      "kind": "icon"
+    },
+    {
+      "id": "icon_peringatan",
+      "type": "image",
+      "file": "assets/icons/icon_peringatan.png",
+      "status": "ready",
+      "width": 32,
+      "height": 32,
+      "kind": "icon"
+    },
+    {
+      "id": "icon_centang",
+      "type": "image",
+      "file": "assets/icons/icon_centang.png",
+      "status": "ready",
+      "width": 32,
+      "height": 32,
+      "kind": "icon"
+    },
+    {
+      "id": "icon_silang",
+      "type": "image",
+      "file": "assets/icons/icon_silang.png",
+      "status": "ready",
+      "width": 32,
+      "height": 32,
+      "kind": "icon"
+    },
+    {
+      "id": "icon_naik",
+      "type": "image",
+      "file": "assets/icons/icon_naik.png",
+      "status": "ready",
+      "width": 32,
+      "height": 32,
+      "kind": "icon"
+    },
+    {
+      "id": "icon_turun",
+      "type": "image",
+      "file": "assets/icons/icon_turun.png",
+      "status": "ready",
+      "width": 32,
+      "height": 32,
+      "kind": "icon"
+    },
+    {
+      "id": "furn_kasur_single",
+      "file": "assets/furniture/kamar_pemain/furn_kasur_single.png",
+      "type": "image",
+      "width": 64,
+      "height": 96,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_meja_belajar",
+      "file": "assets/furniture/kamar_pemain/furn_meja_belajar.png",
+      "type": "image",
+      "width": 96,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kursi_belajar",
+      "file": "assets/furniture/kamar_pemain/furn_kursi_belajar.png",
+      "type": "image",
+      "width": 32,
+      "height": 48,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_lemari_pakaian",
+      "file": "assets/furniture/kamar_pemain/furn_lemari_pakaian.png",
+      "type": "image",
+      "width": 64,
+      "height": 96,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_rak_buku",
+      "file": "assets/furniture/kamar_pemain/furn_rak_buku.png",
+      "type": "image",
+      "width": 64,
+      "height": 96,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_nakas_lampu",
+      "file": "assets/furniture/kamar_pemain/furn_nakas_lampu.png",
+      "type": "image",
+      "width": 32,
+      "height": 48,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kasur_besar",
+      "file": "assets/furniture/home/furn_kasur_besar.png",
+      "type": "image",
+      "width": 96,
+      "height": 112,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_lemari_besar",
+      "file": "assets/furniture/home/furn_lemari_besar.png",
+      "type": "image",
+      "width": 96,
+      "height": 96,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_meja_rias",
+      "file": "assets/furniture/home/furn_meja_rias.png",
+      "type": "image",
+      "width": 64,
+      "height": 80,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kipas_berdiri",
+      "file": "assets/furniture/home/furn_kipas_berdiri.png",
+      "type": "image",
+      "width": 32,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_sofa_3dudukan",
+      "file": "assets/furniture/home/furn_sofa_3dudukan.png",
+      "type": "image",
+      "width": 128,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_sofa_single",
+      "file": "assets/furniture/home/furn_sofa_single.png",
+      "type": "image",
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_meja_tamu",
+      "file": "assets/furniture/home/furn_meja_tamu.png",
+      "type": "image",
+      "width": 64,
+      "height": 48,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_tv_dan_rak",
+      "file": "assets/furniture/home/furn_tv_dan_rak.png",
+      "type": "image",
+      "width": 96,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_rak_pajangan",
+      "file": "assets/furniture/home/furn_rak_pajangan.png",
+      "type": "image",
+      "width": 64,
+      "height": 96,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_karpet_tamu",
+      "file": "assets/furniture/home/furn_karpet_tamu.png",
+      "type": "image",
+      "width": 128,
+      "height": 96,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kompor_counter",
+      "file": "assets/furniture/home/furn_kompor_counter.png",
+      "type": "image",
+      "width": 96,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kulkas",
+      "file": "assets/furniture/home/furn_kulkas.png",
+      "type": "image",
+      "width": 64,
+      "height": 96,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_meja_makan",
+      "file": "assets/furniture/home/furn_meja_makan.png",
+      "type": "image",
+      "width": 96,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kursi_makan",
+      "file": "assets/furniture/home/furn_kursi_makan.png",
+      "type": "image",
+      "width": 32,
+      "height": 48,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kursi_makan_kiri",
+      "file": "assets/furniture/home/furn_kursi_makan_kiri.png",
+      "type": "image",
+      "width": 32,
+      "height": 48,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kursi_makan_kanan",
+      "file": "assets/furniture/home/furn_kursi_makan_kanan.png",
+      "type": "image",
+      "width": 32,
+      "height": 48,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_rak_piring",
+      "file": "assets/furniture/home/furn_rak_piring.png",
+      "type": "image",
+      "width": 64,
+      "height": 80,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_wastafel_dapur",
+      "file": "assets/furniture/home/furn_wastafel_dapur.png",
+      "type": "image",
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_toilet",
+      "file": "assets/furniture/home/furn_toilet.png",
+      "type": "image",
+      "width": 32,
+      "height": 48,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_bak_mandi",
+      "file": "assets/furniture/home/furn_bak_mandi.png",
+      "type": "image",
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_wastafel_cermin",
+      "file": "assets/furniture/home/furn_wastafel_cermin.png",
+      "type": "image",
+      "width": 64,
+      "height": 80,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_rak_handuk",
+      "file": "assets/furniture/home/furn_rak_handuk.png",
+      "type": "image",
+      "width": 32,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_ember",
+      "file": "assets/furniture/home/furn_ember.png",
+      "type": "image",
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_pintu_depan",
+      "file": "assets/furniture/home/furn_pintu_depan.png",
+      "type": "image",
+      "width": 64,
+      "height": 96,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_pintu_kamar",
+      "file": "assets/furniture/home/furn_pintu_kamar.png",
+      "type": "image",
+      "width": 64,
+      "height": 96,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_jendela",
+      "file": "assets/furniture/home/furn_jendela.png",
+      "type": "image",
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_jam_dinding",
+      "file": "assets/furniture/home/furn_jam_dinding.png",
+      "type": "image",
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_bingkai_kosong",
+      "file": "assets/furniture/home/furn_bingkai_kosong.png",
+      "type": "image",
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "home",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_meja_siswa_kursi",
+      "file": "assets/furniture/school/furn_meja_siswa_kursi.png",
+      "type": "image",
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "school",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_meja_guru",
+      "file": "assets/furniture/school/furn_meja_guru.png",
+      "type": "image",
+      "width": 96,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "school",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_papan_tulis",
+      "file": "assets/furniture/school/furn_papan_tulis.png",
+      "type": "image",
+      "width": 128,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "school",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_lemari_kelas",
+      "file": "assets/furniture/school/furn_lemari_kelas.png",
+      "type": "image",
+      "width": 64,
+      "height": 96,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "school",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_tempat_sampah_kelas",
+      "file": "assets/furniture/school/furn_tempat_sampah_kelas.png",
+      "type": "image",
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "school",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_poster_kosong",
+      "file": "assets/furniture/school/furn_poster_kosong.png",
+      "type": "image",
+      "width": 32,
+      "height": 48,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "school",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_counter_kantin",
+      "file": "assets/furniture/school/furn_counter_kantin.png",
+      "type": "image",
+      "width": 128,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "school",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_meja_kantin",
+      "file": "assets/furniture/school/furn_meja_kantin.png",
+      "type": "image",
+      "width": 96,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "school",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_bangku_kantin",
+      "file": "assets/furniture/school/furn_bangku_kantin.png",
+      "type": "image",
+      "width": 96,
+      "height": 32,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "school",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kulkas_minuman",
+      "file": "assets/furniture/school/furn_kulkas_minuman.png",
+      "type": "image",
+      "width": 64,
+      "height": 96,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "school",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_dispenser_galon",
+      "file": "assets/furniture/school/furn_dispenser_galon.png",
+      "type": "image",
+      "width": 32,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "school",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_rak_snack",
+      "file": "assets/furniture/school/furn_rak_snack.png",
+      "type": "image",
+      "width": 64,
+      "height": 80,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "school",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_papan_pengumuman",
+      "file": "assets/furniture/school/furn_papan_pengumuman.png",
+      "type": "image",
+      "width": 96,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "school",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_bangku_tunggu",
+      "file": "assets/furniture/school/furn_bangku_tunggu.png",
+      "type": "image",
+      "width": 64,
+      "height": 32,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "school",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_rak_buku_perpus",
+      "file": "assets/furniture/school/furn_rak_buku_perpus.png",
+      "type": "image",
+      "width": 96,
+      "height": 96,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "school",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_meja_baca",
+      "file": "assets/furniture/school/furn_meja_baca.png",
+      "type": "image",
+      "width": 96,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "school",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_vas_tanaman",
+      "file": "assets/furniture/school/furn_vas_tanaman.png",
+      "type": "image",
+      "width": 32,
+      "height": 48,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "school",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_rak_gondola",
+      "file": "assets/furniture/minimarket/furn_rak_gondola.png",
+      "type": "image",
+      "width": 96,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "minimarket",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_rak_alat_tulis",
+      "file": "assets/furniture/minimarket/furn_rak_alat_tulis.png",
+      "type": "image",
+      "width": 64,
+      "height": 80,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "minimarket",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kulkas_minuman_besar",
+      "file": "assets/furniture/minimarket/furn_kulkas_minuman_besar.png",
+      "type": "image",
+      "width": 96,
+      "height": 96,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "minimarket",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kasir_counter",
+      "file": "assets/furniture/minimarket/furn_kasir_counter.png",
+      "type": "image",
+      "width": 96,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "minimarket",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_mesin_fotokopi",
+      "file": "assets/furniture/minimarket/furn_mesin_fotokopi.png",
+      "type": "image",
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "minimarket",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_keranjang_belanja",
+      "file": "assets/furniture/minimarket/furn_keranjang_belanja.png",
+      "type": "image",
+      "width": 32,
+      "height": 32,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "minimarket",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_etalase_kaca",
+      "file": "assets/furniture/kosmetik/furn_etalase_kaca.png",
+      "type": "image",
+      "width": 96,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "kosmetik",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_rak_dinding_kosmetik",
+      "file": "assets/furniture/kosmetik/furn_rak_dinding_kosmetik.png",
+      "type": "image",
+      "width": 64,
+      "height": 80,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "kosmetik",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_meja_cermin",
+      "file": "assets/furniture/kosmetik/furn_meja_cermin.png",
+      "type": "image",
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "kosmetik",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kasir_kecil",
+      "file": "assets/furniture/kosmetik/furn_kasir_kecil.png",
+      "type": "image",
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "kosmetik",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kursi_tunggu",
+      "file": "assets/furniture/kosmetik/furn_kursi_tunggu.png",
+      "type": "image",
+      "width": 32,
+      "height": 48,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "kosmetik",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_dispenser_bbm",
+      "file": "assets/furniture/spbu/furn_dispenser_bbm.png",
+      "type": "image",
+      "width": 64,
+      "height": 80,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "spbu",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kiosk_spbu",
+      "file": "assets/furniture/spbu/furn_kiosk_spbu.png",
+      "type": "image",
+      "width": 96,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "spbu",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_rak_oli",
+      "file": "assets/furniture/spbu/furn_rak_oli.png",
+      "type": "image",
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "spbu",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_bangku_spbu",
+      "file": "assets/furniture/spbu/furn_bangku_spbu.png",
+      "type": "image",
+      "width": 64,
+      "height": 32,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "spbu",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_arcade_a",
+      "file": "assets/furniture/game_center/furn_arcade_a.png",
+      "type": "image",
+      "width": 64,
+      "height": 96,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "game_center",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_arcade_b",
+      "file": "assets/furniture/game_center/furn_arcade_b.png",
+      "type": "image",
+      "width": 64,
+      "height": 96,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "game_center",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_meja_kafe",
+      "file": "assets/furniture/game_center/furn_meja_kafe.png",
+      "type": "image",
+      "width": 64,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "game_center",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kursi_kafe",
+      "file": "assets/furniture/game_center/furn_kursi_kafe.png",
+      "type": "image",
+      "width": 32,
+      "height": 48,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "game_center",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_counter_kafe",
+      "file": "assets/furniture/game_center/furn_counter_kafe.png",
+      "type": "image",
+      "width": 96,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "game_center",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_tv_besar",
+      "file": "assets/furniture/game_center/furn_tv_besar.png",
+      "type": "image",
+      "width": 96,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "placeholder-generator",
+      "group": "game_center",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "portrait_player_m",
+      "file": "assets/portraits/portrait_player_m.webp",
+      "type": "image",
+      "width": 192,
+      "height": 256,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "portraits",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "portrait_player_f",
+      "file": "assets/portraits/portrait_player_f.webp",
+      "type": "image",
+      "width": 192,
+      "height": 256,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "portraits",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "portrait_ibu",
+      "file": "assets/portraits/portrait_ibu.webp",
+      "type": "image",
+      "width": 192,
+      "height": 256,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "portraits",
+      "qa": {
+        "pass": true
+      },
+      "tool": "Gemini Image Generator"
+    },
+    {
+      "id": "portrait_ayah",
+      "file": "assets/portraits/portrait_ayah.webp",
+      "type": "image",
+      "width": 192,
+      "height": 256,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "portraits",
+      "qa": {
+        "pass": true
+      },
+      "tool": "Gemini Image Generator"
+    },
+    {
+      "id": "portrait_teman_l",
+      "file": "assets/portraits/portrait_teman_l.webp",
+      "type": "image",
+      "width": 192,
+      "height": 256,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "portraits",
+      "qa": {
+        "pass": true
+      },
+      "tool": "Gemini Image Generator"
+    },
+    {
+      "id": "portrait_teman_p",
+      "file": "assets/portraits/portrait_teman_p.webp",
+      "type": "image",
+      "width": 192,
+      "height": 256,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "portraits",
+      "qa": {
+        "pass": true
+      },
+      "tool": "Gemini Image Generator"
+    },
+    {
+      "id": "portrait_penjual_kantin",
+      "file": "assets/portraits/portrait_penjual_kantin.webp",
+      "type": "image",
+      "width": 192,
+      "height": 256,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "portraits",
+      "qa": {
+        "pass": true
+      },
+      "tool": "Gemini Image Generator"
+    },
+    {
+      "id": "portrait_kasir_minimarket",
+      "file": "assets/portraits/portrait_kasir_minimarket.webp",
+      "type": "image",
+      "width": 192,
+      "height": 256,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "portraits",
+      "qa": {
+        "pass": true
+      },
+      "tool": "Gemini Image Generator"
+    },
+    {
+      "id": "portrait_penjaga_kosmetik",
+      "file": "assets/portraits/portrait_penjaga_kosmetik.webp",
+      "type": "image",
+      "width": 192,
+      "height": 256,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "portraits",
+      "qa": {
+        "pass": true
+      },
+      "tool": "Gemini Image Generator"
+    },
+    {
+      "id": "portrait_petugas_spbu",
+      "file": "assets/portraits/portrait_petugas_spbu.webp",
+      "type": "image",
+      "width": 192,
+      "height": 256,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "portraits",
+      "qa": {
+        "pass": true
+      },
+      "tool": "Gemini Image Generator"
+    },
+    {
+      "id": "portrait_penjaga_game",
+      "file": "assets/portraits/portrait_penjaga_game.webp",
+      "type": "image",
+      "width": 192,
+      "height": 256,
+      "anchor": [
+        0.5,
+        1.0
+      ],
+      "status": "ready",
+      "source": "ai-generated",
+      "group": "portraits",
+      "qa": {
+        "pass": true
+      },
+      "tool": "Gemini Image Generator"
+    },
+    {
+      "id": "furn_kursi_cermin",
+      "file": "assets/furniture/kosmetik/furn_kursi_cermin.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kursi_cermin_v4",
+      "file": "assets/furniture/kosmetik/furn_kursi_cermin_v4.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_sofa_tunggu",
+      "file": "assets/furniture/kosmetik/furn_sofa_tunggu.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_sofa_tunggu_v4",
+      "file": "assets/furniture/kosmetik/furn_sofa_tunggu_v4.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_tanaman_pot",
+      "file": "assets/furniture/kosmetik/furn_tanaman_pot.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_tanaman_pot_v4",
+      "file": "assets/furniture/kosmetik/furn_tanaman_pot_v4.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kompresor_angin",
+      "file": "assets/furniture/spbu/furn_kompresor_angin.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kompresor_angin_v4",
+      "file": "assets/furniture/spbu/furn_kompresor_angin_v4.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_tempat_sampah",
+      "file": "assets/furniture/spbu/furn_tempat_sampah.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_tempat_sampah_v4",
+      "file": "assets/furniture/spbu/furn_tempat_sampah_v4.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_tiang_kanopi",
+      "file": "assets/furniture/spbu/furn_tiang_kanopi.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_tiang_kanopi_v4",
+      "file": "assets/furniture/spbu/furn_tiang_kanopi_v4.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_tong_pemadam",
+      "file": "assets/furniture/spbu/furn_tong_pemadam.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_tong_pemadam_v4",
+      "file": "assets/furniture/spbu/furn_tong_pemadam_v4.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_etalase_makanan_siap_saji",
+      "file": "assets/furniture/minimarket/furn_etalase_makanan_siap_saji.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_etalase_makanan_siap_saji_v4",
+      "file": "assets/furniture/minimarket/furn_etalase_makanan_siap_saji_v4.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_galon_tumpuk",
+      "file": "assets/furniture/minimarket/furn_galon_tumpuk.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_galon_tumpuk_v4",
+      "file": "assets/furniture/minimarket/furn_galon_tumpuk_v4.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_rak_dinding_snack",
+      "file": "assets/furniture/minimarket/furn_rak_dinding_snack.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_rak_dinding_snack_v4",
+      "file": "assets/furniture/minimarket/furn_rak_dinding_snack_v4.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_rak_mie_instan",
+      "file": "assets/furniture/minimarket/furn_rak_mie_instan.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_rak_mie_instan_v4",
+      "file": "assets/furniture/minimarket/furn_rak_mie_instan_v4.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_rak_roti",
+      "file": "assets/furniture/minimarket/furn_rak_roti.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_rak_roti_v4",
+      "file": "assets/furniture/minimarket/furn_rak_roti_v4.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_mesin_capit",
+      "file": "assets/furniture/game_center/furn_mesin_capit.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_mesin_capit_v4",
+      "file": "assets/furniture/game_center/furn_mesin_capit_v4.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_sofa_nonton",
+      "file": "assets/furniture/game_center/furn_sofa_nonton.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_sofa_nonton_v4",
+      "file": "assets/furniture/game_center/furn_sofa_nonton_v4.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_counter_kantin_etalase",
+      "file": "assets/furniture/school/furn_counter_kantin_etalase.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_counter_kantin_etalase_v4",
+      "file": "assets/furniture/school/furn_counter_kantin_etalase_v4.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_counter_pustakawan",
+      "file": "assets/furniture/school/furn_counter_pustakawan.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_counter_pustakawan_v4",
+      "file": "assets/furniture/school/furn_counter_pustakawan_v4.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_komputer_meja",
+      "file": "assets/furniture/school/furn_komputer_meja.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_komputer_meja_v4",
+      "file": "assets/furniture/school/furn_komputer_meja_v4.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kursi_baca",
+      "file": "assets/furniture/school/furn_kursi_baca.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kursi_baca_v4",
+      "file": "assets/furniture/school/furn_kursi_baca_v4.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kursi_guru",
+      "file": "assets/furniture/school/furn_kursi_guru.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kursi_guru_v4",
+      "file": "assets/furniture/school/furn_kursi_guru_v4.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kursi_siswa",
+      "file": "assets/furniture/school/furn_kursi_siswa.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kursi_siswa_v4",
+      "file": "assets/furniture/school/furn_kursi_siswa_v4.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_meja_kantin_panjang",
+      "file": "assets/furniture/school/furn_meja_kantin_panjang.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_meja_kantin_panjang_v4",
+      "file": "assets/furniture/school/furn_meja_kantin_panjang_v4.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_meja_siswa",
+      "file": "assets/furniture/school/furn_meja_siswa.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_meja_siswa_v4",
+      "file": "assets/furniture/school/furn_meja_siswa_v4.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_papan_info",
+      "file": "assets/furniture/school/furn_papan_info.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_papan_info_v4",
+      "file": "assets/furniture/school/furn_papan_info_v4.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_papan_menu_kosong",
+      "file": "assets/furniture/school/furn_papan_menu_kosong.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_papan_menu_kosong_v4",
+      "file": "assets/furniture/school/furn_papan_menu_kosong_v4.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_rak_buku_kelas",
+      "file": "assets/furniture/school/furn_rak_buku_kelas.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_rak_buku_kelas_v4",
+      "file": "assets/furniture/school/furn_rak_buku_kelas_v4.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_rak_piala",
+      "file": "assets/furniture/school/furn_rak_piala.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_rak_piala_v4",
+      "file": "assets/furniture/school/furn_rak_piala_v4.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_wastafel_cuci_tangan",
+      "file": "assets/furniture/school/furn_wastafel_cuci_tangan.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_wastafel_cuci_tangan_v4",
+      "file": "assets/furniture/school/furn_wastafel_cuci_tangan_v4.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "prop_motor_parkir",
+      "file": "assets/furniture/props/prop_motor_parkir.png",
+      "type": "image",
+      "status": "ready",
+      "source": "ai-generated",
+      "tool": "Gemini Image Generator",
+      "generatedAt": "2026-11-08",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_meja_siswa_kursi_a_v6",
+      "file": "assets/furniture/school/furn_meja_siswa_kursi_a_v6.png",
+      "type": "image",
+      "width": 64,
+      "height": 80,
+      "facing": "composite",
+      "status": "ready",
+      "identityVerified": true,
+      "source": "v6-regenerated-clean",
+      "generatedAt": "2026-11-10",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_meja_siswa_kursi_b_v6",
+      "file": "assets/furniture/school/furn_meja_siswa_kursi_b_v6.png",
+      "type": "image",
+      "width": 64,
+      "height": 80,
+      "facing": "composite",
+      "status": "ready",
+      "identityVerified": true,
+      "source": "v6-regenerated-clean",
+      "generatedAt": "2026-11-10",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_meja_guru_v6",
+      "file": "assets/furniture/school/furn_meja_guru_v6.png",
+      "type": "image",
+      "width": 96,
+      "height": 64,
+      "facing": "front",
+      "status": "ready",
+      "identityVerified": true,
+      "source": "v6-regenerated-clean",
+      "generatedAt": "2026-11-10",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kursi_guru_v6",
+      "file": "assets/furniture/school/furn_kursi_guru_v6.png",
+      "type": "image",
+      "width": 32,
+      "height": 48,
+      "facing": "front",
+      "status": "ready",
+      "identityVerified": true,
+      "source": "v6-regenerated-clean",
+      "generatedAt": "2026-11-10",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_papan_tulis_v6",
+      "file": "assets/furniture/school/furn_papan_tulis_v6.png",
+      "type": "image",
+      "width": 128,
+      "height": 64,
+      "facing": "front",
+      "status": "ready",
+      "identityVerified": true,
+      "source": "v6-regenerated-clean",
+      "generatedAt": "2026-11-10",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_rak_buku_kelas_v6",
+      "file": "assets/furniture/school/furn_rak_buku_kelas_v6.png",
+      "type": "image",
+      "width": 64,
+      "height": 96,
+      "facing": "front",
+      "status": "ready",
+      "identityVerified": true,
+      "source": "v6-regenerated-clean",
+      "generatedAt": "2026-11-10",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_meja_kantin_set_a_v6",
+      "file": "assets/furniture/school/furn_meja_kantin_set_a_v6.png",
+      "type": "image",
+      "width": 128,
+      "height": 80,
+      "facing": "composite",
+      "status": "ready",
+      "identityVerified": true,
+      "source": "v6-regenerated-clean",
+      "generatedAt": "2026-11-10",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_meja_kantin_set_b_v6",
+      "file": "assets/furniture/school/furn_meja_kantin_set_b_v6.png",
+      "type": "image",
+      "width": 128,
+      "height": 80,
+      "facing": "composite",
+      "status": "ready",
+      "identityVerified": true,
+      "source": "v6-regenerated-clean",
+      "generatedAt": "2026-11-10",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_bangku_dinding_v6",
+      "file": "assets/furniture/school/furn_bangku_dinding_v6.png",
+      "type": "image",
+      "width": 96,
+      "height": 32,
+      "facing": "front",
+      "status": "ready",
+      "identityVerified": true,
+      "source": "v6-regenerated-clean",
+      "generatedAt": "2026-11-10",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_meja_baca_set_a_v6",
+      "file": "assets/furniture/school/furn_meja_baca_set_a_v6.png",
+      "type": "image",
+      "width": 112,
+      "height": 80,
+      "facing": "composite",
+      "status": "ready",
+      "identityVerified": true,
+      "source": "v6-regenerated-clean",
+      "generatedAt": "2026-11-10",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_meja_baca_set_b_v6",
+      "file": "assets/furniture/school/furn_meja_baca_set_b_v6.png",
+      "type": "image",
+      "width": 112,
+      "height": 80,
+      "facing": "composite",
+      "status": "ready",
+      "identityVerified": true,
+      "source": "v6-regenerated-clean",
+      "generatedAt": "2026-11-10",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kursi_baca_back_v6",
+      "file": "assets/furniture/school/furn_kursi_baca_back_v6.png",
+      "type": "image",
+      "width": 32,
+      "height": 48,
+      "facing": "back",
+      "status": "ready",
+      "identityVerified": true,
+      "source": "v6-regenerated-clean",
+      "generatedAt": "2026-11-10",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_bak_mandi_v6",
+      "file": "assets/furniture/home/furn_bak_mandi_v6.png",
+      "type": "image",
+      "width": 64,
+      "height": 64,
+      "facing": "front",
+      "status": "ready",
+      "identityVerified": true,
+      "source": "v6-regenerated-clean",
+      "generatedAt": "2026-11-10",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_toilet_v6",
+      "file": "assets/furniture/home/furn_toilet_v6.png",
+      "type": "image",
+      "width": 32,
+      "height": 48,
+      "facing": "front",
+      "status": "ready",
+      "identityVerified": true,
+      "source": "v6-regenerated-clean",
+      "generatedAt": "2026-11-10",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_wastafel_cermin_v6",
+      "file": "assets/furniture/home/furn_wastafel_cermin_v6.png",
+      "type": "image",
+      "width": 64,
+      "height": 80,
+      "facing": "front",
+      "status": "ready",
+      "identityVerified": true,
+      "source": "v6-regenerated-clean",
+      "generatedAt": "2026-11-10",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_rak_handuk_v6",
+      "file": "assets/furniture/home/furn_rak_handuk_v6.png",
+      "type": "image",
+      "width": 32,
+      "height": 64,
+      "facing": "front",
+      "status": "ready",
+      "identityVerified": true,
+      "source": "v6-regenerated-clean",
+      "generatedAt": "2026-11-10",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_ember_v6",
+      "file": "assets/furniture/home/furn_ember_v6.png",
+      "type": "image",
+      "width": 32,
+      "height": 32,
+      "facing": "front",
+      "status": "ready",
+      "identityVerified": true,
+      "source": "v6-regenerated-clean",
+      "generatedAt": "2026-11-10",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_rak_piring_dinding_v6",
+      "file": "assets/furniture/home/furn_rak_piring_dinding_v6.png",
+      "type": "image",
+      "width": 64,
+      "height": 48,
+      "facing": "front",
+      "status": "ready",
+      "identityVerified": true,
+      "source": "v6-regenerated-clean",
+      "generatedAt": "2026-11-10",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_jendela_dapur_v6",
+      "file": "assets/furniture/home/furn_jendela_dapur_v6.png",
+      "type": "image",
+      "width": 64,
+      "height": 48,
+      "facing": "front",
+      "status": "ready",
+      "identityVerified": true,
+      "source": "v6-regenerated-clean",
+      "generatedAt": "2026-11-10",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kursi_makan_front_v6",
+      "file": "assets/furniture/home/furn_kursi_makan_front_v6.png",
+      "type": "image",
+      "width": 32,
+      "height": 48,
+      "facing": "front",
+      "status": "ready",
+      "identityVerified": true,
+      "source": "v6-regenerated-clean",
+      "generatedAt": "2026-11-10",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kursi_makan_back_v6",
+      "file": "assets/furniture/home/furn_kursi_makan_back_v6.png",
+      "type": "image",
+      "width": 32,
+      "height": 48,
+      "facing": "back",
+      "status": "ready",
+      "identityVerified": true,
+      "source": "v6-regenerated-clean",
+      "generatedAt": "2026-11-10",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kursi_makan_kiri_v6",
+      "file": "assets/furniture/home/furn_kursi_makan_kiri_v6.png",
+      "type": "image",
+      "width": 32,
+      "height": 48,
+      "facing": "left",
+      "status": "ready",
+      "identityVerified": true,
+      "source": "v6-regenerated-clean",
+      "generatedAt": "2026-11-10",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kursi_makan_kanan_v6",
+      "file": "assets/furniture/home/furn_kursi_makan_kanan_v6.png",
+      "type": "image",
+      "width": 32,
+      "height": 48,
+      "facing": "right",
+      "status": "ready",
+      "identityVerified": true,
+      "source": "v6-regenerated-clean",
+      "generatedAt": "2026-11-10",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "npc_budi_v6",
+      "file": "assets/npcs/npc_budi_v6.png",
+      "type": "spritesheet",
+      "width": 128,
+      "height": 64,
+      "facing": "front",
+      "status": "ready",
+      "identityVerified": true,
+      "source": "v7.6-pixel-rebuild",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      },
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "tool": "Life Journey v7.6 Pixel NPC Builder"
+    },
+    {
+      "id": "npc_sheet_budi_v6",
+      "file": "assets/npcs/npc_sheet_budi_v6.png",
+      "type": "spritesheet",
+      "width": 96,
+      "height": 64,
+      "facing": "3-views",
+      "status": "ready",
+      "identityVerified": true,
+      "source": "v7.6-pixel-rebuild",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      },
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "frames": {
+        "idle_down": 0,
+        "idle_up": 1,
+        "idle_left": 2,
+        "idle_right": {
+          "mirrorOf": "idle_left"
+        }
+      },
+      "tool": "Life Journey v7.6 Pixel NPC Builder"
+    },
+    {
+      "id": "npc_budi",
+      "file": "assets/npcs/npc_budi.png",
+      "type": "spritesheet",
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "width": 128,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "ready",
+      "source": "v7.6-pixel-rebuild",
+      "tool": "Life Journey v7.6 Pixel NPC Builder",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "npc_siti",
+      "file": "assets/npcs/npc_siti.png",
+      "type": "spritesheet",
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "width": 128,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "ready",
+      "source": "v7.6-pixel-rebuild",
+      "tool": "Life Journey v7.6 Pixel NPC Builder",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "npc_coach_tegar",
+      "file": "assets/npcs/npc_coach_tegar.png",
+      "type": "spritesheet",
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "width": 128,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "ready",
+      "source": "v7.6-pixel-rebuild",
+      "tool": "Life Journey v7.6 Pixel NPC Builder",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "npc_ustadz_farhan",
+      "file": "assets/npcs/npc_ustadz_farhan.png",
+      "type": "spritesheet",
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "width": 128,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "ready",
+      "source": "v7.6-pixel-rebuild",
+      "tool": "Life Journey v7.6 Pixel NPC Builder",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "npc_pak_anto",
+      "file": "assets/npcs/npc_pak_anto.png",
+      "type": "spritesheet",
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "width": 128,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "ready",
+      "source": "v7.6-pixel-rebuild",
+      "tool": "Life Journey v7.6 Pixel NPC Builder",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "npc_siswa_1",
+      "file": "assets/npcs/npc_siswa_1.png",
+      "type": "spritesheet",
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "width": 128,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "ready",
+      "source": "v7.7-ambient-school-student",
+      "tool": "Life Journey v7.7 School Student Pixel Builder",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "npc_siswa_2",
+      "file": "assets/npcs/npc_siswa_2.png",
+      "type": "spritesheet",
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "width": 128,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "ready",
+      "source": "v7.7-ambient-school-student",
+      "tool": "Life Journey v7.7 School Student Pixel Builder",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "npc_siswa_3",
+      "file": "assets/npcs/npc_siswa_3.png",
+      "type": "spritesheet",
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "width": 128,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "ready",
+      "source": "v7.7-ambient-school-student",
+      "tool": "Life Journey v7.7 School Student Pixel Builder",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "npc_siswa_4",
+      "file": "assets/npcs/npc_siswa_4.png",
+      "type": "spritesheet",
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "width": 128,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "ready",
+      "source": "v7.7-ambient-school-student",
+      "tool": "Life Journey v7.7 School Student Pixel Builder",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "npc_siswa_5",
+      "file": "assets/npcs/npc_siswa_5.png",
+      "type": "spritesheet",
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "width": 128,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "ready",
+      "source": "v7.7-ambient-school-student",
+      "tool": "Life Journey v7.7 School Student Pixel Builder",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "npc_siswa_6",
+      "file": "assets/npcs/npc_siswa_6.png",
+      "type": "spritesheet",
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "width": 128,
+      "height": 64,
+      "anchor": [
+        0.5,
+        1
+      ],
+      "status": "ready",
+      "source": "v7.7-ambient-school-student",
+      "tool": "Life Journey v7.7 School Student Pixel Builder",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "terrain_plate_kota",
+      "file": "assets/terrain/terrain_plate_kota_v8.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v8-pixel-world-builder",
+      "tool": "build_v8_world_assets.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "prop_mobil_sedan_merah",
+      "file": "assets/props/prop_mobil_sedan_merah.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v8-pixel-world-builder",
+      "tool": "build_v8_world_assets.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "prop_mobil_suv_biru",
+      "file": "assets/props/prop_mobil_suv_biru.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v8-pixel-world-builder",
+      "tool": "build_v8_world_assets.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "prop_mobil_putih",
+      "file": "assets/props/prop_mobil_putih.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v8-pixel-world-builder",
+      "tool": "build_v8_world_assets.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "prop_motor_merah",
+      "file": "assets/props/prop_motor_merah.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v8-pixel-world-builder",
+      "tool": "build_v8_world_assets.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "prop_motor_biru",
+      "file": "assets/props/prop_motor_biru.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v8-pixel-world-builder",
+      "tool": "build_v8_world_assets.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "prop_motor_hitam",
+      "file": "assets/props/prop_motor_hitam.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v8-pixel-world-builder",
+      "tool": "build_v8_world_assets.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "prop_bus_kota",
+      "file": "assets/props/prop_bus_kota.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v8-pixel-world-builder",
+      "tool": "build_v8_world_assets.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "prop_halte_bus",
+      "file": "assets/props/prop_halte_bus.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v8-pixel-world-builder",
+      "tool": "build_v8_world_assets.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "prop_papan_parkir",
+      "file": "assets/props/prop_papan_parkir.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v8-pixel-world-builder",
+      "tool": "build_v8_world_assets.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "prop_pot_bunga",
+      "file": "assets/props/prop_pot_bunga.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v8-pixel-world-builder",
+      "tool": "build_v8_world_assets.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "prop_lampu_jalan_kota",
+      "file": "assets/props/prop_lampu_jalan_kota.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v8-pixel-world-builder",
+      "tool": "build_v8_world_assets.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "bld_dekor_kafe",
+      "file": "assets/buildings/bld_dekor_kafe.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v8-pixel-world-builder",
+      "tool": "build_v8_world_assets.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "bld_dekor_bank",
+      "file": "assets/buildings/bld_dekor_bank.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v8-pixel-world-builder",
+      "tool": "build_v8_world_assets.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "bld_dekor_mall",
+      "file": "assets/buildings/bld_dekor_mall.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v8-pixel-world-builder",
+      "tool": "build_v8_world_assets.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "bld_dekor_menara",
+      "file": "assets/buildings/bld_dekor_menara.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v8-pixel-world-builder",
+      "tool": "build_v8_world_assets.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "bld_dekor_taman_air",
+      "file": "assets/buildings/bld_dekor_taman_air.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v8-pixel-world-builder",
+      "tool": "build_v8_world_assets.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_rak_bumbu_dapur",
+      "file": "assets/furniture/home/furn_rak_bumbu_dapur.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v81-kitchen-overhaul",
+      "tool": "build_v81_kitchen_assets.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_meja_makan_panjang",
+      "file": "assets/furniture/home/furn_meja_makan_panjang.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v81-kitchen-overhaul",
+      "tool": "build_v81_kitchen_assets.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kursi_makan_atas",
+      "file": "assets/furniture/home/furn_kursi_makan_atas.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v81-kitchen-overhaul",
+      "tool": "build_v81_kitchen_assets.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kursi_makan_bawah",
+      "file": "assets/furniture/home/furn_kursi_makan_bawah.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v81-kitchen-overhaul",
+      "tool": "build_v81_kitchen_assets.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kursi_makan_kiri_ortho",
+      "file": "assets/furniture/home/furn_kursi_makan_kiri_ortho.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v81-kitchen-overhaul",
+      "tool": "build_v81_kitchen_assets.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kursi_makan_kanan_ortho",
+      "file": "assets/furniture/home/furn_kursi_makan_kanan_ortho.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v81-kitchen-overhaul",
+      "tool": "build_v81_kitchen_assets.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_karpet_makan",
+      "file": "assets/furniture/home/furn_karpet_makan.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v81-kitchen-overhaul",
+      "tool": "build_v81_kitchen_assets.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_kabinet_ricecooker",
+      "file": "assets/furniture/home/furn_kabinet_ricecooker.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v81-kitchen-overhaul",
+      "tool": "build_v81_kitchen_assets.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_keset_dapur",
+      "file": "assets/furniture/home/furn_keset_dapur.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v81-kitchen-overhaul",
+      "tool": "build_v81_kitchen_assets.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "furn_tanaman_dapur",
+      "file": "assets/furniture/home/furn_tanaman_dapur.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v81-kitchen-overhaul",
+      "tool": "build_v81_kitchen_assets.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "prop_bangku_taman_hias",
+      "file": "assets/props/prop_bangku_taman_hias.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v83-neighborhood-decor",
+      "tool": "build_v83_neighborhood_decor.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "prop_bunga_taman",
+      "file": "assets/props/prop_bunga_taman.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v83-neighborhood-decor",
+      "tool": "build_v83_neighborhood_decor.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "prop_gazebo_taman",
+      "file": "assets/props/prop_gazebo_taman.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v83-neighborhood-decor",
+      "tool": "build_v83_neighborhood_decor.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "prop_kotak_surat",
+      "file": "assets/props/prop_kotak_surat.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v83-neighborhood-decor",
+      "tool": "build_v83_neighborhood_decor.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "prop_lampu_hias_gantung",
+      "file": "assets/props/prop_lampu_hias_gantung.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v83-neighborhood-decor",
+      "tool": "build_v83_neighborhood_decor.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "prop_lampu_pilar_masjid",
+      "file": "assets/props/prop_lampu_pilar_masjid.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v83-neighborhood-decor",
+      "tool": "build_v83_neighborhood_decor.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "prop_lampu_taman_hias",
+      "file": "assets/props/prop_lampu_taman_hias.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v83-neighborhood-decor",
+      "tool": "build_v83_neighborhood_decor.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "prop_pagar_kayu_h",
+      "file": "assets/props/prop_pagar_kayu_h.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v83-neighborhood-decor",
+      "tool": "build_v83_neighborhood_decor.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "prop_semak_lampu",
+      "file": "assets/props/prop_semak_lampu.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v83-neighborhood-decor",
+      "tool": "build_v83_neighborhood_decor.py",
+      "generatedAt": "2026-12-20",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "prop_pagar_sekolah",
+      "file": "assets/props/prop_pagar_sekolah.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v84-stardew-trees-school",
+      "tool": "build_v84_trees_and_school_decor.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "prop_papan_sekolah",
+      "file": "assets/props/prop_papan_sekolah.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v84-stardew-trees-school",
+      "tool": "build_v84_trees_and_school_decor.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "prop_tiang_bendera",
+      "file": "assets/props/prop_tiang_bendera.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v84-stardew-trees-school",
+      "tool": "build_v84_trees_and_school_decor.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "prop_tree_bunga",
+      "file": "assets/props/prop_tree_bunga.png",
+      "type": "image",
+      "status": "ready",
+      "source": "v84-stardew-trees-school",
+      "tool": "build_v84_trees_and_school_decor.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "npc_warga_bapak_peci",
+      "file": "assets/npcs/npc_warga_bapak_peci.png",
+      "type": "spritesheet",
+      "status": "ready",
+      "source": "v84-stardew-ambient-citizens",
+      "tool": "build_v84_ambient_citizens.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      },
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "width": 128,
+      "height": 64
+    },
+    {
+      "id": "npc_warga_ibu_mukena",
+      "file": "assets/npcs/npc_warga_ibu_mukena.png",
+      "type": "spritesheet",
+      "status": "ready",
+      "source": "v84-stardew-ambient-citizens",
+      "tool": "build_v84_ambient_citizens.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      },
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "width": 128,
+      "height": 64
+    },
+    {
+      "id": "npc_warga_pemuda_koko",
+      "file": "assets/npcs/npc_warga_pemuda_koko.png",
+      "type": "spritesheet",
+      "status": "ready",
+      "source": "v84-stardew-ambient-citizens",
+      "tool": "build_v84_ambient_citizens.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      },
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "width": 128,
+      "height": 64
+    },
+    {
+      "id": "npc_warga_ibu_belanja",
+      "file": "assets/npcs/npc_warga_ibu_belanja.png",
+      "type": "spritesheet",
+      "status": "ready",
+      "source": "v84-stardew-ambient-citizens",
+      "tool": "build_v84_ambient_citizens.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      },
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "width": 128,
+      "height": 64
+    },
+    {
+      "id": "npc_warga_bapak_belanja",
+      "file": "assets/npcs/npc_warga_bapak_belanja.png",
+      "type": "spritesheet",
+      "status": "ready",
+      "source": "v84-stardew-ambient-citizens",
+      "tool": "build_v84_ambient_citizens.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      },
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "width": 128,
+      "height": 64
+    },
+    {
+      "id": "npc_warga_gym_pria",
+      "file": "assets/npcs/npc_warga_gym_pria.png",
+      "type": "spritesheet",
+      "status": "ready",
+      "source": "v84-stardew-ambient-citizens",
+      "tool": "build_v84_ambient_citizens.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      },
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "width": 128,
+      "height": 64
+    },
+    {
+      "id": "npc_warga_gym_wanita",
+      "file": "assets/npcs/npc_warga_gym_wanita.png",
+      "type": "spritesheet",
+      "status": "ready",
+      "source": "v84-stardew-ambient-citizens",
+      "tool": "build_v84_ambient_citizens.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      },
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "width": 128,
+      "height": 64
+    },
+    {
+      "id": "npc_warga_remaja_gamer",
+      "file": "assets/npcs/npc_warga_remaja_gamer.png",
+      "type": "spritesheet",
+      "status": "ready",
+      "source": "v84-stardew-ambient-citizens",
+      "tool": "build_v84_ambient_citizens.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      },
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "width": 128,
+      "height": 64
+    },
+    {
+      "id": "npc_warga_mahasiswi",
+      "file": "assets/npcs/npc_warga_mahasiswi.png",
+      "type": "spritesheet",
+      "status": "ready",
+      "source": "v84-stardew-ambient-citizens",
+      "tool": "build_v84_ambient_citizens.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      },
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "width": 128,
+      "height": 64
+    },
+    {
+      "id": "npc_warga_pekerja",
+      "file": "assets/npcs/npc_warga_pekerja.png",
+      "type": "spritesheet",
+      "status": "ready",
+      "source": "v84-stardew-ambient-citizens",
+      "tool": "build_v84_ambient_citizens.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      },
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "width": 128,
+      "height": 64
+    },
+    {
+      "id": "bgm_main_menu",
+      "file": "assets/audio/bgm_main_menu.mp3",
+      "type": "audio",
+      "status": "ready",
+      "source": "v85-procedural-soundtrack",
+      "tool": "build_v85_soundtrack.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "bgm_story_warm",
+      "file": "assets/audio/bgm_story_warm.mp3",
+      "type": "audio",
+      "status": "ready",
+      "source": "v85-procedural-soundtrack",
+      "tool": "build_v85_soundtrack.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "bgm_story_emotional",
+      "file": "assets/audio/bgm_story_emotional.mp3",
+      "type": "audio",
+      "status": "ready",
+      "source": "v85-procedural-soundtrack",
+      "tool": "build_v85_soundtrack.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "bgm_home",
+      "file": "assets/audio/bgm_home.mp3",
+      "type": "audio",
+      "status": "ready",
+      "source": "v85-procedural-soundtrack",
+      "tool": "build_v85_soundtrack.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "bgm_town_hub_day",
+      "file": "assets/audio/bgm_town_day.mp3",
+      "type": "audio",
+      "status": "ready",
+      "source": "v85-procedural-soundtrack",
+      "tool": "build_v85_soundtrack.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "bgm_town_hub_night",
+      "file": "assets/audio/bgm_town_night.mp3",
+      "type": "audio",
+      "status": "ready",
+      "source": "v85-procedural-soundtrack",
+      "tool": "build_v85_soundtrack.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "bgm_kota_pusat_day",
+      "file": "assets/audio/bgm_kota_day.mp3",
+      "type": "audio",
+      "status": "ready",
+      "source": "v85-procedural-soundtrack",
+      "tool": "build_v85_soundtrack.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "bgm_kota_pusat_night",
+      "file": "assets/audio/bgm_kota_night.mp3",
+      "type": "audio",
+      "status": "ready",
+      "source": "v85-procedural-soundtrack",
+      "tool": "build_v85_soundtrack.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "bgm_school",
+      "file": "assets/audio/bgm_school.mp3",
+      "type": "audio",
+      "status": "ready",
+      "source": "v85-procedural-soundtrack",
+      "tool": "build_v85_soundtrack.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "bgm_minimarket",
+      "file": "assets/audio/bgm_minimarket.mp3",
+      "type": "audio",
+      "status": "ready",
+      "source": "v85-procedural-soundtrack",
+      "tool": "build_v85_soundtrack.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "bgm_toko_kosmetik",
+      "file": "assets/audio/bgm_kosmetik.mp3",
+      "type": "audio",
+      "status": "ready",
+      "source": "v85-procedural-soundtrack",
+      "tool": "build_v85_soundtrack.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "bgm_spbu",
+      "file": "assets/audio/bgm_spbu.mp3",
+      "type": "audio",
+      "status": "ready",
+      "source": "v85-procedural-soundtrack",
+      "tool": "build_v85_soundtrack.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "bgm_game_center",
+      "file": "assets/audio/bgm_game_center.mp3",
+      "type": "audio",
+      "status": "ready",
+      "source": "v85-procedural-soundtrack",
+      "tool": "build_v85_soundtrack.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "bgm_gym",
+      "file": "assets/audio/bgm_gym.mp3",
+      "type": "audio",
+      "status": "ready",
+      "source": "v85-procedural-soundtrack",
+      "tool": "build_v85_soundtrack.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "bgm_masjid",
+      "file": "assets/audio/bgm_masjid.mp3",
+      "type": "audio",
+      "status": "ready",
+      "source": "v85-procedural-soundtrack",
+      "tool": "build_v85_soundtrack.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "bgm_kampus",
+      "file": "assets/audio/bgm_kampus.mp3",
+      "type": "audio",
+      "status": "ready",
+      "source": "v85-procedural-soundtrack",
+      "tool": "build_v85_soundtrack.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "bgm_kantor",
+      "file": "assets/audio/bgm_kantor.mp3",
+      "type": "audio",
+      "status": "ready",
+      "source": "v85-procedural-soundtrack",
+      "tool": "build_v85_soundtrack.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "bgm_hunian_kos",
+      "file": "assets/audio/bgm_hunian.mp3",
+      "type": "audio",
+      "status": "ready",
+      "source": "v85-procedural-soundtrack",
+      "tool": "build_v85_soundtrack.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "bgm_apartemen",
+      "file": "assets/audio/bgm_apartemen.mp3",
+      "type": "audio",
+      "status": "ready",
+      "source": "v85-procedural-soundtrack",
+      "tool": "build_v85_soundtrack.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "sfx_ui_click",
+      "file": "assets/audio/sfx_click.mp3",
+      "type": "audio",
+      "status": "ready",
+      "source": "v85-procedural-soundtrack",
+      "tool": "build_v85_soundtrack.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "sfx_stat_up",
+      "file": "assets/audio/sfx_stat_up.mp3",
+      "type": "audio",
+      "status": "ready",
+      "source": "v85-procedural-soundtrack",
+      "tool": "build_v85_soundtrack.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "sfx_affinity_up",
+      "file": "assets/audio/sfx_affinity_up.mp3",
+      "type": "audio",
+      "status": "ready",
+      "source": "v85-procedural-soundtrack",
+      "tool": "build_v85_soundtrack.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "sfx_coin",
+      "file": "assets/audio/sfx_coin.mp3",
+      "type": "audio",
+      "status": "ready",
+      "source": "v85-procedural-soundtrack",
+      "tool": "build_v85_soundtrack.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "sfx_door",
+      "file": "assets/audio/sfx_door.mp3",
+      "type": "audio",
+      "status": "ready",
+      "source": "v85-procedural-soundtrack",
+      "tool": "build_v85_soundtrack.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "sfx_phone_open",
+      "file": "assets/audio/sfx_phone_open.mp3",
+      "type": "audio",
+      "status": "ready",
+      "source": "v85-procedural-soundtrack",
+      "tool": "build_v85_soundtrack.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "sfx_bus_horn",
+      "file": "assets/audio/sfx_bus_horn.mp3",
+      "type": "audio",
+      "status": "ready",
+      "source": "v85-procedural-soundtrack",
+      "tool": "build_v85_soundtrack.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "sfx_ojek_go",
+      "file": "assets/audio/sfx_ojek_go.mp3",
+      "type": "audio",
+      "status": "ready",
+      "source": "v85-procedural-soundtrack",
+      "tool": "build_v85_soundtrack.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "sfx_success",
+      "file": "assets/audio/sfx_success.mp3",
+      "type": "audio",
+      "status": "ready",
+      "source": "v85-procedural-soundtrack",
+      "tool": "build_v85_soundtrack.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "sfx_warning",
+      "file": "assets/audio/sfx_warning.mp3",
+      "type": "audio",
+      "status": "ready",
+      "source": "v85-procedural-soundtrack",
+      "tool": "build_v85_soundtrack.py",
+      "generatedAt": "2026-12-21",
+      "qa": {
+        "pass": true
+      }
+    },
+    {
+      "id": "npc_ayah",
+      "file": "assets/npcs/npc_ayah.png",
+      "type": "spritesheet",
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "width": 128,
+      "height": 64,
+      "status": "ready"
+    },
+    {
+      "id": "npc_ibu",
+      "file": "assets/npcs/npc_ibu.png",
+      "type": "spritesheet",
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "width": 128,
+      "height": 64,
+      "status": "ready"
+    },
+    {
+      "id": "npc_kasir_minimarket",
+      "file": "assets/npcs/npc_kasir_minimarket.png",
+      "type": "spritesheet",
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "width": 128,
+      "height": 64,
+      "status": "ready"
+    },
+    {
+      "id": "npc_penjaga_game",
+      "file": "assets/npcs/npc_penjaga_game.png",
+      "type": "spritesheet",
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "width": 128,
+      "height": 64,
+      "status": "ready"
+    },
+    {
+      "id": "npc_penjaga_kosmetik",
+      "file": "assets/npcs/npc_penjaga_kosmetik.png",
+      "type": "spritesheet",
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "width": 128,
+      "height": 64,
+      "status": "ready"
+    },
+    {
+      "id": "npc_penjual_kantin",
+      "file": "assets/npcs/npc_penjual_kantin.png",
+      "type": "spritesheet",
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "width": 128,
+      "height": 64,
+      "status": "ready"
+    },
+    {
+      "id": "npc_petugas_spbu",
+      "file": "assets/npcs/npc_petugas_spbu.png",
+      "type": "spritesheet",
+      "frameWidth": 32,
+      "frameHeight": 64,
+      "width": 128,
+      "height": 64,
+      "status": "ready"
+    }
+  ]
+}

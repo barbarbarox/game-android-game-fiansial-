@@ -1,0 +1,87 @@
+{
+  "id": "ch_intro_kosmetik",
+  "number": "Perkenalan · Toko Cantik",
+  "title": "Tips Merawat Diri Bareng Mbak Maya",
+  "bgm": "story_warm",
+  "completionRewards": {
+    "stats": {
+      "penampilan": 3,
+      "komunikasi": 1
+    },
+    "affinity": {
+      "npc_mbak_maya": 10
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "image": "assets/stories/intro_kosmetik_{gender}.webp",
+      "camera": "zoom_in_slow",
+      "speaker": "Mbak Maya",
+      "speakerType": "npc",
+      "text": "Halo, selamat datang di Toko Cantik! Santai aja, masuk dulu sini — aku Maya, pengelola butik perawatan diri ini. Kamu {player} ya?"
+    },
+    {
+      "id": "b2",
+      "image": "assets/stories/intro_kosmetik_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Halo Mbak Maya! Iya aku {player}. Tempatnya wangi sama estetik banget ya, aku pengen mulai lebih peduli sama penampilan biar makin pede."
+    },
+    {
+      "id": "b3",
+      "image": "assets/stories/intro_kosmetik_{gender}.webp",
+      "camera": "pan_left",
+      "speaker": "Mbak Maya",
+      "speakerType": "npc",
+      "text": "Bagus banget mindset-nya! Merawat diri itu bukan soal pamer atau boros kok — cukup rajin cuci muka, pakai sunscreen, dan rapi. Apalagi nanti pas lulus SMA, wawancara kerja atau kampus pasti nilai kesan pertama!"
+    },
+    {
+      "id": "b4",
+      "image": "assets/stories/intro_kosmetik_{gender}.webp",
+      "speaker": "Mbak Maya",
+      "speakerType": "npc",
+      "text": "Di sini ada cermin perawatan cepat dan produk ramah kantong pelajar. Kalau kamu sendiri paling pengen fokus di bagian apa dulu nih?",
+      "choices": [
+        {
+          "text": "\"Pengen skincare simpel yang bikin wajah segar & sehat tiap hari!\"",
+          "effects": {
+            "stats": {
+              "penampilan": 2
+            },
+            "affinity": {
+              "npc_mbak_maya": 10
+            }
+          },
+          "reply": {
+            "speaker": "Mbak Maya",
+            "text": "Pilihan paling tepat! Simpel, rutin, nggak bikin kantong jebol, tapi hasilnya kelihatan banget!"
+          }
+        },
+        {
+          "text": "\"Pengen belajar tampil rapi & percaya diri pas ngobrol sama orang baru!\"",
+          "effects": {
+            "stats": {
+              "penampilan": 1,
+              "komunikasi": 2
+            },
+            "affinity": {
+              "npc_mbak_maya": 10
+            }
+          },
+          "reply": {
+            "speaker": "Mbak Maya",
+            "text": "Nah itu dia rahasianya! Rapi dari luar bikin aura percaya dirimu langsung terpancar pas bicara!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "image": "assets/stories/intro_kosmetik_{gender}.webp",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Mbak Maya membagikan sampel tips perawatan harian yang praktis. Kepercayaan diri dan stat Penampilanmu langsung bertambah!"
+    }
+  ]
+}

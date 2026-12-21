@@ -1,0 +1,944 @@
+{
+  "version": 2,
+  "id": "home",
+  "displayName": "Rumah Pemain",
+  "type": "interior",
+  "world": {
+    "widthTiles": 30,
+    "heightTiles": 20,
+    "tileSize": 32,
+    "spawns": {
+      "default": {
+        "x": 5,
+        "y": 5
+      },
+      "kamar_tidur": {
+        "x": 5,
+        "y": 5
+      },
+      "from_hub": {
+        "x": 5,
+        "y": 17
+      }
+    }
+  },
+  "floors": [
+    {
+      "type": "lantai_kayu_kamar",
+      "x": 2,
+      "y": 2,
+      "w": 8,
+      "h": 7
+    },
+    {
+      "type": "lantai_kayu_kamar",
+      "x": 11,
+      "y": 2,
+      "w": 9,
+      "h": 7
+    },
+    {
+      "type": "keramik_kamar_mandi",
+      "x": 21,
+      "y": 2,
+      "w": 7,
+      "h": 7
+    },
+    {
+      "type": "keramik_ruang_tamu",
+      "x": 2,
+      "y": 10,
+      "w": 12,
+      "h": 9
+    },
+    {
+      "type": "keramik_dapur",
+      "x": 15,
+      "y": 10,
+      "w": 13,
+      "h": 9
+    }
+  ],
+  "walls": [
+    {
+      "x": 1,
+      "y": 1,
+      "w": 28,
+      "h": 1
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "w": 1,
+      "h": 18
+    },
+    {
+      "x": 28,
+      "y": 1,
+      "w": 1,
+      "h": 18
+    },
+    {
+      "x": 1,
+      "y": 19,
+      "w": 4,
+      "h": 1
+    },
+    {
+      "x": 7,
+      "y": 19,
+      "w": 22,
+      "h": 1
+    },
+    {
+      "x": 1,
+      "y": 9,
+      "w": 3,
+      "h": 1
+    },
+    {
+      "x": 6,
+      "y": 9,
+      "w": 8,
+      "h": 1
+    },
+    {
+      "x": 16,
+      "y": 9,
+      "w": 7,
+      "h": 1
+    },
+    {
+      "x": 25,
+      "y": 9,
+      "w": 4,
+      "h": 1
+    },
+    {
+      "x": 10,
+      "y": 1,
+      "w": 1,
+      "h": 8
+    },
+    {
+      "x": 20,
+      "y": 1,
+      "w": 1,
+      "h": 8
+    },
+    {
+      "x": 14,
+      "y": 10,
+      "w": 1,
+      "h": 3
+    },
+    {
+      "x": 14,
+      "y": 16,
+      "w": 1,
+      "h": 3
+    }
+  ],
+  "doorways": [
+    {
+      "id": "door_ruang_tamu_dapur",
+      "type": "archway",
+      "orientation": "vertical",
+      "x": 14,
+      "y": 13,
+      "w": 1,
+      "h": 3,
+      "label": "Pintu Dapur"
+    },
+    {
+      "id": "door_kamar_pemain",
+      "type": "door",
+      "orientation": "horizontal",
+      "x": 4,
+      "y": 9,
+      "w": 2,
+      "h": 1,
+      "label": "Kamar Tidur"
+    },
+    {
+      "id": "door_kamar_ortu",
+      "type": "door",
+      "orientation": "horizontal",
+      "x": 14,
+      "y": 9,
+      "w": 2,
+      "h": 1,
+      "label": "Kamar Orang Tua"
+    },
+    {
+      "id": "door_wc",
+      "type": "door",
+      "orientation": "horizontal",
+      "x": 23,
+      "y": 9,
+      "w": 2,
+      "h": 1,
+      "label": "Kamar Mandi"
+    },
+    {
+      "id": "door_keluar",
+      "type": "entrance",
+      "orientation": "horizontal",
+      "x": 5,
+      "y": 19,
+      "w": 2,
+      "h": 1,
+      "label": "Pintu Depan"
+    }
+  ],
+  "colliders": [
+    {
+      "name": "batas_luar_atas",
+      "x": 0,
+      "y": 0,
+      "w": 30,
+      "h": 2
+    },
+    {
+      "name": "batas_luar_bawah_kiri",
+      "x": 0,
+      "y": 19,
+      "w": 5,
+      "h": 1
+    },
+    {
+      "name": "batas_luar_bawah_kanan",
+      "x": 7,
+      "y": 19,
+      "w": 23,
+      "h": 1
+    },
+    {
+      "name": "batas_luar_kiri",
+      "x": 0,
+      "y": 0,
+      "w": 2,
+      "h": 20
+    },
+    {
+      "name": "batas_luar_kanan",
+      "x": 28,
+      "y": 0,
+      "w": 2,
+      "h": 20
+    },
+    {
+      "name": "dinding_kamar1_bawah_kiri",
+      "x": 2,
+      "y": 9,
+      "w": 2,
+      "h": 1
+    },
+    {
+      "name": "dinding_pemisah_kamar1_2",
+      "x": 10,
+      "y": 2,
+      "w": 1,
+      "h": 7
+    },
+    {
+      "name": "dinding_kamar1_bawah_kanan",
+      "x": 6,
+      "y": 9,
+      "w": 4,
+      "h": 1
+    },
+    {
+      "name": "dinding_kamar2_bawah_kiri",
+      "x": 11,
+      "y": 9,
+      "w": 3,
+      "h": 1
+    },
+    {
+      "name": "dinding_pemisah_kamar2_wc",
+      "x": 20,
+      "y": 2,
+      "w": 1,
+      "h": 7
+    },
+    {
+      "name": "dinding_kamar2_bawah_kanan",
+      "x": 16,
+      "y": 9,
+      "w": 4,
+      "h": 1
+    },
+    {
+      "name": "dinding_wc_bawah_kiri",
+      "x": 21,
+      "y": 9,
+      "w": 2,
+      "h": 1
+    },
+    {
+      "name": "dinding_wc_bawah_kanan",
+      "x": 25,
+      "y": 9,
+      "w": 3,
+      "h": 1
+    },
+    {
+      "name": "sekat_tamu_dapur_atas",
+      "x": 14,
+      "y": 10,
+      "w": 1,
+      "h": 3
+    },
+    {
+      "name": "sekat_tamu_dapur_bawah",
+      "x": 14,
+      "y": 16,
+      "w": 1,
+      "h": 3
+    }
+  ],
+  "furniture": [
+    {
+      "id": "fur_lemari_pakaian",
+      "assetId": "furn_lemari_pakaian",
+      "label": "Lemari Pakaian",
+      "class_": "wall_back",
+      "x": 2,
+      "y": 2,
+      "w": 2,
+      "h": 3,
+      "collidable": true
+    },
+    {
+      "id": "fur_kasur_single",
+      "assetId": "furn_kasur_single",
+      "label": "Kasur Single",
+      "class_": "wall_back",
+      "x": 4.5,
+      "y": 2,
+      "w": 2,
+      "h": 3,
+      "collidable": true
+    },
+    {
+      "id": "fur_nakas_lampu",
+      "assetId": "furn_nakas_lampu",
+      "label": "Nakas Lampu",
+      "class_": "wall_back",
+      "x": 6.8,
+      "y": 2.0,
+      "w": 1,
+      "h": 1.5,
+      "collidable": true
+    },
+    {
+      "id": "fur_rak_buku",
+      "assetId": "furn_rak_buku",
+      "label": "Rak Buku",
+      "class_": "wall_back",
+      "x": 8,
+      "y": 2,
+      "w": 2,
+      "h": 3,
+      "collidable": true
+    },
+    {
+      "id": "fur_jendela_kamar",
+      "assetId": "furn_jendela",
+      "label": "Jendela Kamar",
+      "class_": "wall_decor",
+      "x": 4.5,
+      "y": 1.5,
+      "w": 2,
+      "h": 2,
+      "collidable": false
+    },
+    {
+      "id": "fur_meja_belajar",
+      "assetId": "furn_meja_belajar",
+      "label": "Meja Belajar",
+      "class_": "cluster",
+      "x": 7,
+      "y": 6.5,
+      "w": 3,
+      "h": 2,
+      "collidable": true
+    },
+    {
+      "id": "fur_kursi_belajar",
+      "assetId": "furn_kursi_belajar",
+      "label": "Kursi Belajar",
+      "class_": "cluster",
+      "x": 8,
+      "y": 6,
+      "w": 1,
+      "h": 1.5,
+      "collidable": false
+    },
+    {
+      "id": "fur_nakas_ortu",
+      "assetId": "furn_nakas_lampu",
+      "label": "Nakas Lampu",
+      "class_": "wall_back",
+      "x": 11,
+      "y": 3.5,
+      "w": 1,
+      "h": 1.5,
+      "collidable": true
+    },
+    {
+      "id": "fur_kasur_ortu",
+      "assetId": "furn_kasur_besar",
+      "label": "Kasur Besar",
+      "class_": "wall_back",
+      "x": 12.5,
+      "y": 2,
+      "w": 3,
+      "h": 3.5,
+      "collidable": true
+    },
+    {
+      "id": "fur_lemari_ortu",
+      "assetId": "furn_lemari_besar",
+      "label": "Lemari Pakaian",
+      "class_": "wall_back",
+      "x": 16.5,
+      "y": 2,
+      "w": 3,
+      "h": 3,
+      "collidable": true
+    },
+    {
+      "id": "fur_meja_rias",
+      "assetId": "furn_meja_rias",
+      "label": "Meja Rias",
+      "class_": "wall_back",
+      "x": 11,
+      "y": 6,
+      "w": 2,
+      "h": 2.5,
+      "collidable": true
+    },
+    {
+      "id": "fur_kipas_ortu",
+      "assetId": "furn_kipas_berdiri",
+      "label": "Kipas Angin",
+      "class_": "free",
+      "x": 18.5,
+      "y": 6,
+      "w": 1,
+      "h": 2,
+      "collidable": true
+    },
+    {
+      "id": "fur_jendela_ortu",
+      "assetId": "furn_jendela",
+      "label": "Jendela Ortu",
+      "class_": "wall_decor",
+      "x": 13,
+      "y": 1.5,
+      "w": 2,
+      "h": 2,
+      "collidable": false
+    },
+    {
+      "id": "fur_bak_mandi",
+      "assetId": "furn_bak_mandi_v6",
+      "label": "Bak Mandi",
+      "class_": "wall_back",
+      "x": 21,
+      "y": 2,
+      "w": 2,
+      "h": 2,
+      "collidable": true,
+      "fallbackAssetId": "furn_bak_mandi"
+    },
+    {
+      "id": "fur_ember",
+      "assetId": "furn_ember_v6",
+      "label": "Ember Mandi",
+      "class_": "free",
+      "x": 23.5,
+      "y": 2.5,
+      "w": 1,
+      "h": 1,
+      "collidable": true,
+      "fallbackAssetId": "furn_ember"
+    },
+    {
+      "id": "fur_toilet",
+      "assetId": "furn_toilet_v6",
+      "label": "Toilet Duduk",
+      "class_": "wall_back",
+      "x": 26,
+      "y": 2.5,
+      "w": 1,
+      "h": 1.5,
+      "collidable": true,
+      "fallbackAssetId": "furn_toilet"
+    },
+    {
+      "id": "fur_rak_handuk",
+      "assetId": "furn_rak_handuk_v6",
+      "label": "Rak Handuk",
+      "class_": "wall_back",
+      "x": 26,
+      "y": 5.5,
+      "w": 1,
+      "h": 2,
+      "collidable": true,
+      "fallbackAssetId": "furn_rak_handuk"
+    },
+    {
+      "id": "fur_wastafel_cermin",
+      "assetId": "furn_wastafel_cermin_v6",
+      "label": "Wastafel Cermin",
+      "class_": "wall_back",
+      "x": 21,
+      "y": 5.5,
+      "w": 2,
+      "h": 2.5,
+      "collidable": true,
+      "fallbackAssetId": "furn_wastafel_cermin"
+    },
+    {
+      "id": "fur_rak_pajangan",
+      "assetId": "furn_rak_pajangan",
+      "label": "Rak Pajangan",
+      "class_": "wall_back",
+      "x": 2,
+      "y": 10,
+      "w": 2,
+      "h": 3,
+      "collidable": true
+    },
+    {
+      "id": "fur_jam_dinding",
+      "assetId": "furn_jam_dinding",
+      "label": "Jam Dinding",
+      "class_": "wall_decor",
+      "x": 2.5,
+      "y": 9,
+      "w": 1,
+      "h": 1,
+      "collidable": false
+    },
+    {
+      "id": "fur_bingkai_tamu",
+      "assetId": "furn_bingkai_kosong",
+      "label": "Bingkai Foto",
+      "class_": "wall_decor",
+      "x": 8.5,
+      "y": 9.5,
+      "w": 1,
+      "h": 1,
+      "collidable": false
+    },
+    {
+      "id": "fur_tv_dan_rak",
+      "assetId": "furn_tv_dan_rak",
+      "label": "TV & Rak",
+      "class_": "wall_back",
+      "x": 8.5,
+      "y": 10,
+      "w": 3,
+      "h": 2,
+      "collidable": true
+    },
+    {
+      "id": "fur_kipas_tamu",
+      "assetId": "furn_kipas_berdiri",
+      "label": "Kipas Ruang Tamu",
+      "class_": "free",
+      "x": 12.5,
+      "y": 10,
+      "w": 1,
+      "h": 2,
+      "collidable": true
+    },
+    {
+      "id": "fur_karpet_tamu",
+      "assetId": "furn_karpet_tamu",
+      "label": "Karpet Ruang Tamu",
+      "class_": "floor_decal",
+      "x": 8,
+      "y": 12.5,
+      "w": 4,
+      "h": 3,
+      "collidable": false
+    },
+    {
+      "id": "fur_meja_tamu",
+      "assetId": "furn_meja_tamu",
+      "label": "Meja Tamu",
+      "class_": "free",
+      "x": 9,
+      "y": 13,
+      "w": 2,
+      "h": 1.5,
+      "collidable": true
+    },
+    {
+      "id": "fur_sofa_3dudukan",
+      "assetId": "furn_sofa_3dudukan_back",
+      "label": "Sofa 3 Dudukan",
+      "class_": "wall_back",
+      "x": 8,
+      "y": 15,
+      "w": 4,
+      "h": 2,
+      "collidable": true
+    },
+    {
+      "id": "fur_sofa_single_1",
+      "assetId": "furn_sofa_single",
+      "label": "Sofa Single",
+      "class_": "free",
+      "x": 5.5,
+      "y": 13,
+      "w": 2,
+      "h": 2,
+      "collidable": true
+    },
+    {
+      "id": "fur_kulkas",
+      "assetId": "furn_kulkas",
+      "label": "Kulkas 2 Pintu",
+      "class_": "counter_module",
+      "x": 15.9,
+      "y": 10.0,
+      "w": 2,
+      "h": 2.8,
+      "collidable": true
+    },
+    {
+      "id": "fur_kompor_counter",
+      "assetId": "furn_kompor_counter",
+      "label": "Kompor & Counter Dapur",
+      "class_": "counter_module",
+      "x": 18.4,
+      "y": 10.8,
+      "w": 3,
+      "h": 2,
+      "collidable": true
+    },
+    {
+      "id": "fur_rak_piring",
+      "assetId": "furn_rak_piring_dinding_v6",
+      "label": "Rak Piring Dinding",
+      "class_": "wall_decor",
+      "x": 18.7,
+      "y": 9.3,
+      "w": 2.4,
+      "h": 1.5,
+      "collidable": false,
+      "fallbackAssetId": "furn_rak_piring"
+    },
+    {
+      "id": "fur_wastafel_dapur",
+      "assetId": "furn_wastafel_dapur",
+      "label": "Wastafel Cuci Piring",
+      "class_": "counter_module",
+      "x": 25.0,
+      "y": 10.8,
+      "w": 2.9,
+      "h": 2,
+      "collidable": true
+    },
+    {
+      "id": "fur_rak_bumbu_dapur",
+      "assetId": "furn_rak_bumbu_dapur",
+      "label": "Rak Bumbu & Gelas Dinding",
+      "class_": "wall_decor",
+      "x": 25.25,
+      "y": 9.3,
+      "w": 2.4,
+      "h": 1.5,
+      "collidable": false,
+      "fallbackAssetId": "furn_rak_piring"
+    },
+    {
+      "id": "fur_keset_dapur",
+      "assetId": "furn_keset_dapur",
+      "label": "Keset Dapur",
+      "class_": "floor_decal",
+      "x": 25.45,
+      "y": 12.85,
+      "w": 2,
+      "h": 0.75,
+      "collidable": false
+    },
+    {
+      "id": "fur_dispenser_galon",
+      "assetId": "furn_dispenser_galon",
+      "label": "Dispenser Galon",
+      "class_": "wall_back",
+      "x": 26.9,
+      "y": 13.7,
+      "w": 1,
+      "h": 2,
+      "collidable": true
+    },
+    {
+      "id": "fur_tempat_sampah",
+      "assetId": "furn_tempat_sampah",
+      "label": "Tempat Sampah Dapur",
+      "class_": "free",
+      "x": 27.0,
+      "y": 15.8,
+      "w": 0.875,
+      "h": 1.125,
+      "collidable": true
+    },
+    {
+      "id": "fur_kabinet_ricecooker",
+      "assetId": "furn_kabinet_ricecooker",
+      "label": "Kabinet Rice Cooker",
+      "class_": "counter_module",
+      "x": 25.8,
+      "y": 17.0,
+      "w": 2,
+      "h": 1.75,
+      "collidable": true
+    },
+    {
+      "id": "fur_tanaman_dapur",
+      "assetId": "furn_tanaman_dapur",
+      "label": "Tanaman Hias Dapur",
+      "class_": "free",
+      "x": 15.1,
+      "y": 16.0,
+      "w": 1,
+      "h": 1.375,
+      "collidable": true
+    },
+    {
+      "id": "fur_karpet_makan",
+      "assetId": "furn_karpet_makan",
+      "label": "Karpet Ruang Makan",
+      "class_": "floor_decal",
+      "x": 17.5,
+      "y": 14.5,
+      "w": 7,
+      "h": 4,
+      "collidable": false
+    },
+    {
+      "id": "fur_kursi_makan_atas_1",
+      "assetId": "furn_kursi_makan_atas",
+      "label": "Kursi Makan Atas Kiri",
+      "class_": "cluster",
+      "x": 19.3,
+      "y": 14.55,
+      "w": 1,
+      "h": 1.3125,
+      "collidable": false
+    },
+    {
+      "id": "fur_kursi_makan_atas_2",
+      "assetId": "furn_kursi_makan_atas",
+      "label": "Kursi Makan Atas Kanan",
+      "class_": "cluster",
+      "x": 21.7,
+      "y": 14.55,
+      "w": 1,
+      "h": 1.3125,
+      "collidable": false
+    },
+    {
+      "id": "fur_meja_makan",
+      "assetId": "furn_meja_makan_panjang",
+      "label": "Meja Makan Panjang",
+      "class_": "cluster",
+      "x": 18.5,
+      "y": 15.4,
+      "w": 5,
+      "h": 2,
+      "collidable": true
+    },
+    {
+      "id": "fur_kursi_makan_kiri",
+      "assetId": "furn_kursi_makan_kiri_ortho",
+      "label": "Kursi Makan Kiri",
+      "class_": "cluster",
+      "x": 17.55,
+      "y": 15.6,
+      "w": 1,
+      "h": 1.3125,
+      "collidable": false
+    },
+    {
+      "id": "fur_kursi_makan_kanan",
+      "assetId": "furn_kursi_makan_kanan_ortho",
+      "label": "Kursi Makan Kanan",
+      "class_": "cluster",
+      "x": 23.45,
+      "y": 15.6,
+      "w": 1,
+      "h": 1.3125,
+      "collidable": false
+    },
+    {
+      "id": "fur_kursi_makan_bawah_1",
+      "assetId": "furn_kursi_makan_bawah",
+      "label": "Kursi Makan Bawah Kiri",
+      "class_": "cluster",
+      "x": 19.3,
+      "y": 16.75,
+      "w": 1,
+      "h": 1.3125,
+      "collidable": false
+    },
+    {
+      "id": "fur_kursi_makan_bawah_2",
+      "assetId": "furn_kursi_makan_bawah",
+      "label": "Kursi Makan Bawah Kanan",
+      "class_": "cluster",
+      "x": 21.7,
+      "y": 16.75,
+      "w": 1,
+      "h": 1.3125,
+      "collidable": false
+    }
+  ],
+  "interactables": [
+    {
+      "id": "int_celengan",
+      "type": "activity",
+      "activityId": "celengan_ayam",
+      "x": 6.8,
+      "y": 2.5,
+      "w": 1.5,
+      "h": 1.5,
+      "prompt": "Tekan [E] Menabung di Celengan Ayam",
+      "action": "deposit_savings"
+    },
+    {
+      "id": "int_kasur",
+      "type": "activity",
+      "activityId": "tidur",
+      "x": 4.5,
+      "y": 3,
+      "w": 2,
+      "h": 2,
+      "prompt": "Tekan [E] Tidur / Istirahat",
+      "action": "sleep"
+    },
+    {
+      "id": "int_meja_belajar",
+      "type": "activity",
+      "activityId": "belajar_mandiri",
+      "x": 7,
+      "y": 7.5,
+      "w": 3,
+      "h": 1,
+      "prompt": "Tekan [E] Belajar Mandiri di Rumah (+2 🧠 Kecerdasan)",
+      "action": "study"
+    },
+    {
+      "id": "int_tv",
+      "type": "activity",
+      "activityId": "nonton_tv",
+      "x": 8.5,
+      "y": 11,
+      "w": 3,
+      "h": 1,
+      "prompt": "Tekan [E] Nonton Berita Finansial (+2 💰 Finansial)",
+      "action": "tv"
+    },
+    {
+      "id": "int_makan",
+      "type": "activity",
+      "activityId": "makan_rumah",
+      "x": 18.5,
+      "y": 15.4,
+      "w": 5,
+      "h": 2,
+      "prompt": "Tekan [E] Makan Makanan Ibu (+40 Energi)",
+      "action": "eat"
+    },
+    {
+      "id": "int_bak_mandi",
+      "type": "activity",
+      "activityId": "mandi",
+      "x": 21,
+      "y": 3,
+      "w": 2,
+      "h": 1,
+      "prompt": "Tekan [E] Mandi Segar (+20 Energi)",
+      "action": "bath"
+    },
+    {
+      "id": "int_keluar_rumah",
+      "type": "exit",
+      "targetMap": "town_hub",
+      "targetSpawn": [
+        6,
+        27
+      ],
+      "x": 5,
+      "y": 18,
+      "w": 2,
+      "h": 1
+    }
+  ],
+  "npcs": [
+    {
+      "id": "npc_ibu",
+      "name": "Ibu",
+      "role": "Ibu Rumah Tangga",
+      "assetId": "npc_sheet_family",
+      "color": 14450338,
+      "x": 20,
+      "y": 13.5,
+      "dialog": "Selamat pagi Budi! Ibu sudah siapkan sarapan di meja makan. Jangan lupa sarapan sebelum berangkat sekolah ya!",
+      "choices": [
+        {
+          "id": "sarapan",
+          "label": "🍳 Sarapan di Meja Makan",
+          "reply": "Makanlah sampai kenyang nak, supaya energimu penuh untuk belajar seharian!"
+        },
+        {
+          "id": "uang_saku",
+          "label": "💵 Minta Uang Saku Harian",
+          "reply": "Ini uang saku Rp20.000 untuk hari ini. Gunakan dengan bijak dan catat di buku kas ya!"
+        },
+        {
+          "id": "pamit",
+          "label": "🎒 Pamit Berangkat Sekolah",
+          "reply": "Hati-hati di jalan ya nak, rajinlah belajar!"
+        }
+      ],
+      "dialogId": "dia_ibu_home"
+    },
+    {
+      "id": "npc_ayah",
+      "name": "Ayah",
+      "role": "Kepala Keluarga",
+      "assetId": "npc_sheet_family",
+      "color": 4359850,
+      "x": 12,
+      "y": 15.5,
+      "dialog": "Halo nak! Sebelum jajan atau belanja, selalu cek menu Anggaran di HUD atas. Sisihkan tabungan lebih dulu!",
+      "choices": [
+        {
+          "id": "tips_investasi",
+          "label": "📈 Tanya Tips Finansial",
+          "reply": "Kunci kebebasan finansial ada pada konsistensi menabung dan menghindari belanja impulsif."
+        },
+        {
+          "id": "motor",
+          "label": "🛵 Tanya Soal Motor",
+          "reply": "Motor Ayah parkir di luar. Kamu bisa menaikinya dengan tombol Motor [V] di HUD, tapi pastikan bensin tidak kosong ya!"
+        },
+        {
+          "id": "bye",
+          "label": "👋 Siap Ayah, terima kasih!",
+          "reply": "Semangat menjalani harimu, nak!"
+        }
+      ],
+      "dialogId": "dia_ayah_home"
+    }
+  ]
+}

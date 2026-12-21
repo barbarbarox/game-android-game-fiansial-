@@ -1,0 +1,38 @@
+{
+  "version": 2,
+  "hasAudioFiles": true,
+  "crossfadeMs": 800,
+  "tracks": {
+    "main_menu": { "file": "assets/audio/bgm_main_menu.mp3", "label": "Tema Menu Utama", "loop": true, "volume": 0.9 },
+    "story_warm": { "file": "assets/audio/bgm_story_warm.mp3", "label": "Tema Cerita Hangat", "loop": true, "volume": 0.85 },
+    "story_emotional": { "file": "assets/audio/bgm_story_emotional.mp3", "label": "Tema Cerita Haru & Kelulusan", "loop": true, "volume": 0.85 },
+    "home": { "file": "assets/audio/bgm_home.mp3", "label": "Suasana Rumah Hangat", "loop": true, "volume": 0.8 },
+    "town_hub_day": { "file": "assets/audio/bgm_town_day.mp3", "label": "Kawasan Awal (Siang)", "loop": true, "volume": 0.85 },
+    "town_hub_night": { "file": "assets/audio/bgm_town_night.mp3", "label": "Kawasan Awal (Malam)", "loop": true, "volume": 0.78 },
+    "kota_pusat_day": { "file": "assets/audio/bgm_kota_day.mp3", "label": "Pusat Kota Harmoni (Siang)", "loop": true, "volume": 0.85 },
+    "kota_pusat_night": { "file": "assets/audio/bgm_kota_night.mp3", "label": "Pusat Kota Harmoni (Malam)", "loop": true, "volume": 0.78 },
+    "school": { "file": "assets/audio/bgm_school.mp3", "label": "SMA Negeri 1 Harmoni", "loop": true, "volume": 0.8 },
+    "minimarket": { "file": "assets/audio/bgm_minimarket.mp3", "label": "Mini Mart Harmoni", "loop": true, "volume": 0.75 },
+    "toko_kosmetik": { "file": "assets/audio/bgm_kosmetik.mp3", "label": "Toko Cantik Kosmetik", "loop": true, "volume": 0.78 },
+    "spbu": { "file": "assets/audio/bgm_spbu.mp3", "label": "SPBU Harmoni", "loop": true, "volume": 0.72 },
+    "game_center": { "file": "assets/audio/bgm_game_center.mp3", "label": "Pixel Arena Game Center", "loop": true, "volume": 0.8 },
+    "gym": { "file": "assets/audio/bgm_gym.mp3", "label": "Gym Harmoni (Semangat Latihan)", "loop": true, "volume": 0.8 },
+    "masjid": { "file": "assets/audio/bgm_masjid.mp3", "label": "Masjid Al-Harmoni (Teduh & Damai)", "loop": true, "volume": 0.78 },
+    "kampus": { "file": "assets/audio/bgm_kampus.mp3", "label": "Universitas Harmoni", "loop": true, "volume": 0.8 },
+    "kantor": { "file": "assets/audio/bgm_kantor.mp3", "label": "Gedung Perkantoran Harmoni", "loop": true, "volume": 0.8 },
+    "hunian_kos": { "file": "assets/audio/bgm_hunian.mp3", "label": "Kamar Kos Harmoni", "loop": true, "volume": 0.78 },
+    "apartemen": { "file": "assets/audio/bgm_apartemen.mp3", "label": "Apartemen Studio Harmoni", "loop": true, "volume": 0.78 }
+  },
+  "sfx": {
+    "ui_click": { "file": "assets/audio/sfx_click.mp3", "volume": 0.65 },
+    "stat_up": { "file": "assets/audio/sfx_stat_up.mp3", "volume": 0.8 },
+    "affinity_up": { "file": "assets/audio/sfx_affinity_up.mp3", "volume": 0.8 },
+    "coin": { "file": "assets/audio/sfx_coin.mp3", "volume": 0.75 },
+    "door": { "file": "assets/audio/sfx_door.mp3", "volume": 0.7 },
+    "phone_open": { "file": "assets/audio/sfx_phone_open.mp3", "volume": 0.7 },
+    "bus_horn": { "file": "assets/audio/sfx_bus_horn.mp3", "volume": 0.75 },
+    "ojek_go": { "file": "assets/audio/sfx_ojek_go.mp3", "volume": 0.75 },
+    "success": { "file": "assets/audio/sfx_success.mp3", "volume": 0.8 },
+    "warning": { "file": "assets/audio/sfx_warning.mp3", "volume": 0.7 }
+  }
+}

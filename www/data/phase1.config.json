@@ -1,0 +1,402 @@
+{
+  "debugEnabled": false,
+  "tileSize": 32,
+  "canvasWidth": 960,
+  "canvasHeight": 540,
+  "dayDurationSeconds": 12,
+  "monthDays": 30,
+  "months": 2,
+  "allowanceMontly": 1000000,
+  "gasolineStartPercent": 100,
+  "gasolineDrainPerDay": 5,
+  "gasolineFillAmount": 40,
+  "gasolineFillCost": 20000,
+  "gasolineLowThreshold": 20,
+  "purchaseMultiple": 5000,
+  "savingsMultiple": 10000,
+  "savingsRateThresholds": {
+    "great": 0.15,
+    "good": 0.08
+  },
+  "savingsRateLabels": {
+    "great": "Sangat Baik",
+    "good": "Cukup Baik",
+    "poor": "Perlu Berlatih"
+  },
+  "budgetSuggestion": {
+    "tabungan": 100000,
+    "jajan": 250000,
+    "bensin": 100000,
+    "sekolah": 100000,
+    "perawatanDiri": 100000,
+    "hiburan": 150000,
+    "cadangan": 200000
+  },
+  "maxSaveSize": 524288,
+  "locations": {
+    "rumah": {
+      "name": "Rumah",
+      "panelBg": "bg_panel_rumah"
+    },
+    "kantin": {
+      "name": "Kantin Sekolah",
+      "panelBg": "bg_panel_kantin"
+    },
+    "minimarket": {
+      "name": "Mini Mart Harapan",
+      "panelBg": "bg_panel_minimarket"
+    },
+    "kosmetik": {
+      "name": "Toko Cantik Sari",
+      "panelBg": "bg_panel_kosmetik"
+    },
+    "spbu": {
+      "name": "SPBU Mini",
+      "panelBg": "bg_panel_spbu"
+    },
+    "gamecenter": {
+      "name": "Game Center",
+      "panelBg": "bg_panel_game_center"
+    }
+  },
+  "shopItems": {
+    "kantin": [
+      {
+        "id": "makan_siang",
+        "name": "Makan Siang",
+        "price": 10000,
+        "categoryId": "jajan",
+        "isNeed": true
+      },
+      {
+        "id": "jajan_kantin",
+        "name": "Jajan",
+        "price": 5000,
+        "categoryId": "jajan",
+        "isNeed": false
+      },
+      {
+        "id": "minuman",
+        "name": "Minuman",
+        "price": 5000,
+        "categoryId": "jajan",
+        "isNeed": false
+      }
+    ],
+    "minimarket": [
+      {
+        "id": "alat_tulis",
+        "name": "Alat Tulis",
+        "price": 15000,
+        "categoryId": "sekolah",
+        "isNeed": true
+      },
+      {
+        "id": "fotokopi",
+        "name": "Fotokopi",
+        "price": 5000,
+        "categoryId": "sekolah",
+        "isNeed": true
+      },
+      {
+        "id": "kuota_hemat",
+        "name": "Paket Kuota Hemat",
+        "price": 15000,
+        "categoryId": "komunikasi",
+        "isNeed": true
+      },
+      {
+        "id": "kuota_besar",
+        "name": "Paket Kuota Besar",
+        "price": 35000,
+        "categoryId": "komunikasi",
+        "isNeed": false
+      },
+      {
+        "id": "camilan",
+        "name": "Camilan",
+        "price": 8000,
+        "categoryId": "jajan",
+        "isNeed": false
+      }
+    ],
+    "kosmetik": [
+      {
+        "id": "lip_tint",
+        "name": "Lip Tint",
+        "price": 35000,
+        "categoryId": "perawatanDiri",
+        "isNeed": false
+      },
+      {
+        "id": "skincare",
+        "name": "Skincare",
+        "price": 75000,
+        "categoryId": "perawatanDiri",
+        "isNeed": false
+      }
+    ],
+    "spbu": [
+      {
+        "id": "bensin",
+        "name": "Isi Bensin",
+        "price": 20000,
+        "categoryId": "transportasi",
+        "isNeed": true
+      }
+    ],
+    "gamecenter": [
+      {
+        "id": "game_1jam",
+        "name": "Main Game 1 Jam",
+        "price": 10000,
+        "categoryId": "hiburan",
+        "isNeed": false
+      },
+      {
+        "id": "nonton",
+        "name": "Nonton Film",
+        "price": 40000,
+        "categoryId": "hiburan",
+        "isNeed": false
+      },
+      {
+        "id": "nongkrong",
+        "name": "Nongkrong",
+        "price": 30000,
+        "categoryId": "hiburan",
+        "isNeed": false
+      }
+    ]
+  },
+  "categories": {
+    "jajan": "Jajan",
+    "transportasi": "Transportasi",
+    "sekolah": "Kebutuhan Sekolah",
+    "perawatanDiri": "Perawatan Diri",
+    "hiburan": "Hiburan",
+    "komunikasi": "Komunikasi",
+    "lainLain": "Lain-lain"
+  },
+  "energy": {
+    "max": 100,
+    "start": 100,
+    "passiveDrainPerGameHour": 1.5,
+    "warnAt": 25,
+    "criticalAt": 10,
+    "exhaustedSpeedMultiplier": 0.7,
+    "sleepRecoveryPerHour": 10,
+    "restRecoveryPerHour": 5,
+    "walkDrainPerMovingMinute": 0,
+    "activityEnergyCostPerHour": {
+      "belajar_mandiri": 10,
+      "ikut_pelajaran": 5,
+      "main_game": 4,
+      "nongkrong_kafe": 2,
+      "baca_perpustakaan": 3,
+      "nonton_tv": 1
+    },
+    "heavyActivities": [
+      "belajar_mandiri",
+      "ikut_pelajaran",
+      "main_game"
+    ],
+    "makan_rumah": {
+      "energy": 40,
+      "minutes": 20,
+      "cost": 0
+    },
+    "warnBelowPercent": 50,
+    "warnRearmAbovePercent": 60,
+    "warnText": "Energi kamu di bawah 50%, silakan makan untuk menambahnya.",
+    "criticalAtPercent": 25,
+    "veryLowAtPercent": 10,
+    "veryLowSpeedMultiplier": 0.85,
+    "confirmIfProjectedBelowPercent": 10,
+    "walkDrainPerMovingSecond": 0.03,
+    "activityCosts": {
+      "ikut_pelajaran": {
+        "totalPercent": 20,
+        "sessions": {
+          "sesi1": {
+            "hours": 3
+          },
+          "sesi2": {
+            "hours": 4
+          }
+        }
+      },
+      "main_game": {
+        "percentPerHour": 20,
+        "durationOptionsHours": [
+          1,
+          2
+        ]
+      },
+      "belajar_mandiri": {
+        "percentPerHour": 8
+      },
+      "baca_perpustakaan": {
+        "percentPerHour": 3
+      },
+      "nongkrong_kafe": {
+        "percentPerHour": 4
+      },
+      "nonton_mini": {
+        "percentPerHour": 2
+      },
+      "nonton_tv": {
+        "percentPerHour": 1
+      },
+      "mandi": {
+        "flatPercent": 1
+      }
+    },
+    "exhausted": {
+      "wakeHour": 10,
+      "wakeEnergyPercent": 50,
+      "attendanceMissedIncrement": 1,
+      "message": "Kamu bangun kesiangan karena kelelahan."
+    }
+  },
+  "inventory": {
+    "slots": 5,
+    "stackMax": 5,
+    "hotkeys": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "hotbarSlots": 5,
+    "backpackSlots": 20,
+    "autoRefillHotbar": true,
+    "quickUseKeys": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5"
+    ],
+    "backpackKey": "B",
+    "discardConfirm": true
+  },
+  "vehicle": {
+    "speedMultiplier": 1.8,
+    "fuelTickSeconds": 5,
+    "fuelPerTick": 2,
+    "toggleKey": "V",
+    "allowedMapKinds": [
+      "hub"
+    ],
+    "autoDismountOnInterior": true,
+    "parkedMotorAfterDismount": true,
+    "mountAnimationMs": 350,
+    "riderColliderPx": [
+      24,
+      12
+    ],
+    "replaceDailyFuelDecay": true
+  },
+  "missionFx": {
+    "durationMs": 1200,
+    "queueMax": 3,
+    "flashMs": 80
+  },
+  "terrain": {
+    "mode": "plate",
+    "fallback": "procedural",
+    "conformanceIoUMin": 0.85,
+    "edgeTolerancePx": 6,
+    "maxAttempts": 3
+  },
+  "shop": {
+    "purchaseMinutes": 5,
+    "maxQtyPerPurchase": 5,
+    "eatInPlaceMinutesFromItem": true,
+    "vendorSide": "left",
+    "closeOnEsc": true,
+    "closeOnOutsideClick": true
+  },
+  "spbu": {
+    "pricePerPercent": 500,
+    "presets": [
+      10000,
+      20000,
+      30000,
+      "full"
+    ],
+    "minutesPerRefuel": 10
+  },
+  "clickToMove": {
+    "enabled": true,
+    "autoInteract": true,
+    "stopDistancePx": 4,
+    "stuckTimeoutMs": 1500,
+    "maxSnapRadiusTiles": 3,
+    "markerMs": 1200,
+    "holdToMove": false,
+    "navCellPx": 8,
+    "pathBudgetMs": 5
+  },
+  "layout": {
+    "approachZoneMinTiles": [
+      2,
+      1
+    ]
+  },
+  "school": {
+    "sessions": {
+      "sesi1": [
+        "07:00",
+        "10:00"
+      ],
+      "istirahat": [
+        "10:00",
+        "10:30"
+      ],
+      "sesi2": [
+        "10:30",
+        "14:30"
+      ]
+    },
+    "openDays": [
+      "Sen",
+      "Sel",
+      "Rab",
+      "Kam",
+      "Jum"
+    ],
+    "hours": [
+      "06:30",
+      "15:30"
+    ],
+    "kantinHours": [
+      "06:30",
+      "14:30"
+    ]
+  },
+  "tutorial": {
+    "enabled": true,
+    "firstTimeOnly": true,
+    "realtimeClock": "paused",
+    "eventsEnabled": false,
+    "showSkipAfterSeconds": 180,
+    "newGameFuelPercent": 60
+  },
+  "interaction": {
+    "interactRangePx": 44,
+    "npcBonusPx": 20,
+    "objectiveBonusPx": 40,
+    "facingPenaltyMaxPx": 12,
+    "cycleKey": "Tab",
+    "npcClearanceTiles": 1.5,
+    "npcSelectedMinRatio": 0.9
+  },
+  "audit": {
+    "frontalityMin": 0.8,
+    "pixelSizeToleranceVsPlayer": 0.25,
+    "alphaPartialRatioMax": 0
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "id": "dia_ayah_home",
+  "npcId": "npc_ayah",
+  "npcName": "Ayah",
+  "portrait": "assets/portraits/portrait_ayah.webp",
+  "timeGreetings": {
+    "pagi": "Pagi, {player}! Kopi Ayah udah siap, kamu udah siap belum?",
+    "siang": "Eh siang, Nak! Gimana sekolah hari ini, seru?",
+    "sore": "Sore, Nak! Wah kelihatannya produktif banget nih hari ini.",
+    "malam": "Malam {player}! Yuk santai sebentar, evaluasi hari ini."
+  },
+  "variedChats": [
+    {
+      "text": "Ayah lihat kamu rajin banget ngembangin diri — belajar iya, olahraga iya. Nah itu baru modal keren buat masa depan!",
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Nanti habis lulus SMA, mau kuliah pakai beasiswa atau langsung kerja dua-duanya oke banget. Kuncinya cuma satu: konsisten!",
+      "expression": "happy",
+      "playerExpression": "thinking"
+    },
+    {
+      "text": "Coba deh sering-sering intip aplikasi Dompet di HP-mu. Orang yang jago ngatur duit itu selalu tahu uangnya lari ke mana.",
+      "expression": "thinking",
+      "playerExpression": "thinking"
+    },
+    {
+      "text": "Kalau nanti kamu udah mulai sewa tempat tinggal sendiri, bandingin dulu harga Kos sama Apartemen sama pemasukanmu ya. Jangan sampai besar pasak daripada tiang!",
+      "expression": "proud",
+      "playerExpression": "happy"
+    }
+  ],
+  "nodes": {
+    "start": {
+      "id": "start",
+      "speaker": "npc",
+      "text": "Pagi, {player}! Udah cek motor sama isi dompet? Anak SMA keren itu yang siap sebelum berangkat, haha!",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Yah, bagi tips dong biar uang saku nggak cepat habis!",
+          "next": "financial_tip"
+        },
+        {
+          "text": "Bensin motorku kira-kira masih aman nggak ya Yah?",
+          "next": "motor_tip"
+        },
+        {
+          "text": "Aku berangkat dulu ya Yah, doain lancar!",
+          "next": "goodbye"
+        }
+      ]
+    },
+    "financial_tip": {
+      "id": "financial_tip",
+      "speaker": "npc",
+      "text": "Gampang sebenarnya: setiap keluar uang, langsung cek catatan di Dompet HP. Begitu kelihatan angka jajanmu, biasanya kamu langsung otomatis ngerem sendiri, haha!",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Haha bener juga Yah, siap laksanakan!",
+          "next": null
+        }
+      ]
+    },
+    "motor_tip": {
+      "id": "motor_tip",
+      "speaker": "npc",
+      "text": "Patokannya simpel: kalau bensin udah di bawah 30%, langsung belok ke SPBU Bang Dodi. Percaya deh, dorong motor siang bolong itu nggak aesthetic sama sekali!",
+      "expression": "surprised",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Wkwk siap Yah, nanti aku isi bensin di jalan!",
+          "next": null
+        }
+      ]
+    },
+    "goodbye": {
+      "id": "goodbye",
+      "speaker": "npc",
+      "text": "Hati-hati di jalan ya Nak! Fokus belajar, tapi jangan lupa nikmati masa SMA-mu juga.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    }
+  }
+}

@@ -1,0 +1,140 @@
+{
+  "id": "dia_ibu_home",
+  "npcId": "npc_ibu",
+  "npcName": "Ibu",
+  "portrait": "assets/portraits/portrait_ibu.webp",
+  "timeGreetings": {
+    "pagi": "Pagi, Nak! Udah rapi aja anak Ibu!",
+    "siang": "Eh udah pulang, Nak? Panas banget ya di luar?",
+    "sore": "Sore {player}, capek nggak seharian tadi?",
+    "malam": "Udah malam lho, Nak. Jangan begadang main HP terus ya!"
+  },
+  "variedChats": [
+    {
+      "text": "Makan di rumah itu gratis, sehat, terus bikin uang sakumu awet lho, {player}. Kalau lapar langsung ke meja makan aja, Ibu selalu masakin!",
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Rasanya baru kemarin Ibu anter kamu masuk SD, eh sekarang udah kelas 12 aja. Ibu bangga lihat kamu makin mandiri.",
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Kalau kepala lagi mumet mikirin pelajaran, mampir sebentar ke Masjid Al-Harmoni sebelah ya Nak. Habis doa biasanya hati jadi plong.",
+      "expression": "thinking",
+      "playerExpression": "thinking"
+    },
+    {
+      "text": "Jangan lupa sisihin uang ke Celengan Ayam di awal bulan ya! Kalau nunggu sisa akhir bulan, biasanya keburu habis buat jajan, hehe.",
+      "expression": "happy",
+      "playerExpression": "surprised"
+    }
+  ],
+  "nodes": {
+    "start": {
+      "id": "start",
+      "speaker": "npc",
+      "text": "Eh {player}, udah siap berangkat? Jangan buru-buru amat dong, cek dulu tas sama uang sakumu udah beres belum!",
+      "expression": "happy",
+      "playerExpression": "neutral",
+      "choices": [
+        {
+          "text": "Bu, mau ambil uang saku bulan ini dong!",
+          "next": "allowance_given",
+          "requires": {
+            "flagNot": "received_allowance_month1"
+          },
+          "disabledReason": "(Uang saku bulan ini sudah diambil)"
+        },
+        {
+          "text": "Ibu masak apa nih hari ini? Wangi banget!",
+          "next": "ask_breakfast"
+        },
+        {
+          "text": "Aku pamit berangkat dulu ya Bu, doain lancar!",
+          "next": "say_goodbye"
+        }
+      ]
+    },
+    "allowance_given": {
+      "id": "allowance_given",
+      "speaker": "npc",
+      "text": "Nih uang saku Rp1.000.000 buat sebulan penuh. Atur baik-baik ya Nak — langsung bikin anggarannya di HP atau meja belajar biar nggak bablas!",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "effects": [
+        {
+          "type": "grant_allowance"
+        },
+        {
+          "type": "set_flag",
+          "flagKey": "received_allowance_month1",
+          "value": true
+        }
+      ],
+      "choices": [
+        {
+          "text": "Siap Bu! Aku langsung atur anggarannya sekarang.",
+          "next": "budget_reminder",
+          "effects": [
+            {
+              "type": "open_budget"
+            }
+          ]
+        },
+        {
+          "text": "Makasih banyak ya Bu, sayang Ibu!",
+          "next": "end_conversation"
+        }
+      ]
+    },
+    "budget_reminder": {
+      "id": "budget_reminder",
+      "speaker": "npc",
+      "text": "Nah, pinter! Inget ya, masukin dulu sebagian ke Celengan Ayam sebelum tergoda jajan di luar.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "ask_breakfast": {
+      "id": "ask_breakfast",
+      "speaker": "npc",
+      "text": "Ada lontong sayur hangat kesukaanmu di meja makan! Makan dulu gih, biar nggak lemes di jalan.",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Wah mantap! Aku sarapan dulu ya Bu.",
+          "next": null,
+          "effects": [
+            {
+              "type": "start_activity",
+              "activityId": "sarapan_rumah"
+            }
+          ]
+        },
+        {
+          "text": "Nanti aja deh Bu, aku masih kenyang.",
+          "next": null
+        }
+      ]
+    },
+    "say_goodbye": {
+      "id": "say_goodbye",
+      "speaker": "npc",
+      "text": "Hati-hati di jalan ya Nak! Jangan ngebut, terus cek bensin motormu biar nggak dorong di tengah jalan!",
+      "next": null,
+      "expression": "thinking",
+      "playerExpression": "happy"
+    },
+    "end_conversation": {
+      "id": "end_conversation",
+      "speaker": "npc",
+      "text": "Sama-sama sayang! Semangat sekolahnya hari ini ya!",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    }
+  }
+}

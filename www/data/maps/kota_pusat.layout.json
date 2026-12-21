@@ -1,0 +1,612 @@
+{
+  "version": 4,
+  "id": "kota_pusat",
+  "displayName": "Pusat Kota Harmoni",
+  "type": "exterior",
+  "terrain": {
+    "mode": "plate",
+    "assetId": "terrain_plate_kota_v8"
+  },
+  "world": {
+    "widthTiles": 48,
+    "heightTiles": 32,
+    "tileSize": 32,
+    "spawn": {
+      "x": 4.2,
+      "y": 13.5
+    },
+    "spawns": {
+      "default": {
+        "x": 4.2,
+        "y": 13.5
+      },
+      "from_bus": {
+        "x": 4.2,
+        "y": 13.5
+      },
+      "from_kampus": {
+        "x": 8.0,
+        "y": 10.6
+      },
+      "from_kantor": {
+        "x": 40.0,
+        "y": 10.6
+      },
+      "from_kos": {
+        "x": 8.0,
+        "y": 27.6
+      },
+      "from_apartemen": {
+        "x": 40.0,
+        "y": 27.6
+      }
+    }
+  },
+  "ground": [
+    {
+      "type": "rumput",
+      "x": 0,
+      "y": 0,
+      "w": 48,
+      "h": 32
+    },
+    {
+      "type": "trotoar",
+      "x": 0,
+      "y": 13,
+      "w": 48,
+      "h": 4
+    },
+    {
+      "type": "jalan",
+      "x": 0,
+      "y": 14,
+      "w": 48,
+      "h": 2
+    },
+    {
+      "type": "trotoar",
+      "x": 14,
+      "y": 0,
+      "w": 4,
+      "h": 32
+    },
+    {
+      "type": "jalan",
+      "x": 15,
+      "y": 0,
+      "w": 2,
+      "h": 32
+    },
+    {
+      "type": "trotoar",
+      "x": 30,
+      "y": 0,
+      "w": 4,
+      "h": 32
+    },
+    {
+      "type": "jalan",
+      "x": 31,
+      "y": 0,
+      "w": 2,
+      "h": 32
+    }
+  ],
+  "objects": [
+    {
+      "id": "obj_kampus",
+      "label": "Universitas Harmoni",
+      "assetId": "bld_kampus",
+      "postSmaOnly": true,
+      "x": 8.0,
+      "y": 9.4,
+      "layer": "buildings",
+      "footprint": {
+        "w": 10,
+        "h": 4
+      },
+      "nightLights": [
+        {
+          "dx": -70,
+          "dy": -65
+        },
+        {
+          "dx": 0,
+          "dy": -75
+        },
+        {
+          "dx": 70,
+          "dy": -65
+        }
+      ]
+    },
+    {
+      "id": "obj_kantor",
+      "label": "Gedung Perkantoran Harmoni",
+      "assetId": "bld_kantor",
+      "postSmaOnly": true,
+      "x": 40.0,
+      "y": 9.4,
+      "layer": "buildings",
+      "footprint": {
+        "w": 9,
+        "h": 4
+      },
+      "nightLights": [
+        {
+          "dx": -55,
+          "dy": -78,
+          "color": "0xBCE4FF"
+        },
+        {
+          "dx": 55,
+          "dy": -78,
+          "color": "0xBCE4FF"
+        }
+      ]
+    },
+    {
+      "id": "obj_hunian_kos",
+      "label": "Rumah Kos Harmoni",
+      "assetId": "bld_hunian_kos",
+      "postSmaOnly": true,
+      "x": 8.0,
+      "y": 26.2,
+      "layer": "buildings",
+      "footprint": {
+        "w": 8.5,
+        "h": 4
+      },
+      "nightLights": [
+        {
+          "dx": -45,
+          "dy": -52
+        },
+        {
+          "dx": 45,
+          "dy": -52
+        }
+      ]
+    },
+    {
+      "id": "obj_apartemen",
+      "label": "Apartemen Studio Harmoni",
+      "assetId": "bld_apartemen",
+      "postSmaOnly": true,
+      "x": 40.0,
+      "y": 26.2,
+      "layer": "buildings",
+      "footprint": {
+        "w": 8.5,
+        "h": 4
+      },
+      "nightLights": [
+        {
+          "dx": -45,
+          "dy": -84
+        },
+        {
+          "dx": 45,
+          "dy": -84
+        },
+        {
+          "dx": 0,
+          "dy": -46
+        }
+      ]
+    },
+    {
+      "id": "obj_dekor_mall",
+      "label": "Harmoni Plaza (Landmark Kota)",
+      "assetId": "bld_dekor_mall",
+      "decorative": true,
+      "x": 23.8,
+      "y": 9.4,
+      "layer": "buildings",
+      "footprint": {
+        "w": 10,
+        "h": 4
+      },
+      "nightLights": [
+        {
+          "dx": -80,
+          "dy": -60,
+          "color": "0xFFB3D9"
+        },
+        {
+          "dx": 0,
+          "dy": -80,
+          "color": "0xFFE699"
+        },
+        {
+          "dx": 80,
+          "dy": -60,
+          "color": "0x80F2D8"
+        }
+      ]
+    },
+    {
+      "id": "obj_dekor_taman_air",
+      "label": "Taman Air Mancur Kota",
+      "assetId": "bld_dekor_taman_air",
+      "decorative": true,
+      "x": 23.8,
+      "y": 21.8,
+      "layer": "buildings",
+      "footprint": {
+        "w": 4,
+        "h": 2.4
+      },
+      "nightLights": [
+        {
+          "dx": 0,
+          "dy": -30,
+          "color": "0x9CEBFF"
+        }
+      ]
+    },
+    {
+      "id": "obj_dekor_kafe",
+      "label": "Kopi Harmoni Café",
+      "assetId": "bld_dekor_kafe",
+      "decorative": true,
+      "x": 20.6,
+      "y": 28.6,
+      "layer": "buildings",
+      "footprint": {
+        "w": 6.5,
+        "h": 3.5
+      },
+      "nightLights": [
+        {
+          "dx": -40,
+          "dy": -42,
+          "color": "0xFFD88A"
+        },
+        {
+          "dx": 40,
+          "dy": -42,
+          "color": "0xFFD88A"
+        }
+      ]
+    },
+    {
+      "id": "obj_dekor_bank",
+      "label": "Bank Harmoni",
+      "assetId": "bld_dekor_bank",
+      "decorative": true,
+      "x": 27.6,
+      "y": 28.6,
+      "layer": "buildings",
+      "footprint": {
+        "w": 6.5,
+        "h": 3.5
+      },
+      "nightLights": [
+        {
+          "dx": 0,
+          "dy": -60,
+          "color": "0xC2E4FF"
+        }
+      ]
+    },
+    {
+      "id": "obj_dekor_menara",
+      "label": "Menara Bisnis Harmoni",
+      "assetId": "bld_dekor_menara",
+      "decorative": true,
+      "x": 45.2,
+      "y": 9.4,
+      "layer": "buildings",
+      "footprint": {
+        "w": 4.2,
+        "h": 4
+      },
+      "nightLights": [
+        {
+          "dx": 0,
+          "dy": -110,
+          "color": "0x9ED8FF"
+        }
+      ]
+    },
+    {
+      "id": "obj_halte_kota",
+      "label": "Halte Bus Pusat Kota",
+      "assetId": "prop_halte_bus",
+      "x": 4.2,
+      "y": 12.8,
+      "layer": "buildings",
+      "footprint": {
+        "w": 3.8,
+        "h": 1.6
+      },
+      "nightLights": [
+        {
+          "dx": 0,
+          "dy": -36,
+          "color": "0xBCE6FF"
+        }
+      ]
+    }
+  ],
+  "props": [
+    {
+      "assetId": "prop_bus_kota",
+      "x": 4.0,
+      "y": 14.4
+    },
+    {
+      "assetId": "prop_papan_parkir",
+      "x": 7.6,
+      "y": 10.2
+    },
+    {
+      "assetId": "prop_mobil_putih",
+      "x": 9.5,
+      "y": 10.8
+    },
+    {
+      "assetId": "prop_motor_merah",
+      "x": 12.0,
+      "y": 10.8
+    },
+    {
+      "assetId": "prop_motor_biru",
+      "x": 13.1,
+      "y": 10.8
+    },
+    {
+      "assetId": "prop_papan_parkir",
+      "x": 17.6,
+      "y": 10.2
+    },
+    {
+      "assetId": "prop_mobil_sedan_merah",
+      "x": 19.6,
+      "y": 10.8
+    },
+    {
+      "assetId": "prop_mobil_suv_biru",
+      "x": 22.4,
+      "y": 10.8
+    },
+    {
+      "assetId": "prop_papan_parkir",
+      "x": 33.6,
+      "y": 10.2
+    },
+    {
+      "assetId": "prop_mobil_putih",
+      "x": 35.6,
+      "y": 10.8
+    },
+    {
+      "assetId": "prop_mobil_suv_biru",
+      "x": 38.4,
+      "y": 10.8
+    },
+    {
+      "assetId": "prop_papan_parkir",
+      "x": 7.6,
+      "y": 27.2
+    },
+    {
+      "assetId": "prop_motor_hitam",
+      "x": 9.2,
+      "y": 27.8
+    },
+    {
+      "assetId": "prop_motor_merah",
+      "x": 10.8,
+      "y": 27.8
+    },
+    {
+      "assetId": "prop_motor_biru",
+      "x": 12.4,
+      "y": 27.8
+    },
+    {
+      "assetId": "prop_papan_parkir",
+      "x": 34.6,
+      "y": 27.2
+    },
+    {
+      "assetId": "prop_mobil_sedan_merah",
+      "x": 36.8,
+      "y": 27.8
+    },
+    {
+      "assetId": "prop_mobil_putih",
+      "x": 39.6,
+      "y": 27.8
+    },
+    {
+      "assetId": "prop_lampu_jalan_kota",
+      "x": 8,
+      "y": 12.8
+    },
+    {
+      "assetId": "prop_lampu_jalan_kota",
+      "x": 13,
+      "y": 12.8
+    },
+    {
+      "assetId": "prop_lampu_jalan_kota",
+      "x": 19,
+      "y": 12.8
+    },
+    {
+      "assetId": "prop_lampu_jalan_kota",
+      "x": 24,
+      "y": 12.8
+    },
+    {
+      "assetId": "prop_lampu_jalan_kota",
+      "x": 29,
+      "y": 12.8
+    },
+    {
+      "assetId": "prop_lampu_jalan_kota",
+      "x": 35,
+      "y": 12.8
+    },
+    {
+      "assetId": "prop_lampu_jalan_kota",
+      "x": 42,
+      "y": 12.8
+    },
+    {
+      "assetId": "prop_lampu_jalan_kota",
+      "x": 8,
+      "y": 16.8
+    },
+    {
+      "assetId": "prop_lampu_jalan_kota",
+      "x": 19,
+      "y": 16.8
+    },
+    {
+      "assetId": "prop_lampu_jalan_kota",
+      "x": 28,
+      "y": 16.8
+    },
+    {
+      "assetId": "prop_lampu_jalan_kota",
+      "x": 36,
+      "y": 16.8
+    },
+    {
+      "assetId": "prop_lampu_jalan_kota",
+      "x": 43,
+      "y": 16.8
+    },
+    {
+      "assetId": "prop_pot_bunga",
+      "x": 19.0,
+      "y": 19.6
+    },
+    {
+      "assetId": "prop_pot_bunga",
+      "x": 28.4,
+      "y": 19.6
+    },
+    {
+      "assetId": "prop_pot_bunga",
+      "x": 19.0,
+      "y": 22.8
+    },
+    {
+      "assetId": "prop_pot_bunga",
+      "x": 28.4,
+      "y": 22.8
+    },
+    {
+      "assetId": "prop_bench",
+      "x": 21.0,
+      "y": 18.2
+    },
+    {
+      "assetId": "prop_bench",
+      "x": 26.5,
+      "y": 18.2
+    },
+    {
+      "assetId": "prop_tree_large",
+      "x": 2.2,
+      "y": 5.0
+    },
+    {
+      "assetId": "prop_tree_large",
+      "x": 12.8,
+      "y": 4.2
+    },
+    {
+      "assetId": "prop_tree_large",
+      "x": 18.8,
+      "y": 18.4
+    },
+    {
+      "assetId": "prop_tree_large",
+      "x": 29.0,
+      "y": 18.4
+    },
+    {
+      "assetId": "prop_tree_large",
+      "x": 35.0,
+      "y": 21.0
+    },
+    {
+      "assetId": "prop_tree_large",
+      "x": 45.2,
+      "y": 21.0
+    }
+  ],
+  "interactables": [
+    {
+      "id": "int_halte_kota",
+      "type": "bus_stop",
+      "originArea": "kota_pusat",
+      "x": 2.0,
+      "y": 12.0,
+      "w": 4.4,
+      "h": 2.2,
+      "prompt": "Tekan [E] Halte Bus Trans-Harmoni (Kembali ke Kawasan Awal)"
+    },
+    {
+      "id": "int_enter_kampus",
+      "type": "door",
+      "targetMap": "kampus",
+      "targetSpawn": "from_hub",
+      "openingHoursId": "kampus",
+      "postSmaOnly": true,
+      "x": 6.5,
+      "y": 9.2,
+      "w": 3,
+      "h": 1.6,
+      "prompt": "Tekan [E] Masuk ke Universitas Harmoni (Pasca-SMA)"
+    },
+    {
+      "id": "int_enter_kantor",
+      "type": "door",
+      "targetMap": "kantor",
+      "targetSpawn": "from_hub",
+      "openingHoursId": "kantor",
+      "postSmaOnly": true,
+      "x": 38.5,
+      "y": 9.2,
+      "w": 3,
+      "h": 1.6,
+      "prompt": "Tekan [E] Masuk ke Gedung Perkantoran Harmoni (Pasca-SMA)"
+    },
+    {
+      "id": "int_enter_kos",
+      "type": "door",
+      "targetMap": "hunian_kos",
+      "targetSpawn": "from_hub",
+      "openingHoursId": "hunian_kos",
+      "postSmaOnly": true,
+      "x": 6.5,
+      "y": 26.0,
+      "w": 3,
+      "h": 1.6,
+      "prompt": "Tekan [E] Masuk ke Rumah Kos Harmoni (Pasca-SMA)"
+    },
+    {
+      "id": "int_enter_apartemen",
+      "type": "door",
+      "targetMap": "apartemen",
+      "targetSpawn": "from_hub",
+      "openingHoursId": "apartemen",
+      "postSmaOnly": true,
+      "x": 38.5,
+      "y": 26.0,
+      "w": 3,
+      "h": 1.6,
+      "prompt": "Tekan [E] Masuk ke Apartemen Studio Harmoni (Pasca-SMA)"
+    }
+  ],
+  "colliders": [],
+  "npcs": []
+}

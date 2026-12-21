@@ -1,0 +1,390 @@
+/* ============================================================================
+ * Life Journey Android — Fullscreen Landscape & Tactile Mobile Controls CSS
+ * ============================================================================ */
+
+html, body {
+  width: 100vw !important;
+  height: 100dvh !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  background-color: #0B101E !important;
+  touch-action: none !important;
+  overscroll-behavior: none !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+  -webkit-touch-callout: none !important;
+  -webkit-tap-highlight-color: transparent !important;
+}
+
+#game-wrapper {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100dvh !important;
+  max-width: 100vw !important;
+  max-height: 100dvh !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  background: #0B101E !important;
+  overflow: hidden !important;
+}
+
+/* Phaser canvas fills viewport natively with Phaser.Scale.FIT (exact touch coords!) */
+#game-container {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  image-rendering: pixelated;
+}
+
+/* DOM UI Stage stays exact logical 960x540 & scales proportionally to match Phaser canvas */
+#ui-container {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  width: 960px !important;
+  height: 540px !important;
+  transform: translate(-50%, -50%) scale(var(--lj-ui-scale, 1)) !important;
+  transform-origin: center center !important;
+  pointer-events: none;
+  z-index: 100;
+}
+
+/* Allow scrolling smoothly inside scrollable phone screens, modals & logs on touch */
+#ui-container .lj-phone-screen,
+#ui-container .lj-phone-body,
+#ui-container .lj-phone-scroll,
+#ui-container .lj-modal-body,
+#ui-container .shop-items-grid,
+#ui-container .lj-story-log-list,
+#ui-container .cc-v7-card,
+.lj-phone-body,
+.lj-phone-screen {
+  touch-action: pan-y !important;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Responsive anime dialogue portraits on compact Android landscape phones (zero head cropping!) */
+@media (max-height: 480px) {
+  #dialogue-overlay .dialogue-stage {
+    bottom: 126px !important;
+    height: calc(100dvh - 130px) !important;
+    align-items: flex-end !important;
+  }
+  #dialogue-overlay .dialogue-portrait-wrap,
+  #dialogue-overlay .anime-portrait-box {
+    height: min(230px, 56dvh) !important;
+    max-height: 56dvh !important;
+    width: auto !important;
+  }
+  #dialogue-overlay .anime-portrait-img {
+    height: 100% !important;
+    max-height: 56dvh !important;
+    width: auto !important;
+    object-fit: contain !important;
+    object-position: bottom center !important;
+  }
+  #dialogue-overlay .dialogue-box-container {
+    min-height: 112px !important;
+    max-height: 132px !important;
+    padding: 8px 14px !important;
+    bottom: 8px !important;
+  }
+}
+
+/* Allow input fields (nama karakter, nominal tabungan) to remain selectable & typable */
+input, textarea {
+  user-select: text !important;
+  -webkit-user-select: text !important;
+  touch-action: manipulation !important;
+}
+
+/* Hide desktop keyboard-only hints slightly when touch controls are active */
+body.lj-mobile-active .hud-btn-phone .hud-phone-sub {
+  display: none;
+}
+
+/* ── Dedicated Mobile Touch Controls Layer (Anchored to Real Screen Edges) ── */
+#mobile-controls-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 900;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.18s ease, visibility 0.18s ease;
+}
+
+#mobile-controls-layer.visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+/* Left Thumb: Virtual Analog Joystick */
+.lj-joy-zone {
+  position: absolute;
+  left: max(18px, env(safe-area-inset-left, 18px));
+  bottom: max(18px, env(safe-area-inset-bottom, 18px));
+  width: 136px;
+  height: 136px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+.lj-joy-base {
+  position: relative;
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, rgba(31, 42, 68, 0.52), rgba(12, 18, 34, 0.72));
+  border: 2px solid rgba(217, 164, 65, 0.55);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45), inset 0 0 14px rgba(217, 164, 65, 0.14);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.lj-joy-zone.active .lj-joy-base {
+  border-color: rgba(244, 200, 96, 0.92);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.5), 0 0 16px rgba(217, 164, 65, 0.35);
+}
+
+/* Subtle 4-way chevron markers inside joystick ring */
+.lj-joy-arrow {
+  position: absolute;
+  width: 0;
+  height: 0;
+  opacity: 0.48;
+  pointer-events: none;
+}
+.lj-joy-arrow.up    { top: 9px; left: 50%; transform: translateX(-50%); border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 6px solid #F7EEDA; }
+.lj-joy-arrow.down  { bottom: 9px; left: 50%; transform: translateX(-50%); border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 6px solid #F7EEDA; }
+.lj-joy-arrow.left  { left: 9px; top: 50%; transform: translateY(-50%); border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-right: 6px solid #F7EEDA; }
+.lj-joy-arrow.right { right: 9px; top: 50%; transform: translateY(-50%); border-top: 5px solid transparent; border-bottom: 5px solid transparent; border-left: 6px solid #F7EEDA; }
+
+.lj-joy-knob {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #FFE4A3, #D9A441 68%, #9B6E22 100%);
+  border: 2px solid #FFF5DC;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55);
+  transform: translate3d(0, 0, 0);
+  will-change: transform;
+  pointer-events: none;
+}
+
+/* Right Thumb: Action Button Cluster */
+.lj-action-cluster {
+  position: absolute;
+  right: max(18px, env(safe-area-inset-right, 18px));
+  bottom: max(18px, env(safe-area-inset-bottom, 18px));
+  width: 148px;
+  height: 136px;
+  pointer-events: none;
+}
+
+.lj-touch-btn {
+  position: absolute;
+  pointer-events: auto;
+  touch-action: none;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  color: #F7EEDA;
+  font-family: 'Nunito', system-ui, sans-serif;
+  font-weight: 800;
+  transition: transform 0.08s ease, box-shadow 0.16s ease, opacity 0.16s ease, border-color 0.16s ease;
+}
+
+.lj-touch-btn:active,
+.lj-touch-btn.pressed {
+  transform: scale(0.91);
+}
+
+/* Big Primary Context Action Button (Bottom-Right Corner) */
+#lj-btn-action {
+  right: 4px;
+  bottom: 4px;
+  width: 76px;
+  height: 76px;
+  background: radial-gradient(circle at 35% 30%, rgba(44, 60, 96, 0.85), rgba(18, 26, 46, 0.92));
+  border: 2.5px solid rgba(217, 164, 65, 0.55);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+  opacity: 0.72;
+}
+
+#lj-btn-action.ready {
+  opacity: 1;
+  background: radial-gradient(circle at 32% 28%, #FFE29A, #DF9F32 68%, #A56A14 100%);
+  border-color: #FFF7DF;
+  color: #1A1308;
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.55), 0 0 18px rgba(244, 196, 82, 0.55);
+  animation: ljActionPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes ljActionPulse {
+  0%, 100% { box-shadow: 0 6px 20px rgba(0, 0, 0, 0.55), 0 0 14px rgba(244, 196, 82, 0.45); }
+  50%      { box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55), 0 0 24px rgba(255, 218, 114, 0.78); }
+}
+
+#lj-btn-action .lj-btn-label {
+  font-size: 10px;
+  line-height: 1.05;
+  max-width: 64px;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Secondary Motor Toggle Button (Left of Action Button) */
+#lj-btn-motor {
+  right: 90px;
+  bottom: 10px;
+  width: 52px;
+  height: 52px;
+  background: rgba(24, 34, 58, 0.84);
+  border: 2px solid rgba(138, 178, 232, 0.65);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  font-size: 9px;
+}
+
+#lj-btn-motor.mounted {
+  background: linear-gradient(145deg, #2D67B5, #1D4580);
+  border-color: #A8D4FF;
+  box-shadow: 0 4px 16px rgba(56, 132, 230, 0.55);
+}
+
+/* Secondary Quick Phone Button (Above Action Button) */
+#lj-btn-phone {
+  right: 12px;
+  bottom: 88px;
+  width: 52px;
+  height: 52px;
+  background: linear-gradient(145deg, rgba(255, 240, 234, 0.92), rgba(246, 214, 224, 0.92));
+  border: 2px solid #FFFFFF;
+  color: #2B2438;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+  font-size: 9px;
+}
+
+/* Native-Style Exit Confirm Overlay (Triggered by Android Hardware Back) */
+#lj-exit-dialog {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(8, 12, 24, 0.76);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+
+.lj-exit-card {
+  width: min(360px, 90vw);
+  background: #1B2540;
+  border: 2px solid #D9A441;
+  border-radius: 16px;
+  padding: 18px 20px;
+  color: #F7EEDA;
+  text-align: center;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);
+}
+
+.lj-exit-card h3 {
+  font-size: 17px;
+  margin-bottom: 6px;
+  color: #FFE4A3;
+}
+
+.lj-exit-card p {
+  font-size: 13px;
+  color: #CBD5E8;
+  margin-bottom: 16px;
+  line-height: 1.45;
+}
+
+.lj-exit-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.lj-exit-btn {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-weight: 800;
+  font-size: 13px;
+  border: none;
+  cursor: pointer;
+}
+
+.lj-exit-btn.cancel {
+  background: #2C3B60;
+  color: #F7EEDA;
+}
+
+.lj-exit-btn.confirm {
+  background: linear-gradient(135deg, #E8B14A, #C98824);
+  color: #161006;
+}
+
+/* Portrait Warning Fallback (Native AndroidManifest already locks sensorLandscape) */
+#lj-rotate-notice {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  background: #0D1426;
+  color: #F7EEDA;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  text-align: center;
+  padding: 24px;
+}
+
+@media (orientation: portrait) and (max-width: 700px) {
+  #lj-rotate-notice {
+    display: flex;
+  }
+}
+
+/* Compact adjustments for smaller landscape phones (< 400px tall) */
+@media (max-height: 400px) {
+  .lj-joy-zone {
+    left: max(12px, env(safe-area-inset-left, 12px));
+    bottom: max(10px, env(safe-area-inset-bottom, 10px));
+    width: 118px;
+    height: 118px;
+  }
+  .lj-joy-base { width: 98px; height: 98px; }
+  .lj-joy-knob { width: 42px; height: 42px; }
+  .lj-action-cluster {
+    right: max(12px, env(safe-area-inset-right, 12px));
+    bottom: max(10px, env(safe-area-inset-bottom, 10px));
+    width: 132px;
+    height: 122px;
+  }
+  #lj-btn-action { width: 68px; height: 68px; }
+  #lj-btn-motor  { right: 80px; width: 46px; height: 46px; }
+  #lj-btn-phone  { bottom: 78px; right: 10px; width: 46px; height: 46px; }
+}

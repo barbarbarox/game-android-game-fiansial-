@@ -1,0 +1,346 @@
+/**
+ * npcSchedule.js — Single-Source-of-Truth Daily Schedule & Anti-Duplication Engine (Life Journey v7.5).
+ *
+ * INVARIANT (Strictly Enforced):
+ *  At ANY minute of ANY day (0..1439, Senin..Minggu), each of the 12 canonical NPCs
+ *  can exist on AT MOST ONE map (or `null` when resting off-map at their private home).
+ *  An NPC can NEVER appear in two locations at the same time (e.g., Budi is in `school`
+ *  during 07:00-14:30, NEVER simultaneously in `town_hub` and `school`!).
+ */
+
+import { NPC_REGISTRY } from './affinity.js';
+
+export const MAP_LABELS = {
+  home: 'Rumah',
+  town_hub: 'Kawasan Awal (Jalanan)',
+  kota_pusat: 'Pusat Kota Harmoni',
+  school: 'SMA Negeri 1',
+  minimarket: 'Mini Mart',
+  toko_kosmetik: 'Toko Cantik Kosmetik',
+  spbu: 'SPBU Harmoni',
+  game_center: 'Game Center',
+  gym: 'Gym Harmoni',
+  masjid: 'Masjid Al-Harmoni',
+  kampus: 'Universitas Harmoni',
+  kantor: 'Gedung Perkantoran',
+  hunian_kos: 'Rumah Kos Harmoni',
+  apartemen: 'Apartemen Studio'
+};
+
+const h = (hr, mn = 0) => hr * 60 + mn;
+
+/**
+ * Visual sprite metadata & default dialogue per canonical NPC.
+ */
+export const NPC_SPAWN_META = {
+  npc_ibu: {
+    id: 'npc_ibu',
+    name: 'Ibu',
+    role: 'Ibu Rumah Tangga',
+    assetId: 'npc_sheet_family',
+    dialogId: 'dia_ibu_home'
+  },
+  npc_ayah: {
+    id: 'npc_ayah',
+    name: 'Ayah',
+    role: 'Kepala Keluarga',
+    assetId: 'npc_sheet_family',
+    dialogId: 'dia_ayah_home'
+  },
+  npc_budi: {
+    id: 'npc_budi',
+    name: 'Budi',
+    role: 'Sahabat Sekelas',
+    assetId: 'npc_budi',
+    dialogId: 'dia_budi_school'
+  },
+  npc_rani: {
+    id: 'npc_rani',
+    name: 'Rani',
+    role: 'Teman Sekelas',
+    assetId: 'npc_siti',
+    dialogId: 'dia_rani_game'
+  },
+  npc_sri: {
+    id: 'npc_sri',
+    name: 'Ibu Sri',
+    role: 'Pemilik Kantin',
+    assetId: 'npc_sheet_vendors',
+    dialogId: 'dia_sri_kantin'
+  },
+  npc_kasir_mini: {
+    id: 'npc_kasir_mini',
+    name: 'Rian',
+    role: 'Kasir Minimarket',
+    assetId: 'npc_sheet_vendors',
+    dialogId: 'dia_maya_minimarket'
+  },
+  npc_mbak_maya: {
+    id: 'npc_mbak_maya',
+    name: 'Mbak Maya',
+    role: 'Beauty Advisor',
+    assetId: 'npc_sheet_vendors',
+    dialogId: 'dia_cindy_kosmetik'
+  },
+  npc_bang_dodi: {
+    id: 'npc_bang_dodi',
+    name: 'Bang Dodi',
+    role: 'Petugas SPBU',
+    assetId: 'npc_sheet_vendors',
+    dialogId: 'dia_doni_spbu'
+  },
+  npc_operator_game: {
+    id: 'npc_operator_game',
+    name: 'Kak Riko',
+    role: 'Operator Game Center',
+    assetId: 'npc_sheet_vendors',
+    dialogId: 'dia_riko_game'
+  },
+  npc_pak_anto: {
+    id: 'npc_pak_anto',
+    name: 'Pak Anto',
+    role: 'Penjaga Lingkungan Kota',
+    assetId: 'npc_pak_anto',
+    dialogId: 'dia_pak_anto_hub'
+  },
+  npc_coach_tegar: {
+    id: 'npc_coach_tegar',
+    name: 'Coach Tegar',
+    role: 'Pelatih Gym Harmoni',
+    assetId: 'npc_coach_tegar',
+    dialogId: 'dia_coach_gym'
+  },
+  npc_ustadz_farhan: {
+    id: 'npc_ustadz_farhan',
+    name: 'Ustadz Farhan',
+    role: 'Pengurus Masjid',
+    assetId: 'npc_ustadz_farhan',
+    dialogId: 'dia_ustadz_masjid'
+  }
+};
+
+/**
+ * Daily non-overlapping schedule slots per canonical NPC.
+ * Each slot covers [start, end) in minutes of day (0..1440).
+ * `days`: 'weekday' (1..5), 'weekend' (6..7), or 'all' (1..7).
+ * First matching slot wins -> GUARANTEES each NPC exists on at most 1 map!
+ */
+export const NPC_SCHEDULES = {
+  npc_budi: [
+    // Senin-Jumat: berangkat -> SEKOLAH -> pulang di kota -> mabar di Game Center
+    { days: 'weekday', start: h(6, 0),  end: h(7, 0),  mapId: 'town_hub',    x: 13,  y: 14, activity: 'Berangkat menuju SMA Negeri 1' },
+    { days: 'weekday', start: h(7, 0),  end: h(14, 30), mapId: 'school',     x: 13.0, y: 5.5,  activity: 'Mengikuti pelajaran di SMA' },
+    { days: 'weekday', start: h(14, 30), end: h(17, 0), mapId: 'town_hub',   x: 17,  y: 14, activity: 'Pulang sekolah & santai di kota' },
+    { days: 'weekday', start: h(17, 0), end: h(21, 0), mapId: 'game_center', x: 11,  y: 7,  activity: 'Main arcade di Game Center' },
+    // Sabtu-Minggu: olahraga pagi di Gym -> sore di Game Center
+    { days: 'weekend', start: h(8, 0),  end: h(12, 0), mapId: 'gym',         x: 11,  y: 11, activity: 'Latihan kebugaran akhir pekan' },
+    { days: 'weekend', start: h(12, 0), end: h(14, 0), mapId: 'town_hub',    x: 24,  y: 17, activity: 'Jalan santai di Kota Harmoni' },
+    { days: 'weekend', start: h(14, 0), end: h(21, 0), mapId: 'game_center', x: 11,  y: 7,  activity: 'Mabar akhir pekan di Game Center' }
+  ],
+
+  npc_rani: [
+    // Senin-Jumat: SEKOLAH -> jalan kota / kosmetik -> mabar sore di Game Center
+    { days: 'weekday', start: h(6, 15), end: h(7, 0),  mapId: 'town_hub',    x: 16,  y: 14, activity: 'Berangkat ke SMA Negeri 1' },
+    { days: 'weekday', start: h(7, 0),  end: h(14, 30), mapId: 'school',     x: 14.5, y: 16.5, activity: 'Belajar & membaca di perpustakaan SMA' },
+    { days: 'weekday', start: h(14, 30), end: h(16, 30), mapId: 'town_hub',  x: 37,  y: 14, activity: 'Jalan sore dekat Toko Kosmetik' },
+    { days: 'weekday', start: h(16, 30), end: h(20, 30), mapId: 'game_center', x: 14, y: 7, activity: 'Main co-op di Game Center' },
+    // Sabtu-Minggu: Toko Kosmetik pagi -> Pusat Kota siang -> Game Center sore
+    { days: 'weekend', start: h(9, 0),  end: h(13, 0), mapId: 'toko_kosmetik', x: 9.5, y: 6.5, activity: 'Melihat skincare di Toko Cantik' },
+    { days: 'weekend', start: h(13, 0), end: h(15, 0), mapId: 'kota_pusat',    x: 22,  y: 17,  activity: 'Jalan santai di Taman Air Mancur Pusat Kota' },
+    { days: 'weekend', start: h(15, 0), end: h(20, 0), mapId: 'game_center', x: 14,  y: 7,  activity: 'Mabar sore di Game Center' }
+  ],
+
+  npc_ibu: [
+    { days: 'all', start: h(5, 0),  end: h(9, 30),  mapId: 'home',       x: 20, y: 13.5, activity: 'Menyiapkan sarapan di dapur' },
+    { days: 'all', start: h(9, 30), end: h(11, 0),  mapId: 'minimarket', x: 10, y: 8,    activity: 'Belanja kebutuhan dapur di Mini Mart' },
+    { days: 'all', start: h(11, 0), end: h(22, 0),  mapId: 'home',       x: 20, y: 13.5, activity: 'Mengurus rumah & memasak' },
+    { days: 'all', start: h(22, 0), end: h(24, 0),  mapId: 'home',       x: 15, y: 5,    activity: 'Beristirahat di kamar' },
+    { days: 'all', start: h(0, 0),  end: h(5, 0),   mapId: 'home',       x: 15, y: 5,    activity: 'Beristirahat di kamar' }
+  ],
+
+  npc_ayah: [
+    // Senin-Jumat: pagi di rumah -> kerja di Gedung Perkantoran -> sore/malam di rumah
+    { days: 'weekday', start: h(5, 0),  end: h(7, 30),  mapId: 'home',   x: 12, y: 15.5, activity: 'Sarapan & minum kopi sebelum kerja' },
+    { days: 'weekday', start: h(7, 30), end: h(16, 30), mapId: 'kantor', x: 11, y: 6.5,  activity: 'Bekerja di Gedung Perkantoran' },
+    { days: 'weekday', start: h(16, 30), end: h(22, 0), mapId: 'home',   x: 12, y: 15.5, activity: 'Bersantai bersama keluarga di rumah' },
+    { days: 'weekday', start: h(22, 0), end: h(24, 0),  mapId: 'home',   x: 17, y: 5,    activity: 'Beristirahat di kamar' },
+    { days: 'weekday', start: h(0, 0),  end: h(5, 0),   mapId: 'home',   x: 17, y: 5,    activity: 'Beristirahat di kamar' },
+    // Sabtu-Minggu: rumah -> masjid siang -> rumah
+    { days: 'weekend', start: h(5, 0),  end: h(11, 30), mapId: 'home',   x: 12, y: 15.5, activity: 'Santai akhir pekan di rumah' },
+    { days: 'weekend', start: h(11, 30), end: h(13, 30), mapId: 'masjid', x: 6, y: 12.5, activity: 'Beribadah di Masjid Al-Harmoni' },
+    { days: 'weekend', start: h(13, 30), end: h(22, 0), mapId: 'home',   x: 12, y: 15.5, activity: 'Kumpul keluarga di rumah' },
+    { days: 'weekend', start: h(22, 0), end: h(24, 0),  mapId: 'home',   x: 17, y: 5,    activity: 'Beristirahat di kamar' },
+    { days: 'weekend', start: h(0, 0),  end: h(5, 0),   mapId: 'home',   x: 17, y: 5,    activity: 'Beristirahat di kamar' }
+  ],
+
+  npc_sri: [
+    { days: 'weekday', start: h(6, 30), end: h(15, 30), mapId: 'school',     x: 22, y: 4, activity: 'Berjualan di Kantin SMA' },
+    { days: 'weekday', start: h(15, 30), end: h(17, 30), mapId: 'minimarket', x: 10, y: 11, activity: 'Belanja bahan dagangan kantin' }
+  ],
+
+  npc_kasir_mini: [
+    { days: 'all', start: h(7, 0), end: h(22, 0), mapId: 'minimarket', x: 5, y: 12, activity: 'Menjaga kasir Mini Mart' }
+  ],
+
+  npc_mbak_maya: [
+    { days: 'all', start: h(9, 0), end: h(20, 0), mapId: 'toko_kosmetik', x: 14, y: 9, activity: 'Melayani pelanggan di Toko Cantik' }
+  ],
+
+  npc_bang_dodi: [
+    { days: 'all', start: h(6, 0), end: h(23, 0), mapId: 'spbu', x: 7, y: 5, activity: 'Bertugas mengisi BBM di SPBU Harmoni' }
+  ],
+
+  npc_operator_game: [
+    { days: 'all', start: h(10, 0), end: h(22, 0), mapId: 'game_center', x: 5, y: 11, activity: 'Mengelola mesin arcade & kafe' }
+  ],
+
+  npc_pak_anto: [
+    { days: 'all', start: h(6, 0),  end: h(12, 0), mapId: 'town_hub', x: 12, y: 17, activity: 'Patroli pagi kawasan Rumah & Masjid' },
+    { days: 'all', start: h(12, 0), end: h(13, 30), mapId: 'masjid',  x: 6,  y: 12.5, activity: 'Sholat Dzuhur & istirahat di Masjid' },
+    { days: 'all', start: h(13, 30), end: h(22, 0), mapId: 'town_hub', x: 38, y: 14, activity: 'Menjaga ketertiban pusat Kota Harmoni' },
+    { days: 'all', start: h(22, 0), end: h(24, 0), mapId: 'town_hub', x: 24, y: 17, activity: 'Ronda malam Kota Harmoni' },
+    { days: 'all', start: h(0, 0),  end: h(6, 0),  mapId: 'town_hub', x: 24, y: 17, activity: 'Ronda dini hari Kota Harmoni' }
+  ],
+
+  npc_coach_tegar: [
+    { days: 'all', start: h(6, 0),  end: h(7, 30), mapId: 'town_hub', x: 25, y: 17,  activity: 'Jogging pagi di sekitar Gym Harmoni' },
+    { days: 'all', start: h(7, 30), end: h(21, 0), mapId: 'gym',      x: 11, y: 7.5, activity: 'Melatih kebugaran di Gym Harmoni' }
+  ],
+
+  npc_ustadz_farhan: [
+    { days: 'all', start: h(4, 0), end: h(22, 0), mapId: 'masjid', x: 14, y: 4.2, activity: 'Membimbing & melayani jamaah Masjid' }
+  ]
+};
+
+export const NPC_INTRO_GATES = {
+  npc_budi: {
+    chapterId: 'ch1_sekolah',
+    homeMap: 'school',
+    hint: 'Belum berjumpa · Kunjungi SMA Negeri 1 dulu'
+  },
+  npc_rani: {
+    chapterId: 'ch1_sekolah',
+    homeMap: 'school',
+    hint: 'Belum berjumpa · Kunjungi SMA Negeri 1 dulu'
+  }
+};
+
+function matchesDayRule(ruleDays, dayOfWeek) {
+  if (ruleDays === 'all') return true;
+  if (ruleDays === 'weekday') return dayOfWeek >= 1 && dayOfWeek <= 5;
+  if (ruleDays === 'weekend') return dayOfWeek === 6 || dayOfWeek === 7;
+  return Array.isArray(ruleDays) && ruleDays.includes(dayOfWeek);
+}
+
+/**
+ * Determine the SINGLE authoritative location of a canonical NPC at the given clock.
+ * Returns null if the NPC is currently off-map (resting at their private home).
+ *
+ * @param {string} npcId
+ * @param {object} clock
+ * @param {{ tutorialActive?: boolean, tutorialStepId?: string }} [options]
+ * @returns {{ npcId: string, mapId: string, x: number, y: number, activity: string, mapLabel: string }|null}
+ */
+export function getNpcLocation(npcId, clock = {}, options = {}) {
+  const dayNum = clock.day ?? 1;
+  const dayOfWeek = ((dayNum - 1) % 7) + 1;
+  const rawMin = clock.timeOfDay ?? (clock.gameMinutes ?? 360);
+  const minuteOfDay = ((Math.floor(rawMin) % 1440) + 1440) % 1440;
+
+  // Tutorial safety override: keep essential tutorial NPCs at their tutorial spot
+  // ONLY while the player still needs them (still strictly 1 location, zero duplication!).
+  if (options.tutorialActive) {
+    const sid = options.tutorialStepId || '';
+    if (npcId === 'npc_ibu' && ['T01', 'T02', 'T03', 'T04', 'T05', 'T06'].includes(sid)) {
+      return { npcId, mapId: 'home', x: 20, y: 13.5, activity: 'Menunggumu di dapur (Tutorial)', mapLabel: MAP_LABELS.home };
+    }
+    if (npcId === 'npc_sri' && ['T08', 'T09', 'T10', 'T11'].includes(sid)) {
+      return { npcId, mapId: 'school', x: 22, y: 4, activity: 'Melayani di Kantin SMA', mapLabel: MAP_LABELS.school };
+    }
+    if (npcId === 'npc_kasir_mini' && sid === 'T14') {
+      return { npcId, mapId: 'minimarket', x: 5, y: 12, activity: 'Menjaga kasir Mini Mart', mapLabel: MAP_LABELS.minimarket };
+    }
+    if (npcId === 'npc_mbak_maya' && sid === 'T15') {
+      return { npcId, mapId: 'toko_kosmetik', x: 14, y: 9, activity: 'Melayani di Toko Cantik', mapLabel: MAP_LABELS.toko_kosmetik };
+    }
+    if (npcId === 'npc_bang_dodi' && sid === 'T17') {
+      return { npcId, mapId: 'spbu', x: 7, y: 5, activity: 'Bertugas di SPBU Harmoni', mapLabel: MAP_LABELS.spbu };
+    }
+  }
+
+  const slots = NPC_SCHEDULES[npcId];
+  if (!slots) return null;
+
+  const introGate = NPC_INTRO_GATES[npcId];
+  const hasIntroFilter = Array.isArray(options.seenChapters);
+  const needsIntro = Boolean(introGate && hasIntroFilter && !options.seenChapters.includes(introGate.chapterId));
+
+  for (const slot of slots) {
+    if (matchesDayRule(slot.days, dayOfWeek) && minuteOfDay >= slot.start && minuteOfDay < slot.end) {
+      // Do not spawn gated NPCs (e.g. Budi & Rani) outside their intro building before first meeting!
+      if (needsIntro && slot.mapId !== introGate.homeMap) {
+        return null;
+      }
+      return {
+        npcId,
+        mapId: slot.mapId,
+        x: slot.x,
+        y: slot.y,
+        activity: slot.activity,
+        mapLabel: MAP_LABELS[slot.mapId] || slot.mapId
+      };
+    }
+  }
+
+  return null;
+}
+
+/**
+ * Get the list of NPC spawn definitions currently present on `mapId` at `clock`.
+ * Guarantees zero duplicate NPCs across all maps simultaneously!
+ *
+ * @param {string} mapId
+ * @param {object} clock
+ * @param {{ tutorialActive?: boolean, tutorialStepId?: string }} [options]
+ * @returns {object[]}
+ */
+export function getNPCsAtMap(mapId, clock = {}, options = {}) {
+  const result = [];
+  for (const npcId of Object.keys(NPC_SCHEDULES)) {
+    const loc = getNpcLocation(npcId, clock, options);
+    if (loc && loc.mapId === mapId) {
+      const meta = NPC_SPAWN_META[npcId] || { id: npcId, name: NPC_REGISTRY[npcId]?.name || npcId };
+      result.push({
+        ...meta,
+        x: loc.x,
+        y: loc.y,
+        currentActivity: loc.activity
+      });
+    }
+  }
+  return result;
+}
+
+/**
+ * Get human-readable live whereabouts string for Status/Relations UI.
+ */
+export function formatNpcWhereabouts(npcId, clock = {}, options = {}) {
+  const introGate = NPC_INTRO_GATES[npcId];
+  if (introGate && Array.isArray(options.seenChapters) && !options.seenChapters.includes(introGate.chapterId)) {
+    return introGate.hint;
+  }
+  const loc = getNpcLocation(npcId, clock, options);
+  if (!loc) {
+    return 'Sedang istirahat di rumah';
+  }
+  return `${loc.mapLabel} · ${loc.activity}`;
+}
+
+/**
+ * Signature string representing the exact set of NPCs & positions currently on `mapId`.
+ * Used by World/MapManager to detect schedule transitions smoothly without unnecessary respawns.
+ */
+export function getMapNpcScheduleSignature(mapId, clock = {}, options = {}) {
+  const list = getNPCsAtMap(mapId, clock, options);
+  return list.map(n => `${n.id}@${n.x},${n.y}`).join('|');
+}

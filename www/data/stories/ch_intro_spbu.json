@@ -1,0 +1,86 @@
+{
+  "id": "ch_intro_spbu",
+  "number": "Perkenalan · SPBU Harmoni",
+  "title": "Obrolan Santai di SPBU Bareng Bang Dodi",
+  "bgm": "story_warm",
+  "completionRewards": {
+    "stats": {
+      "finansial": 2,
+      "komunikasi": 2
+    },
+    "affinity": {
+      "npc_bang_dodi": 10
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "image": "assets/stories/intro_spbu_{gender}.webp",
+      "camera": "zoom_in_slow",
+      "speaker": "Bang Dodi",
+      "speakerType": "npc",
+      "text": "Yo bos muda! Selamat datang di SPBU Harmoni! Kenalin, gue Bang Dodi — penjaga setia pompa bensin nomor satu di kota ini!"
+    },
+    {
+      "id": "b2",
+      "image": "assets/stories/intro_spbu_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Haha halo Bang Dodi! Aku {player}. Baru pertama mampir nih biar paham cara isi bensin sendiri kalau motor udah mau habis."
+    },
+    {
+      "id": "b3",
+      "image": "assets/stories/intro_spbu_{gender}.webp",
+      "camera": "pan_left",
+      "speaker": "Bang Dodi",
+      "speakerType": "npc",
+      "text": "Mantap! Ingat pesan abang ya: jangan tunggu indikator bensin di bawah 20% baru panik nyari pom. Sekalian kalau mampir, cek angin ban di sini gratis kok — ban pas bikin bensin jauh lebih irit!"
+    },
+    {
+      "id": "b4",
+      "image": "assets/stories/intro_spbu_{gender}.webp",
+      "speaker": "Bang Dodi",
+      "speakerType": "npc",
+      "text": "Eh ngomong-ngomong, kalau keliling Kota Harmoni kamu lebih sering bawa motor sendiri atau naik transportasi umum nih?",
+      "choices": [
+        {
+          "text": "\"Bawa motor biar cepat, tapi selalu atur pos bensin di anggaran!\"",
+          "effects": {
+            "stats": {
+              "finansial": 2
+            },
+            "affinity": {
+              "npc_bang_dodi": 10
+            }
+          },
+          "reply": {
+            "speaker": "Bang Dodi",
+            "text": "Cakep! Pengendara cerdas tuh bukan cuma jago gas rem, tapi juga jago ngitung biaya bensin bulanan!"
+          }
+        },
+        {
+          "text": "\"Kombinasi dong Bang — motor buat deket, bus atau ojek kalau lagi hemat tenaga!\"",
+          "effects": {
+            "stats": {
+              "komunikasi": 2
+            },
+            "affinity": {
+              "npc_bang_dodi": 10
+            }
+          },
+          "reply": {
+            "speaker": "Bang Dodi",
+            "text": "Nah pinter banget tuh! Kapan pun tangki mulai tipis, langsung melipir aja ke tempat Bang Dodi ya!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "image": "assets/stories/intro_spbu_{gender}.webp",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Bang Dodi dengan ramah mengecek tekanan ban motormu secara gratis sambil berbagi tips hemat BBM. Stat Finansial & Komunikasimu bertambah!"
+    }
+  ]
+}

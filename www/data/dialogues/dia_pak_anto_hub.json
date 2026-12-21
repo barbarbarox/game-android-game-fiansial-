@@ -1,0 +1,81 @@
+{
+  "id": "dia_pak_anto_hub",
+  "npcId": "npc_pak_anto",
+  "npcName": "Pak Anto",
+  "portrait": "assets/portraits/portrait_pak_anto.webp",
+  "timeGreetings": {
+    "pagi": "Wah pagi {player}! Rajin amat udah keluar rumah!",
+    "siang": "Siang {player}! Ramai banget ya Kota Harmoni hari ini.",
+    "sore": "Sore {player}! Bentar lagi lampu-lampu jalan pada nyala nih, cakep!",
+    "malam": "Malam {player}! Adem banget kan suasana malam kota kita?"
+  },
+  "variedChats": [
+    {
+      "text": "Coba deh jalan agak ke timur: ada Universitas Harmoni, Gedung Perkantoran, Rumah Kos, sampai Apartemen! Makin maju kota kita.",
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Sekarang kamu bebas jalan-jalan lihat gedung di Distrik Timur, tapi pintunya baru kebuka begitu kamu resmi lulus SMA nanti!",
+      "expression": "thinking",
+      "playerExpression": "thinking"
+    },
+    {
+      "text": "Kalau malam tiba, coba jalan dekat taman sama Masjid — lampu jalan nyala hangat, terus kadang muncul kunang-kunang kecil!",
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Sering-sering mampir ke Masjid Al-Harmoni dekat rumahmu ya, Ustadz Farhan itu asik banget diajak ngobrol sama anak muda.",
+      "expression": "happy",
+      "playerExpression": "happy"
+    }
+  ],
+  "nodes": {
+    "start": {
+      "id": "start",
+      "speaker": "npc",
+      "text": "Eh {player}! Lagi jalan santai keliling Kota Harmoni atau ada tujuan khusus nih? Kalau bingung lokasi, tanya Pak Anto aja — hafal luar kepala!",
+      "expression": "happy",
+      "playerExpression": "neutral",
+      "choices": [
+        {
+          "text": "Pak, tempat-tempat penting di kota ada di mana aja ya?",
+          "next": "town_tips"
+        },
+        {
+          "text": "Bagi wejangan biar nggak boros dong Pak Anto!",
+          "next": "financial_tips"
+        },
+        {
+          "text": "Siap Pak Anto, aku lanjut keliling dulu ya!",
+          "next": "farewell"
+        }
+      ]
+    },
+    "town_tips": {
+      "id": "town_tips",
+      "speaker": "npc",
+      "text": "Gampang! Barat ada SMA Negeri 1, dekat rumah ada Masjid Al-Harmoni & Gym, di tengah ada Mini Mart & Toko Cantik, selatan ada SPBU sama Game Center. Nah ujung timur itu Distrik Pasca-SMA!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "financial_tips": {
+      "id": "financial_tips",
+      "speaker": "npc",
+      "text": "Rahasia orang tua biar dompet nggak bocor: dahulukan perut kenyang sama bensin aman sebelum kalap jajan hiburan. Simpel tapi manjur!",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    "farewell": {
+      "id": "farewell",
+      "speaker": "npc",
+      "text": "Oke {player}, hati-hati di jalan ya! Kalau nyebrang tengok kanan kiri dulu!",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "neutral"
+    }
+  }
+}

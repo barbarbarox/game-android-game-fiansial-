@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "id": "gym",
+  "displayName": "Gym Harmoni",
+  "type": "interior",
+  "world": {
+    "widthTiles": 22,
+    "heightTiles": 16,
+    "tileSize": 32,
+    "spawns": {
+      "default": { "x": 11, "y": 13 },
+      "from_hub": { "x": 11, "y": 13 }
+    }
+  },
+  "floors": [
+    { "type": "lantai_gym", "x": 2, "y": 2, "w": 18, "h": 13 }
+  ],
+  "walls": [
+    { "x": 1, "y": 1, "w": 20, "h": 1 },
+    { "x": 1, "y": 1, "w": 1, "h": 14 },
+    { "x": 20, "y": 1, "w": 1, "h": 14 },
+    { "x": 1, "y": 15, "w": 9, "h": 1 },
+    { "x": 12, "y": 15, "w": 9, "h": 1 }
+  ],
+  "doorways": [
+    { "id": "door_exit_gym", "type": "entrance", "orientation": "horizontal", "x": 10, "y": 15, "w": 2, "h": 1, "label": "Keluar" }
+  ],
+  "colliders": [
+    { "name": "batas_atas", "x": 0, "y": 0, "w": 22, "h": 2 },
+    { "name": "batas_kiri", "x": 0, "y": 0, "w": 2, "h": 16 },
+    { "name": "batas_kanan", "x": 20, "y": 0, "w": 2, "h": 16 },
+    { "name": "batas_bawah_kiri", "x": 0, "y": 15, "w": 10, "h": 1 },
+    { "name": "batas_bawah_kanan", "x": 12, "y": 15, "w": 10, "h": 1 }
+  ],
+  "furniture": [
+    { "id": "gym_treadmill_1", "assetId": "furn_treadmill", "label": "Treadmill 1", "x": 3, "y": 2.5, "w": 2, "h": 2.5, "collidable": true },
+    { "id": "gym_treadmill_2", "assetId": "furn_treadmill", "label": "Treadmill 2", "x": 6, "y": 2.5, "w": 2, "h": 2.5, "collidable": true },
+    { "id": "gym_dumbbell",    "assetId": "furn_rak_dumbbell", "label": "Rak Dumbbell", "x": 9.5, "y": 2.2, "w": 3, "h": 2, "collidable": true },
+    { "id": "gym_bench_1",     "assetId": "furn_bench_press", "label": "Bench Press 1", "x": 14, "y": 2.5, "w": 2, "h": 2.5, "collidable": true },
+    { "id": "gym_bench_2",     "assetId": "furn_bench_press", "label": "Bench Press 2", "x": 17, "y": 2.5, "w": 2, "h": 2.5, "collidable": true },
+    { "id": "gym_loker",       "assetId": "furn_loker_gym", "label": "Loker Gym", "x": 2.5, "y": 9, "w": 2, "h": 2.5, "collidable": true },
+    { "id": "gym_matras_1",    "assetId": "furn_matras_gym", "label": "Matras Peregangan", "x": 6, "y": 8.5, "w": 2, "h": 3, "class_": "floor_decal", "collidable": false },
+    { "id": "gym_matras_2",    "assetId": "furn_matras_gym", "label": "Matras Peregangan", "x": 14.5, "y": 8.5, "w": 2, "h": 3, "class_": "floor_decal", "collidable": false },
+    { "id": "gym_dispenser",   "assetId": "furn_dispenser_galon", "label": "Air Minum Gym", "x": 18, "y": 9.5, "w": 1, "h": 2, "collidable": true }
+  ],
+  "interactables": [
+    {
+      "id": "int_gym_kardio",
+      "type": "activity",
+      "activityId": "gym_kardio",
+      "cost": 10000,
+      "categoryId": "gym",
+      "x": 3, "y": 4.5, "w": 5, "h": 1.5,
+      "prompt": "Tekan [E] Latihan Kardio Treadmill (Rp10.000 · +4 💪 Kekuatan)"
+    },
+    {
+      "id": "int_gym_beban",
+      "type": "activity",
+      "activityId": "gym_beban",
+      "cost": 15000,
+      "categoryId": "gym",
+      "x": 14, "y": 4.5, "w": 5, "h": 1.5,
+      "prompt": "Tekan [E] Latihan Beban Intensif (Rp15.000 · +6 💪 Kekuatan)"
+    },
+    {
+      "id": "int_gym_coach_session",
+      "type": "activity",
+      "activityId": "gym_coach",
+      "cost": 25000,
+      "categoryId": "gym",
+      "x": 9.5, "y": 4, "w": 3, "h": 1.5,
+      "prompt": "Tekan [E] Latihan Bareng Coach (Rp25.000 · +7 💪 Kekuatan, +2 🤝 Kerja Tim)"
+    },
+    {
+      "id": "int_exit_gym",
+      "type": "exit",
+      "targetMap": "town_hub",
+      "targetSpawn": [26, 30],
+      "x": 10, "y": 14, "w": 2, "h": 1,
+      "prompt": "Tekan [E] Keluar ke Kota Harmoni"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "npc_coach_tegar",
+      "name": "Coach Tegar",
+      "role": "Pelatih Kebugaran",
+      "assetId": "npc_coach_tegar",
+      "x": 11, "y": 7.5,
+      "dialogId": "dia_coach_gym"
+    }
+  ]
+}

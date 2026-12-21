@@ -1,0 +1,88 @@
+{
+  "id": "ch_intro_arcade",
+  "number": "Perkenalan · Pixel Arena",
+  "title": "Mabar Seru Bareng Kak Riko di Pixel Arena",
+  "bgm": "story_warm",
+  "completionRewards": {
+    "stats": {
+      "kerjaTim": 2,
+      "kecerdasan": 2,
+      "komunikasi": 1
+    },
+    "affinity": {
+      "npc_operator_game": 10
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "image": "assets/stories/intro_arcade_{gender}.webp",
+      "camera": "zoom_in_slow",
+      "speaker": "Kak Riko",
+      "speakerType": "npc",
+      "text": "Yo, welcome to Pixel Arena! Baru pertama kali main ke sini ya? Kenalin, gue Kak Riko — operator sekaligus host turnamen esports di sini."
+    },
+    {
+      "id": "b2",
+      "image": "assets/stories/intro_arcade_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Halo Kak Riko! Aku {player}. Wah lampunya keren banget, mesin arcade sama komputer co-op-nya lengkap semua!"
+    },
+    {
+      "id": "b3",
+      "image": "assets/stories/intro_arcade_{gender}.webp",
+      "camera": "pan_left",
+      "speaker": "Kak Riko",
+      "speakerType": "npc",
+      "text": "Yoi! Di sini bukan cuma buat buang waktu lho — kalau main game strategi dan co-op secara terkendali, kamu bisa ngasah Kerja Tim, Komunikasi, sekaligus Kecerdasan taktik sekaligus! Tapi inget, tetap jaga waktu sama budget hiburan."
+    },
+    {
+      "id": "b4",
+      "image": "assets/stories/intro_arcade_{gender}.webp",
+      "speaker": "Kak Riko",
+      "speakerType": "npc",
+      "text": "Nih gue kasih satu ronde coba gratis! Kamu lebih jago peran apa kalau lagi main tim?",
+      "choices": [
+        {
+          "text": "\"Pengatur strategi & baca pergerakan lawan biar tim menang!\"",
+          "effects": {
+            "stats": {
+              "kecerdasan": 2
+            },
+            "affinity": {
+              "npc_operator_game": 10
+            }
+          },
+          "reply": {
+            "speaker": "Kak Riko",
+            "text": "Wih, otak kapten nih! Gaya mikir taktis kayak gitu kepakai banget juga pas kuliah atau kerja nanti."
+          }
+        },
+        {
+          "text": "\"Support yang rajin komunikasi & bantu koordinasi satu tim!\"",
+          "effects": {
+            "stats": {
+              "kerjaTim": 2,
+              "komunikasi": 1
+            },
+            "affinity": {
+              "npc_operator_game": 10
+            }
+          },
+          "reply": {
+            "speaker": "Kak Riko",
+            "text": "Respek! Pemain yang jago komunikasi itu nyawa dari setiap tim juara. Kapan-kapan ajak temen sekolahmu mabar di sini ya!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "image": "assets/stories/intro_arcade_{gender}.webp",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Ronde percobaan bareng Kak Riko berjalan super seru! Kemampuan Kerja Tim, Kecerdasan, dan Komunikasimu langsung terasah."
+    }
+  ]
+}

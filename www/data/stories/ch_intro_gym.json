@@ -1,0 +1,87 @@
+{
+  "id": "ch_intro_gym",
+  "number": "Perkenalan · Gym Harmoni",
+  "title": "Pemanasan Perdana Bareng Coach Tegar",
+  "bgm": "story_warm",
+  "completionRewards": {
+    "stats": {
+      "kekuatan": 3,
+      "kerjaTim": 1
+    },
+    "affinity": {
+      "npc_coach_tegar": 10
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "image": "assets/stories/intro_gym_{gender}.webp",
+      "camera": "zoom_in_slow",
+      "speaker": "Coach Tegar",
+      "speakerType": "npc",
+      "text": "Wih, wajah baru di Gym Harmoni! Selamat datang! Panggil aja Coach Tegar. Keren nih anak SMA udah sadar pentingnya jaga stamina sejak dini!"
+    },
+    {
+      "id": "b2",
+      "image": "assets/stories/intro_gym_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Halo Coach Tegar! Aku {player}. Iya nih Coach, biar nggak gampang capek pas sekolah sama aktivitas seharian di kota."
+    },
+    {
+      "id": "b3",
+      "image": "assets/stories/intro_gym_{gender}.webp",
+      "camera": "pan_left",
+      "speaker": "Coach Tegar",
+      "speakerType": "npc",
+      "text": "Spot on! Makin tinggi stat Kekuatanmu, makin besar juga kapasitas energi harianmu nanti — bahkan bisa jadi modal kuat buat karier keren setelah lulus SMA. Yuk coba pemanasan singkat dulu bareng Coach!"
+    },
+    {
+      "id": "b4",
+      "image": "assets/stories/intro_gym_{gender}.webp",
+      "speaker": "Coach Tegar",
+      "speakerType": "npc",
+      "text": "Sebelum mulai latihan rutin di sini, gaya latihan mana yang paling bikin kamu semangat?",
+      "choices": [
+        {
+          "text": "\"Latihan beban & kardio biar stamina badan makin tahan banting!\"",
+          "effects": {
+            "stats": {
+              "kekuatan": 2
+            },
+            "affinity": {
+              "npc_coach_tegar": 10
+            }
+          },
+          "reply": {
+            "speaker": "Coach Tegar",
+            "text": "Gitu dong, semangat baja! Ingat ya, jaga pola makan sama tidur cukup biar otot cepat pulih!"
+          }
+        },
+        {
+          "text": "\"Latihan konsisten pelan-pelan bareng bimbingan Coach biar aman!\"",
+          "effects": {
+            "stats": {
+              "kekuatan": 1,
+              "kerjaTim": 2
+            },
+            "affinity": {
+              "npc_coach_tegar": 10
+            }
+          },
+          "reply": {
+            "speaker": "Coach Tegar",
+            "text": "Disiplin dan mau belajar bareng itu kunci atlet sejati! Pintu Gym Harmoni selalu terbuka buatmu!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "image": "assets/stories/intro_gym_{gender}.webp",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Usai sesi pemanasan singkat bersama Coach Tegar, tubuhmu terasa jauh lebih segar dan bugar. Stat Kekuatan & Kerja Timmu naik!"
+    }
+  ]
+}

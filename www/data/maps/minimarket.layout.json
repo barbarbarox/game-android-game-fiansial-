@@ -1,0 +1,344 @@
+{
+  "version": 2,
+  "id": "minimarket",
+  "displayName": "Mini Mart Harmoni",
+  "type": "interior",
+  "world": {
+    "widthTiles": 24,
+    "heightTiles": 18,
+    "tileSize": 32,
+    "spawns": {
+      "default": {
+        "x": 12,
+        "y": 15
+      },
+      "from_hub": {
+        "x": 12,
+        "y": 15
+      }
+    }
+  },
+  "floors": [
+    {
+      "type": "keramik_minimarket",
+      "x": 2,
+      "y": 2,
+      "w": 20,
+      "h": 14
+    }
+  ],
+  "walls": [
+    {
+      "x": 1,
+      "y": 1,
+      "w": 22,
+      "h": 1
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "w": 1,
+      "h": 16
+    },
+    {
+      "x": 22,
+      "y": 1,
+      "w": 1,
+      "h": 16
+    },
+    {
+      "x": 1,
+      "y": 17,
+      "w": 22,
+      "h": 1
+    }
+  ],
+  "colliders": [
+    {
+      "name": "batas_luar_atas",
+      "x": 0,
+      "y": 0,
+      "w": 24,
+      "h": 2
+    },
+    {
+      "name": "batas_luar_bawah",
+      "x": 0,
+      "y": 17,
+      "w": 24,
+      "h": 1
+    },
+    {
+      "name": "batas_luar_kiri",
+      "x": 0,
+      "y": 0,
+      "w": 2,
+      "h": 18
+    },
+    {
+      "name": "batas_luar_kanan",
+      "x": 22,
+      "y": 0,
+      "w": 2,
+      "h": 18
+    }
+  ],
+  "furniture": [
+    {
+      "id": "slot_mini_kulkas_1",
+      "assetId": "furn_kulkas_minuman_besar_v4",
+      "fallbackAssetId": "furn_kulkas",
+      "label": "Kulkas Minuman 1",
+      "class_": "wall_back",
+      "x": 3,
+      "y": 2,
+      "w": 2,
+      "h": 3,
+      "collidable": true
+    },
+    {
+      "id": "slot_mini_kulkas_2",
+      "assetId": "furn_kulkas_minuman_besar_v4",
+      "fallbackAssetId": "furn_kulkas",
+      "label": "Kulkas Minuman 2",
+      "class_": "wall_back",
+      "x": 5,
+      "y": 2,
+      "w": 2,
+      "h": 3,
+      "collidable": true
+    },
+    {
+      "id": "slot_mini_rak_roti",
+      "assetId": "furn_rak_roti_v4",
+      "label": "Rak Roti",
+      "class_": "wall_back",
+      "x": 7,
+      "y": 3,
+      "w": 2,
+      "h": 2,
+      "collidable": true
+    },
+    {
+      "id": "slot_mini_rak_mie",
+      "assetId": "furn_rak_mie_instan_v4",
+      "label": "Rak Mie Instan",
+      "class_": "wall_back",
+      "x": 9,
+      "y": 2.5,
+      "w": 2,
+      "h": 2.5,
+      "collidable": true
+    },
+    {
+      "id": "slot_mini_rak_snack_1",
+      "assetId": "furn_rak_dinding_snack_v4",
+      "label": "Rak Snack Dinding 1",
+      "class_": "wall_back",
+      "x": 11,
+      "y": 2,
+      "w": 2,
+      "h": 3,
+      "collidable": true
+    },
+    {
+      "id": "slot_mini_rak_snack_2",
+      "assetId": "furn_rak_dinding_snack_v4",
+      "label": "Rak Snack Dinding 2",
+      "class_": "wall_back",
+      "x": 13,
+      "y": 2,
+      "w": 2,
+      "h": 3,
+      "collidable": true
+    },
+    {
+      "id": "slot_mini_etalase_makanan",
+      "assetId": "furn_etalase_makanan_siap_saji_v4",
+      "label": "Etalase Makanan",
+      "class_": "wall_back",
+      "x": 15,
+      "y": 3,
+      "w": 3,
+      "h": 2,
+      "collidable": true
+    },
+    {
+      "id": "slot_mini_rak_atk",
+      "assetId": "furn_rak_alat_tulis_v4",
+      "label": "Rak Alat Tulis",
+      "class_": "wall_back",
+      "x": 18,
+      "y": 2.5,
+      "w": 2,
+      "h": 2.5,
+      "collidable": true
+    },
+    {
+      "id": "slot_mini_mesin_fotokopi",
+      "assetId": "furn_mesin_fotokopi_v4",
+      "label": "Mesin Fotokopi",
+      "class_": "wall_back",
+      "x": 20,
+      "y": 3,
+      "w": 2,
+      "h": 2,
+      "collidable": true
+    },
+    {
+      "id": "slot_mini_gondola_1",
+      "assetId": "furn_rak_gondola_v4",
+      "label": "Rak Gondola Depan Kiri",
+      "class_": "free",
+      "x": 4,
+      "y": 7,
+      "w": 3,
+      "h": 2,
+      "collidable": true
+    },
+    {
+      "id": "slot_mini_gondola_2",
+      "assetId": "furn_rak_gondola_v4",
+      "label": "Rak Gondola Depan Kanan",
+      "class_": "free",
+      "x": 13,
+      "y": 7,
+      "w": 3,
+      "h": 2,
+      "collidable": true
+    },
+    {
+      "id": "slot_mini_gondola_3",
+      "assetId": "furn_rak_gondola_v4",
+      "label": "Rak Gondola Belakang Kiri",
+      "class_": "free",
+      "x": 4,
+      "y": 10,
+      "w": 3,
+      "h": 2,
+      "collidable": true
+    },
+    {
+      "id": "slot_mini_gondola_4",
+      "assetId": "furn_rak_gondola_v4",
+      "label": "Rak Gondola Belakang Kanan",
+      "class_": "free",
+      "x": 13,
+      "y": 10,
+      "w": 3,
+      "h": 2,
+      "collidable": true
+    },
+    {
+      "id": "slot_mini_kasir",
+      "assetId": "furn_kasir_counter_v4",
+      "label": "Counter Kasir",
+      "class_": "free",
+      "x": 4,
+      "y": 13,
+      "w": 3,
+      "h": 2,
+      "collidable": true
+    },
+    {
+      "id": "slot_mini_keranjang",
+      "assetId": "furn_keranjang_belanja_v4",
+      "label": "Tumpukan Keranjang",
+      "class_": "free",
+      "x": 8,
+      "y": 14,
+      "w": 1,
+      "h": 1,
+      "collidable": true
+    },
+    {
+      "id": "slot_mini_galon",
+      "assetId": "furn_galon_tumpuk_v4",
+      "label": "Tumpukan Galon",
+      "class_": "free",
+      "x": 19,
+      "y": 13,
+      "w": 1,
+      "h": 1.5,
+      "collidable": true
+    },
+    {
+      "id": "slot_mini_sampah",
+      "assetId": "furn_tempat_sampah_v4",
+      "label": "Tempat Sampah",
+      "class_": "free",
+      "x": 20,
+      "y": 14,
+      "w": 1,
+      "h": 1,
+      "collidable": true
+    }
+  ],
+  "interactables": [
+    {
+      "id": "int_kasir_minimarket",
+      "type": "shop",
+      "shopId": "minimarket",
+      "x": 4,
+      "y": 13,
+      "w": 3,
+      "h": 1,
+      "prompt": "Tekan [E] Belanja di Minimarket",
+      "panel": "minimarket"
+    },
+    {
+      "id": "int_fotokopi",
+      "type": "activity",
+      "activityId": "fotokopi",
+      "x": 20,
+      "y": 4,
+      "w": 2,
+      "h": 1,
+      "prompt": "Tekan [E] Fotokopi Dokumen",
+      "action": "photocopy"
+    },
+    {
+      "id": "int_keluar_minimarket",
+      "type": "exit",
+      "targetMap": "town_hub",
+      "targetSpawn": [
+        27,
+        12
+      ],
+      "x": 12,
+      "y": 16,
+      "w": 2,
+      "h": 1
+    }
+  ],
+  "npcs": [
+    {
+      "id": "npc_kasir_mini",
+      "name": "Rian",
+      "role": "Kasir Minimarket",
+      "assetId": "npc_sheet_vendors",
+      "color": 3174570,
+      "x": 5,
+      "y": 12,
+      "dialog": "Selamat datang di Mini Mart Harmoni! Ada yang bisa saya bantu cari?",
+      "choices": [
+        {
+          "id": "belanja",
+          "label": "🛒 Buka Katalog Belanja",
+          "reply": "Silakan pilih barang yang kamu perlukan di menu belanja!"
+        },
+        {
+          "id": "diskon",
+          "label": "🏷️ Tanya Promo Hari Ini",
+          "reply": "Hari ini ada promo roti tawar dan susu kotak, pas buat bekal hemat!"
+        },
+        {
+          "id": "bye",
+          "label": "👋 Terima kasih Mas Rian!",
+          "reply": "Terima kasih telah berbelanja di Mini Mart Harmoni!"
+        }
+      ],
+      "dialogId": "dia_maya_minimarket"
+    }
+  ]
+}

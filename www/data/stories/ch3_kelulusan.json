@@ -1,0 +1,52 @@
+{
+  "id": "ch3_kelulusan",
+  "number": "Bab 3",
+  "title": "Gerbang Masa Depan",
+  "bgm": "story_emotional",
+  "beats": [
+    {
+      "id": "b1",
+      "image": "assets/stories/ch3_scene1_graduation_{gender}.webp",
+      "camera": "zoom_in_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Hari yang ditunggu akhirnya datang juga! Pengumuman kelulusan SMA Negeri 1 berkumandang di bawah langit cerah Kota Harmoni — kamu resmi LULUS dan kini berusia 18 tahun!"
+    },
+    {
+      "id": "b2",
+      "image": "assets/stories/ch3_scene1_graduation_{gender}.webp",
+      "speaker": "Ibu",
+      "speakerType": "npc",
+      "text": "Selamat lulus, Nak {player}! Ibu terharu banget lihat kamu tumbuh makin dewasa, makin jago banyak hal, dan udah pintar ngatur keuangan sendiri."
+    },
+    {
+      "id": "b3",
+      "image": "assets/stories/ch3_scene1_graduation_{gender}.webp",
+      "speaker": "Ayah",
+      "speakerType": "npc",
+      "text": "Mulai hari ini, Distrik Timur Kota Harmoni terbuka lebar buatmu! Semua kemampuan yang kamu bangun selama SMA sekarang siap jadi tiket buat beasiswa kuliah atau karier impianmu."
+    },
+    {
+      "id": "b4",
+      "image": "assets/stories/ch3_scene1_graduation_{gender}.webp",
+      "speaker": "Budi",
+      "speakerType": "npc",
+      "text": "Woy selamat lulus {player}!! Kita berhasil menaklukkan SMA! Sekarang waktunya pilih jalur: mau Kuliah sambil kerja part-time atau langsung Kerja full-time — plus pilih Kos atau Apartemen sendiri!"
+    },
+    {
+      "id": "b5",
+      "image": "assets/stories/ch3_scene2_newchapter_{gender}.webp",
+      "camera": "zoom_out_slow",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Akhirnya babak baru hidupku beneran dimulai. Universitas Harmoni, Gedung Perkantoran, Rumah Kos, sampai Apartemen Studio — semuanya sekarang ada di depan mata!"
+    },
+    {
+      "id": "b6",
+      "image": "assets/stories/ch3_scene2_newchapter_{gender}.webp",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Buka aplikasi Karier & Hunian di HP-mu kapan saja untuk menentukan jalur Pasca-SMA dan tempat tinggalmu. Petualangan hidup sesungguhnya baru saja dimulai!"
+    }
+  ]
+}

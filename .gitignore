@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+npm-debug.log*
+
+# Android / Gradle build intermediates & local machine paths
+android/local.properties
+android/.gradle/
+android/build/
+android/app/build/
+android/app/src/main/assets/public/
+android/capacitor-cordova-android-plugins/build/
+android/.idea/
+android/*.iml
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.swp
+__pycache__/
+*.pyc

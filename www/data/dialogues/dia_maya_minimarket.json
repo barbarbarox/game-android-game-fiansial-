@@ -1,0 +1,143 @@
+{
+  "id": "dia_maya_minimarket",
+  "npcId": "npc_kasir_mini",
+  "npcName": "Rian",
+  "portrait": "assets/portraits/portrait_kasir_minimarket.webp",
+  "timeGreetings": {
+    "pagi": "Selamat datang di Mini Mart~ eh elu lagi {player}, pagi amat!",
+    "siang": "Yoo {player}! Panas ya di luar? Ngadem dulu di sini gratis kok!",
+    "sore": "Sore {player}! Cari cemilan atau mau fotokopi tugas nih?",
+    "malam": "Malam {player}! Shift malem nih, untung ada yang mampir!"
+  },
+  "variedChats": [
+    {
+      "text": "Jujur ya sebagai anak kasir, aku sering lihat orang masuk cuma mau beli air mineral, keluarnya bawa 5 snack. Bedain butuh sama pengen ya, {player}!",
+      "expression": "thinking",
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Eh snack sama minuman di sini bisa kamu kasih jadi hadiah ke teman atau orang tua lho. Lumayan banget buat naikin keakraban!",
+      "expression": "happy",
+      "playerExpression": "surprised"
+    },
+    {
+      "text": "Kerja jaga kasir gini lumayan banget buat ngelatih Komunikasi sama sabar hadapin pelanggan. Cocok buat latihan kerja sambilan pas kuliah nanti!",
+      "expression": "proud",
+      "playerExpression": "thinking"
+    }
+  ],
+  "nodes": {
+    "start": {
+      "id": "start",
+      "speaker": "npc",
+      "text": "Selamat datang di Mini Mart Harmoni~ Eh {player}! Mau cari cemilan, beli alat tulis, atau fotokopi catatan yang mepet deadline nih?",
+      "expression": "happy",
+      "playerExpression": "neutral",
+      "choices": [
+        {
+          "text": "Buka katalog belanja Mini Mart dong, Rian!",
+          "next": null,
+          "effects": [
+            {
+              "type": "open_shop",
+              "shopId": "minimarket"
+            }
+          ]
+        },
+        {
+          "text": "Ambil Roti & Air Mineral paket hemat (Rp8.000)",
+          "requires": {
+            "minCash": 8000
+          },
+          "disabledReason": "Kas belum cukup (butuh Rp8.000)",
+          "next": "buy_snack",
+          "effects": [
+            {
+              "type": "ledger_expense",
+              "categoryId": "BEBAN_JAJAN",
+              "amount": 8000,
+              "description": "Beli roti dan air mineral di minimarket"
+            },
+            {
+              "type": "inventory_add",
+              "itemId": "roti_isi",
+              "count": 1
+            },
+            {
+              "type": "start_activity",
+              "activityId": "beli_snack_mini"
+            }
+          ]
+        },
+        {
+          "text": "Beli Buku Tulis & Pulpen (Rp7.500)",
+          "requires": {
+            "minCash": 7500
+          },
+          "disabledReason": "Kas belum cukup (butuh Rp7.500)",
+          "next": "buy_stationery",
+          "effects": [
+            {
+              "type": "ledger_expense",
+              "categoryId": "BEBAN_PENDIDIKAN",
+              "amount": 7500,
+              "description": "Beli buku tulis & pulpen"
+            }
+          ]
+        },
+        {
+          "text": "Fotokopi catatan pelajaran (Rp2.000)",
+          "requires": {
+            "minCash": 2000
+          },
+          "disabledReason": "Kas belum cukup (butuh Rp2.000)",
+          "next": "photocopy",
+          "effects": [
+            {
+              "type": "ledger_expense",
+              "categoryId": "BEBAN_PENDIDIKAN",
+              "amount": 2000,
+              "description": "Fotokopi catatan sekolah"
+            }
+          ]
+        },
+        {
+          "text": "Cuma numpang ngadem sambil lihat-lihat dulu, Rian.",
+          "next": "just_browsing"
+        }
+      ]
+    },
+    "buy_snack": {
+      "id": "buy_snack",
+      "speaker": "npc",
+      "text": "Sip, roti sama air mineralnya udah masuk tas! Pilihan hemat nan bergizi nih, mantap!",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    "buy_stationery": {
+      "id": "buy_stationery",
+      "speaker": "npc",
+      "text": "Ini buku sama pulpennya. Gas terus belajarnya, awas pulpennya jangan sampai ilang dipinjem temen!",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    "photocopy": {
+      "id": "photocopy",
+      "speaker": "npc",
+      "text": "Beres! Hasil fotokopinya jernih nggak burik. Semoga ulangannya dapet 100 ya!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "just_browsing": {
+      "id": "just_browsing",
+      "speaker": "npc",
+      "text": "Santai aja bro/sis, AC-nya dingin kok. Kalau udah nemu yang dicari tinggal panggil aku di kasir!",
+      "next": null,
+      "expression": "neutral",
+      "playerExpression": "happy"
+    }
+  }
+}

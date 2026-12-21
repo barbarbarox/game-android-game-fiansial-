@@ -1,0 +1,708 @@
+{
+  "version": 2,
+  "id": "school",
+  "displayName": "SMA Negeri 1",
+  "type": "interior",
+  "world": {
+    "widthTiles": 32,
+    "heightTiles": 22,
+    "tileSize": 32,
+    "spawns": {
+      "default": {
+        "x": 16,
+        "y": 19
+      },
+      "from_hub": {
+        "x": 16,
+        "y": 19
+      }
+    }
+  },
+  "floors": [
+    {
+      "type": "lantai_koridor",
+      "x": 2,
+      "y": 11,
+      "w": 28,
+      "h": 9
+    },
+    {
+      "type": "lantai_kelas",
+      "x": 2,
+      "y": 2,
+      "w": 13,
+      "h": 8
+    },
+    {
+      "type": "lantai_kantin",
+      "x": 17,
+      "y": 2,
+      "w": 13,
+      "h": 8
+    }
+  ],
+  "walls": [
+    {
+      "x": 1,
+      "y": 1,
+      "w": 30,
+      "h": 1
+    },
+    {
+      "x": 1,
+      "y": 1,
+      "w": 1,
+      "h": 20
+    },
+    {
+      "x": 30,
+      "y": 1,
+      "w": 1,
+      "h": 20
+    },
+    {
+      "x": 1,
+      "y": 21,
+      "w": 30,
+      "h": 1
+    },
+    {
+      "x": 1,
+      "y": 10,
+      "w": 6,
+      "h": 1
+    },
+    {
+      "x": 9,
+      "y": 10,
+      "w": 6,
+      "h": 1
+    },
+    {
+      "x": 15,
+      "y": 1,
+      "w": 1,
+      "h": 10
+    },
+    {
+      "x": 16,
+      "y": 10,
+      "w": 5,
+      "h": 1
+    },
+    {
+      "x": 23,
+      "y": 10,
+      "w": 8,
+      "h": 1
+    }
+  ],
+  "colliders": [
+    {
+      "name": "batas_luar_atas",
+      "x": 0,
+      "y": 0,
+      "w": 32,
+      "h": 2
+    },
+    {
+      "name": "batas_luar_bawah",
+      "x": 0,
+      "y": 21,
+      "w": 32,
+      "h": 1
+    },
+    {
+      "name": "batas_luar_kiri",
+      "x": 0,
+      "y": 0,
+      "w": 2,
+      "h": 22
+    },
+    {
+      "name": "batas_luar_kanan",
+      "x": 30,
+      "y": 0,
+      "w": 2,
+      "h": 22
+    },
+    {
+      "name": "sekat_kelas_bawah_1",
+      "x": 2,
+      "y": 10,
+      "w": 5,
+      "h": 1
+    },
+    {
+      "name": "sekat_kelas_bawah_2",
+      "x": 9,
+      "y": 10,
+      "w": 6,
+      "h": 1
+    },
+    {
+      "name": "sekat_kelas_kantin",
+      "x": 15,
+      "y": 2,
+      "w": 1,
+      "h": 8
+    },
+    {
+      "name": "sekat_kantin_bawah_1",
+      "x": 16,
+      "y": 10,
+      "w": 5,
+      "h": 1
+    },
+    {
+      "name": "sekat_kantin_bawah_2",
+      "x": 23,
+      "y": 10,
+      "w": 7,
+      "h": 1
+    }
+  ],
+  "furniture": [
+    {
+      "id": "slot_sch_papan_tulis",
+      "assetId": "furn_papan_tulis_v6",
+      "fallbackAssetId": "fur_papan_tulis",
+      "label": "Papan Tulis",
+      "class_": "wall_decor",
+      "x": 6,
+      "y": 1.5,
+      "w": 4,
+      "h": 2,
+      "collidable": false
+    },
+    {
+      "id": "slot_sch_jam",
+      "assetId": "furn_jam_dinding_v4",
+      "label": "Jam Dinding",
+      "class_": "wall_decor",
+      "x": 12,
+      "y": 2,
+      "w": 1,
+      "h": 1,
+      "collidable": false
+    },
+    {
+      "id": "slot_sch_meja_guru",
+      "assetId": "furn_meja_guru_v6",
+      "fallbackAssetId": "fur_meja_guru",
+      "label": "Meja Guru",
+      "class_": "cluster",
+      "x": 6.5,
+      "y": 3.0,
+      "w": 3,
+      "h": 1.2,
+      "collidable": true
+    },
+    {
+      "id": "slot_sch_kursi_guru",
+      "assetId": "furn_kursi_guru_v6",
+      "label": "Kursi Guru",
+      "class_": "cluster",
+      "x": 7.5,
+      "y": 2.3,
+      "w": 1,
+      "h": 1.0,
+      "collidable": false
+    },
+    {
+      "id": "slot_sch_meja_siswa_1",
+      "assetId": "furn_meja_siswa_kursi_a_v6",
+      "fallbackAssetId": "fur_meja_siswa_1",
+      "label": "Meja & Kursi Siswa 1",
+      "class_": "grid",
+      "x": 4,
+      "y": 4.8,
+      "w": 2,
+      "h": 2.5,
+      "collidable": true
+    },
+    {
+      "id": "slot_sch_meja_siswa_2",
+      "assetId": "furn_meja_siswa_kursi_b_v6",
+      "fallbackAssetId": "fur_meja_siswa_2",
+      "label": "Meja & Kursi Siswa 2",
+      "class_": "grid",
+      "x": 9,
+      "y": 4.8,
+      "w": 2,
+      "h": 2.5,
+      "collidable": true
+    },
+    {
+      "id": "slot_sch_meja_siswa_3",
+      "assetId": "furn_meja_siswa_kursi_a_v6",
+      "fallbackAssetId": "fur_meja_siswa_3",
+      "label": "Meja & Kursi Siswa 3",
+      "class_": "grid",
+      "x": 4,
+      "y": 7.3,
+      "w": 2,
+      "h": 2.5,
+      "collidable": true
+    },
+    {
+      "id": "slot_sch_meja_siswa_4",
+      "assetId": "furn_meja_siswa_kursi_b_v6",
+      "fallbackAssetId": "fur_meja_siswa_4",
+      "label": "Meja & Kursi Siswa 4",
+      "class_": "grid",
+      "x": 9,
+      "y": 7.3,
+      "w": 2,
+      "h": 2.5,
+      "collidable": true
+    },
+    {
+      "id": "slot_sch_rak_buku_kelas",
+      "assetId": "furn_rak_buku_kelas_v6",
+      "label": "Rak Buku Kelas",
+      "class_": "wall_back",
+      "x": 2,
+      "y": 2,
+      "w": 2,
+      "h": 3,
+      "collidable": true
+    },
+    {
+      "id": "slot_sch_sampah_kelas",
+      "assetId": "furn_tempat_sampah_v4",
+      "label": "Tempat Sampah",
+      "class_": "free",
+      "x": 13,
+      "y": 8.5,
+      "w": 1,
+      "h": 1,
+      "collidable": true
+    },
+    {
+      "id": "slot_sch_counter_kantin",
+      "assetId": "furn_counter_kantin_etalase_v4",
+      "fallbackAssetId": "fur_counter_kantin",
+      "label": "Counter Kantin",
+      "class_": "wall_back",
+      "x": 18,
+      "y": 2.5,
+      "w": 5,
+      "h": 2.5,
+      "collidable": true
+    },
+    {
+      "id": "slot_sch_kulkas_kantin",
+      "assetId": "furn_kulkas_minuman_v4",
+      "fallbackAssetId": "fur_kulkas_kantin",
+      "label": "Kulkas Minuman",
+      "class_": "wall_back",
+      "x": 24,
+      "y": 2,
+      "w": 2,
+      "h": 3,
+      "collidable": true
+    },
+    {
+      "id": "slot_sch_dispenser_kantin",
+      "assetId": "furn_dispenser_galon_v4",
+      "label": "Dispenser Galon",
+      "class_": "wall_back",
+      "x": 26,
+      "y": 3,
+      "w": 1,
+      "h": 2,
+      "collidable": true
+    },
+    {
+      "id": "slot_sch_wastafel_kantin",
+      "assetId": "furn_wastafel_cuci_tangan_v4",
+      "label": "Wastafel Cuci Tangan",
+      "class_": "wall_back",
+      "x": 28,
+      "y": 3,
+      "w": 1.5,
+      "h": 2,
+      "collidable": true
+    },
+    {
+      "id": "slot_sch_menu_kantin",
+      "assetId": "furn_papan_menu_kosong_v4",
+      "label": "Papan Menu",
+      "class_": "wall_decor",
+      "x": 19,
+      "y": 1.5,
+      "w": 3,
+      "h": 1.5,
+      "collidable": false
+    },
+    {
+      "id": "slot_sch_meja_kantin_1",
+      "assetId": "furn_meja_kantin_set_a_v6",
+      "fallbackAssetId": "fur_meja_kantin_1",
+      "label": "Set Meja & Bangku Kantin 1",
+      "class_": "free",
+      "x": 18,
+      "y": 6.2,
+      "w": 4,
+      "h": 2.5,
+      "collidable": true
+    },
+    {
+      "id": "slot_sch_meja_kantin_2",
+      "assetId": "furn_meja_kantin_set_b_v6",
+      "label": "Set Meja & Bangku Kantin 2",
+      "class_": "free",
+      "x": 23,
+      "y": 6.2,
+      "w": 4,
+      "h": 2.5,
+      "collidable": true
+    },
+    {
+      "id": "slot_sch_sampah_kantin",
+      "assetId": "furn_tempat_sampah_v4",
+      "label": "Tempat Sampah",
+      "class_": "free",
+      "x": 28,
+      "y": 8,
+      "w": 1,
+      "h": 1,
+      "collidable": true
+    },
+    {
+      "id": "slot_sch_counter_perpus",
+      "assetId": "furn_counter_pustakawan_v4",
+      "label": "Counter Pustakawan",
+      "class_": "wall_back",
+      "x": 4,
+      "y": 13,
+      "w": 3,
+      "h": 2,
+      "collidable": true
+    },
+    {
+      "id": "slot_sch_komputer_perpus",
+      "assetId": "furn_komputer_meja_v4",
+      "label": "Komputer Katalog",
+      "class_": "free",
+      "x": 7,
+      "y": 13.5,
+      "w": 1.5,
+      "h": 1.5,
+      "collidable": true
+    },
+    {
+      "id": "slot_sch_rak_perpus_1",
+      "assetId": "furn_rak_buku_perpus_v4",
+      "fallbackAssetId": "fur_rak_perpustakaan",
+      "label": "Rak Buku 1",
+      "class_": "wall_back",
+      "x": 2,
+      "y": 14,
+      "w": 2,
+      "h": 3,
+      "collidable": true
+    },
+    {
+      "id": "slot_sch_rak_perpus_2",
+      "assetId": "furn_rak_buku_perpus_v4",
+      "label": "Rak Buku 2",
+      "class_": "wall_back",
+      "x": 2,
+      "y": 17,
+      "w": 2,
+      "h": 3,
+      "collidable": true
+    },
+    {
+      "id": "slot_sch_meja_baca_1",
+      "assetId": "furn_meja_baca_set_a_v6",
+      "fallbackAssetId": "fur_meja_baca",
+      "label": "Set Meja Baca 1",
+      "class_": "cluster",
+      "x": 5,
+      "y": 16.5,
+      "w": 3.5,
+      "h": 2.5,
+      "collidable": true
+    },
+    {
+      "id": "slot_sch_meja_baca_2",
+      "assetId": "furn_meja_baca_set_b_v6",
+      "label": "Set Meja Baca 2",
+      "class_": "cluster",
+      "x": 9.5,
+      "y": 16.5,
+      "w": 3.5,
+      "h": 2.5,
+      "collidable": true
+    },
+    {
+      "id": "slot_sch_papan_info",
+      "assetId": "furn_papan_info_v4",
+      "label": "Papan Info",
+      "class_": "wall_decor",
+      "x": 8,
+      "y": 12.5,
+      "w": 3,
+      "h": 1.5,
+      "collidable": false
+    },
+    {
+      "id": "slot_sch_papan_pengumuman",
+      "assetId": "furn_papan_pengumuman_v4",
+      "label": "Papan Pengumuman",
+      "class_": "wall_decor",
+      "x": 20,
+      "y": 12.5,
+      "w": 3,
+      "h": 2,
+      "collidable": false
+    },
+    {
+      "id": "slot_sch_rak_piala",
+      "assetId": "furn_rak_piala_v4",
+      "label": "Rak Piala",
+      "class_": "wall_back",
+      "x": 23,
+      "y": 12,
+      "w": 2,
+      "h": 2.5,
+      "collidable": true
+    },
+    {
+      "id": "slot_sch_bangku_tunggu_1",
+      "assetId": "furn_bangku_tunggu_v4",
+      "label": "Bangku Lobby 1",
+      "class_": "wall_back",
+      "x": 19,
+      "y": 15,
+      "w": 3,
+      "h": 1,
+      "collidable": true
+    },
+    {
+      "id": "slot_sch_bangku_tunggu_2",
+      "assetId": "furn_bangku_tunggu_v4",
+      "label": "Bangku Lobby 2",
+      "class_": "wall_back",
+      "x": 25,
+      "y": 15,
+      "w": 3,
+      "h": 1,
+      "collidable": true
+    },
+    {
+      "id": "slot_sch_tanaman_1",
+      "assetId": "furn_vas_tanaman_v4",
+      "label": "Vas Tanaman",
+      "class_": "free",
+      "x": 18,
+      "y": 18,
+      "w": 1,
+      "h": 1.5,
+      "collidable": true
+    },
+    {
+      "id": "slot_sch_tanaman_2",
+      "assetId": "furn_vas_tanaman_v4",
+      "label": "Vas Tanaman",
+      "class_": "free",
+      "x": 28,
+      "y": 18,
+      "w": 1,
+      "h": 1.5,
+      "collidable": true
+    },
+    {
+      "id": "slot_sch_bangku_dinding",
+      "assetId": "furn_bangku_dinding_v6",
+      "label": "Bangku Dinding Kantin",
+      "class_": "free",
+      "x": 27,
+      "y": 9.0,
+      "w": 3,
+      "h": 1,
+      "collidable": true
+    }
+  ],
+  "interactables": [
+    {
+      "id": "int_belajar_kelas",
+      "type": "activity",
+      "activityId": "pelajaran_sekolah",
+      "x": 6.5,
+      "y": 4.2,
+      "w": 2.8,
+      "h": 1.5,
+      "prompt": "Tekan [E] Ikut Pelajaran (+6 Kecerdasan, +3 Komunikasi, +3 Kerja Tim)",
+      "action": "school_lesson"
+    },
+    {
+      "id": "int_kantin",
+      "type": "shop",
+      "shopId": "kantin",
+      "x": 18,
+      "y": 3,
+      "w": 5,
+      "h": 1,
+      "prompt": "Tekan [E] Beli Makanan di Kantin",
+      "panel": "kantin"
+    },
+    {
+      "id": "int_baca_perpus",
+      "type": "activity",
+      "activityId": "baca_buku",
+      "x": 5,
+      "y": 17,
+      "w": 3,
+      "h": 1,
+      "prompt": "Tekan [E] Baca Buku di Perpustakaan (+5 Kecerdasan)",
+      "action": "read_book"
+    },
+    {
+      "id": "int_keluar_sekolah",
+      "type": "exit",
+      "targetMap": "town_hub",
+      "targetSpawn": [
+        10,
+        12
+      ],
+      "x": 16,
+      "y": 19,
+      "w": 2,
+      "h": 1
+    },
+    {
+      "id": "int_ujian_kelulusan",
+      "type": "graduation_exam",
+      "action": "open_graduation",
+      "x": 2.3,
+      "y": 4.6,
+      "w": 1.5,
+      "h": 1.2,
+      "prompt": "Tekan [E] Papan Ujian Kelulusan SMA (Menuju Pasca-SMA)"
+    }
+  ],
+  "ambientNpcs": [
+    {
+      "id": "amb_siswa_kelas_1",
+      "assetId": "npc_siswa_3",
+      "x": 3.2,
+      "y": 6.4,
+      "decorative": true
+    },
+    {
+      "id": "amb_siswa_kelas_2",
+      "assetId": "npc_siswa_4",
+      "x": 11.4,
+      "y": 6.4,
+      "decorative": true,
+      "flipX": true
+    },
+    {
+      "id": "amb_siswa_kelas_3",
+      "assetId": "npc_siswa_2",
+      "x": 3.2,
+      "y": 8.9,
+      "decorative": true
+    },
+    {
+      "id": "amb_siswa_kelas_4",
+      "assetId": "npc_siswa_1",
+      "x": 11.4,
+      "y": 8.9,
+      "decorative": true,
+      "flipX": true
+    },
+    {
+      "id": "amb_siswa_kantin_1",
+      "assetId": "npc_siswa_5",
+      "x": 18.8,
+      "y": 8.9,
+      "decorative": true
+    },
+    {
+      "id": "amb_siswa_kantin_2",
+      "assetId": "npc_siswa_6",
+      "x": 24.4,
+      "y": 8.9,
+      "decorative": true,
+      "flipX": true
+    },
+    {
+      "id": "amb_siswa_perpus_1",
+      "assetId": "npc_siswa_4",
+      "x": 8.7,
+      "y": 17.8,
+      "decorative": true
+    },
+    {
+      "id": "amb_siswa_perpus_2",
+      "assetId": "npc_siswa_3",
+      "x": 13.3,
+      "y": 17.8,
+      "decorative": true,
+      "flipX": true
+    }
+  ],
+  "npcs": [
+    {
+      "id": "npc_budi",
+      "name": "Budi",
+      "role": "Ketua Kelas",
+      "assetId": "npc_budi",
+      "color": 7288674,
+      "x": 13.0,
+      "y": 5.5,
+      "dialog": "Woy! Pelajaran hari ini seru nih soal atur uang saku. Sini ngobrol dulu atau langsung duduk belajar di depan!",
+      "choices": [
+        {
+          "id": "belajar",
+          "label": "Diskusi Soal Finansial",
+          "reply": "Gokil! Tadi Pak Guru bilang nabung rutin Rp5.000 sehari setahun udah hampir dua juta!"
+        },
+        {
+          "id": "kantin",
+          "label": "Ajak ke Kantin",
+          "reply": "Gaskeun ke kantin pas istirahat! Nasi kuning Bu Sri selalu jadi rebutan."
+        },
+        {
+          "id": "bye",
+          "label": "Siap Bud!",
+          "reply": "Sip, ketemu lagi ya!"
+        }
+      ],
+      "dialogId": "dia_budi_school"
+    },
+    {
+      "id": "npc_sri",
+      "name": "Bu Sri",
+      "role": "Penjual Kantin",
+      "assetId": "npc_sheet_vendors",
+      "color": 14450338,
+      "x": 22,
+      "y": 4,
+      "dialog": "Eh jagoan! Mau jajan apa nih di kantin Bu Sri?",
+      "choices": [
+        {
+          "id": "menu",
+          "label": "Buka Menu Kantin",
+          "reply": "Silakan pilih makanan hangat berenergi di menu kantin!"
+        },
+        {
+          "id": "hemat",
+          "label": "Tips Jajan Sehat & Hemat",
+          "reply": "Pilih makanan yang bikin kenyang beneran kayak nasi sama telur, jangan kalap jajan manis terus ya!"
+        },
+        {
+          "id": "bye",
+          "label": "Makasih Bu Sri!",
+          "reply": "Sama-sama sayang, semangat belajarnya!"
+        }
+      ],
+      "dialogId": "dia_sri_kantin"
+    }
+  ]
+}
