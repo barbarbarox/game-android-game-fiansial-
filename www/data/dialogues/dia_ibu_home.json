@@ -3,11 +3,17 @@
   "npcId": "npc_ibu",
   "npcName": "Ibu",
   "portrait": "assets/portraits/portrait_ibu.webp",
+  "contextNodes": [
+    { "maps": ["minimarket"], "nodeId": "start_minimarket" },
+    { "maps": ["home"], "times": ["malam"], "nodeId": "start_home_malam" },
+    { "maps": ["home"], "times": ["siang", "sore"], "nodeId": "start_home_siang_sore" },
+    { "maps": ["home"], "times": ["pagi"], "nodeId": "start" }
+  ],
   "timeGreetings": {
-    "pagi": "Pagi, Nak! Udah rapi aja anak Ibu!",
-    "siang": "Eh udah pulang, Nak? Panas banget ya di luar?",
-    "sore": "Sore {player}, capek nggak seharian tadi?",
-    "malam": "Udah malam lho, Nak. Jangan begadang main HP terus ya!"
+    "pagi": "Pagi, Nak!",
+    "siang": "Siang, Nak!",
+    "sore": "Sore, {player}!",
+    "malam": "Malam, Nak."
   },
   "variedChats": [
     {
@@ -35,53 +41,175 @@
     "start": {
       "id": "start",
       "speaker": "npc",
-      "text": "Eh {player}, udah siap berangkat? Jangan buru-buru amat dong, cek dulu tas sama uang sakumu udah beres belum!",
+      "text": "Udah rapi aja anak Ibu! Cek dulu tas sama bekalmu sebelum berangkat ya, {player}.",
+      "textVariants": [
+        "Udah rapi aja anak Ibu! Cek dulu tas sama bensin motormu sebelum berangkat ya, {player}.",
+        "Wah cerah banget pagi ini! Kamu mau langsung berangkat atau sarapan bareng Ibu dulu nih?",
+        "Semangat hari ke-{day} ya Nak! Jangan buru-buru amat, sarapan dulu biar fokus pas di kelas.",
+        "Ibu barusan bikin sarapan hangat di meja makan. Eh ada yang mau kamu obrolin dulu sama Ibu?"
+      ],
       "expression": "happy",
       "playerExpression": "neutral",
       "choices": [
         {
-          "text": "Bu, mau ambil uang saku bulan ini dong!",
-          "next": "allowance_given",
-          "requires": {
-            "flagNot": "received_allowance_month1"
-          },
-          "disabledReason": "(Uang saku bulan ini sudah diambil)"
+          "text": "Bu, aku mau ambil uang saku bulan ke-{month} dong!",
+          "showIf": { "maps": ["home"], "allowanceDue": true },
+          "next": "allowance_given"
         },
         {
-          "text": "Ibu masak apa nih hari ini? Wangi banget!",
+          "text": "Ibu masak apa nih pagi ini? Wangi banget!",
+          "showIf": { "maps": ["home"] },
           "next": "ask_breakfast"
         },
         {
+          "text": "Bu, bagi tips hemat buat anak SMA dong!",
+          "showIf": { "maps": ["home"], "allowanceDue": false },
+          "next": "saving_tip"
+        },
+        {
           "text": "Aku pamit berangkat dulu ya Bu, doain lancar!",
+          "showIf": { "maps": ["home"], "times": ["pagi"] },
           "next": "say_goodbye"
         }
       ]
     },
+    "start_home_siang_sore": {
+      "id": "start_home_siang_sore",
+      "speaker": "npc",
+      "prependTimeGreeting": true,
+      "text": "Baru pulang ya, {player}? Gimana aktivitasmu hari ini, lancar?",
+      "textVariants": [
+        "Baru pulang ya, {player}? Panas banget di luar ya — cuci muka dulu gih biar segar!",
+        "Eh anak Ibu udah sampai rumah! Laper nggak? Di meja makan masih ada lauk hangat lho.",
+        "Capek nggak seharian muter Kota Harmoni? Istirahat sebentar di ruang tamu ya, Nak.",
+        "Wah kelihatannya hari ini produktif banget nih {player}! Cerita dong tadi habis ke mana aja?"
+      ],
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Bu, aku belum ambil uang saku bulan ke-{month} nih!",
+          "showIf": { "maps": ["home"], "allowanceDue": true },
+          "next": "allowance_given"
+        },
+        {
+          "text": "Laper nih Bu! Di meja makan ada masakan apa hari ini?",
+          "showIf": { "maps": ["home"] },
+          "next": "ask_lunch"
+        },
+        {
+          "text": "Tadi aku latihan & keliling kota Bu, seru banget!",
+          "next": "chat_day_story",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_ibu", "points": 8 }]
+        },
+        {
+          "text": "Aku mau beres-beres dulu ya Bu, nanti ngobrol lagi!",
+          "next": "end_home_casual"
+        }
+      ]
+    },
+    "start_home_malam": {
+      "id": "start_home_malam",
+      "speaker": "npc",
+      "prependTimeGreeting": true,
+      "text": "Udah malam lho {player}. Jangan begadang main HP terus ya, besok masih harus bangun pagi!",
+      "textVariants": [
+        "Udah malam lho {player}. Cek catatan pengeluaran hari ini di HP, terus siap-siap istirahat ya.",
+        "Alhamdulillah hari ini terlewati dengan baik. Jangan lupa makan malam dulu kalau perut masih keroncongan ya Nak.",
+        "Besok mau ke mana rencananya, {player}? Tidur cukup biar besok energimu penuh 100% lagi!"
+      ],
+      "expression": "happy",
+      "playerExpression": "neutral",
+      "choices": [
+        {
+          "text": "Bu, sebelum tidur aku ambil uang saku bulan ke-{month} ya!",
+          "showIf": { "maps": ["home"], "allowanceDue": true },
+          "next": "allowance_given"
+        },
+        {
+          "text": "Makan malam bareng dulu yuk Bu sebelum tidur!",
+          "showIf": { "maps": ["home"] },
+          "next": "ask_dinner"
+        },
+        {
+          "text": "Makasih ya Bu udah jagain rumah. Selamat malam!",
+          "next": "goodnight_ibu",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_ibu", "points": 6 }]
+        }
+      ]
+    },
+    "start_minimarket": {
+      "id": "start_minimarket",
+      "speaker": "npc",
+      "skipTimeGreeting": true,
+      "text": "Eh {player}! Kebetulan banget ketemu Ibu di Mini Mart! Ibu lagi belanja bahan dapur buat masak nanti.",
+      "textVariants": [
+        "Eh {player}! Ketemu di Mini Mart juga nih! Ibu lagi cari bumbu dapur sama buah segar buat di rumah.",
+        "Lho, {player} lagi jajan di sini juga? Inget ya Nak, pilih yang benar-benar butuh, jangan lapar mata lihat rak snack!",
+        "Halo Nak! Kebetulan ketemu di sini — Ibu lagi ngecek harga susu sama roti buat stok sarapan besok."
+      ],
+      "expression": "surprised",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Sini aku bantu pilihin belanjaan Ibu!",
+          "next": "help_groceries",
+          "effects": [
+            { "type": "add_affinity", "npcId": "npc_ibu", "points": 10 },
+            { "type": "add_stats", "gains": { "komunikasi": 1 } }
+          ]
+        },
+        {
+          "text": "Ibu punya tips belanja hemat di Mini Mart nggak?",
+          "next": "minimart_tip"
+        },
+        {
+          "text": "Oke Bu, aku lanjut belanja bentar ya. Sampai ketemu di rumah!",
+          "next": "bye_minimarket"
+        }
+      ]
+    },
+    "allowance_reminder_wakeup": {
+      "id": "allowance_reminder_wakeup",
+      "speaker": "npc",
+      "skipTimeGreeting": true,
+      "text": "Pagi, {player}! Udah bangun ya Nak? Eh hampir aja lupa lho — uang saku bulan ke-{month} belum kamu ambil dari Ibu! Mau ambil sekarang mumpung masih di rumah?",
+      "expression": "surprised",
+      "playerExpression": "surprised",
+      "choices": [
+        {
+          "text": "Eh iya hampir lupa! Aku ambil uang saku bulan ke-{month} sekarang ya Bu!",
+          "next": "allowance_given"
+        },
+        {
+          "text": "Makasih udah diingetin Bu! Nanti aku samperin Ibu di dapur ya.",
+          "next": "reminder_later"
+        }
+      ]
+    },
+    "reminder_later": {
+      "id": "reminder_later",
+      "speaker": "npc",
+      "text": "Oke sayang, Ibu tunggu di dapur ya! Jangan sampai kelewatan nanti pas keluar rumah dompetnya kosong, hehe.",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
     "allowance_given": {
       "id": "allowance_given",
       "speaker": "npc",
-      "text": "Nih uang saku Rp1.000.000 buat sebulan penuh. Atur baik-baik ya Nak — langsung bikin anggarannya di HP atau meja belajar biar nggak bablas!",
+      "text": "Nih uang saku Rp1.000.000 buat bulan ke-{month}. Atur baik-baik ya Nak — langsung bikin anggarannya di HP atau sisihkan ke Celengan Ayam biar nggak bablas!",
       "expression": "proud",
       "playerExpression": "happy",
       "effects": [
-        {
-          "type": "grant_allowance"
-        },
-        {
-          "type": "set_flag",
-          "flagKey": "received_allowance_month1",
-          "value": true
-        }
+        { "type": "grant_allowance" },
+        { "type": "set_flag", "flagKey": "received_allowance_month1", "value": true }
       ],
       "choices": [
         {
-          "text": "Siap Bu! Aku langsung atur anggarannya sekarang.",
+          "text": "Siap Bu! Aku langsung cek anggaran di HP sekarang.",
           "next": "budget_reminder",
-          "effects": [
-            {
-              "type": "open_budget"
-            }
-          ]
+          "effects": [{ "type": "open_budget" }]
         },
         {
           "text": "Makasih banyak ya Bu, sayang Ibu!",
@@ -100,25 +228,112 @@
     "ask_breakfast": {
       "id": "ask_breakfast",
       "speaker": "npc",
-      "text": "Ada lontong sayur hangat kesukaanmu di meja makan! Makan dulu gih, biar nggak lemes di jalan.",
+      "text": "Ada lontong sayur hangat kesukaanmu di meja makan! Makan dulu gih, gratis dan bikin energi penuh!",
       "expression": "happy",
       "playerExpression": "happy",
       "choices": [
         {
           "text": "Wah mantap! Aku sarapan dulu ya Bu.",
           "next": null,
-          "effects": [
-            {
-              "type": "start_activity",
-              "activityId": "sarapan_rumah"
-            }
-          ]
+          "effects": [{ "type": "start_activity", "activityId": "sarapan_rumah" }]
         },
         {
           "text": "Nanti aja deh Bu, aku masih kenyang.",
           "next": null
         }
       ]
+    },
+    "ask_lunch": {
+      "id": "ask_lunch",
+      "speaker": "npc",
+      "text": "Ibu masak ayam goreng lengkuas sama sayur sop hangat nih! Makan di rumah aja biar hemat uang jajan.",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Asyik! Aku makan dulu ya Bu!",
+          "next": null,
+          "effects": [{ "type": "start_activity", "activityId": "makan_rumah" }]
+        },
+        {
+          "text": "Bentar lagi ya Bu, aku istirahat sebentar dulu.",
+          "next": null
+        }
+      ]
+    },
+    "ask_dinner": {
+      "id": "ask_dinner",
+      "speaker": "npc",
+      "text": "Masih ada sup hangat sama tumis kangkung di meja makan. Yuk makan malam dulu biar tidurnya nyenyak!",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Oke Bu, aku makan malam dulu!",
+          "next": null,
+          "effects": [{ "type": "start_activity", "activityId": "makan_rumah" }]
+        },
+        {
+          "text": "Aku masih kenyang Bu, mau langsung istirahat aja.",
+          "next": null
+        }
+      ]
+    },
+    "saving_tip": {
+      "id": "saving_tip",
+      "speaker": "npc",
+      "text": "Rumus andalan Ibu itu simpel: pisahkan dulu tabungan di awal, catat semua jajan di Dompet HP, terus biasain makan di rumah sebelum keluar. Dijamin akhir bulan masih senyum!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "chat_day_story": {
+      "id": "chat_day_story",
+      "speaker": "npc",
+      "text": "Seneng banget Ibu dengernya! Terus asah kemampuanmu ya Nak, tapi tetap jaga kesehatan sama jam istirahat.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "help_groceries": {
+      "id": "help_groceries",
+      "speaker": "npc",
+      "text": "Wah makasih ya anak ganteng/cantik Ibu! Pinter banget sih milihin sayur sama buah yang masih segar. Nanti di rumah Ibu masakin spesial!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "minimart_tip": {
+      "id": "minimart_tip",
+      "speaker": "npc",
+      "text": "Sebelum masuk Mini Mart, tentuin dulu di kepala mau beli apa. Jangan gampang tergoda snack warna-warni di dekat kasir kalau nggak ada di daftar ya, hehe!",
+      "next": null,
+      "expression": "thinking",
+      "playerExpression": "happy"
+    },
+    "bye_minimarket": {
+      "id": "bye_minimarket",
+      "speaker": "npc",
+      "text": "Sip Nak! Ibu bentar lagi juga pulang ke rumah kok. Hati-hati lanjut aktivitasnya ya!",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    "goodnight_ibu": {
+      "id": "goodnight_ibu",
+      "speaker": "npc",
+      "text": "Selamat malam sayang, mimpi indah ya. Jangan lupa matiin lampu kalau mau tidur!",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    "end_home_casual": {
+      "id": "end_home_casual",
+      "speaker": "npc",
+      "text": "Iya Nak, santai aja. Kalau butuh apa-apa panggil Ibu ya!",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "neutral"
     },
     "say_goodbye": {
       "id": "say_goodbye",
@@ -131,7 +346,7 @@
     "end_conversation": {
       "id": "end_conversation",
       "speaker": "npc",
-      "text": "Sama-sama sayang! Semangat sekolahnya hari ini ya!",
+      "text": "Sama-sama sayang! Semangat ya menjalani hari ini!",
       "next": null,
       "expression": "happy",
       "playerExpression": "happy"

@@ -81,7 +81,7 @@ export const AMBIENT_CITIZEN_SCHEDULES = [
     slots: [
       { start: h(6, 30),  end: h(10, 30), mapId: 'gym',         x: 16.5, y: 6.0 },
       { start: h(16, 0),  end: h(19, 0),  mapId: 'gym',         x: 16.5, y: 6.0 },
-      { start: h(19, 0),  end: h(21, 30), mapId: 'game_center', x: 18.5, y: 6.2 }
+      { start: h(19, 0),  end: h(21, 30), mapId: 'game_center', x: 13.0, y: 8.2 }
     ]
   },
 
@@ -102,7 +102,7 @@ export const AMBIENT_CITIZEN_SCHEDULES = [
     assetId: 'npc_warga_remaja_gamer',
     slots: [
       { start: h(10, 0),  end: h(12, 0),  mapId: 'minimarket',  x: 7.5, y: 6.2 },
-      { start: h(12, 30), end: h(21, 30), mapId: 'game_center', x: 6.0, y: 6.0 }
+      { start: h(12, 30), end: h(21, 30), mapId: 'game_center', x: 5.5, y: 5.8 }
     ]
   },
 

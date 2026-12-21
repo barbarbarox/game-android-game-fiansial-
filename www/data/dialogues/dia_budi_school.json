@@ -3,15 +3,22 @@
   "npcId": "npc_budi",
   "npcName": "Budi",
   "portrait": "assets/portraits/portrait_teman_l.webp",
+  "contextNodes": [
+    { "maps": ["game_center"], "nodeId": "start_arcade" },
+    { "maps": ["gym"], "nodeId": "start_gym" },
+    { "maps": ["town_hub"], "times": ["pagi"], "nodeId": "start_street_pagi" },
+    { "maps": ["town_hub"], "nodeId": "start_street_sore" },
+    { "maps": ["school"], "nodeId": "start" }
+  ],
   "timeGreetings": {
-    "pagi": "Woy pagi {player}! Tumben nggak telat, haha!",
-    "siang": "Yoo {player}! Jam istirahat nih, perut udah demo!",
-    "sore": "Eh {player}! Akhirnya kelar juga kelas, mau nongkrong?",
-    "malam": "Buset, malam-malam masih berkeliaran aja lu, {player}!"
+    "pagi": "Woy pagi {player}!",
+    "siang": "Yoo {player}!",
+    "sore": "Eh {player}!",
+    "malam": "Woy {player}!"
   },
   "variedChats": [
     {
-      "text": "Eh seriusan deh, mabar di Pixel Arena bareng tuh bukan buang waktu doang — Kerja Tim, Komunikasi, sama Kecerdasan langsung naik barengan lho!",
+      "text": "Eh seriusan deh, mabar di Pixel Arena pas sore tuh bukan buang waktu doang — Kerja Tim, Komunikasi, sama Kecerdasan langsung naik barengan lho!",
       "expression": "surprised",
       "playerExpression": "surprised"
     },
@@ -40,75 +47,231 @@
     "start": {
       "id": "start",
       "speaker": "npc",
-      "text": "Woy {player}! Nanti pulang sekolah gaskeun ke Game Center yuk? Ada mesin arcade baru nih, anti wacana club!",
+      "text": "Akhirnya ketemu di kelas juga! Eh udah ngerjain catatan buat pelajaran hari ini belum, {player}?",
+      "textVariants": [
+        "Akhirnya ketemu di kelas juga! Eh kamu udah siap ikut pelajaran hari ini belum, {player}?",
+        "Bro/sis, jam istirahat nanti ke Kantin Bu Sri yuk? Gorengannya baru diangkat tuh kayaknya!",
+        "Eh {player}, buku latihan ujian di perpustakaan sekolah katanya bikin Kecerdasan naik kenceng banget lho!",
+        "Semangat kelas 12! Bentar lagi ujian kelulusan, kita harus kompak biar sama-sama lolos mulus!"
+      ],
       "expression": "happy",
-      "playerExpression": "neutral",
+      "playerExpression": "happy",
       "choices": [
         {
-          "text": "Gaskeun Bud! Ikut mabar arcade (Rp25.000)",
-          "requires": {
-            "minCash": 25000
-          },
+          "text": "Yuk belajar bareng di perpustakaan sekolah, adem & gratis!",
+          "showIf": { "maps": ["school"] },
+          "next": "suggest_library",
+          "effects": [
+            { "type": "start_activity", "activityId": "baca_perpus" },
+            { "type": "add_affinity", "npcId": "npc_budi", "points": 10 },
+            { "type": "set_flag", "flagKey": "peer_pressure_wise", "value": true }
+          ]
+        },
+        {
+          "text": "Habis pulang sekolah sore nanti rencanamu ke mana Bud?",
+          "next": "after_school_plan"
+        },
+        {
+          "text": "Oke Bud, aku balik ke bangku dulu ya!",
+          "next": "bye_casual"
+        }
+      ]
+    },
+    "start_street_pagi": {
+      "id": "start_street_pagi",
+      "speaker": "npc",
+      "skipTimeGreeting": true,
+      "text": "Woy pagi {player}! Tumben banget nggak kesiangan! Ayo cepetan jalan ke SMA Negeri 1 sebelum bel bunyi!",
+      "textVariants": [
+        "Woy pagi {player}! Tumben nggak telat! Gas bareng ke SMA Negeri 1 yuk sebelum gerbang ditutup!",
+        "Pagi {player}! Udah sarapan di rumah belum? Jangan sampai masuk kelas sambil perut bunyi keroncongan, wkwk!",
+        "Wuih rapi amat pagi ini {player}! Yuk buruan ke sekolah, hari ini katanya ada materi penting buat kelulusan!"
+      ],
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Haha ayo gas ke sekolah bareng Bud, siapa cepat dia menang!",
+          "next": "morning_walk_reply",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_budi", "points": 8 }]
+        },
+        {
+          "text": "PR hari ini aman kan Bud? Jangan bilang belum dikerjain!",
+          "next": "morning_pr_reply"
+        },
+        {
+          "text": "Duluan ya Bud, ketemu di kelas!",
+          "next": "bye_casual"
+        }
+      ]
+    },
+    "start_street_sore": {
+      "id": "start_street_sore",
+      "speaker": "npc",
+      "prependTimeGreeting": true,
+      "text": "Akhirnya kelar juga kegiatan hari ini! Lagi santai jalan di Kota Harmoni atau mau mampir ke mana nih, {player}?",
+      "textVariants": [
+        "Akhirnya bisa tarik napas habis sekolah! Nanti jam 5-an aku mau melipir ke Pixel Arena, kalau senggang nyusul ya!",
+        "Sore gini suasana Kota Harmoni enak banget buat jalan santai! Kamu lagi ngejar target nabung atau latihan stat nih?",
+        "Eh {player}! Lagi cari angin sore ya? Keren nih kota kita, bentar lagi lampu jalan nyala makin estetik!"
+      ],
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Nanti sore ketemu di Pixel Arena deh kalau budgetku aman!",
+          "next": "plan_arcade_later",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_budi", "points": 8 }]
+        },
+        {
+          "text": "Dompet lagi mode hemat buat nabung dulu nih Bud!",
+          "next": "decline_saving",
+          "effects": [{ "type": "set_flag", "flagKey": "savings_priority", "value": true }]
+        },
+        {
+          "text": "Oke Bud, lanjut keliling dulu ya!",
+          "next": "bye_casual"
+        }
+      ]
+    },
+    "start_gym": {
+      "id": "start_gym",
+      "speaker": "npc",
+      "skipTimeGreeting": true,
+      "text": "Woy {player}! Akhir pekan malah nge-gym juga nih?! Gokil, sama-sama mau bentuk stamina bareng Coach Tegar!",
+      "textVariants": [
+        "Woy {player}! Akhir pekan produktif banget nih nge-gym! Lengan gue udah pegal banget dilatih Coach Tegar, wkwk!",
+        "Mantap {player}! Ketemu di Gym Harmoni! Jangan lupa minum air putih biar nggak lemes pas angkat beban ya!"
+      ],
+      "expression": "surprised",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Gas Bud! Saling semangatin biar stat Kekuatan kita makin tinggi!",
+          "next": "gym_cheer_reply",
+          "effects": [
+            { "type": "add_affinity", "npcId": "npc_budi", "points": 10 },
+            { "type": "add_stats", "gains": { "kerjaTim": 1 } }
+          ]
+        },
+        {
+          "text": "Jangan lupa pemanasan dulu Bud biar nggak kram!",
+          "next": "gym_warmup_reply"
+        },
+        {
+          "text": "Lanjut latihan dulu ya Bud, semangat!",
+          "next": "bye_casual"
+        }
+      ]
+    },
+    "start_arcade": {
+      "id": "start_arcade",
+      "speaker": "npc",
+      "skipTimeGreeting": true,
+      "text": "Woy {player}! Akhirnya nyampe Pixel Arena juga! Mesin arcade barunya udah kosong nih, gaskeun mabar co-op yuk!",
+      "textVariants": [
+        "Woy {player}! Pas banget lu datang ke Pixel Arena! Gue butuh partner mabar co-op nih, anti wacana club!",
+        "Yoo {player}! Tempat ini sekarang makin terang & keren parah kan?! Yuk adu skor di mesin arcade sebelah!"
+      ],
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Gaskeun Bud! Mabar arcade co-op sekarang (Rp25.000)",
+          "showIf": { "maps": ["game_center"] },
+          "requires": { "minCash": 25000 },
           "disabledReason": "Kas belum cukup (butuh Rp25.000)",
           "next": "accept_arcade",
           "effects": [
-            {
-              "type": "ledger_expense",
-              "categoryId": "BEBAN_HIBURAN",
-              "amount": 25000,
-              "description": "Main arcade bareng Budi"
-            },
-            {
-              "type": "start_activity",
-              "activityId": "main_game"
-            },
-            {
-              "type": "map_transition",
-              "targetMap": "game_center",
-              "targetSpawn": "default"
-            }
+            { "type": "ledger_expense", "categoryId": "BEBAN_HIBURAN", "amount": 25000, "description": "Main arcade co-op bareng Budi" },
+            { "type": "start_activity", "activityId": "main_game" },
+            { "type": "add_affinity", "npcId": "npc_budi", "points": 12 }
           ]
         },
         {
-          "text": "Mending nongkrong gratis di perpus aja yuk, adem!",
-          "next": "suggest_library",
+          "text": "Nonton pertandingan di layar esports aja yuk, gratis!",
+          "showIf": { "maps": ["game_center"] },
+          "next": "watch_free_reply",
           "effects": [
-            {
-              "type": "start_activity",
-              "activityId": "baca_perpus"
-            },
-            {
-              "type": "set_flag",
-              "flagKey": "peer_pressure_wise",
-              "value": true
-            }
+            { "type": "start_activity", "activityId": "nonton_turnamen" },
+            { "type": "add_affinity", "npcId": "npc_budi", "points": 8 }
           ]
         },
         {
-          "text": "Skip dulu Bud, dompet lagi mode hemat buat nabung nih.",
+          "text": "Skip main dulu Bud, lagi jaga budget hiburan biar nggak boncos.",
           "next": "decline_saving",
-          "effects": [
-            {
-              "type": "set_flag",
-              "flagKey": "savings_priority",
-              "value": true
-            }
-          ]
+          "effects": [{ "type": "set_flag", "flagKey": "savings_priority", "value": true }]
         }
       ]
+    },
+    "morning_walk_reply": {
+      "id": "morning_walk_reply",
+      "speaker": "npc",
+      "text": "Siap! Yang nyampe gerbang duluan traktir es teh di kantin ya — eh canda, masing-masing aja biar hemat, wkwk!",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    "morning_pr_reply": {
+      "id": "morning_pr_reply",
+      "speaker": "npc",
+      "text": "Wkwk tenang, semalem udah aku kebut sampai beres kok! Makin rajin belajar biar nanti gampang masuk kuliah atau kerja!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "after_school_plan": {
+      "id": "after_school_plan",
+      "speaker": "npc",
+      "text": "Habis sekolah paling aku jalan santai dulu di kota, terus sore jam 5 baru ke Pixel Arena. Kalau budget hiburanmu masih ada, nyusul ke sana ya!",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "neutral"
+    },
+    "plan_arcade_later": {
+      "id": "plan_arcade_later",
+      "speaker": "npc",
+      "text": "Mantap! Atur dulu anggaran hiburanmu, kalau udah aman langsung ketemu gue di Pixel Arena ya!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "gym_cheer_reply": {
+      "id": "gym_cheer_reply",
+      "speaker": "npc",
+      "text": "Yoi! Otot kuat, energi harian nambah, lulus SMA nanti langsung siap tempur!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "gym_warmup_reply": {
+      "id": "gym_warmup_reply",
+      "speaker": "npc",
+      "text": "Siap bos! Tadi udah stretching di matras hijau bareng Coach Tegar kok!",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
     },
     "accept_arcade": {
       "id": "accept_arcade",
       "speaker": "npc",
-      "text": "Nah gitu dong, baru temen gue! Siap-siap kalah di Street Fighter ya, tapi jangan sampai lupa waktu juga lho!",
+      "text": "Nah gitu dong, baru temen gue! Siap-siap adu combo ya, tapi tetap ingat waktu & jatah anggaran!",
       "next": null,
       "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "watch_free_reply": {
+      "id": "watch_free_reply",
+      "speaker": "npc",
+      "text": "Ide jenius! Nonton scrim di sofa lounge tuh seru banget, gratis pula, lumayan buat belajar strategi tim!",
+      "next": null,
+      "expression": "happy",
       "playerExpression": "happy"
     },
     "suggest_library": {
       "id": "suggest_library",
       "speaker": "npc",
-      "text": "Eh boleh juga sih, sekalian ngadem! Kemarin aku lihat ada komik edukasi sama buku soal ujian baru di rak belakang. Hemat pula!",
+      "text": "Eh boleh banget sih, sekalian ngadem! Kemarin aku lihat ada buku soal ujian baru di rak belakang. Hemat pula!",
       "next": null,
       "expression": "thinking",
       "playerExpression": "happy"
@@ -120,6 +283,14 @@
       "next": null,
       "expression": "proud",
       "playerExpression": "proud"
+    },
+    "bye_casual": {
+      "id": "bye_casual",
+      "speaker": "npc",
+      "text": "Sip {player}, semangat terus ya! Sampai ketemu lagi!",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "neutral"
     }
   }
 }

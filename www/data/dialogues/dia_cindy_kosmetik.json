@@ -4,14 +4,14 @@
   "npcName": "Mbak Maya",
   "portrait": "assets/portraits/portrait_penjaga_kosmetik.webp",
   "timeGreetings": {
-    "pagi": "Halooo bestie! Pagi-pagi udah glowing aja nih!",
+    "pagi": "Halooo {player}! Pagi-pagi udah glowing aja nih!",
     "siang": "Siang {player}! Habis panas-panasan ya? Sini adem dulu!",
-    "sore": "Sore {player}! Mau self-care tipis-tipis habis sekolah?",
-    "malam": "Malam {player}! Jangan skip skincare malam ya bestie!"
+    "sore": "Sore {player}! Mau self-care tipis-tipis habis aktivitas?",
+    "malam": "Malam {player}! Jangan skip skincare malam ya!"
   },
   "variedChats": [
     {
-      "text": "Rawat diri itu nggak harus bikin dompet nangis kok! Coba deh perawatan di meja cermin sebelah, Penampilanmu langsung naik +5!",
+      "text": "Rawat diri itu nggak harus bikin dompet nangis kok! Coba deh perawatan di sofa lounge sebelah, Penampilanmu langsung naik +5!",
       "expression": "happy",
       "playerExpression": "surprised"
     },
@@ -30,49 +30,37 @@
     "start": {
       "id": "start",
       "speaker": "npc",
-      "text": "Halooo {player}! Welcome to Toko Cantik! Mau cari skincare ramah kantong pelajar atau pengen konsultasi glow-up tipis-tipis nih?",
+      "text": "Welcome to Toko Cantik! Mau cari skincare ramah kantong pelajar atau pengen konsultasi glow-up tipis-tipis nih?",
+      "textVariants": [
+        "Welcome to Toko Cantik! Mau cari skincare ramah kantong pelajar atau pengen konsultasi glow-up tipis-tipis nih?",
+        "Senang lihat kamu mampir lagi di hari ke-{day}! Lagi pengen cek tester gratis atau lihat katalog produk terbaru?",
+        "Masuk sini {player}, AC-nya sejuk! Merawat diri secukupnya itu bikin aura percaya dirimu langsung naik lho!"
+      ],
       "expression": "happy",
       "playerExpression": "happy",
       "choices": [
         {
           "text": "Buka katalog produk Toko Cantik dong, Mbak Maya!",
+          "showIf": { "maps": ["toko_kosmetik"] },
           "next": null,
-          "effects": [
-            {
-              "type": "open_shop",
-              "shopId": "toko_kosmetik"
-            }
-          ]
+          "effects": [{ "type": "open_shop", "shopId": "toko_kosmetik" }]
         },
         {
           "text": "Beli paket Lip Balm & Sunscreen Remaja (Rp25.000)",
-          "requires": {
-            "minCash": 25000
-          },
+          "showIf": { "maps": ["toko_kosmetik"] },
+          "requires": { "minCash": 25000 },
           "disabledReason": "Kas belum cukup (butuh Rp25.000)",
           "next": "buy_skincare",
           "effects": [
-            {
-              "type": "ledger_expense",
-              "categoryId": "BEBAN_PRIBADI",
-              "amount": 25000,
-              "description": "Beli lip balm & sunscreen remaja"
-            },
-            {
-              "type": "start_activity",
-              "activityId": "konsultasi_skincare"
-            }
+            { "type": "ledger_expense", "categoryId": "BEBAN_PRIBADI", "amount": 25000, "description": "Beli lip balm & sunscreen remaja" },
+            { "type": "start_activity", "activityId": "konsultasi_skincare" }
           ]
         },
         {
           "text": "Coba tester pelembab kulit dulu dong Mbak (Gratis)",
+          "showIf": { "maps": ["toko_kosmetik"] },
           "next": "test_product",
-          "effects": [
-            {
-              "type": "start_activity",
-              "activityId": "konsultasi_skincare"
-            }
-          ]
+          "effects": [{ "type": "start_activity", "activityId": "konsultasi_skincare" }]
         },
         {
           "text": "Cuma cuci mata lihat etalase dulu ya, Mbak Maya!",
@@ -99,7 +87,7 @@
     "just_browsing": {
       "id": "just_browsing",
       "speaker": "npc",
-      "text": "Bebas bestie, santai aja keliling lihat-lihat! Kalau bingung pilih shade atau produk, langsung colek Mbak Maya ya!",
+      "text": "Bebas, santai aja keliling lihat-lihat! Kalau bingung pilih shade atau produk, langsung colek Mbak Maya ya!",
       "next": null,
       "expression": "happy",
       "playerExpression": "happy"

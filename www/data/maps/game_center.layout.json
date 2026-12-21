@@ -1,377 +1,143 @@
 {
-  "version": 2,
+  "version": 3,
   "id": "game_center",
   "displayName": "Pixel Arena Game Center",
   "type": "interior",
+  "interiorTheme": {
+    "brightInterior": true,
+    "voidColor": "#2C2E52",
+    "wallCrown": "#5B60C4",
+    "wallUpper": "#F3F1FC",
+    "wallStripe": "#F46076",
+    "wallStripe2": "#40D4CA",
+    "wallLower": "#CED2F4",
+    "wallBase": "#4E53AA",
+    "wallSide": "#A2A8E4"
+  },
+  "indoorLights": [
+    { "x": 6,  "y": 5,  "radius": 210, "color": "#FFF7E6", "intensity": 0.14 },
+    { "x": 16, "y": 5,  "radius": 210, "color": "#E6FAFF", "intensity": 0.14 },
+    { "x": 6,  "y": 11, "radius": 200, "color": "#FFF4DE", "intensity": 0.14 },
+    { "x": 15, "y": 11, "radius": 200, "color": "#FFF4DE", "intensity": 0.14 }
+  ],
   "world": {
-    "widthTiles": 26,
-    "heightTiles": 18,
+    "widthTiles": 22,
+    "heightTiles": 16,
     "tileSize": 32,
     "spawns": {
-      "default": {
-        "x": 13,
-        "y": 15
-      },
-      "from_hub": {
-        "x": 13,
-        "y": 15
-      }
+      "default": { "x": 11, "y": 13 },
+      "from_hub": { "x": 11, "y": 13 }
     }
   },
   "floors": [
-    {
-      "type": "lantai_arcade_neon",
-      "x": 2,
-      "y": 2,
-      "w": 22,
-      "h": 14
-    }
+    { "type": "lantai_arcade_neon",  "x": 2,    "y": 2,    "w": 18,  "h": 13 },
+    { "type": "lantai_arcade_play",  "x": 2.2,  "y": 2.2,  "w": 10.6,"h": 4.2 },
+    { "type": "lantai_arcade_stage", "x": 13.4, "y": 2.2,  "w": 6.4, "h": 7.6 },
+    { "type": "lantai_arcade_kafe",  "x": 2.0,  "y": 10.2, "w": 18.0,"h": 4.8 }
+  ],
+  "floorDetails": [
+    { "kind": "sunbeam", "x": 2.6,  "y": 2.0, "w": 3.0, "h": 4.5, "color": "#FFF9E0", "alpha": 0.22, "slantTiles": 0.8 },
+    { "kind": "sunbeam", "x": 16.0, "y": 2.0, "w": 3.0, "h": 4.5, "color": "#FFF9E0", "alpha": 0.22, "slantTiles": 0.8 },
+    { "kind": "rect", "x": 2.2,  "y": 2.2, "w": 10.6,"h": 4.2, "color": "#FFFFFF", "alpha": 0.0, "borderColor": "#40D4CA", "borderWidth": 2, "borderAlpha": 0.9 },
+    { "kind": "rect", "x": 13.4, "y": 2.2, "w": 6.4, "h": 7.6, "color": "#FFFFFF", "alpha": 0.0, "borderColor": "#727CE8", "borderWidth": 2, "borderAlpha": 0.85 },
+    { "kind": "rect", "x": 2.0,  "y": 10.12,"w": 18.0,"h": 0.16,"color": "#F46076", "alpha": 0.8 },
+    { "kind": "dashed_line", "orientation": "horizontal", "x": 2.4, "y": 6.85, "w": 10.2, "h": 0.1, "color": "#F8C63E", "dashPx": 12, "gapPx": 8, "thickPx": 3, "alpha": 0.85 },
+    { "kind": "text", "x": 7.5,  "y": 6.1,  "label": "ZONA ARCADE & CO-OP", "fontSize": 9, "color": "#266E6A", "stroke": "#FFFFFF", "strokeThickness": 2 },
+    { "kind": "text", "x": 16.6, "y": 9.45, "label": "ESPORTS LOUNGE",      "fontSize": 9, "color": "#444A9A", "stroke": "#FFFFFF", "strokeThickness": 2 },
+    { "kind": "text", "x": 15.2, "y": 10.65,"label": "KAFE BOBA & SNACK",   "fontSize": 8, "color": "#8E5426", "stroke": "#FFF8EC", "strokeThickness": 2 }
   ],
   "walls": [
+    { "x": 1,  "y": 0,  "w": 20, "h": 2, "role": "back_wall" },
+    { "x": 1,  "y": 0,  "w": 1,  "h": 15 },
+    { "x": 20, "y": 0,  "w": 1,  "h": 15 },
+    { "x": 1,  "y": 15, "w": 9,  "h": 1 },
+    { "x": 12, "y": 15, "w": 9,  "h": 1 }
+  ],
+  "doorways": [
     {
-      "x": 1,
-      "y": 1,
-      "w": 24,
-      "h": 1
-    },
-    {
-      "x": 1,
-      "y": 1,
-      "w": 1,
-      "h": 16
-    },
-    {
-      "x": 24,
-      "y": 1,
-      "w": 1,
-      "h": 16
-    },
-    {
-      "x": 1,
-      "y": 17,
-      "w": 24,
-      "h": 1
+      "id": "door_exit_gamecenter",
+      "type": "entrance",
+      "orientation": "horizontal",
+      "x": 10,
+      "y": 15,
+      "w": 2,
+      "h": 1,
+      "label": "Keluar"
     }
   ],
   "colliders": [
-    {
-      "name": "batas_luar_atas",
-      "x": 0,
-      "y": 0,
-      "w": 26,
-      "h": 2
-    },
-    {
-      "name": "batas_luar_bawah",
-      "x": 0,
-      "y": 17,
-      "w": 26,
-      "h": 1
-    },
-    {
-      "name": "batas_luar_kiri",
-      "x": 0,
-      "y": 0,
-      "w": 2,
-      "h": 18
-    },
-    {
-      "name": "batas_luar_kanan",
-      "x": 24,
-      "y": 0,
-      "w": 2,
-      "h": 18
-    }
+    { "name": "batas_luar_atas",        "x": 0,  "y": 0,  "w": 22, "h": 2 },
+    { "name": "batas_luar_bawah_kiri",  "x": 0,  "y": 15, "w": 10, "h": 1 },
+    { "name": "batas_luar_bawah_kanan", "x": 12, "y": 15, "w": 10, "h": 1 },
+    { "name": "batas_luar_kiri",        "x": 0,  "y": 0,  "w": 2,  "h": 16 },
+    { "name": "batas_luar_kanan",       "x": 20, "y": 0,  "w": 2,  "h": 16 }
   ],
   "furniture": [
-    {
-      "id": "slot_gc_arcade_a1",
-      "assetId": "furn_arcade_a_v4",
-      "fallbackAssetId": "fur_arcade_1",
-      "label": "Arcade Fighting 1",
-      "class_": "wall_back",
-      "x": 3,
-      "y": 2,
-      "w": 1.5,
-      "h": 3,
-      "collidable": true
-    },
-    {
-      "id": "slot_gc_arcade_a2",
-      "assetId": "furn_arcade_a_v4",
-      "fallbackAssetId": "fur_arcade_1",
-      "label": "Arcade Fighting 2",
-      "class_": "wall_back",
-      "x": 5,
-      "y": 2,
-      "w": 1.5,
-      "h": 3,
-      "collidable": true
-    },
-    {
-      "id": "slot_gc_arcade_a3",
-      "assetId": "furn_arcade_a_v4",
-      "fallbackAssetId": "fur_arcade_1",
-      "label": "Arcade Fighting 3",
-      "class_": "wall_back",
-      "x": 7,
-      "y": 2,
-      "w": 1.5,
-      "h": 3,
-      "collidable": true
-    },
-    {
-      "id": "slot_gc_arcade_b1",
-      "assetId": "furn_arcade_b_v4",
-      "fallbackAssetId": "fur_arcade_2",
-      "label": "Rhythm Mania 1",
-      "class_": "wall_back",
-      "x": 10,
-      "y": 2,
-      "w": 1.5,
-      "h": 3,
-      "collidable": true
-    },
-    {
-      "id": "slot_gc_arcade_b2",
-      "assetId": "furn_arcade_b_v4",
-      "fallbackAssetId": "fur_arcade_2",
-      "label": "Rhythm Mania 2",
-      "class_": "wall_back",
-      "x": 12,
-      "y": 2,
-      "w": 1.5,
-      "h": 3,
-      "collidable": true
-    },
-    {
-      "id": "slot_gc_arcade_b3",
-      "assetId": "furn_arcade_b_v4",
-      "fallbackAssetId": "fur_arcade_3",
-      "label": "Racing Turbo 3",
-      "class_": "wall_back",
-      "x": 14,
-      "y": 2,
-      "w": 1.5,
-      "h": 3,
-      "collidable": true
-    },
-    {
-      "id": "slot_gc_tv_besar",
-      "assetId": "furn_tv_besar_v4",
-      "fallbackAssetId": "fur_tv_arena",
-      "label": "Layar LED Turnamen",
-      "class_": "wall_back",
-      "x": 17,
-      "y": 3,
-      "w": 3,
-      "h": 2,
-      "collidable": true
-    },
-    {
-      "id": "slot_gc_dispenser",
-      "assetId": "furn_dispenser_galon_v4",
-      "label": "Dispenser Galon",
-      "class_": "wall_back",
-      "x": 21,
-      "y": 3,
-      "w": 1,
-      "h": 2,
-      "collidable": true
-    },
-    {
-      "id": "slot_gc_poster_1",
-      "assetId": "furn_poster_kosong_v4",
-      "label": "Poster Game Retro",
-      "class_": "wall_decor",
-      "x": 9,
-      "y": 1.5,
-      "w": 1.5,
-      "h": 2,
-      "collidable": false
-    },
-    {
-      "id": "slot_gc_poster_2",
-      "assetId": "furn_poster_kosong_v4",
-      "label": "Poster Turnamen Esports",
-      "class_": "wall_decor",
-      "x": 16,
-      "y": 1.5,
-      "w": 1.5,
-      "h": 2,
-      "collidable": false
-    },
-    {
-      "id": "slot_gc_mesin_capit",
-      "assetId": "furn_mesin_capit_v4",
-      "label": "Mesin Capit Boneka",
-      "class_": "free",
-      "x": 4,
-      "y": 7,
-      "w": 2,
-      "h": 3,
-      "collidable": true
-    },
-    {
-      "id": "slot_gc_sofa_1",
-      "assetId": "furn_sofa_nonton_v4",
-      "fallbackAssetId": "fur_meja_lounge",
-      "label": "Sofa Nonton 1",
-      "class_": "free",
-      "x": 17,
-      "y": 7,
-      "w": 3,
-      "h": 2,
-      "collidable": true
-    },
-    {
-      "id": "slot_gc_sofa_2",
-      "assetId": "furn_sofa_nonton_v4",
-      "fallbackAssetId": "fur_meja_lounge",
-      "label": "Sofa Nonton 2",
-      "class_": "free",
-      "x": 17,
-      "y": 10,
-      "w": 3,
-      "h": 2,
-      "collidable": true
-    },
-    {
-      "id": "slot_gc_tanaman",
-      "assetId": "furn_tanaman_pot_v4",
-      "label": "Tanaman Hias",
-      "class_": "free",
-      "x": 21,
-      "y": 7.5,
-      "w": 1,
-      "h": 1.5,
-      "collidable": true
-    },
-    {
-      "id": "slot_gc_counter_kafe",
-      "assetId": "furn_counter_kafe_v4",
-      "fallbackAssetId": "fur_counter_arcade",
-      "label": "Counter Koin & Kafe",
-      "class_": "wall_back",
-      "x": 3,
-      "y": 12,
-      "w": 4,
-      "h": 2,
-      "collidable": true
-    },
-    {
-      "id": "slot_gc_meja_kafe_1",
-      "assetId": "furn_meja_kafe_v4",
-      "label": "Meja Kafe 1",
-      "class_": "cluster",
-      "x": 9,
-      "y": 13,
-      "w": 1.5,
-      "h": 1.5,
-      "collidable": true
-    },
-    {
-      "id": "slot_gc_kursi_kafe_1a",
-      "assetId": "furn_kursi_kafe_v4",
-      "label": "Kursi Kafe 1A",
-      "class_": "cluster",
-      "x": 9.25,
-      "y": 14.5,
-      "w": 1,
-      "h": 1.5,
-      "collidable": false
-    },
-    {
-      "id": "slot_gc_meja_kafe_2",
-      "assetId": "furn_meja_kafe_v4",
-      "label": "Meja Kafe 2",
-      "class_": "cluster",
-      "x": 13,
-      "y": 13,
-      "w": 1.5,
-      "h": 1.5,
-      "collidable": true
-    },
-    {
-      "id": "slot_gc_kursi_kafe_2a",
-      "assetId": "furn_kursi_kafe_v4",
-      "label": "Kursi Kafe 2A",
-      "class_": "cluster",
-      "x": 13.25,
-      "y": 14.5,
-      "w": 1,
-      "h": 1.5,
-      "collidable": false
-    },
-    {
-      "id": "slot_gc_meja_kafe_3",
-      "assetId": "furn_meja_kafe_v4",
-      "label": "Meja Kafe 3",
-      "class_": "cluster",
-      "x": 17,
-      "y": 13,
-      "w": 1.5,
-      "h": 1.5,
-      "collidable": true
-    },
-    {
-      "id": "slot_gc_kursi_kafe_3a",
-      "assetId": "furn_kursi_kafe_v4",
-      "label": "Kursi Kafe 3A",
-      "class_": "cluster",
-      "x": 17.25,
-      "y": 14.5,
-      "w": 1,
-      "h": 1.5,
-      "collidable": false
-    }
+    { "id": "slot_gc_jendela_1",   "assetId": "furn_jendela_arcade",      "label": "Jendela Kafe Cerah 1",     "class_": "wall_decor",  "x": 2.6,  "y": 0.22, "w": 3,   "h": 1.62, "collidable": false },
+    { "id": "slot_gc_poster_1",    "assetId": "furn_poster_arcade",       "label": "Poster Turnamen Retro",    "class_": "wall_decor",  "x": 6.1,  "y": 0.3,  "w": 1.5, "h": 1.5,  "collidable": false },
+    { "id": "slot_gc_banner",      "assetId": "furn_banner_arcade",       "label": "Papan Nama Pixel Arena",   "class_": "wall_decor",  "x": 8.2,  "y": 0.35, "w": 4,   "h": 1.38, "collidable": false },
+    { "id": "slot_gc_poster_2",    "assetId": "furn_poster_arcade",       "label": "Poster Esports Cup",       "class_": "wall_decor",  "x": 13.0, "y": 0.3,  "w": 1.5, "h": 1.5,  "collidable": false },
+    { "id": "slot_gc_jendela_2",   "assetId": "furn_jendela_arcade",      "label": "Jendela Kafe Cerah 2",     "class_": "wall_decor",  "x": 16.0, "y": 0.22, "w": 3,   "h": 1.62, "collidable": false },
+
+    { "id": "slot_gc_arcade_a1",   "assetId": "furn_arcade_a",            "label": "Arcade Fighting 1",        "x": 2.3,  "y": 2.3,  "w": 2,   "h": 2.5,  "collidable": true },
+    { "id": "slot_gc_arcade_a2",   "assetId": "furn_arcade_a",            "label": "Arcade Fighting 2",        "x": 4.4,  "y": 2.3,  "w": 2,   "h": 2.5,  "collidable": true },
+    { "id": "slot_gc_arcade_b1",   "assetId": "furn_arcade_b",            "label": "Rhythm Mania 1",           "x": 6.5,  "y": 2.3,  "w": 2,   "h": 2.5,  "collidable": true },
+    { "id": "slot_gc_arcade_b2",   "assetId": "furn_arcade_b",            "label": "Rhythm Mania 2",           "x": 8.6,  "y": 2.3,  "w": 2,   "h": 2.5,  "collidable": true },
+    { "id": "slot_gc_racing_1",    "assetId": "furn_arcade_racing",       "label": "Turbo Racing Cockpit",     "x": 10.7, "y": 2.3,  "w": 2,   "h": 2.5,  "collidable": true },
+
+    { "id": "slot_gc_tv_besar",    "assetId": "furn_tv_besar",            "label": "Layar LED Turnamen",       "x": 14.0, "y": 2.4,  "w": 4,   "h": 2.0,  "collidable": true },
+    { "id": "slot_gc_rak_piala",   "assetId": "furn_rak_piala_arcade",    "label": "Lemari Piala Turnamen",    "x": 18.2, "y": 2.5,  "w": 1.5, "h": 2.0,  "collidable": true },
+    { "id": "slot_gc_pc_1",        "assetId": "furn_pc_gaming",           "label": "PC Co-op Esports 1",       "x": 14.2, "y": 5.0,  "w": 2,   "h": 2.0,  "collidable": true },
+    { "id": "slot_gc_pc_2",        "assetId": "furn_pc_gaming",           "label": "PC Co-op Esports 2",       "x": 17.0, "y": 5.0,  "w": 2,   "h": 2.0,  "collidable": true },
+    { "id": "slot_gc_sofa_1",      "assetId": "furn_sofa_nonton",         "label": "Sofa Lounge Esports",      "x": 15.0, "y": 7.4,  "w": 3,   "h": 1.75, "collidable": true },
+
+    { "id": "slot_gc_mesin_capit", "assetId": "furn_mesin_capit",         "label": "Mesin Capit Boneka 1",     "x": 2.3,  "y": 7.1,  "w": 2,   "h": 2.5,  "collidable": true },
+    { "id": "slot_gc_capit_2",     "assetId": "furn_mesin_capit",         "label": "Mesin Capit Boneka 2",     "x": 4.4,  "y": 7.1,  "w": 2,   "h": 2.5,  "collidable": true },
+    { "id": "slot_gc_dance_pad",   "assetId": "furn_dance_pad",           "label": "Mesin Rhythm Dance Pad",   "x": 6.8,  "y": 7.5,  "w": 3,   "h": 2.0,  "collidable": true },
+    { "id": "slot_gc_tukar_koin",  "assetId": "furn_mesin_tukar_koin",    "label": "Mesin Tukar Koin Otomatis","x": 10.6, "y": 7.6,  "w": 1.5, "h": 2.0,  "collidable": true },
+
+    { "id": "slot_gc_kulkas_boba", "assetId": "furn_kulkas_boba",         "label": "Kulkas Boba & Soda",       "x": 2.2,  "y": 11.4, "w": 2,   "h": 2.5,  "collidable": true },
+    { "id": "slot_gc_counter_kafe","assetId": "furn_counter_kafe",        "label": "Counter Koin & Boba Cafe", "x": 4.5,  "y": 12.1, "w": 4,   "h": 2.0,  "collidable": true },
+    { "id": "slot_gc_karpet_masuk","assetId": "furn_karpet_masuk_arcade", "label": "Keset Pixel Arena",        "class_": "floor_decal", "x": 9.5,  "y": 13.6, "w": 3,   "h": 1.25, "collidable": false },
+
+    { "id": "slot_gc_etalase_hd",  "assetId": "furn_etalase_hadiah",      "label": "Etalase Tukar Hadiah",     "x": 13.2, "y": 11.0, "w": 3,   "h": 2.0,  "collidable": true },
+    { "id": "slot_gc_meja_kafe_1", "assetId": "furn_meja_kafe",           "label": "Meja Kafe Gaming 1",       "x": 16.6, "y": 11.4, "w": 2,   "h": 1.5,  "collidable": true },
+    { "id": "slot_gc_kursi_1",     "assetId": "furn_kursi_kafe",          "label": "Kursi Kafe 1",             "x": 17.1, "y": 12.9, "w": 1,   "h": 1.12, "collidable": false },
+    { "id": "slot_gc_meja_kafe_2", "assetId": "furn_meja_kafe",           "label": "Meja Kafe Gaming 2",       "x": 13.4, "y": 13.2, "w": 2,   "h": 1.5,  "collidable": true },
+    { "id": "slot_gc_tanaman_1",   "assetId": "furn_tanaman_arcade",      "label": "Tanaman Sudut Kanan",      "x": 18.4, "y": 12.6, "w": 1.5, "h": 2.0,  "collidable": true }
   ],
   "interactables": [
     {
       "id": "int_main_arcade",
       "type": "activity",
       "activityId": "main_game",
-      "x": 6,
-      "y": 5,
-      "w": 3,
-      "h": 1,
-      "prompt": "Tekan [E] Main Game Co-op (Rp10.000 · +5 🤝, +4 🗣️, +2 🧠)",
+      "x": 2.4, "y": 4.7, "w": 10.2, "h": 1.5,
+      "prompt": "Tekan [E] Main Game Co-op & Rhythm (Rp10.000 · +5 🤝, +4 🗣️, +2 🧠)",
       "action": "play_arcade"
     },
     {
       "id": "int_mesin_capit",
       "type": "activity",
       "activityId": "claw_machine",
-      "x": 4,
-      "y": 8,
-      "w": 2,
-      "h": 1,
-      "prompt": "Tekan [E] Main Mesin Capit (Rp5.000)",
+      "x": 2.3, "y": 9.3, "w": 4.2, "h": 1.2,
+      "prompt": "Tekan [E] Main Mesin Capit Boneka (Rp5.000)",
       "action": "claw_machine"
     },
     {
       "id": "int_koin_game",
       "type": "shop",
       "shopId": "gamecenter",
-      "x": 3,
-      "y": 12,
-      "w": 4,
-      "h": 1,
-      "prompt": "Tekan [E] Beli Koin & Snack Game Center",
+      "x": 4.4, "y": 11.4, "w": 4.2, "h": 2.4,
+      "prompt": "Tekan [E] Beli Koin, Boba & Snack Pixel Arena",
       "panel": "gamecenter"
     },
     {
       "id": "int_keluar_gamecenter",
       "type": "exit",
       "targetMap": "town_hub",
-      "targetSpawn": [
-        35,
-        30
-      ],
-      "x": 13,
-      "y": 16,
-      "w": 2,
-      "h": 1
+      "targetSpawn": [35, 30],
+      "x": 10, "y": 14, "w": 2, "h": 1,
+      "prompt": "Tekan [E] Keluar ke Kawasan Awal"
     }
   ],
   "npcs": [
@@ -381,26 +147,7 @@
       "role": "Operator Game Center",
       "assetId": "npc_sheet_vendors",
       "color": 6229970,
-      "x": 5,
-      "y": 11,
-      "dialog": "Yo bro! Mau tukar koin game arcade atau ikutan turnamen fighting sore ini?",
-      "choices": [
-        {
-          "id": "koin",
-          "label": "🪙 Beli Koin Arcade",
-          "reply": "Paket koin hemat tersedia di loket! Main secukupnya ya, jangan bablas anggaranmu."
-        },
-        {
-          "id": "turnamen",
-          "label": "🏆 Info Turnamen Fighting",
-          "reply": "Turnamen dibuka setiap Sabtu sore dengan hadiah piala dan sertifikat!"
-        },
-        {
-          "id": "bye",
-          "label": "👋 Siap Mas Gani, mantap!",
-          "reply": "Selamat bersenang-senang di Pixel Arena!"
-        }
-      ],
+      "x": 6.2, "y": 11.2,
       "dialogId": "dia_riko_game"
     }
   ]

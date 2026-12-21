@@ -1,273 +1,101 @@
 {
-  "version": 2,
+  "version": 3,
   "id": "toko_kosmetik",
   "displayName": "Toko Cantik Kosmetik",
   "type": "interior",
+  "interiorTheme": {
+    "brightInterior": true,
+    "voidColor": "#3E2D38",
+    "wallCrown": "#D97A9B",
+    "wallUpper": "#FFF6F9",
+    "wallStripe": "#F0A6BF",
+    "wallStripe2": "#E5B857",
+    "wallLower": "#F7DCE6",
+    "wallBase": "#B56A84",
+    "wallSide": "#E4B8C8"
+  },
+  "indoorLights": [
+    { "x": 6,  "y": 5,  "radius": 200, "color": "#FFF6EB", "intensity": 0.14 },
+    { "x": 16, "y": 5,  "radius": 200, "color": "#FFF6EB", "intensity": 0.14 },
+    { "x": 11, "y": 11, "radius": 210, "color": "#FFF5EA", "intensity": 0.14 }
+  ],
   "world": {
     "widthTiles": 22,
     "heightTiles": 16,
     "tileSize": 32,
     "spawns": {
-      "default": {
-        "x": 11,
-        "y": 13
-      },
-      "from_hub": {
-        "x": 11,
-        "y": 13
-      }
+      "default": { "x": 11, "y": 13 },
+      "from_hub": { "x": 11, "y": 13 }
     }
   },
   "floors": [
-    {
-      "type": "keramik_kosmetik_pastel",
-      "x": 2,
-      "y": 2,
-      "w": 18,
-      "h": 12
-    }
+    { "type": "keramik_kosmetik_pastel", "x": 2, "y": 2, "w": 18, "h": 13 }
+  ],
+  "floorDetails": [
+    { "kind": "sunbeam", "x": 12.2, "y": 2.0, "w": 3.0, "h": 4.4, "color": "#FFF9E6", "alpha": 0.24, "slantTiles": 0.9 },
+    { "kind": "rect", "x": 3.5, "y": 8.6, "w": 7.0, "h": 4.1, "color": "#FFF4F8", "alpha": 0.72, "borderColor": "#E5B857", "borderWidth": 2, "borderAlpha": 0.75 },
+    { "kind": "rect", "x": 14.3, "y": 2.4, "w": 4.8, "h": 3.4, "color": "#FFF6FA", "alpha": 0.65, "borderColor": "#E09AB2", "borderWidth": 2, "borderAlpha": 0.7 },
+    { "kind": "text", "x": 7.0,  "y": 8.95, "label": "MEJA TESTER SKINCARE", "fontSize": 8, "color": "#9B4D6A", "stroke": "#FFFFFF", "strokeThickness": 2 },
+    { "kind": "text", "x": 16.7, "y": 5.55, "label": "LOUNGE PERAWATAN",     "fontSize": 8, "color": "#9B4D6A", "stroke": "#FFFFFF", "strokeThickness": 2 }
   ],
   "walls": [
+    { "x": 1,  "y": 0,  "w": 20, "h": 2, "role": "back_wall" },
+    { "x": 1,  "y": 0,  "w": 1,  "h": 15 },
+    { "x": 20, "y": 0,  "w": 1,  "h": 15 },
+    { "x": 1,  "y": 15, "w": 9,  "h": 1 },
+    { "x": 12, "y": 15, "w": 9,  "h": 1 }
+  ],
+  "doorways": [
     {
-      "x": 1,
-      "y": 1,
-      "w": 20,
-      "h": 1
-    },
-    {
-      "x": 1,
-      "y": 1,
-      "w": 1,
-      "h": 14
-    },
-    {
-      "x": 20,
-      "y": 1,
-      "w": 1,
-      "h": 14
-    },
-    {
-      "x": 1,
+      "id": "door_exit_kosmetik",
+      "type": "entrance",
+      "orientation": "horizontal",
+      "x": 10,
       "y": 15,
-      "w": 20,
-      "h": 1
+      "w": 2,
+      "h": 1,
+      "label": "Keluar"
     }
   ],
   "colliders": [
-    {
-      "name": "batas_luar_atas",
-      "x": 0,
-      "y": 0,
-      "w": 22,
-      "h": 2
-    },
-    {
-      "name": "batas_luar_bawah",
-      "x": 0,
-      "y": 15,
-      "w": 22,
-      "h": 1
-    },
-    {
-      "name": "batas_luar_kiri",
-      "x": 0,
-      "y": 0,
-      "w": 2,
-      "h": 16
-    },
-    {
-      "name": "batas_luar_kanan",
-      "x": 20,
-      "y": 0,
-      "w": 2,
-      "h": 16
-    }
+    { "name": "batas_luar_atas",        "x": 0,  "y": 0,  "w": 22, "h": 2 },
+    { "name": "batas_luar_bawah_kiri",  "x": 0,  "y": 15, "w": 10, "h": 1 },
+    { "name": "batas_luar_bawah_kanan", "x": 12, "y": 15, "w": 10, "h": 1 },
+    { "name": "batas_luar_kiri",        "x": 0,  "y": 0,  "w": 2,  "h": 16 },
+    { "name": "batas_luar_kanan",       "x": 20, "y": 0,  "w": 2,  "h": 16 }
   ],
   "furniture": [
-    {
-      "id": "slot_kos_rak_dinding_1",
-      "assetId": "furn_rak_dinding_kosmetik_v4",
-      "fallbackAssetId": "fur_counter_kosmetik",
-      "label": "Rak Kosmetik Dinding 1",
-      "class_": "wall_back",
-      "x": 3,
-      "y": 2,
-      "w": 2,
-      "h": 3,
-      "collidable": true
-    },
-    {
-      "id": "slot_kos_rak_dinding_2",
-      "assetId": "furn_rak_dinding_kosmetik_v4",
-      "fallbackAssetId": "fur_counter_kosmetik",
-      "label": "Rak Kosmetik Dinding 2",
-      "class_": "wall_back",
-      "x": 6,
-      "y": 2,
-      "w": 2,
-      "h": 3,
-      "collidable": true
-    },
-    {
-      "id": "slot_kos_rak_dinding_3",
-      "assetId": "furn_rak_dinding_kosmetik_v4",
-      "fallbackAssetId": "fur_counter_kosmetik",
-      "label": "Rak Kosmetik Dinding 3",
-      "class_": "wall_back",
-      "x": 9,
-      "y": 2,
-      "w": 2,
-      "h": 3,
-      "collidable": true
-    },
-    {
-      "id": "slot_kos_sofa",
-      "assetId": "furn_sofa_tunggu_v4",
-      "fallbackAssetId": "fur_sofa_kosmetik",
-      "label": "Sofa Tunggu Pengunjung",
-      "class_": "wall_back",
-      "x": 15,
-      "y": 3,
-      "w": 2,
-      "h": 2,
-      "collidable": true
-    },
-    {
-      "id": "slot_kos_poster_1",
-      "assetId": "furn_poster_kosong_v4",
-      "label": "Poster Promo Skincare",
-      "class_": "wall_decor",
-      "x": 12,
-      "y": 2,
-      "w": 1.5,
-      "h": 2,
-      "collidable": false
-    },
-    {
-      "id": "slot_kos_poster_2",
-      "assetId": "furn_poster_kosong_v4",
-      "label": "Poster Brand Kecantikan",
-      "class_": "wall_decor",
-      "x": 18,
-      "y": 2,
-      "w": 1.5,
-      "h": 2,
-      "collidable": false
-    },
-    {
-      "id": "slot_kos_etalase_1",
-      "assetId": "furn_etalase_kaca_v4",
-      "fallbackAssetId": "fur_etalase_liptint",
-      "label": "Etalase Display Lip Tint",
-      "class_": "free",
-      "x": 4,
-      "y": 6,
-      "w": 3,
-      "h": 2,
-      "collidable": true
-    },
-    {
-      "id": "slot_kos_etalase_2",
-      "assetId": "furn_etalase_kaca_v4",
-      "fallbackAssetId": "fur_etalase_liptint",
-      "label": "Etalase Display Serum",
-      "class_": "free",
-      "x": 12,
-      "y": 6,
-      "w": 3,
-      "h": 2,
-      "collidable": true
-    },
-    {
-      "id": "slot_kos_meja_cermin_1",
-      "assetId": "furn_meja_cermin_v4",
-      "fallbackAssetId": "fur_meja_cermin",
-      "label": "Meja Cermin Tester 1",
-      "class_": "cluster",
-      "x": 4,
-      "y": 9,
-      "w": 2,
-      "h": 2.5,
-      "collidable": true
-    },
-    {
-      "id": "slot_kos_kursi_cermin_1",
-      "assetId": "furn_kursi_cermin_v4",
-      "label": "Kursi Tester 1",
-      "class_": "cluster",
-      "x": 4.5,
-      "y": 11,
-      "w": 1,
-      "h": 1.5,
-      "collidable": false
-    },
-    {
-      "id": "slot_kos_meja_cermin_2",
-      "assetId": "furn_meja_cermin_v4",
-      "fallbackAssetId": "fur_meja_cermin",
-      "label": "Meja Cermin Tester 2",
-      "class_": "cluster",
-      "x": 8,
-      "y": 9,
-      "w": 2,
-      "h": 2.5,
-      "collidable": true
-    },
-    {
-      "id": "slot_kos_kursi_cermin_2",
-      "assetId": "furn_kursi_cermin_v4",
-      "label": "Kursi Tester 2",
-      "class_": "cluster",
-      "x": 8.5,
-      "y": 11,
-      "w": 1,
-      "h": 1.5,
-      "collidable": false
-    },
-    {
-      "id": "slot_kos_kasir",
-      "assetId": "furn_kasir_kecil_v4",
-      "fallbackAssetId": "fur_kasir_kosmetik",
-      "label": "Kasir Toko Cantik",
-      "class_": "free",
-      "x": 13,
-      "y": 10,
-      "w": 2.5,
-      "h": 2,
-      "collidable": true
-    },
-    {
-      "id": "slot_kos_keranjang",
-      "assetId": "furn_keranjang_belanja_v4",
-      "label": "Keranjang Belanja",
-      "class_": "free",
-      "x": 17,
-      "y": 11,
-      "w": 1,
-      "h": 1,
-      "collidable": true
-    },
-    {
-      "id": "slot_kos_tanaman",
-      "assetId": "furn_tanaman_pot_v4",
-      "label": "Tanaman Hias",
-      "class_": "free",
-      "x": 18,
-      "y": 12,
-      "w": 1,
-      "h": 1.5,
-      "collidable": true
-    }
+    { "id": "slot_kos_poster_1",     "assetId": "furn_poster_kosmetik",          "label": "Poster Promo Skincare",   "class_": "wall_decor", "x": 4.2,  "y": 0.3,  "w": 1.5, "h": 1.5, "collidable": false },
+    { "id": "slot_kos_poster_2",     "assetId": "furn_poster_kosmetik",          "label": "Poster Glow Up Remaja",   "class_": "wall_decor", "x": 8.6,  "y": 0.3,  "w": 1.5, "h": 1.5, "collidable": false },
+    { "id": "slot_kos_jendela_1",    "assetId": "furn_jendela_kosmetik",         "label": "Jendela Butik Cerah",     "class_": "wall_decor", "x": 12.2, "y": 0.25, "w": 3,   "h": 1.5, "collidable": false },
+    { "id": "slot_kos_poster_3",     "assetId": "furn_poster_kosmetik",          "label": "Poster Brand Kecantikan", "class_": "wall_decor", "x": 16.5, "y": 0.3,  "w": 1.5, "h": 1.5, "collidable": false },
+
+    { "id": "slot_kos_rak_dinding_1","assetId": "furn_rak_dinding_kosmetik_v4",  "label": "Rak Kosmetik Dinding 1",  "class_": "wall_back",  "x": 2.6,  "y": 2.1,  "w": 2,   "h": 2.5, "collidable": true },
+    { "id": "slot_kos_rak_dinding_2","assetId": "furn_rak_dinding_kosmetik_v4",  "label": "Rak Kosmetik Dinding 2",  "class_": "wall_back",  "x": 5.3,  "y": 2.1,  "w": 2,   "h": 2.5, "collidable": true },
+    { "id": "slot_kos_rak_dinding_3","assetId": "furn_rak_dinding_kosmetik_v4",  "label": "Rak Kosmetik Dinding 3",  "class_": "wall_back",  "x": 8.0,  "y": 2.1,  "w": 2,   "h": 2.5, "collidable": true },
+    { "id": "slot_kos_tanaman_top",  "assetId": "furn_tanaman_pot_v4",           "label": "Tanaman Butik Atas",      "class_": "free",       "x": 10.6, "y": 2.6,  "w": 1,   "h": 1.5, "collidable": true },
+    { "id": "slot_kos_sofa",         "assetId": "furn_sofa_tunggu_v4",           "label": "Sofa Perawatan & Tunggu", "class_": "wall_back",  "x": 15.6, "y": 2.8,  "w": 2,   "h": 2.0, "collidable": true },
+    { "id": "slot_kos_tanaman_tr",   "assetId": "furn_tanaman_pot_v4",           "label": "Tanaman Sudut Kanan",     "class_": "free",       "x": 18.4, "y": 2.8,  "w": 1,   "h": 1.5, "collidable": true },
+
+    { "id": "slot_kos_etalase_1",    "assetId": "furn_etalase_kaca_v4",          "label": "Etalase Display Lip Tint","class_": "free",       "x": 3.5,  "y": 6.0,  "w": 3,   "h": 2.0, "collidable": true },
+    { "id": "slot_kos_etalase_2",    "assetId": "furn_etalase_kaca_v4",          "label": "Etalase Display Serum",   "class_": "free",       "x": 12.2, "y": 6.0,  "w": 3,   "h": 2.0, "collidable": true },
+
+    { "id": "slot_kos_meja_cermin_1","assetId": "furn_meja_cermin_v4",           "label": "Meja Cermin Tester 1",    "class_": "cluster",    "x": 4.0,  "y": 9.3,  "w": 2,   "h": 2.0, "collidable": true },
+    { "id": "slot_kos_kursi_cermin_1","assetId": "furn_kursi_cermin_v4",         "label": "Kursi Tester 1",          "class_": "cluster",    "x": 4.5,  "y": 11.1, "w": 1,   "h": 1.5, "collidable": false },
+    { "id": "slot_kos_meja_cermin_2","assetId": "furn_meja_cermin_v4",           "label": "Meja Cermin Tester 2",    "class_": "cluster",    "x": 7.8,  "y": 9.3,  "w": 2,   "h": 2.0, "collidable": true },
+    { "id": "slot_kos_kursi_cermin_2","assetId": "furn_kursi_cermin_v4",         "label": "Kursi Tester 2",          "class_": "cluster",    "x": 8.3,  "y": 11.1, "w": 1,   "h": 1.5, "collidable": false },
+
+    { "id": "slot_kos_kasir",        "assetId": "furn_kasir_kecil_v4",           "label": "Kasir Toko Cantik",       "class_": "free",       "x": 13.0, "y": 10.2, "w": 2.2, "h": 2.0, "collidable": true },
+    { "id": "slot_kos_keranjang",    "assetId": "furn_keranjang_belanja_v4",     "label": "Keranjang Belanja",       "class_": "free",       "x": 16.2, "y": 11.4, "w": 1,   "h": 1.0, "collidable": true },
+    { "id": "slot_kos_tanaman_bl",   "assetId": "furn_tanaman_pot_v4",           "label": "Tanaman Sudut Bawah Kiri","class_": "free",       "x": 2.4,  "y": 12.8, "w": 1,   "h": 1.5, "collidable": true },
+    { "id": "slot_kos_tanaman",      "assetId": "furn_tanaman_pot_v4",           "label": "Tanaman Hias Bawah Kanan","class_": "free",       "x": 18.4, "y": 12.8, "w": 1,   "h": 1.5, "collidable": true }
   ],
   "interactables": [
     {
       "id": "int_kasir_kosmetik",
       "type": "shop",
       "shopId": "toko_kosmetik",
-      "x": 13,
-      "y": 10,
-      "w": 3,
-      "h": 1,
+      "x": 12.8, "y": 10.2, "w": 3.0, "h": 2.0,
       "prompt": "Tekan [E] Belanja di Toko Cantik",
       "panel": "kosmetik"
     },
@@ -275,25 +103,9 @@
       "id": "int_tester_kosmetik",
       "type": "activity",
       "activityId": "tester_skincare",
-      "x": 4,
-      "y": 9,
-      "w": 2,
-      "h": 1,
+      "x": 3.8, "y": 9.3, "w": 6.2, "h": 2.2,
       "prompt": "Tekan [E] Uji Coba Tester Skincare",
       "action": "skincare_test"
-    },
-    {
-      "id": "int_keluar_kosmetik",
-      "type": "exit",
-      "targetMap": "town_hub",
-      "targetSpawn": [
-        35,
-        12
-      ],
-      "x": 11,
-      "y": 14,
-      "w": 2,
-      "h": 1
     },
     {
       "id": "int_perawatan_kosmetik",
@@ -301,11 +113,16 @@
       "activityId": "perawatan_kosmetik",
       "cost": 25000,
       "categoryId": "perawatanDiri",
-      "x": 15,
-      "y": 4,
-      "w": 3,
-      "h": 2.5,
+      "x": 15.0, "y": 3.5, "w": 3.2, "h": 2.5,
       "prompt": "Tekan [E] Perawatan Wajah & Grooming (Rp25.000 · +5 ✨ Penampilan)"
+    },
+    {
+      "id": "int_keluar_kosmetik",
+      "type": "exit",
+      "targetMap": "town_hub",
+      "targetSpawn": [35, 12],
+      "x": 10, "y": 14, "w": 2, "h": 1,
+      "prompt": "Tekan [E] Keluar ke Kawasan Awal"
     }
   ],
   "npcs": [
@@ -315,26 +132,7 @@
       "role": "Beauty Advisor",
       "assetId": "npc_sheet_vendors",
       "color": 14184650,
-      "x": 14,
-      "y": 9,
-      "dialog": "Selamat datang di Toko Cantik! Ingin konsultasi perawatan kulit atau mencari wewangian favoritmu?",
-      "choices": [
-        {
-          "id": "katalog",
-          "label": "💄 Buka Katalog Kecantikan",
-          "reply": "Silakan pilih produk perawatan berkualitas di etalase kami!"
-        },
-        {
-          "id": "tips_skincare",
-          "label": "✨ Tips Skincare Hemat",
-          "reply": "Gunakan produk dasar yang esensial: pembersih wajah, pelembap, dan tabir surya!"
-        },
-        {
-          "id": "bye",
-          "label": "👋 Terima kasih Mbak Maya!",
-          "reply": "Senang bisa membantu, tampil percaya diri ya!"
-        }
-      ],
+      "x": 14, "y": 9,
       "dialogId": "dia_cindy_kosmetik"
     }
   ]

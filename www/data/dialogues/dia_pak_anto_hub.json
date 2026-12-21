@@ -3,25 +3,30 @@
   "npcId": "npc_pak_anto",
   "npcName": "Pak Anto",
   "portrait": "assets/portraits/portrait_pak_anto.webp",
+  "contextNodes": [
+    { "maps": ["masjid"], "nodeId": "start_masjid" },
+    { "maps": ["town_hub"], "times": ["malam"], "nodeId": "start_ronda_malam" },
+    { "maps": ["town_hub"], "nodeId": "start" }
+  ],
   "timeGreetings": {
-    "pagi": "Wah pagi {player}! Rajin amat udah keluar rumah!",
-    "siang": "Siang {player}! Ramai banget ya Kota Harmoni hari ini.",
-    "sore": "Sore {player}! Bentar lagi lampu-lampu jalan pada nyala nih, cakep!",
-    "malam": "Malam {player}! Adem banget kan suasana malam kota kita?"
+    "pagi": "Wah pagi {player}!",
+    "siang": "Siang {player}!",
+    "sore": "Sore {player}!",
+    "malam": "Malam {player}!"
   },
   "variedChats": [
     {
-      "text": "Coba deh jalan agak ke timur: ada Universitas Harmoni, Gedung Perkantoran, Rumah Kos, sampai Apartemen! Makin maju kota kita.",
+      "text": "Coba deh naik bus di Halte ujung timur ke Pusat Kota: ada Universitas Harmoni, Gedung Perkantoran, Rumah Kos, sampai Apartemen! Makin maju kota kita.",
       "expression": "proud",
       "playerExpression": "happy"
     },
     {
-      "text": "Sekarang kamu bebas jalan-jalan lihat gedung di Distrik Timur, tapi pintunya baru kebuka begitu kamu resmi lulus SMA nanti!",
+      "text": "Sekarang kamu bebas naik bus lihat-lihat Pusat Kota, tapi pintunya baru kebuka begitu kamu resmi lulus SMA nanti!",
       "expression": "thinking",
       "playerExpression": "thinking"
     },
     {
-      "text": "Kalau malam tiba, coba jalan dekat taman sama Masjid — lampu jalan nyala hangat, terus kadang muncul kunang-kunang kecil!",
+      "text": "Kalau malam tiba, coba jalan dekat taman sama Masjid — lampu hias nyala hangat, terus kadang muncul kunang-kunang kecil!",
       "expression": "happy",
       "playerExpression": "happy"
     },
@@ -35,12 +40,17 @@
     "start": {
       "id": "start",
       "speaker": "npc",
-      "text": "Eh {player}! Lagi jalan santai keliling Kota Harmoni atau ada tujuan khusus nih? Kalau bingung lokasi, tanya Pak Anto aja — hafal luar kepala!",
+      "text": "Lagi jalan santai keliling Kawasan Awal atau ada tujuan khusus nih? Kalau bingung lokasi, tanya Pak Anto aja — hafal luar kepala!",
+      "textVariants": [
+        "Lagi keliling Kawasan Awal atau ada tujuan khusus nih? Kalau bingung lokasi, tanya Pak Anto aja!",
+        "Hari ke-{day} di Kota Harmoni terasa makin ramai dan bersih ya, {player}! Kamu mau mampir ke mana hari ini?",
+        "Semangat anak muda! Pak Anto lagi patroli santai nih biar lingkungan sekitar Rumah, Sekolah, sama Masjid tetap aman."
+      ],
       "expression": "happy",
       "playerExpression": "neutral",
       "choices": [
         {
-          "text": "Pak, tempat-tempat penting di kota ada di mana aja ya?",
+          "text": "Pak, tempat-tempat penting di sekitar sini ada di mana aja ya?",
           "next": "town_tips"
         },
         {
@@ -53,10 +63,64 @@
         }
       ]
     },
+    "start_ronda_malam": {
+      "id": "start_ronda_malam",
+      "speaker": "npc",
+      "skipTimeGreeting": true,
+      "text": "Malam {player}! Pak Anto lagi ronda malam jaga keamanan komplek nih. Lampu jalan sama kunang-kunang malam ini adem banget ya?",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Makasih Pak Anto udah jagain kota tiap malam! Semangat rondanya!",
+          "next": "ronda_reply",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_pak_anto", "points": 10 }]
+        },
+        {
+          "text": "Iya adem banget Pak, aku sebentar lagi mau pulang istirahat!",
+          "next": "farewell_night"
+        }
+      ]
+    },
+    "start_masjid": {
+      "id": "start_masjid",
+      "speaker": "npc",
+      "skipTimeGreeting": true,
+      "text": "Assalamu'alaikum {player}! Pak Anto lagi istirahat sejenak habis sholat Dzuhur di Masjid Al-Harmoni. Adem banget ya di dalam sini.",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Wa'alaikumussalam Pak Anto! Enak banget memang ngadem & berdoa di sini.",
+          "next": "masjid_reply",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_pak_anto", "points": 10 }]
+        },
+        {
+          "text": "Lanjut istirahatnya ya Pak, aku mau berdoa dulu!",
+          "next": "farewell"
+        }
+      ]
+    },
+    "ronda_reply": {
+      "id": "ronda_reply",
+      "speaker": "npc",
+      "text": "Sama-sama {player}! Tugas Pak Anto biar warga bisa tidur nyenyak. Kamu juga jangan terlalu larut ya, besok sekolah!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "masjid_reply": {
+      "id": "masjid_reply",
+      "speaker": "npc",
+      "text": "Betul banget, Nak! Hati tenang bikin rezeki lancar dan pikiran jernih. Jangan lupa sapa Ustadz Farhan juga ya.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
     "town_tips": {
       "id": "town_tips",
       "speaker": "npc",
-      "text": "Gampang! Barat ada SMA Negeri 1, dekat rumah ada Masjid Al-Harmoni & Gym, di tengah ada Mini Mart & Toko Cantik, selatan ada SPBU sama Game Center. Nah ujung timur itu Distrik Pasca-SMA!",
+      "text": "Gampang! Barat ada SMA Negeri 1, dekat rumah ada Masjid Al-Harmoni & Gym, di tengah ada Mini Mart & Toko Cantik, selatan ada SPBU sama Game Center, dan ujung timur ada Halte Bus ke Pusat Kota!",
       "next": null,
       "expression": "proud",
       "playerExpression": "happy"
@@ -65,6 +129,14 @@
       "id": "financial_tips",
       "speaker": "npc",
       "text": "Rahasia orang tua biar dompet nggak bocor: dahulukan perut kenyang sama bensin aman sebelum kalap jajan hiburan. Simpel tapi manjur!",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    "farewell_night": {
+      "id": "farewell_night",
+      "speaker": "npc",
+      "text": "Nah bagus tuh! Hati-hati jalan pulangnya, selamat istirahat ya {player}!",
       "next": null,
       "expression": "happy",
       "playerExpression": "happy"

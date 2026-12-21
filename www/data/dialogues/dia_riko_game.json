@@ -4,10 +4,10 @@
   "npcName": "Kak Riko",
   "portrait": "assets/portraits/portrait_penjaga_game.webp",
   "timeGreetings": {
-    "pagi": "Yo pagi player! Belum jam sekolah udah login aja nih?",
-    "siang": "Siang {player}! PC dingin, koneksi anti-lag, siap push rank?",
-    "sore": "Sore {player}! Arena lagi rame nih, waktunya clutch!",
-    "malam": "Malam! Lampu neon Pixel Arena makin kerasa vibes esports-nya kan?"
+    "pagi": "Yo pagi player! Baru buka udah login aja nih?",
+    "siang": "Siang {player}! Arena sejuk, koneksi anti-lag, siap push rank?",
+    "sore": "Sore {player}! Pixel Arena lagi rame nih, waktunya clutch!",
+    "malam": "Malam {player}! Vibes kafe & arcade malam ini paling gokil kan?"
   },
   "variedChats": [
     {
@@ -30,49 +30,37 @@
     "start": {
       "id": "start",
       "speaker": "npc",
-      "text": "Yo {player}! Welcome to Pixel Arena! Koneksi hijau, frame rate mulus — mau solo arcade, nonton scrim esports, atau pesan snack kafe dulu?",
+      "text": "Welcome to Pixel Arena! Mesin arcade, dance pad, sampai kafe boba udah ready — mau solo arcade, nonton scrim esports, atau jajan kafe dulu?",
+      "textVariants": [
+        "Welcome to Pixel Arena! Mesin arcade, dance pad, sampai kafe boba udah ready — mau main atau jajan kafe dulu?",
+        "Gimana desain baru Pixel Arena hari ke-{day} ini, {player}? Makin terang, estetik, sama nggak bikin mata capek kan?!",
+        "Koneksi hijau, frame rate mulus! Kalau mau asah Kerja Tim & Komunikasi, coba mabar di zona arcade sebelah!"
+      ],
       "expression": "happy",
       "playerExpression": "happy",
       "choices": [
         {
-          "text": "Buka menu snack & minuman kafe dong Kak!",
+          "text": "Buka menu boba, snack & minuman kafe dong Kak!",
+          "showIf": { "maps": ["game_center"] },
           "next": null,
-          "effects": [
-            {
-              "type": "open_shop",
-              "shopId": "game_center_kafe"
-            }
-          ]
+          "effects": [{ "type": "open_shop", "shopId": "game_center_kafe" }]
         },
         {
-          "text": "Sewa mesin arcade 1 jam Kak! (Rp20.000)",
-          "requires": {
-            "minCash": 20000
-          },
+          "text": "Sewa mesin arcade & PC co-op 1 jam Kak! (Rp20.000)",
+          "showIf": { "maps": ["game_center"] },
+          "requires": { "minCash": 20000 },
           "disabledReason": "Kas belum cukup (butuh Rp20.000)",
           "next": "play_game",
           "effects": [
-            {
-              "type": "ledger_expense",
-              "categoryId": "BEBAN_HIBURAN",
-              "amount": 20000,
-              "description": "Main game arcade 1 jam"
-            },
-            {
-              "type": "start_activity",
-              "activityId": "main_game"
-            }
+            { "type": "ledger_expense", "categoryId": "BEBAN_HIBURAN", "amount": 20000, "description": "Main game arcade 1 jam" },
+            { "type": "start_activity", "activityId": "main_game" }
           ]
         },
         {
           "text": "Nonton tim sekolah tanding esports (Gratis / 30 Mnt)",
+          "showIf": { "maps": ["game_center"] },
           "next": "watch_tournament",
-          "effects": [
-            {
-              "type": "start_activity",
-              "activityId": "nonton_turnamen"
-            }
-          ]
+          "effects": [{ "type": "start_activity", "activityId": "nonton_turnamen" }]
         },
         {
           "text": "Cuma mampir liat-liat dulu ya Kak Riko.",

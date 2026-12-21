@@ -450,23 +450,11 @@ export class World extends Phaser.Scene {
       const state = store.getState();
       if (!state || !state.clock) return;
 
-      const { clock: newClock, events } = advanceTime(state.clock, minutesToAdvance, 'tick');
+      const { clock: newClock } = advanceTime(state.clock, minutesToAdvance, 'tick');
       this._updateEnergyDrain(minutesToAdvance, 'tick');
-      let ledger = state.ledger;
-
-      for (const ev of events) {
-        if (ev.type === 'allowance_due') {
-          if (ledger) {
-            const allowanceEntry = createAllowanceEntry(newClock.day, newClock.month, newClock.timeOfDay);
-            const res = addEntry(ledger, allowanceEntry);
-            if (res.ok) ledger = res.ledger;
-          }
-        }
-      }
 
       store.setState({
-        clock: newClock,
-        ledger
+        clock: newClock
       });
 
       this._updateAmbientLight(newClock.timeOfDay);
@@ -520,15 +508,16 @@ export class World extends Phaser.Scene {
       }
     }
 
-    // 2. Story Cutscene Auto-Triggers (only trigger chapters whose genuine AI 16:9 CG is installed!)
+    // 2. Story Cutscene Auto-Triggers (ALL 6 buildings enabled for BOTH Male & Female!)
     const gender = (st.character?.gender === 'f' || st.gender === 'f') ? 'f' : 'm';
     const BUILDING_INTRO_STORY = {
       school:        { id: 'ch1_sekolah',         genders: ['m', 'f'] },
       masjid:        { id: 'ch2_masjid',          genders: ['m', 'f'] },
       minimarket:    { id: 'ch_intro_minimarket', genders: ['m', 'f'] },
-      spbu:          { id: 'ch_intro_spbu',       genders: ['m'] }
-      // toko_kosmetik, gym, game_center & spbu(f) scripts are ready in data/stories/
-      // and will be enabled here as soon as their genuine AI CGs finish generating after quota reset.
+      spbu:          { id: 'ch_intro_spbu',       genders: ['m', 'f'] },
+      toko_kosmetik: { id: 'ch_intro_kosmetik',   genders: ['m', 'f'] },
+      gym:           { id: 'ch_intro_gym',        genders: ['m', 'f'] },
+      game_center:   { id: 'ch_intro_arcade',     genders: ['m', 'f'] }
     };
     const introEntry = BUILDING_INTRO_STORY[mapId];
     const introChapterId = (introEntry && introEntry.genders.includes(gender)) ? introEntry.id : null;
@@ -804,13 +793,14 @@ export class World extends Phaser.Scene {
         this._player.facing = 'down';
       }
 
-      // 6. Fade out blackout overlay
+      // 6. Fade out blackout overlay & check Ibu monthly allowance reminder
       setTimeout(() => {
         overlay.style.opacity = '0';
         setTimeout(() => {
           overlay.remove();
           this._isExhaustionSequenceRunning = false;
           this.showPromptFeedback('Kamu bangun kesiangan karena kelelahan.', 3500);
+          setTimeout(() => this._maybeTriggerAllowanceWakeupReminder(), 900);
         }, 600);
       }, 800);
     }, 1200);
@@ -1163,6 +1153,9 @@ export class World extends Phaser.Scene {
             store.setState(updates);
           }
           emit(DOMAIN_EVENTS.ACTIVITY_COMPLETED, { activityId: 'tidur', action: 'sleep' });
+          // If the player hasn't claimed this month's allowance yet (and is waking up at Home),
+          // Ibu gently reminds them right after waking up!
+          setTimeout(() => this._maybeTriggerAllowanceWakeupReminder(), 420);
         }
       });
       return;
@@ -1440,6 +1433,33 @@ export class World extends Phaser.Scene {
     }
   }
 
+  _maybeTriggerAllowanceWakeupReminder() {
+    const store = this.game.registry.get('store');
+    if (!store) return;
+    const st = store.getState();
+    if (!st || !st.ledger) return;
+    // Only remind at Home (where Ibu lives and monthly allowance can be claimed)
+    const activeMap = this._mapManager?.currentMapId || st.currentMap || 'home';
+    if (activeMap !== 'home') return;
+    if (isStoryCutsceneOpen() || document.querySelector('.dialogue-overlay.visible')) return;
+
+    const clock = st.clock || {};
+    const curMonth = clock.month || 1;
+    const curDay = clock.day || 1;
+    const alreadyClaimed = Boolean(
+      st.ledger.entries?.some(e => (e.kind === 'allowance' || e.type === 'allowance') && (e.month || 1) === curMonth)
+    );
+    if (alreadyClaimed) return;
+
+    const reminderKey = `${curMonth}-${curDay}`;
+    if (st.flags?.lastAllowanceReminderDay === reminderKey) return;
+
+    store.setState({
+      flags: { ...(st.flags || {}), lastAllowanceReminderDay: reminderKey }
+    });
+    startDialogue('dia_ibu_home', 'npc_ibu', null, { startNodeOverride: 'allowance_reminder_wakeup' });
+  }
+
   _exitToMainMenu() {
     const store = this.game.registry.get('store');
     if (store && this._player?.sprite) {
@@ -1543,17 +1563,7 @@ export class World extends Phaser.Scene {
         if (!state || !state.clock) return null;
 
         const { clock: newClock, events } = advanceTime(state.clock, minutes, reason);
-        let ledger = state.ledger;
-        for (const ev of events) {
-          if (ev.type === 'allowance_due') {
-            if (ledger) {
-              const allowanceEntry = createAllowanceEntry(newClock.day, newClock.month, newClock.timeOfDay);
-              const res = addEntry(ledger, allowanceEntry);
-              if (res.ok) ledger = res.ledger;
-            }
-          }
-        }
-        store.setState({ clock: newClock, ledger });
+        store.setState({ clock: newClock });
         this._updateEnergyDrain(minutes, reason);
         this._updateAmbientLight(newClock.timeOfDay);
         this._mapManager?.syncNPCsForTime?.();

@@ -3,11 +3,15 @@
   "npcId": "npc_coach_tegar",
   "npcName": "Coach Tegar",
   "portrait": "assets/portraits/portrait_coach_tegar.webp",
+  "contextNodes": [
+    { "maps": ["town_hub"], "nodeId": "start_jogging" },
+    { "maps": ["gym"], "nodeId": "start" }
+  ],
   "timeGreetings": {
-    "pagi": "YO PAGI CHAMPS! Udah siap bakar semangat hari ini?!",
-    "siang": "SIANG JUARA! Jangan kendor meski matahari terik!",
-    "sore": "SORE {player}! Jam paling gacor buat bentuk otot dan stamina!",
-    "malam": "MALAM CHAMPS! Habis aktivitas masih nyempetin latihan, RESPECT!"
+    "pagi": "YO PAGI CHAMPS!",
+    "siang": "SIANG JUARA!",
+    "sore": "SORE {player}!",
+    "malam": "MALAM CHAMPS!"
   },
   "variedChats": [
     {
@@ -35,83 +39,49 @@
     "start": {
       "id": "start",
       "speaker": "npc",
-      "text": "YO {player}! Welcome to Gym Harmoni! No pain no gain — otot kuat, mental baja, dompet juga harus sehat! Mau gas program latihan apa hari ini?!",
+      "text": "Welcome to Gym Harmoni! No pain no gain — otot kuat, mental baja, dompet juga harus sehat! Mau gas program latihan apa hari ini?!",
+      "textVariants": [
+        "Welcome to Gym Harmoni! Otot kuat, stamina tinggi, dompet juga harus tetap sehat! Mau gas program latihan apa hari ini?!",
+        "Mantap {player} udah masuk studio! Cahaya pagi masuk, alat siap semua — mau kardio, beban, atau sesi privat bareng Coach?",
+        "Semangat champs! Ingat, satu jam latihan konsisten bikin kapasitas energi harianmu makin tebal!"
+      ],
       "expression": "happy",
       "playerExpression": "happy",
       "choices": [
         {
           "text": "Latihan Beban Intensif (Rp15.000 · +6 Kekuatan)",
-          "requires": {
-            "minCash": 15000
-          },
+          "showIf": { "maps": ["gym"] },
+          "requires": { "minCash": 15000 },
           "disabledReason": "(Kas kurang Rp15.000)",
           "next": "after_train",
           "effects": [
-            {
-              "type": "ledger_expense",
-              "categoryId": "gym",
-              "amount": 15000,
-              "description": "Latihan beban di Gym Harmoni"
-            },
-            {
-              "type": "start_activity",
-              "activityId": "gym_beban"
-            },
-            {
-              "type": "add_affinity",
-              "npcId": "npc_coach_tegar",
-              "points": 10
-            }
+            { "type": "ledger_expense", "categoryId": "gym", "amount": 15000, "description": "Latihan beban di Gym Harmoni" },
+            { "type": "start_activity", "activityId": "gym_beban" },
+            { "type": "add_affinity", "npcId": "npc_coach_tegar", "points": 10 }
           ]
         },
         {
-          "text": "Kardio Treadmill Bakar Kalori (Rp10.000 · +4 Kekuatan)",
-          "requires": {
-            "minCash": 10000
-          },
+          "text": "Kardio Treadmill & Sepeda (Rp10.000 · +4 Kekuatan)",
+          "showIf": { "maps": ["gym"] },
+          "requires": { "minCash": 10000 },
           "disabledReason": "(Kas kurang Rp10.000)",
           "next": "after_train",
           "effects": [
-            {
-              "type": "ledger_expense",
-              "categoryId": "gym",
-              "amount": 10000,
-              "description": "Latihan kardio di Gym Harmoni"
-            },
-            {
-              "type": "start_activity",
-              "activityId": "gym_kardio"
-            },
-            {
-              "type": "add_affinity",
-              "npcId": "npc_coach_tegar",
-              "points": 8
-            }
+            { "type": "ledger_expense", "categoryId": "gym", "amount": 10000, "description": "Latihan kardio di Gym Harmoni" },
+            { "type": "start_activity", "activityId": "gym_kardio" },
+            { "type": "add_affinity", "npcId": "npc_coach_tegar", "points": 8 }
           ]
         },
         {
           "text": "Sesi Privat Bareng Coach (Rp25.000 · +7 Kekuatan, +2 Kerja Tim)",
-          "requires": {
-            "minCash": 25000
-          },
+          "showIf": { "maps": ["gym"] },
+          "requires": { "minCash": 25000 },
           "disabledReason": "(Kas kurang Rp25.000)",
           "next": "after_coach",
           "effects": [
-            {
-              "type": "ledger_expense",
-              "categoryId": "gym",
-              "amount": 25000,
-              "description": "Sesi privat Coach Tegar"
-            },
-            {
-              "type": "start_activity",
-              "activityId": "gym_coach"
-            },
-            {
-              "type": "add_affinity",
-              "npcId": "npc_coach_tegar",
-              "points": 15
-            }
+            { "type": "ledger_expense", "categoryId": "gym", "amount": 25000, "description": "Sesi privat Coach Tegar" },
+            { "type": "start_activity", "activityId": "gym_coach" },
+            { "type": "add_affinity", "npcId": "npc_coach_tegar", "points": 15 }
           ]
         },
         {
@@ -119,6 +89,48 @@
           "next": "bye"
         }
       ]
+    },
+    "start_jogging": {
+      "id": "start_jogging",
+      "speaker": "npc",
+      "skipTimeGreeting": true,
+      "text": "YO PAGI {player}! Coach lagi pemanasan jogging keliling komplek sebelum buka Gym Harmoni jam 07:30! Keren nih udah bangun pagi!",
+      "textVariants": [
+        "YO PAGI CHAMPS! Coach lagi jogging pagi biar jantung makin tokcer! Jam 07:30 nanti Gym Harmoni udah buka lho!",
+        "Pagi {player}! Udara pagi Kota Harmoni emang paling top buat lari santai. Jangan lupa stretching dulu sebelum berangkat sekolah ya!"
+      ],
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Bagi tips peregangan pagi biar nggak gampang ngantuk dong Coach!",
+          "next": "morning_stretch_tip",
+          "effects": [
+            { "type": "add_affinity", "npcId": "npc_coach_tegar", "points": 10 },
+            { "type": "add_stats", "gains": { "kekuatan": 1 } }
+          ]
+        },
+        {
+          "text": "Siap Coach! Nanti kalau senggang aku mampir latihan ke Gym Harmoni!",
+          "next": "bye_jogging"
+        }
+      ]
+    },
+    "morning_stretch_tip": {
+      "id": "morning_stretch_tip",
+      "speaker": "npc",
+      "text": "Simpel banget! Putar bahu 10 kali, tarik napas dalam, terus jalan kaki cepat 5 menit — aliran darah langsung lancar dan otak langsung melek!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "bye_jogging": {
+      "id": "bye_jogging",
+      "speaker": "npc",
+      "text": "Mantap! Coach lanjut lari dua putaran lagi ya, sampai ketemu di Gym Harmoni champs! Stay strong!",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
     },
     "after_train": {
       "id": "after_train",

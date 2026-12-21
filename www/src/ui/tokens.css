@@ -1560,11 +1560,11 @@ body.lj-light .time-bar-track {
 .dialogue-stage {
   position: absolute;
   inset: 0;
-  bottom: 170px;
+  bottom: 142px;
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  padding: 0 40px;
+  padding: 0 36px;
   z-index: 2;
   pointer-events: none;
 }
@@ -3042,8 +3042,8 @@ body.lj-story-active .tutorial-banner {
   background: transparent !important;
   border: none !important;
   box-shadow: none !important;
-  width: 240px !important;
-  height: 320px !important;
+  width: min(228px, 27vw) !important;
+  height: min(304px, 62vh) !important;
   overflow: visible !important;
 }
 

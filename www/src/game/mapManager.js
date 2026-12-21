@@ -26,14 +26,18 @@ const FLOOR_COLORS = {
   lantai_kelas: { base: 0x7C5C43, line: 0x5C3E28 },
   lantai_kantin: { base: 0xA89878, line: 0x887858 },
   keramik_minimarket: { base: 0xE0E0D8, line: 0xB8B8B0 },
-  keramik_kosmetik_pastel: { base: 0xD8B8C8, line: 0xB898A8 },
+  keramik_kosmetik_pastel: { base: 0xF5E1E9, alt: 0xEED4DF, line: 0xDEC0CD, checker: true },
   // v9.1 Bright SPBU Harmoni Multi-Zone Flooring
   lantai_kios_spbu: { base: 0xD4DAE2, line: 0xBAC3CE },
   lantai_spbu_jalur: { base: 0xBCC5D2, line: 0xA4AFBF },
   lantai_spbu_kios: { base: 0xF7F2E6, alt: 0xECE4D2, line: 0xD8CEB8, checker: true },
   lantai_spbu_tunggu: { base: 0xEFEBE0, alt: 0xE6E0D2, line: 0xCFC8B8, checker: true },
   lantai_spbu_pulau: { base: 0xE6EBF2, line: 0xC6CFD9 },
-  lantai_arcade_neon: { base: 0x221833, line: 0x3D2855 },
+  // v9.2 Bright Retro-Pop Pixel Arena Game Center Flooring
+  lantai_arcade_neon: { base: 0xECE8F8, line: 0xD6CEEE },
+  lantai_arcade_play: { base: 0xCCF2EB, line: 0xA2DFD4 },
+  lantai_arcade_kafe: { base: 0xFFF3E2, alt: 0xF7E4C8, line: 0xE2CBA8, checker: true },
+  lantai_arcade_stage: { base: 0xD8DDF8, line: 0xBAC2EE },
   // v9.1 Bright Sunlit Gym Harmoni Multi-Zone Flooring
   lantai_gym: { base: 0xE2C498, line: 0xC7A372, plank: true },
   lantai_gym_turf: { base: 0x7BC680, line: 0x62AC68 },

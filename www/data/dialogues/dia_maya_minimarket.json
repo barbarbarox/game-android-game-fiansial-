@@ -30,76 +30,48 @@
     "start": {
       "id": "start",
       "speaker": "npc",
-      "text": "Selamat datang di Mini Mart Harmoni~ Eh {player}! Mau cari cemilan, beli alat tulis, atau fotokopi catatan yang mepet deadline nih?",
+      "text": "Mau cari cemilan, beli alat tulis, atau fotokopi catatan yang mepet deadline nih?",
+      "textVariants": [
+        "Mau cari cemilan, beli alat tulis, atau fotokopi catatan yang mepet deadline nih?",
+        "Kulkas minuman barusan diisi stok dingin semua lho, {player}! Ada yang lagi dicari hari ke-{day} ini?",
+        "Kalau mau beli hadiah buat Ibu, Ayah, atau temen sekolah, rak snack sama minuman dingin lengkap semua di sini!"
+      ],
       "expression": "happy",
       "playerExpression": "neutral",
       "choices": [
         {
           "text": "Buka katalog belanja Mini Mart dong, Rian!",
+          "showIf": { "maps": ["minimarket"] },
           "next": null,
-          "effects": [
-            {
-              "type": "open_shop",
-              "shopId": "minimarket"
-            }
-          ]
+          "effects": [{ "type": "open_shop", "shopId": "minimarket" }]
         },
         {
           "text": "Ambil Roti & Air Mineral paket hemat (Rp8.000)",
-          "requires": {
-            "minCash": 8000
-          },
+          "showIf": { "maps": ["minimarket"] },
+          "requires": { "minCash": 8000 },
           "disabledReason": "Kas belum cukup (butuh Rp8.000)",
           "next": "buy_snack",
           "effects": [
-            {
-              "type": "ledger_expense",
-              "categoryId": "BEBAN_JAJAN",
-              "amount": 8000,
-              "description": "Beli roti dan air mineral di minimarket"
-            },
-            {
-              "type": "inventory_add",
-              "itemId": "roti_isi",
-              "count": 1
-            },
-            {
-              "type": "start_activity",
-              "activityId": "beli_snack_mini"
-            }
+            { "type": "ledger_expense", "categoryId": "BEBAN_JAJAN", "amount": 8000, "description": "Beli roti dan air mineral di minimarket" },
+            { "type": "inventory_add", "itemId": "roti_isi", "count": 1 },
+            { "type": "start_activity", "activityId": "beli_snack_mini" }
           ]
         },
         {
           "text": "Beli Buku Tulis & Pulpen (Rp7.500)",
-          "requires": {
-            "minCash": 7500
-          },
+          "showIf": { "maps": ["minimarket"] },
+          "requires": { "minCash": 7500 },
           "disabledReason": "Kas belum cukup (butuh Rp7.500)",
           "next": "buy_stationery",
-          "effects": [
-            {
-              "type": "ledger_expense",
-              "categoryId": "BEBAN_PENDIDIKAN",
-              "amount": 7500,
-              "description": "Beli buku tulis & pulpen"
-            }
-          ]
+          "effects": [{ "type": "ledger_expense", "categoryId": "BEBAN_PENDIDIKAN", "amount": 7500, "description": "Beli buku tulis & pulpen" }]
         },
         {
           "text": "Fotokopi catatan pelajaran (Rp2.000)",
-          "requires": {
-            "minCash": 2000
-          },
+          "showIf": { "maps": ["minimarket"] },
+          "requires": { "minCash": 2000 },
           "disabledReason": "Kas belum cukup (butuh Rp2.000)",
           "next": "photocopy",
-          "effects": [
-            {
-              "type": "ledger_expense",
-              "categoryId": "BEBAN_PENDIDIKAN",
-              "amount": 2000,
-              "description": "Fotokopi catatan sekolah"
-            }
-          ]
+          "effects": [{ "type": "ledger_expense", "categoryId": "BEBAN_PENDIDIKAN", "amount": 2000, "description": "Fotokopi catatan sekolah" }]
         },
         {
           "text": "Cuma numpang ngadem sambil lihat-lihat dulu, Rian.",
@@ -134,7 +106,7 @@
     "just_browsing": {
       "id": "just_browsing",
       "speaker": "npc",
-      "text": "Santai aja bro/sis, AC-nya dingin kok. Kalau udah nemu yang dicari tinggal panggil aku di kasir!",
+      "text": "Santai aja, AC-nya dingin kok. Kalau udah nemu yang dicari tinggal panggil aku di kasir!",
       "next": null,
       "expression": "neutral",
       "playerExpression": "happy"

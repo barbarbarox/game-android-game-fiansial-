@@ -16,7 +16,7 @@
       "playerExpression": "happy"
     },
     {
-      "text": "Kota Harmoni makin gede aja nih sampai ke Distrik Timur! Naik motor [V] bikin mobilitasmu jauh lebih sat-set.",
+      "text": "SPBU kita sekarang makin terang, bersih, dan ada pojok kopi sama nitrogen segala! Nyaman kan mampir ke sini?",
       "expression": "proud",
       "playerExpression": "happy"
     },
@@ -30,57 +30,41 @@
     "start": {
       "id": "start",
       "speaker": "npc",
-      "text": "Siap bosku {player}! Mulai dari nol ya~ Mau isi bensin full tank atau sekalian cek angin ban motor?",
+      "text": "Mulai dari nol ya~ Mau isi bensin full tank atau sekalian cek angin nitrogen ban motor?",
+      "textVariants": [
+        "Mulai dari nol ya~ Mau isi bensin full tank atau sekalian cek angin nitrogen ban motor?",
+        "Mantap mampir di hari ke-{day}, {player}! Pompa Pertalite sama Pertamax lancar jaya, mau isi berapa?",
+        "Wih rajin ngecek motor nih! Tangki aman dan ban pas 30 psi tuh kunci bensin super irit, bosku!"
+      ],
       "expression": "happy",
       "playerExpression": "neutral",
       "choices": [
         {
           "text": "Isi Bensin (Pilih Nominal / Full Tank)",
+          "showIf": { "maps": ["spbu"] },
           "next": null,
-          "effects": [
-            {
-              "type": "open_shop",
-              "shopId": "spbu"
-            }
-          ]
+          "effects": [{ "type": "open_shop", "shopId": "spbu" }]
         },
         {
           "text": "Isi Pertalite 2 Liter aja Bang (Rp20.000)",
-          "requires": {
-            "minCash": 20000
-          },
+          "showIf": { "maps": ["spbu"] },
+          "requires": { "minCash": 20000 },
           "disabledReason": "Kas belum cukup (butuh Rp20.000)",
           "next": "fill_gas",
           "effects": [
-            {
-              "type": "ledger_expense",
-              "categoryId": "BEBAN_TRANSPORT",
-              "amount": 20000,
-              "description": "Isi bensin motor 2 liter di SPBU"
-            },
-            {
-              "type": "refuel",
-              "percent": 40,
-              "amount": 20000
-            },
-            {
-              "type": "start_activity",
-              "activityId": "isi_bensin_motor"
-            }
+            { "type": "ledger_expense", "categoryId": "BEBAN_TRANSPORT", "amount": 20000, "description": "Isi bensin motor 2 liter di SPBU" },
+            { "type": "refuel", "percent": 40, "amount": 20000 },
+            { "type": "start_activity", "activityId": "isi_bensin_motor" }
           ]
         },
         {
-          "text": "Cek tekanan & tambah angin ban dong Bang (Gratis)",
+          "text": "Cek tekanan & tambah angin nitrogen dong Bang (Gratis)",
+          "showIf": { "maps": ["spbu"] },
           "next": "pump_air",
-          "effects": [
-            {
-              "type": "start_activity",
-              "activityId": "pompa_angin_ban"
-            }
-          ]
+          "effects": [{ "type": "start_activity", "activityId": "pompa_angin_ban" }]
         },
         {
-          "text": "Bensin masih aman Bang Dodi, numpang lewat doang!",
+          "text": "Bensin masih aman Bang Dodi, numpang sapa doang!",
           "next": "just_passing"
         }
       ]

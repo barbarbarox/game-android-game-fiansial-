@@ -131,11 +131,11 @@ export const NPC_SCHEDULES = {
     { days: 'weekday', start: h(6, 0),  end: h(7, 0),  mapId: 'town_hub',    x: 13,  y: 14, activity: 'Berangkat menuju SMA Negeri 1' },
     { days: 'weekday', start: h(7, 0),  end: h(14, 30), mapId: 'school',     x: 13.0, y: 5.5,  activity: 'Mengikuti pelajaran di SMA' },
     { days: 'weekday', start: h(14, 30), end: h(17, 0), mapId: 'town_hub',   x: 17,  y: 14, activity: 'Pulang sekolah & santai di kota' },
-    { days: 'weekday', start: h(17, 0), end: h(21, 0), mapId: 'game_center', x: 11,  y: 7,  activity: 'Main arcade di Game Center' },
+    { days: 'weekday', start: h(17, 0), end: h(21, 0), mapId: 'game_center', x: 10.5, y: 6.0, activity: 'Main arcade di Game Center' },
     // Sabtu-Minggu: olahraga pagi di Gym -> sore di Game Center
     { days: 'weekend', start: h(8, 0),  end: h(12, 0), mapId: 'gym',         x: 11,  y: 11, activity: 'Latihan kebugaran akhir pekan' },
     { days: 'weekend', start: h(12, 0), end: h(14, 0), mapId: 'town_hub',    x: 24,  y: 17, activity: 'Jalan santai di Kota Harmoni' },
-    { days: 'weekend', start: h(14, 0), end: h(21, 0), mapId: 'game_center', x: 11,  y: 7,  activity: 'Mabar akhir pekan di Game Center' }
+    { days: 'weekend', start: h(14, 0), end: h(21, 0), mapId: 'game_center', x: 10.5, y: 6.0, activity: 'Mabar akhir pekan di Game Center' }
   ],
 
   npc_rani: [
@@ -143,11 +143,11 @@ export const NPC_SCHEDULES = {
     { days: 'weekday', start: h(6, 15), end: h(7, 0),  mapId: 'town_hub',    x: 16,  y: 14, activity: 'Berangkat ke SMA Negeri 1' },
     { days: 'weekday', start: h(7, 0),  end: h(14, 30), mapId: 'school',     x: 14.5, y: 16.5, activity: 'Belajar & membaca di perpustakaan SMA' },
     { days: 'weekday', start: h(14, 30), end: h(16, 30), mapId: 'town_hub',  x: 37,  y: 14, activity: 'Jalan sore dekat Toko Kosmetik' },
-    { days: 'weekday', start: h(16, 30), end: h(20, 30), mapId: 'game_center', x: 14, y: 7, activity: 'Main co-op di Game Center' },
+    { days: 'weekday', start: h(16, 30), end: h(20, 30), mapId: 'game_center', x: 8.5, y: 6.0, activity: 'Main rhythm & co-op di Game Center' },
     // Sabtu-Minggu: Toko Kosmetik pagi -> Pusat Kota siang -> Game Center sore
     { days: 'weekend', start: h(9, 0),  end: h(13, 0), mapId: 'toko_kosmetik', x: 9.5, y: 6.5, activity: 'Melihat skincare di Toko Cantik' },
     { days: 'weekend', start: h(13, 0), end: h(15, 0), mapId: 'kota_pusat',    x: 22,  y: 17,  activity: 'Jalan santai di Taman Air Mancur Pusat Kota' },
-    { days: 'weekend', start: h(15, 0), end: h(20, 0), mapId: 'game_center', x: 14,  y: 7,  activity: 'Mabar sore di Game Center' }
+    { days: 'weekend', start: h(15, 0), end: h(20, 0), mapId: 'game_center', x: 8.5, y: 6.0, activity: 'Mabar sore di Game Center' }
   ],
 
   npc_ibu: [
@@ -191,7 +191,7 @@ export const NPC_SCHEDULES = {
   ],
 
   npc_operator_game: [
-    { days: 'all', start: h(10, 0), end: h(22, 0), mapId: 'game_center', x: 5, y: 11, activity: 'Mengelola mesin arcade & kafe' }
+    { days: 'all', start: h(10, 0), end: h(22, 0), mapId: 'game_center', x: 6.2, y: 11.2, activity: 'Mengelola mesin arcade & kafe boba' }
   ],
 
   npc_pak_anto: [

@@ -3,11 +3,17 @@
   "npcId": "npc_ayah",
   "npcName": "Ayah",
   "portrait": "assets/portraits/portrait_ayah.webp",
+  "contextNodes": [
+    { "maps": ["kantor"], "nodeId": "start_kantor" },
+    { "maps": ["masjid"], "nodeId": "start_masjid" },
+    { "maps": ["home"], "times": ["sore", "malam"], "nodeId": "start_home_sore" },
+    { "maps": ["home"], "nodeId": "start" }
+  ],
   "timeGreetings": {
-    "pagi": "Pagi, {player}! Kopi Ayah udah siap, kamu udah siap belum?",
-    "siang": "Eh siang, Nak! Gimana sekolah hari ini, seru?",
-    "sore": "Sore, Nak! Wah kelihatannya produktif banget nih hari ini.",
-    "malam": "Malam {player}! Yuk santai sebentar, evaluasi hari ini."
+    "pagi": "Pagi, {player}!",
+    "siang": "Eh siang, Nak!",
+    "sore": "Sore, {player}!",
+    "malam": "Malam, Nak!"
   },
   "variedChats": [
     {
@@ -35,7 +41,12 @@
     "start": {
       "id": "start",
       "speaker": "npc",
-      "text": "Pagi, {player}! Udah cek motor sama isi dompet? Anak SMA keren itu yang siap sebelum berangkat, haha!",
+      "text": "Kopi Ayah udah siap, kamu udah siap berangkat belum? Jangan lupa cek bensin motor sama isi dompet ya!",
+      "textVariants": [
+        "Kopi Ayah udah siap, kamu udah siap berangkat belum? Anak SMA keren itu yang siap sebelum jalan!",
+        "Wah cerah banget pagi ini, {player}! Hari ke-{day} — semangat sekolah dan jaga keuanganmu ya!",
+        "Eh {player}, kalau bensin motor udah mulai tipis, sekalian mampir ke SPBU Bang Dodi di jalan ya!"
+      ],
       "expression": "happy",
       "playerExpression": "happy",
       "choices": [
@@ -53,31 +64,114 @@
         }
       ]
     },
+    "start_home_sore": {
+      "id": "start_home_sore",
+      "speaker": "npc",
+      "prependTimeGreeting": true,
+      "text": "Gimana hari ini di sekolah dan di kota, {player}? Yuk santai sebentar sambil evaluasi pengeluaran hari ini.",
+      "textVariants": [
+        "Ayah baru aja pulang kantor nih! Gimana kegiatanmu hari ini, {player}? Seru?",
+        "Sore-malam gini paling enak ngobrol santai bareng keluarga. Gimana progres tabunganmu bulan ini, Nak?",
+        "Wah kelihatannya hari ini kamu aktif banget nih! Jangan lupa istirahat cukup biar besok segar lagi ya."
+      ],
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Tadi aku latihan & belajar buat persiapan lulus SMA, Yah!",
+          "next": "proud_reply",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_ayah", "points": 10 }]
+        },
+        {
+          "text": "Menurut Ayah, habis SMA enakan kuliah atau kerja dulu?",
+          "next": "career_tip"
+        },
+        {
+          "text": "Siap Yah, aku mau istirahat dulu ya!",
+          "next": "goodbye_home"
+        }
+      ]
+    },
+    "start_kantor": {
+      "id": "start_kantor",
+      "speaker": "npc",
+      "skipTimeGreeting": true,
+      "text": "Wah, {player} mampir ke Gedung Perkantoran tempat Ayah kerja! Gimana, seru kan lihat suasana kerja profesional?",
+      "expression": "surprised",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Keren banget Yah! Skill apa aja sih yang paling dicari di kantor?",
+          "next": "career_tip",
+          "effects": [
+            { "type": "add_affinity", "npcId": "npc_ayah", "points": 10 },
+            { "type": "add_stats", "gains": { "finansial": 1 } }
+          ]
+        },
+        {
+          "text": "Semangat kerjanya ya Yah, aku nggak ganggu lama-lama!",
+          "next": "goodbye_kantor"
+        }
+      ]
+    },
+    "start_masjid": {
+      "id": "start_masjid",
+      "speaker": "npc",
+      "skipTimeGreeting": true,
+      "text": "Assalamu'alaikum, Nak! Alhamdulillah akhir pekan bisa ketemu bareng di Masjid Al-Harmoni. Adem banget ya hati kalau habis sholat.",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Wa'alaikumussalam Yah! Iya adem banget, doain aku lancar lulus SMA ya Yah!",
+          "next": "masjid_blessing_reply",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_ayah", "points": 12 }]
+        },
+        {
+          "text": "Nanti pulang bareng ke rumah ya Yah!",
+          "next": "goodbye_home"
+        }
+      ]
+    },
     "financial_tip": {
       "id": "financial_tip",
       "speaker": "npc",
       "text": "Gampang sebenarnya: setiap keluar uang, langsung cek catatan di Dompet HP. Begitu kelihatan angka jajanmu, biasanya kamu langsung otomatis ngerem sendiri, haha!",
+      "next": null,
       "expression": "proud",
-      "playerExpression": "happy",
-      "choices": [
-        {
-          "text": "Haha bener juga Yah, siap laksanakan!",
-          "next": null
-        }
-      ]
+      "playerExpression": "happy"
     },
     "motor_tip": {
       "id": "motor_tip",
       "speaker": "npc",
       "text": "Patokannya simpel: kalau bensin udah di bawah 30%, langsung belok ke SPBU Bang Dodi. Percaya deh, dorong motor siang bolong itu nggak aesthetic sama sekali!",
+      "next": null,
       "expression": "surprised",
-      "playerExpression": "happy",
-      "choices": [
-        {
-          "text": "Wkwk siap Yah, nanti aku isi bensin di jalan!",
-          "next": null
-        }
-      ]
+      "playerExpression": "happy"
+    },
+    "proud_reply": {
+      "id": "proud_reply",
+      "speaker": "npc",
+      "text": "Mantap, Ayah bangga banget sama usahamu! Terus pertahankan ya, hasil nggak pernah mengkhianati proses.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "career_tip": {
+      "id": "career_tip",
+      "speaker": "npc",
+      "text": "Di dunia kerja maupun kuliah, kombinasi Kecerdasan, Komunikasi, Kerja Tim, sama disiplin Finansial itu paket komplet! Mau kerja full-time atau kuliah sambil part-time, yang penting kamu siap dari sekarang.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "thinking"
+    },
+    "masjid_blessing_reply": {
+      "id": "masjid_blessing_reply",
+      "speaker": "npc",
+      "text": "Pasti, Nak. Doa Ayah dan Ibu nggak pernah putus buat masa depanmu. Jangan lupa rajin bersyukur dan bersedekah semampunya ya.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
     },
     "goodbye": {
       "id": "goodbye",
@@ -85,6 +179,22 @@
       "text": "Hati-hati di jalan ya Nak! Fokus belajar, tapi jangan lupa nikmati masa SMA-mu juga.",
       "next": null,
       "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "goodbye_home": {
+      "id": "goodbye_home",
+      "speaker": "npc",
+      "text": "Oke Nak, santai aja di rumah ya!",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    "goodbye_kantor": {
+      "id": "goodbye_kantor",
+      "speaker": "npc",
+      "text": "Siap {player}! Makasih udah mampir, sampai ketemu di rumah nanti sore ya!",
+      "next": null,
+      "expression": "happy",
       "playerExpression": "happy"
     }
   }

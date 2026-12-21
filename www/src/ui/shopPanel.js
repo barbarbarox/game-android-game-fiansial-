@@ -28,20 +28,20 @@ const VENDOR_PROFILES = {
     bagFull: 'Wah, tas atau kantong kamu sudah penuh!'
   },
   minimarket: {
-    name: 'Mbak Maya',
+    name: 'Rian',
     role: 'Kasir Minimarket',
     portrait: 'assets/portraits/portrait_kasir_minimarket.webp',
-    greeting: 'Selamat datang di Minimarket! Ada yang bisa dibantu?',
-    bought: 'Terima kasih sudah berbelanja di Minimarket!',
-    noCash: 'Maaf, uangnya belum mencukupi untuk item ini.',
+    greeting: 'Selamat datang di Mini Mart! Mau cari camilan atau kebutuhan sekolah?',
+    bought: 'Sip, terima kasih sudah berbelanja di Mini Mart!',
+    noCash: 'Waduh, uangnya belum cukup buat item ini nih.',
     bagFull: 'Ransel dan hotbar kamu sudah penuh nih!'
   },
   toko_kosmetik: {
-    name: 'Kak Cindy',
-    role: 'Penjaga Toko',
+    name: 'Mbak Maya',
+    role: 'Beauty Advisor',
     portrait: 'assets/portraits/portrait_penjaga_kosmetik.webp',
-    greeting: 'Hai! Selamat datang di Toko Kosmetik. Silakan dipilih!',
-    bought: 'Pilihan yang bagus! Semoga harimu menyenangkan!',
+    greeting: 'Hai! Selamat datang di Toko Cantik. Silakan pilih produk perawatanmu!',
+    bought: 'Pilihan yang kece! Semoga makin percaya diri ya!',
     noCash: 'Maaf ya, saldo kamu belum cukup untuk barang ini.',
     bagFull: 'Ranselmu sudah penuh, simpan dulu barangmu ya!'
   },
@@ -49,18 +49,18 @@ const VENDOR_PROFILES = {
     name: 'Kak Riko',
     role: 'Operator Game Center',
     portrait: 'assets/portraits/portrait_penjaga_game.webp',
-    greeting: 'Yo! Mau beli camilan atau minuman?',
-    bought: 'Sip! Nikmati jajananmu ya!',
+    greeting: 'Yo! Mau beli camilan, boba, atau minuman segar?',
+    bought: 'Sip! Nikmati jajananmu sambil push rank ya!',
     noCash: 'Uangnya kurang nih bro, kumpulin lagi ya!',
     bagFull: 'Kantongmu sudah penuh bro!'
   },
   spbu: {
-    name: 'Mas Doni',
+    name: 'Bang Dodi',
     role: 'Petugas SPBU',
     portrait: 'assets/portraits/portrait_petugas_spbu.webp',
-    greeting: 'Mulai dari nol ya! Mau isi Pertalite berapa?',
-    bought: 'Bensin sudah terisi. Hati-hati di jalan ya!',
-    noCash: 'Uang kasnya belum cukup untuk nominal ini Mas/Mbak.',
+    greeting: 'Mulai dari nol ya bosku! Mau isi bensin berapa?',
+    bought: 'Bensin sudah terisi mantap. Hati-hati di jalan ya!',
+    noCash: 'Uang kasnya belum cukup untuk nominal ini bosku.',
     tankFull: 'Tangki motor sudah penuh 100%!'
   }
 };
@@ -614,7 +614,8 @@ export async function createShopModal(container, store, shopId, options = {}) {
 
         const icon = document.createElement('img');
         icon.className = 'shop-item-icon';
-        icon.src = good.icon || 'assets/items/item_buku.png';
+        icon.src = good.icon || `assets/items/item_${good.id}.png`;
+        icon.onerror = () => { icon.onerror = null; icon.src = 'assets/items/item_buku.png'; };
         icon.alt = good.label;
 
         const info = document.createElement('div');

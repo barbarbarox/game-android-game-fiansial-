@@ -212,7 +212,7 @@ export class Preload extends Phaser.Scene {
       ['furn_etalase_makanan_siap_saji', 'assets/furniture/minimarket/furn_etalase_makanan_siap_saji.png'],
       ['furn_galon_tumpuk', 'assets/furniture/minimarket/furn_galon_tumpuk.png'],
 
-      // Cosmetics
+      // Cosmetics (v9.2 Bright Pastel Boutique)
       ['furn_etalase_kaca', 'assets/furniture/kosmetik/furn_etalase_kaca.png'],
       ['furn_kasir_kecil', 'assets/furniture/kosmetik/furn_kasir_kecil.png'],
       ['furn_meja_cermin', 'assets/furniture/kosmetik/furn_meja_cermin.png'],
@@ -221,6 +221,8 @@ export class Preload extends Phaser.Scene {
       ['furn_kursi_tunggu', 'assets/furniture/kosmetik/furn_kursi_tunggu.png'],
       ['furn_sofa_tunggu', 'assets/furniture/kosmetik/furn_sofa_tunggu.png'],
       ['furn_tanaman_pot', 'assets/furniture/kosmetik/furn_tanaman_pot.png'],
+      ['furn_poster_kosmetik', 'assets/furniture/kosmetik/furn_poster_kosmetik.png'],
+      ['furn_jendela_kosmetik', 'assets/furniture/kosmetik/furn_jendela_kosmetik.png'],
 
       // SPBU (v9.1 Bright Modern Indonesian Station — 21 Assets!)
       ['furn_dispenser_bbm', 'assets/furniture/spbu/furn_dispenser_bbm.png'],
@@ -245,15 +247,27 @@ export class Preload extends Phaser.Scene {
       ['furn_motor_antre_spbu', 'assets/furniture/spbu/furn_motor_antre_spbu.png'],
       ['furn_papan_nitrogen', 'assets/furniture/spbu/furn_papan_nitrogen.png'],
 
-      // Game Center
+      // Game Center (v9.2 Bright Retro-Pop Arcade & Gaming Cafe — 20 Assets!)
       ['furn_arcade_a', 'assets/furniture/game_center/furn_arcade_a.png'],
       ['furn_arcade_b', 'assets/furniture/game_center/furn_arcade_b.png'],
+      ['furn_arcade_racing', 'assets/furniture/game_center/furn_arcade_racing.png'],
+      ['furn_dance_pad', 'assets/furniture/game_center/furn_dance_pad.png'],
       ['furn_mesin_capit', 'assets/furniture/game_center/furn_mesin_capit.png'],
       ['furn_counter_kafe', 'assets/furniture/game_center/furn_counter_kafe.png'],
       ['furn_meja_kafe', 'assets/furniture/game_center/furn_meja_kafe.png'],
       ['furn_kursi_kafe', 'assets/furniture/game_center/furn_kursi_kafe.png'],
       ['furn_tv_besar', 'assets/furniture/game_center/furn_tv_besar.png'],
       ['furn_sofa_nonton', 'assets/furniture/game_center/furn_sofa_nonton.png'],
+      ['furn_pc_gaming', 'assets/furniture/game_center/furn_pc_gaming.png'],
+      ['furn_etalase_hadiah', 'assets/furniture/game_center/furn_etalase_hadiah.png'],
+      ['furn_mesin_tukar_koin', 'assets/furniture/game_center/furn_mesin_tukar_koin.png'],
+      ['furn_banner_arcade', 'assets/furniture/game_center/furn_banner_arcade.png'],
+      ['furn_jendela_arcade', 'assets/furniture/game_center/furn_jendela_arcade.png'],
+      ['furn_poster_arcade', 'assets/furniture/game_center/furn_poster_arcade.png'],
+      ['furn_rak_piala_arcade', 'assets/furniture/game_center/furn_rak_piala_arcade.png'],
+      ['furn_kulkas_boba', 'assets/furniture/game_center/furn_kulkas_boba.png'],
+      ['furn_karpet_masuk_arcade', 'assets/furniture/game_center/furn_karpet_masuk_arcade.png'],
+      ['furn_tanaman_arcade', 'assets/furniture/game_center/furn_tanaman_arcade.png'],
 
       // v9.1 Gym Harmoni (Sunlit Modern Citampi x Stardew Studio — 20 Assets!)
       ['furn_treadmill', 'assets/furniture/gym/furn_treadmill.png'],

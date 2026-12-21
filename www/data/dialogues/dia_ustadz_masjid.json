@@ -35,29 +35,25 @@
     "start": {
       "id": "start",
       "speaker": "npc",
-      "text": "Assalamu'alaikum, {player}. Alhamdulillah senang lihat anak muda rajin mampir ke Masjid Al-Harmoni. Lagi ingin berdoa, menenangkan pikiran, atau ngobrol santai bareng Ustadz?",
+      "text": "Alhamdulillah senang lihat anak muda rajin mampir ke Masjid Al-Harmoni. Lagi ingin berdoa, menenangkan pikiran, atau ngobrol santai bareng Ustadz?",
+      "textVariants": [
+        "Alhamdulillah senang lihat anak muda rajin mampir ke Masjid Al-Harmoni. Lagi ingin berdoa atau ngobrol santai bareng Ustadz?",
+        "MasyaAllah, hari ke-{day} tetap semangat melangkah ke masjid ya, {player}. Yuk istirahatkan pikiran sejenak di sini.",
+        "Pintu Masjid Al-Harmoni selalu terbuka buatmu, Nak. Mau memohon berkah ilmu, doa rezeki, atau berbincang ringan?"
+      ],
       "expression": "happy",
       "playerExpression": "neutral",
       "choices": [
         {
           "text": "Saya mau berdoa & memohon berkah hari ini, Ustadz.",
+          "showIf": { "maps": ["masjid"] },
           "next": null,
-          "effects": [
-            {
-              "type": "open_masjid_prayer"
-            }
-          ]
+          "effects": [{ "type": "open_masjid_prayer" }]
         },
         {
           "text": "Boleh minta wejangan buat persiapan lulus SMA, Ustadz?",
           "next": "advice",
-          "effects": [
-            {
-              "type": "add_affinity",
-              "npcId": "npc_ustadz_farhan",
-              "points": 10
-            }
-          ]
+          "effects": [{ "type": "add_affinity", "npcId": "npc_ustadz_farhan", "points": 10 }]
         },
         {
           "text": "Terima kasih Ustadz, saya pamit lanjut dulu ya.",

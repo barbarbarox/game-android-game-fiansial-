@@ -41,6 +41,61 @@ let basePlayerPortraitSrc = '';
 let baseNpcPortraitSrc = '';
 let currentPlayerExpression = 'neutral';
 let currentNpcExpression = 'neutral';
+let dialogueTalkCounter = 0;
+
+function getDialogueContext(state = {}) {
+  const clock = state.clock || {};
+  const mapId = state.currentMap || window.__LJ__?.getMapManager?.()?.currentMapId || 'home';
+  const phase = getTimeOfDay(clock);
+  const day = clock.day || 1;
+  const month = clock.month || 1;
+  const dayOfWeek = ((day - 1) % 7) + 1;
+  const isWeekend = dayOfWeek === 6 || dayOfWeek === 7;
+  const allowanceClaimedThisMonth = Boolean(
+    state.ledger?.entries?.some(e => (e.kind === 'allowance' || e.type === 'allowance') && (e.month || 1) === month)
+  );
+  return {
+    mapId,
+    phase,
+    day,
+    month,
+    dayOfWeek,
+    isWeekend,
+    allowanceClaimedThisMonth,
+    allowanceDue: !allowanceClaimedThisMonth,
+    lifeStage: state.lifeStage?.stage || 'sma'
+  };
+}
+
+function matchesConditionRule(rule, ctx, state) {
+  if (!rule || typeof rule !== 'object') return true;
+  if (Array.isArray(rule.maps) && !rule.maps.includes(ctx.mapId)) return false;
+  if (Array.isArray(rule.excludeMaps) && rule.excludeMaps.includes(ctx.mapId)) return false;
+  if (Array.isArray(rule.times) && !rule.times.includes(ctx.phase)) return false;
+  if (Array.isArray(rule.excludeTimes) && rule.excludeTimes.includes(ctx.phase)) return false;
+  if (rule.allowanceDue === true && !ctx.allowanceDue) return false;
+  if (rule.allowanceDue === false && ctx.allowanceDue) return false;
+  if (rule.weekend === true && !ctx.isWeekend) return false;
+  if (rule.weekend === false && ctx.isWeekend) return false;
+  if (rule.flag && !state.flags?.[rule.flag]) return false;
+  if (rule.flagNot && state.flags?.[rule.flagNot]) return false;
+  return true;
+}
+
+function resolveStartNodeId(dialogue, state, overrideNodeId = null) {
+  if (overrideNodeId && dialogue.nodes?.[overrideNodeId]) {
+    return overrideNodeId;
+  }
+  const ctx = getDialogueContext(state);
+  if (Array.isArray(dialogue.contextNodes)) {
+    for (const entry of dialogue.contextNodes) {
+      if (entry && entry.nodeId && dialogue.nodes?.[entry.nodeId] && matchesConditionRule(entry, ctx, state)) {
+        return entry.nodeId;
+      }
+    }
+  }
+  return 'start';
+}
 
 const VALID_EXPRESSIONS = new Set(['neutral', 'happy', 'proud', 'surprised', 'thinking']);
 
@@ -427,10 +482,14 @@ function substituteTokens(text) {
   const store = getStore();
   const state = store?.getState?.() || {};
   const char = state.character || {};
+  const month = state.clock?.month || 1;
+  const day = state.clock?.day || 1;
   return String(text || '')
     .replace(/{player}/g, char.name || state.playerName || 'Pemain')
     .replace(/{ibu}/g, 'Ibu')
-    .replace(/{ayah}/g, 'Ayah');
+    .replace(/{ayah}/g, 'Ayah')
+    .replace(/{month}/g, String(month))
+    .replace(/{day}/g, String(day));
 }
 
 function displayNode(nodeId) {
@@ -489,11 +548,16 @@ function displayNode(nodeId) {
   setPortraitExpression('npc', npcExpr);
   setPortraitExpression('player', playerExpr);
 
-  // Dynamic time greeting prefix on 'start' node when configured
+  // Dynamic text variation + time greeting prefix on entry nodes!
+  const ctx = getDialogueContext(state);
   let rawText = node.text || '';
-  if (nodeId === 'start' && currentDialogue.timeGreetings) {
-    const phase = getTimeOfDay(state.clock || {});
-    const tg = currentDialogue.timeGreetings[phase];
+  if (Array.isArray(node.textVariants) && node.textVariants.length > 0) {
+    const vIdx = (ctx.day + dialogueTalkCounter + nodeId.length) % node.textVariants.length;
+    rawText = node.textVariants[vIdx] || rawText;
+  }
+  const shouldPrependGreeting = (nodeId === 'start' || node.prependTimeGreeting === true) && !node.skipTimeGreeting;
+  if (shouldPrependGreeting && currentDialogue.timeGreetings) {
+    const tg = currentDialogue.timeGreetings[ctx.phase];
     const tgText = typeof tg === 'string' ? tg : tg?.text;
     if (tgText && !rawText.startsWith(tgText)) {
       rawText = `${tgText} ${rawText}`;
@@ -547,14 +611,21 @@ function renderChoices(choices) {
   const store = getStore();
   const state = store?.getState?.() || {};
   const cash = state.ledger ? getCash(state.ledger) : 0;
+  const ctx = getDialogueContext(state);
 
-  choices.forEach((choice, idx) => {
+  // Filter choices by contextual visibility (location, time of day, monthly allowance availability!)
+  const visibleChoices = choices.filter(ch => matchesConditionRule(ch.showIf, ctx, state));
+
+  visibleChoices.forEach((choice, idx) => {
     let disabled = false;
     let reason = '';
 
     if (choice.requires?.minCash && cash < choice.requires.minCash) {
       disabled = true;
       reason = choice.disabledReason || `(Kurang Rp${(choice.requires.minCash - cash).toLocaleString('id-ID')})`;
+    } else if (choice.requires?.allowanceDue && !ctx.allowanceDue) {
+      disabled = true;
+      reason = choice.disabledReason || '(Uang saku bulan ini sudah diambil)';
     } else if (choice.requires?.flagNot && state.flags?.[choice.requires.flagNot]) {
       disabled = true;
       reason = choice.disabledReason || '(Sudah dilakukan)';
@@ -806,7 +877,7 @@ function confirmSelectedChoice() {
   }
 }
 
-export async function startDialogue(dialogueOrId, npcId = null, onClose = null) {
+export async function startDialogue(dialogueOrId, npcId = null, onClose = null, options = {}) {
   ensureDialogueDOM();
 
   let dialogue = dialogueOrId;
@@ -828,6 +899,7 @@ export async function startDialogue(dialogueOrId, npcId = null, onClose = null) 
   currentDialogue = dialogue;
   currentNpcId = resolveCanonicalNpcId(npcId || dialogue.npcId || '');
   onDialogueClose = onClose;
+  dialogueTalkCounter++;
 
   // Award small daily talk XP when starting conversation with a canonical NPC (once per day)
   const store = getStore();
@@ -888,7 +960,8 @@ export async function startDialogue(dialogueOrId, npcId = null, onClose = null) 
   dialogueContainer.classList.remove('hidden');
   dialogueContainer.classList.add('visible');
 
-  displayNode('start');
+  const entryNodeId = resolveStartNodeId(dialogue, state, options?.startNodeOverride || null);
+  displayNode(entryNodeId);
   return true;
 }
 
@@ -934,7 +1007,7 @@ export function getDialogueState() {
     playerExpression: currentPlayerExpression,
     currentText: currentNode?._fullText || '',
     choices: currentChoices.map(c => ({
-      text: c.choice.text,
+      text: substituteTokens(c.choice.text),
       disabled: c.disabled,
       selected: c.element.classList.contains('selected')
     }))

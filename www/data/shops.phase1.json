@@ -71,14 +71,16 @@
      "label": "Alat tulis",
      "price": 15000,
      "minutes": 15,
-     "category": "Beban Sekolah"
+     "category": "Beban Sekolah",
+     "icon": "assets/items/item_alat_tulis.png"
     },
     {
      "id": "fotokopi",
      "label": "Fotokopi",
      "price": 5000,
      "minutes": 10,
-     "category": "Beban Sekolah"
+     "category": "Beban Sekolah",
+     "icon": "assets/items/item_fotokopi.png"
     },
     {
      "id": "kuota_hemat",
@@ -86,6 +88,7 @@
      "price": 15000,
      "minutes": 5,
      "category": "Beban Komunikasi",
+     "icon": "assets/items/item_kuota_hemat.png",
      "setFlag": "kuotaHemat"
     },
     {
@@ -94,6 +97,7 @@
      "price": 35000,
      "minutes": 5,
      "category": "Beban Komunikasi",
+     "icon": "assets/items/item_kuota_besar.png",
      "setFlag": "kuotaBesar"
     }
    ]
@@ -146,7 +150,8 @@
      "label": "Lip tint",
      "price": 35000,
      "minutes": 20,
-     "category": "Beban Perawatan Diri"
+     "category": "Beban Perawatan Diri",
+     "icon": "assets/items/item_lip_tint.png"
     },
     {
      "id": "skincare",
@@ -154,6 +159,7 @@
      "price": 75000,
      "minutes": 20,
      "category": "Beban Perawatan Diri",
+     "icon": "assets/items/item_skincare.png",
      "promoEventRef": "E04"
     }
    ]
