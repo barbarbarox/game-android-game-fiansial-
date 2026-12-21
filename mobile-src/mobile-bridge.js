@@ -329,7 +329,7 @@
     } else {
       btnMotor.classList.remove('mounted');
     }
-  }, 85);
+  }, 150);
 
   // ── 7. Android Hardware Back Button & App Lifecycle via Capacitor Bridge ──
   function showExitConfirm(onConfirm) {
@@ -403,10 +403,7 @@
     showExitConfirm(() => {
       try {
         const w = getWorldScene();
-        const st = w?.game?.registry?.get('store')?.getState?.();
-        if (st) {
-          localStorage.setItem('life_journey_save_v1', JSON.stringify(st));
-        }
+        if (w?._flushPendingSave) w._flushPendingSave();
       } catch (_) {}
       const capApp = window.Capacitor?.Plugins?.App;
       if (capApp?.exitApp) {
@@ -428,6 +425,10 @@
       App.addListener('backButton', () => handleAndroidBack());
       App.addListener('appStateChange', async ({ isActive }) => {
         try {
+          if (!isActive) {
+            const w = getWorldScene();
+            if (w?._flushPendingSave) w._flushPendingSave();
+          }
           const { audioManager } = await import('/src/game/audioManager.js');
           if (!isActive) {
             if (audioManager._currentAudio && !audioManager._currentAudio.paused) {

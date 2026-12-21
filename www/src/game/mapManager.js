@@ -453,7 +453,7 @@ export class MapManager {
     // Rule 76 §4: Plate terrain with fallback to procedural ground
     const plateKey = layout.terrain?.assetId && this.scene.textures.exists(layout.terrain.assetId)
       ? layout.terrain.assetId
-      : 'terrain_plate_hub';
+      : 'terrain_plate_hub_v8';
     const usePlate = this.scene.textures.exists(plateKey) && (layout.terrain?.mode !== 'procedural');
 
     if (usePlate) {

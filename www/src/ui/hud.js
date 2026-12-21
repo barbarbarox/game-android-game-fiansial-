@@ -252,6 +252,12 @@ export function createHUD(
 
   const DAY_NAMES = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
 
+  // Dirty-check cache so 1-second clock ticks NEVER trigger wasteful DOM/SVG rebuilds!
+  const prevHud = {
+    dayKey: '', timeStr: '', period: '', skyClass: '', iconName: '', arrowPx: NaN,
+    cash: NaN, savings: NaN, gas: NaN, energyPct: NaN, mission: '', stage: '', buff: '', mounted: null
+  };
+
   function applyClockToHUD(clock) {
     const day = clock.day || 1;
     const month = clock.month || 1;
@@ -262,10 +268,19 @@ export function createHUD(
     const hh = String(hours).padStart(2, '0');
     const mm = String(mins).padStart(2, '0');
 
-    const dayName = DAY_NAMES[(day - 1) % 7] || 'Senin';
-    dayPill.textContent = dayName.toUpperCase();
-    dateText.textContent = `Hari ${day} · Bln ${month}`;
-    digitalVal.textContent = `${hh}:${mm}`;
+    const dayKey = `${day}:${month}`;
+    if (prevHud.dayKey !== dayKey) {
+      prevHud.dayKey = dayKey;
+      const dayName = DAY_NAMES[(day - 1) % 7] || 'Senin';
+      dayPill.textContent = dayName.toUpperCase();
+      dateText.textContent = `Hari ${day} · Bln ${month}`;
+    }
+
+    const timeStr = `${hh}:${mm}`;
+    if (prevHud.timeStr !== timeStr) {
+      prevHud.timeStr = timeStr;
+      digitalVal.textContent = timeStr;
+    }
 
     let period = 'PAGI';
     let skyClass = 'sky-pagi';
@@ -281,75 +296,114 @@ export function createHUD(
       period = 'MALAM'; skyClass = 'sky-malam'; iconName = 'moon';
     }
 
-    periodBadge.textContent = period;
-    skyBox.className = `hm-sky-box ${skyClass}`;
-    setSkyIcon(iconName);
+    if (prevHud.period !== period) {
+      prevHud.period = period;
+      periodBadge.textContent = period;
+    }
+    if (prevHud.skyClass !== skyClass) {
+      prevHud.skyClass = skyClass;
+      skyBox.className = `hm-sky-box ${skyClass}`;
+    }
+    if (prevHud.iconName !== iconName) {
+      prevHud.iconName = iconName;
+      setSkyIcon(iconName);
+    }
 
     const progressFraction = Math.max(0, Math.min(1, totalMin / 1440));
     const arrowOffsetPx = Math.round((progressFraction - 0.5) * 28);
-    skyArrow.style.transform = `translateX(${arrowOffsetPx}px)`;
+    if (prevHud.arrowPx !== arrowOffsetPx) {
+      prevHud.arrowPx = arrowOffsetPx;
+      skyArrow.style.transform = `translateX(${arrowOffsetPx}px)`;
+    }
   }
 
   function updateUI(state) {
     if (!state) return;
 
     const cash = getCash(state.ledger);
+    if (prevHud.cash !== cash) {
+      prevHud.cash = cash;
+      cashVal.textContent = rupiahFormatter.format(cash);
+    }
     const savings = getSavings(state.ledger);
-    cashVal.textContent = rupiahFormatter.format(cash);
-    savingsVal.textContent = rupiahFormatter.format(savings);
+    if (prevHud.savings !== savings) {
+      prevHud.savings = savings;
+      savingsVal.textContent = rupiahFormatter.format(savings);
+    }
 
     const gasPercent = Math.max(0, Math.min(100, Math.round(state.gasoline ?? 100)));
-    fuelText.textContent = `${gasPercent}%`;
-    fuelFill.style.width = `${gasPercent}%`;
-    fuelFill.className = 'hm-fuel-fill';
-    if (gasPercent < 30) fuelFill.classList.add('danger');
-    else if (gasPercent < 60) fuelFill.classList.add('warning');
+    if (prevHud.gas !== gasPercent) {
+      prevHud.gas = gasPercent;
+      fuelText.textContent = `${gasPercent}%`;
+      fuelFill.style.width = `${gasPercent}%`;
+      fuelFill.className = 'hm-fuel-fill';
+      if (gasPercent < 30) fuelFill.classList.add('danger');
+      else if (gasPercent < 60) fuelFill.classList.add('warning');
+    }
 
     const energyState = state.energy || { current: 100, max: 100 };
     const energyCur = energyState.current ?? 100;
     const energyMax = energyState.max ?? 100;
     const energyPct = energyMax > 0 ? Math.max(0, Math.min(100, Math.round((energyCur / energyMax) * 100))) : 0;
-    energyText.textContent = `${energyPct}%`;
-    energyFill.style.width = `${energyPct}%`;
-    if (energyPct <= 25) {
-      energyFill.style.backgroundColor = '#C0654A';
-      energyFill.classList.add('danger');
-    } else {
-      energyFill.style.backgroundColor = '#6F9262';
-      energyFill.classList.remove('danger');
+    if (prevHud.energyPct !== energyPct) {
+      prevHud.energyPct = energyPct;
+      energyText.textContent = `${energyPct}%`;
+      energyFill.style.width = `${energyPct}%`;
+      if (energyPct <= 25) {
+        energyFill.style.backgroundColor = '#C0654A';
+        energyFill.classList.add('danger');
+      } else {
+        energyFill.style.backgroundColor = '#6F9262';
+        energyFill.classList.remove('danger');
+      }
     }
 
     applyClockToHUD(state.clock || {});
 
     const activeM = state.missions?.find(m => !m.completed);
-    missionTitle.textContent = activeM ? activeM.title : 'Semua Selesai';
+    const missionLabel = activeM ? activeM.title : 'Semua Selesai';
+    if (prevHud.mission !== missionLabel) {
+      prevHud.mission = missionLabel;
+      missionTitle.textContent = missionLabel;
+    }
 
     const ls = state.lifeStage || { stage: 'sma', age: 17 };
     const stageShort = ls.stage === 'post_sma'
       ? (ls.pathway === 'kuliah' ? 'Kuliah' : (ls.pathway === 'kerja' ? 'Kerja' : 'Pasca-SMA'))
       : 'SMA';
-    stageBadge.textContent = `${ls.age || 17} Thn · ${stageShort}`;
-    stageBadge.classList.toggle('post-sma', ls.stage === 'post_sma');
-
-    const bless = state.blessing || {};
-    if (bless.statBoostCharges > 0) {
-      buffText.textContent = `2x Stat (${bless.statBoostCharges}/3)`;
-      buffBadge.classList.remove('hidden');
-    } else if (bless.pendingRezeki) {
-      buffText.textContent = 'Rezeki di Rumah';
-      buffBadge.classList.remove('hidden');
-    } else {
-      buffBadge.classList.add('hidden');
+    const stageStr = `${ls.age || 17} Thn · ${stageShort}`;
+    if (prevHud.stage !== stageStr) {
+      prevHud.stage = stageStr;
+      stageBadge.textContent = stageStr;
+      stageBadge.classList.toggle('post-sma', ls.stage === 'post_sma');
     }
 
-    if (state.vehicle?.mounted) {
-      vehicleBtn.classList.add('active');
-      vehicleBtn.style.borderColor = '#D9A441';
-      vehicleBtn.style.backgroundColor = '#2A3654';
-    } else {
-      vehicleBtn.classList.remove('active');
-      vehicleBtn.style.borderColor = '';
-      vehicleBtn.style.backgroundColor = '';
+    const bless = state.blessing || {};
+    const buffStr = bless.statBoostCharges > 0
+      ? `2x Stat (${bless.statBoostCharges}/3)`
+      : (bless.pendingRezeki ? 'Rezeki di Rumah' : '');
+    if (prevHud.buff !== buffStr) {
+      prevHud.buff = buffStr;
+      if (buffStr) {
+        buffText.textContent = buffStr;
+        buffBadge.classList.remove('hidden');
+      } else {
+        buffBadge.classList.add('hidden');
+      }
+    }
+
+    const isMounted = Boolean(state.vehicle?.mounted);
+    if (prevHud.mounted !== isMounted) {
+      prevHud.mounted = isMounted;
+      if (isMounted) {
+        vehicleBtn.classList.add('active');
+        vehicleBtn.style.borderColor = '#D9A441';
+        vehicleBtn.style.backgroundColor = '#2A3654';
+      } else {
+        vehicleBtn.classList.remove('active');
+        vehicleBtn.style.borderColor = '';
+        vehicleBtn.style.backgroundColor = '';
+      }
     }
   }
 

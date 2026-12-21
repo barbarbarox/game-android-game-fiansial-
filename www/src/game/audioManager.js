@@ -1,12 +1,11 @@
 /**
- * audioManager.js — Location-Aware BGM & Tactile SFX Manager (Life Journey v8.5).
+ * audioManager.js — Location-Aware BGM & Android-Safe Web Audio SFX Manager (Life Journey v8.8).
  *
- * Features:
- *  - Seamless 800ms crossfade between 19 per-location, day/night, and story BGM tracks.
- *  - Handles async config init cleanly (never drops early `playTrack('main_menu')` calls).
- *  - Smoothly unlocks and fades in BGM upon first user pointerdown/keydown gesture.
- *  - Throttled tactile SFX playback with independent BGM/SFX volume controls persisted in localStorage.
- *  - Graceful silent fallback if any audio file is missing.
+ * Mobile Performance Upgrades:
+ *  - Uses Web Audio API (AudioContext + decoded AudioBuffer cache) for ALL 10 short SFX so
+ *    Android WebView NEVER exhausts its hardware MediaPlayer pool or stalls the main thread!
+ *  - Properly tracks & cancels overlapping BGM fade timers and releases old HTMLAudioElement
+ *    slots cleanly (`pause(); removeAttribute('src'); load();`) on rapid map transitions.
  */
 
 import { emit, DOMAIN_EVENTS } from '../domain/events.js';
@@ -23,7 +22,14 @@ class AudioManager {
     this._currentAudio = null;
     this._missingFiles = new Set();
     this._lastSfxTime = new Map();
+    this._fadeTimers = new WeakMap();
     this._unlocked = false;
+
+    // Web Audio SFX buffer pool (zero MediaPlayer leaks on Android!)
+    this._sfxCtx = null;
+    this._sfxBuffers = new Map();
+    this._sfxLoading = new Set();
+    this._fallbackSfxAudio = null;
 
     this._bindUnlockGesture();
   }
@@ -51,9 +57,27 @@ class AudioManager {
     emit(DOMAIN_EVENTS.AUDIO_SETTING_CHANGED, { ...this.prefs });
   }
 
+  _ensureSfxContext() {
+    if (this._sfxCtx) {
+      if (this._sfxCtx.state === 'suspended') {
+        this._sfxCtx.resume().catch(() => {});
+      }
+      return this._sfxCtx;
+    }
+    const Ctx = typeof window !== 'undefined' && (window.AudioContext || window.webkitAudioContext);
+    if (!Ctx) return null;
+    try {
+      this._sfxCtx = new Ctx();
+      return this._sfxCtx;
+    } catch (_) {
+      return null;
+    }
+  }
+
   _bindUnlockGesture() {
     const unlock = () => {
       this._unlocked = true;
+      this._ensureSfxContext();
       if (this._currentAudio && this.prefs.bgmEnabled && this._currentAudio.paused) {
         const trackDef = this.config?.tracks?.[this._currentTrackId];
         const targetVol = this.prefs.bgmVolume * (trackDef?.volume ?? 1);
@@ -80,7 +104,7 @@ class AudioManager {
     if (this._initPromise) return this._initPromise;
     this._initPromise = (async () => {
       try {
-        const res = await fetch('data/audio.config.json?v=86');
+        const res = await fetch('data/audio.config.json?v=88');
         if (res.ok) {
           this.config = await res.json();
         }
@@ -143,13 +167,9 @@ class AudioManager {
     this._savePrefs();
   }
 
-  /**
-   * Resolve and play BGM for a given mapId and time phase ('pagi'|'siang'|'sore'|'malam').
-   */
   playForLocation(mapId, timePhase = 'siang') {
     const isNight = timePhase === 'malam';
     if (!this.config) {
-      // Queue resolved track key cleanly even before config finishes loading
       const fallbackKey = (mapId === 'town_hub' || mapId === 'kota_pusat')
         ? `${mapId}_${isNight ? 'night' : 'day'}`
         : mapId;
@@ -175,19 +195,20 @@ class AudioManager {
 
     if (!this.prefs.bgmEnabled) return;
     if (this.config.hasAudioFiles === false) {
-      this._fadeOutAndStop(this._currentAudio, 400);
+      this._fadeOutAndStop(this._currentAudio, 300);
       this._currentAudio = null;
       return;
     }
     const trackDef = this.config?.tracks?.[trackId];
     if (!trackDef?.file || this._missingFiles.has(trackDef.file)) {
-      this._fadeOutAndStop(this._currentAudio, 400);
+      this._fadeOutAndStop(this._currentAudio, 300);
       this._currentAudio = null;
       return;
     }
 
     const nextAudio = new Audio(trackDef.file);
     nextAudio.loop = trackDef.loop !== false;
+    nextAudio.preload = 'auto';
     nextAudio.volume = 0;
 
     nextAudio.addEventListener('error', () => {
@@ -197,18 +218,16 @@ class AudioManager {
 
     const prevAudio = this._currentAudio;
     this._currentAudio = nextAudio;
-    const crossfadeMs = this.config?.crossfadeMs ?? 800;
+    const crossfadeMs = this.config?.crossfadeMs ?? 600;
 
     if (prevAudio) {
-      this._fadeOutAndStop(prevAudio, crossfadeMs);
+      this._fadeOutAndStop(prevAudio, Math.min(crossfadeMs, 450));
     }
 
     const targetVol = this.prefs.bgmVolume * (trackDef.volume ?? 1);
     nextAudio.play().then(() => {
       this._fadeIn(nextAudio, targetVol, crossfadeMs);
-    }).catch(() => {
-      // Waiting for first browser user gesture — `_bindUnlockGesture` will start & fade in automatically
-    });
+    }).catch(() => {});
   }
 
   playSfx(sfxId) {
@@ -217,58 +236,133 @@ class AudioManager {
     const sfxDef = this.config?.sfx?.[sfxId];
     if (!sfxDef?.file || this._missingFiles.has(sfxDef.file)) return;
 
-    // Gentle 85ms per-SFX throttle so rapid state events never double-fire harshly
     const now = Date.now();
     const prev = this._lastSfxTime.get(sfxId) || 0;
-    if (now - prev < 85) return;
+    if (now - prev < 95) return;
     this._lastSfxTime.set(sfxId, now);
 
-    const audio = new Audio(sfxDef.file);
-    audio.volume = Math.max(0, Math.min(1, this.prefs.sfxVolume * (sfxDef.volume ?? 1)));
-    audio.addEventListener('error', () => this._missingFiles.add(sfxDef.file), { once: true });
-    audio.play().catch(() => {});
+    const vol = Math.max(0, Math.min(1, this.prefs.sfxVolume * (sfxDef.volume ?? 1)));
+    const ctx = this._ensureSfxContext();
+
+    if (ctx) {
+      const cached = this._sfxBuffers.get(sfxDef.file);
+      if (cached) {
+        this._playBuffer(ctx, cached, vol);
+        return;
+      }
+      if (!this._sfxLoading.has(sfxDef.file)) {
+        this._sfxLoading.add(sfxDef.file);
+        fetch(sfxDef.file)
+          .then((r) => {
+            if (!r.ok) throw new Error('missing');
+            return r.arrayBuffer();
+          })
+          .then((ab) => ctx.decodeAudioData(ab))
+          .then((buf) => {
+            this._sfxBuffers.set(sfxDef.file, buf);
+            this._sfxLoading.delete(sfxDef.file);
+            this._playBuffer(ctx, buf, vol);
+          })
+          .catch(() => {
+            this._sfxLoading.delete(sfxDef.file);
+            this._missingFiles.add(sfxDef.file);
+          });
+      }
+      return;
+    }
+
+    // Fallback: single reused Audio element (never leaks MediaPlayer slots!)
+    try {
+      if (!this._fallbackSfxAudio) this._fallbackSfxAudio = new Audio();
+      this._fallbackSfxAudio.pause();
+      this._fallbackSfxAudio.src = sfxDef.file;
+      this._fallbackSfxAudio.volume = vol;
+      this._fallbackSfxAudio.currentTime = 0;
+      this._fallbackSfxAudio.play().catch(() => {});
+    } catch (_) {}
+  }
+
+  _playBuffer(ctx, buffer, vol) {
+    try {
+      const src = ctx.createBufferSource();
+      const gain = ctx.createGain();
+      src.buffer = buffer;
+      gain.gain.value = vol;
+      src.connect(gain);
+      gain.connect(ctx.destination);
+      src.start(0);
+    } catch (_) {}
   }
 
   stopAll() {
-    this._fadeOutAndStop(this._currentAudio, 300);
+    this._fadeOutAndStop(this._currentAudio, 250);
     this._currentAudio = null;
     this._currentTrackId = null;
     this._pendingTrackId = null;
   }
 
+  _cancelFade(audio) {
+    if (!audio) return;
+    const t = this._fadeTimers.get(audio);
+    if (t) {
+      clearInterval(t);
+      this._fadeTimers.delete(audio);
+    }
+  }
+
+  _releaseAudio(audio) {
+    if (!audio) return;
+    try {
+      audio.pause();
+      audio.removeAttribute('src');
+      audio.load(); // Explicitly releases Android hardware MediaPlayer decoder!
+    } catch (_) {}
+  }
+
   _fadeIn(audio, targetVol, durationMs) {
     if (!audio) return;
-    const steps = 16;
-    const interval = Math.max(16, Math.round(durationMs / steps));
+    this._cancelFade(audio);
+    const steps = 12;
+    const interval = Math.max(20, Math.round(durationMs / steps));
     let step = 0;
     const timer = setInterval(() => {
       step++;
-      if (audio !== this._currentAudio || !this.prefs.bgmEnabled) {
-        clearInterval(timer);
+      if (!audio || audio !== this._currentAudio || !this.prefs.bgmEnabled) {
+        this._cancelFade(audio);
         return;
       }
-      audio.volume = Math.min(targetVol, (step / steps) * targetVol);
-      if (step >= steps) clearInterval(timer);
+      const ratio = Math.min(1, step / steps);
+      try {
+        audio.volume = Math.max(0, Math.min(1, targetVol * ratio));
+      } catch (_) {}
+      if (step >= steps) this._cancelFade(audio);
     }, interval);
+    this._fadeTimers.set(audio, timer);
   }
 
   _fadeOutAndStop(audio, durationMs) {
     if (!audio) return;
-    const startVol = audio.volume;
-    const steps = 12;
-    const interval = Math.max(16, Math.round(durationMs / steps));
+    this._cancelFade(audio);
+    const startVol = audio.volume || 0;
+    if (startVol <= 0.01) {
+      this._releaseAudio(audio);
+      return;
+    }
+    const steps = 10;
+    const interval = Math.max(20, Math.round(durationMs / steps));
     let step = 0;
     const timer = setInterval(() => {
       step++;
-      audio.volume = Math.max(0, startVol * (1 - step / steps));
+      const ratio = Math.max(0, 1 - step / steps);
+      try {
+        audio.volume = Math.max(0, Math.min(1, startVol * ratio));
+      } catch (_) {}
       if (step >= steps) {
-        clearInterval(timer);
-        try {
-          audio.pause();
-          audio.currentTime = 0;
-        } catch (_) {}
+        this._cancelFade(audio);
+        this._releaseAudio(audio);
       }
     }, interval);
+    this._fadeTimers.set(audio, timer);
   }
 }
 

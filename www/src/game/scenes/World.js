@@ -241,22 +241,66 @@ export class World extends Phaser.Scene {
         }
       }
 
-      // 8. Mount DOM Hotbar (Rule 74 §3)
+      // 8. Mount DOM Hotbar (Rule 74 §3 — dirty-checked so 1s clock ticks NEVER rebuild Hotbar DOM!)
       this._hotbar = createHotbar(uiContainer, store, (slotIndex) => this._useHotbarItem(slotIndex));
       if (this._hotbar) {
-        this._hotbar.update(store.getState(), ITEMS_MAP);
+        const initSt = store.getState();
+        let prevInvRef = initSt?.inventory;
+        let prevEnergyVal = initSt?.energy?.current;
+        this._hotbar.update(initSt, ITEMS_MAP);
         this._unsubscribers.push(store.subscribe((st) => {
           if (this._hotbar && st) {
-            this._hotbar.update(st, ITEMS_MAP);
+            const invChanged = st.inventory !== prevInvRef;
+            const enChanged = st.energy?.current !== prevEnergyVal;
+            if (invChanged || enChanged) {
+              prevInvRef = st.inventory;
+              prevEnergyVal = st.energy?.current;
+              this._hotbar.update(st, ITEMS_MAP);
+            }
           }
         }));
       }
 
-      // Auto-save on state change & check mission completion (Rule 77)
+      // Debounced auto-save (prevents 1-second localStorage flash-I/O stalls on Android!)
+      // Saves immediately when map/ledger/story/inventory changes, debounces clock-only ticks to 4.5s.
       let prevMissions = store.getState()?.missions || [];
+      let prevSaveMap = store.getState()?.currentMap;
+      let prevSaveLedger = store.getState()?.ledger;
+      let prevSaveStory = store.getState()?.story;
+      let saveDebounceTimer = null;
+      this._flushPendingSave = () => {
+        if (saveDebounceTimer) {
+          clearTimeout(saveDebounceTimer);
+          saveDebounceTimer = null;
+        }
+        const latest = store.getState();
+        if (latest) saveGame(latest);
+      };
+      this._onVisibilitySave = () => {
+        if (document.visibilityState === 'hidden') this._flushPendingSave();
+      };
+      document.addEventListener('visibilitychange', this._onVisibilitySave);
+      window.addEventListener('pagehide', this._flushPendingSave);
+
       this._unsubscribers.push(store.subscribe((st) => {
         if (st) {
-          saveGame(st);
+          const majorChange = (st.currentMap !== prevSaveMap) ||
+            (st.ledger !== prevSaveLedger) ||
+            (st.story !== prevSaveStory);
+          if (majorChange) {
+            prevSaveMap = st.currentMap;
+            prevSaveLedger = st.ledger;
+            prevSaveStory = st.story;
+            if (saveDebounceTimer) { clearTimeout(saveDebounceTimer); saveDebounceTimer = null; }
+            saveGame(st);
+          } else if (!saveDebounceTimer) {
+            saveDebounceTimer = setTimeout(() => {
+              saveDebounceTimer = null;
+              const cur = store.getState();
+              if (cur) saveGame(cur);
+            }, 4500);
+          }
+
           if (st.missions && this._missionFx) {
             for (const m of st.missions) {
               if (m.completed) {
@@ -300,32 +344,42 @@ export class World extends Phaser.Scene {
   update(time, delta) {
     if (this._isExhaustionSequenceRunning) return;
 
-    // Update dynamic night lighting, streetlamps & fireflies every frame!
+    // Clamp huge delta spikes after tab/app resume so movement/clock never jumps wildly
+    const safeDelta = Math.min(Math.max(delta || 0, 0), 100);
+
+    // Update dynamic night lighting, streetlamps & fireflies (daytime fast-path = 0 GPU cost!)
     const store = this.game.registry.get('store');
     const timeOfDay = store?.getState()?.clock?.timeOfDay ?? 480;
     if (this._lightingSystem) {
-      this._lightingSystem.update(timeOfDay, delta, time);
+      this._lightingSystem.update(timeOfDay, safeDelta, time);
     }
 
-    // Freeze player movement & game shortcuts while Story Cutscene, Smartphone, or Dialogue is active
-    const uiBlocking = isStoryCutsceneOpen() ||
-      isSmartphoneOpen() ||
-      Boolean(document.querySelector('.dialogue-overlay.visible')) ||
-      Boolean(document.querySelector('.lj-modal-backdrop'));
+    // Cached/lightweight overlay check (avoids 240 DOM tree querySelector scans per second!)
+    const storyOpen = isStoryCutsceneOpen();
+    const phoneOpen = isSmartphoneOpen();
+    if (!this._dialogueEl || !this._dialogueEl.isConnected) {
+      this._dialogueEl = document.getElementById('dialogue-overlay');
+    }
+    const dialogueOpen = Boolean(this._dialogueEl && this._dialogueEl.classList.contains('visible'));
+    if (time - (this._lastModalCheckMs || 0) >= 80) {
+      this._lastModalCheckMs = time;
+      this._modalOpenCached = Boolean(document.querySelector('.lj-modal-backdrop'));
+    }
+    const modalOpen = Boolean(this._modalOpenCached);
+    const uiBlocking = storyOpen || phoneOpen || dialogueOpen || modalOpen;
 
     if (this._player) {
-      const uiContainer = document.getElementById('ui-container') || document.body;
-      if (!isStoryCutsceneOpen() && !document.querySelector('.dialogue-overlay.visible')) {
+      if (!storyOpen && !dialogueOpen) {
         if (this.keyM && Phaser.Input.Keyboard.JustDown(this.keyM)) {
-          if (isSmartphoneOpen()) closeSmartphoneMenu();
-          else if (!document.querySelector('.lj-modal-backdrop') && this._openSmartphone) this._openSmartphone('home');
+          if (phoneOpen) closeSmartphoneMenu();
+          else if (!modalOpen && this._openSmartphone) this._openSmartphone('home');
         }
         if (this.keyC && Phaser.Input.Keyboard.JustDown(this.keyC)) {
-          if (isSmartphoneOpen()) closeSmartphoneMenu();
+          if (phoneOpen) closeSmartphoneMenu();
           else if (this._openSmartphone) this._openSmartphone('profil');
         }
         if (this.keyR && Phaser.Input.Keyboard.JustDown(this.keyR)) {
-          if (isSmartphoneOpen()) closeSmartphoneMenu();
+          if (phoneOpen) closeSmartphoneMenu();
           else if (this._openSmartphone) this._openSmartphone('kontak');
         }
       }
@@ -334,7 +388,7 @@ export class World extends Phaser.Scene {
         this._player.vx = 0;
         this._player.vy = 0;
         this._player.moving = false;
-        this._player._animate(delta);
+        this._player._animate(safeDelta);
         return;
       }
 
@@ -345,18 +399,28 @@ export class World extends Phaser.Scene {
         this._player.clearPath();
       }
       const colliders = this._mapManager ? this._mapManager.getColliderRects() : [];
-      this._player.update(delta, colliders);
-      if (this._player.moving && this._player.sprite) {
+      this._player.update(safeDelta, colliders);
+      if (this._player.moving && this._player.sprite && (time - (this._lastMoveEmitMs || 0) >= 100)) {
+        this._lastMoveEmitMs = time;
         emit(DOMAIN_EVENTS.PLAYER_MOVED, { x: this._player.sprite.x, y: this._player.sprite.y });
       }
-      this._checkInteractables();
+      // Check interactables every frame if pressing E/Space, otherwise throttle proximity scan to ~12 Hz!
+      const interactKeyPressed = (this.keyE && Phaser.Input.Keyboard.JustDown(this.keyE)) ||
+        (this.keySpace && Phaser.Input.Keyboard.JustDown(this.keySpace));
+      if (interactKeyPressed) {
+        this._triggerCurrentInteraction();
+      } else if (time - (this._lastInteractScanMs || 0) >= 85) {
+        this._lastInteractScanMs = time;
+        this._checkInteractables();
+      }
       if (this._npcManager) {
         this._npcManager.update(time, this._player);
       }
-      if (this._guidanceArrow) {
+      if (this._guidanceArrow && (time - (this._lastGuidanceMs || 0) >= 120)) {
+        this._lastGuidanceMs = time;
         this._guidanceArrow.update(this._mapManager?.currentMapId || 'home');
       }
-      this._updateGameClock(delta);
+      this._updateGameClock(safeDelta);
     }
   }
 
@@ -979,8 +1043,22 @@ export class World extends Phaser.Scene {
     }
   }
 
-  _checkInteractables() {
-    if (this._feedbackUntil && Date.now() < this._feedbackUntil) {
+  _triggerCurrentInteraction() {
+    this._checkInteractables(true);
+    const best = this._currentCandidateMeta;
+    if (!best) return;
+    if (best.entityType === 'npc') {
+      const npc = best.target;
+      if (npc?.dialogId) {
+        startDialogue(npc.dialogId, npc.id);
+      }
+    } else if (best.target) {
+      this._openInteraction(best.target);
+    }
+  }
+
+  _checkInteractables(force = false) {
+    if (!force && this._feedbackUntil && Date.now() < this._feedbackUntil) {
       return;
     }
 
@@ -1010,17 +1088,6 @@ export class World extends Phaser.Scene {
       this._promptText.setPosition(camW / 2, camH - 86);
       this._promptText.setText(best.prompt || 'Tekan [E]');
       this._promptText.setVisible(true);
-
-      if (Phaser.Input.Keyboard.JustDown(this.keyE) || Phaser.Input.Keyboard.JustDown(this.keySpace)) {
-        if (best.entityType === 'npc') {
-          const npc = best.target;
-          if (npc.dialogId) {
-            startDialogue(npc.dialogId, npc.id);
-          }
-        } else {
-          this._openInteraction(best.target);
-        }
-      }
     } else {
       this._currentInteractable = null;
       this._currentCandidateMeta = null;

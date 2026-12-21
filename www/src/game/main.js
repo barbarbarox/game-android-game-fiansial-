@@ -30,6 +30,18 @@ function initGame() {
     pixelArt: true,
     antialias: false,
     roundPixels: true,
+    disableContextMenu: true,
+    render: {
+      pixelArt: true,
+      antialias: false,
+      roundPixels: true,
+      powerPreference: 'high-performance',
+      batchSize: 2048,
+    },
+    fps: {
+      target: 60,
+      smoothStep: true,
+    },
     scale: {
       mode: Phaser.Scale.FIT,
       autoCenter: Phaser.Scale.CENTER_BOTH,

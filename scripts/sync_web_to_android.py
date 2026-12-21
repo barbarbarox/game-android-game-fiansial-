@@ -35,9 +35,16 @@ def clean_and_copy():
     for sub in ("src", "data", "vendor"):
         shutil.copytree(WEB_ROOT / sub, WWW / sub)
 
-    # Copy assets excluding dev-only folders (_raw, _rejected)
-    def ignore_dev(_dir, names):
-        return [n for n in names if n in ("_raw", "_rejected", "__pycache__")]
+    # Copy assets excluding dev-only folders (_raw, _rejected) & unused legacy terrain files
+    UNUSED_TERRAIN = {
+        "terrain_plate_hub.png", "terrain_plate_hub_v7.png", "terrain_plate_v1.png",
+        "guide_hub.png", "guide_masks", "swatches"
+    }
+    def ignore_dev(cur_dir, names):
+        ignored = [n for n in names if n in ("_raw", "_rejected", "__pycache__")]
+        if Path(cur_dir).name == "terrain":
+            ignored.extend(n for n in names if n in UNUSED_TERRAIN)
+        return ignored
 
     shutil.copytree(WEB_ROOT / "assets", WWW / "assets", ignore=ignore_dev)
 

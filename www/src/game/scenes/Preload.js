@@ -290,9 +290,7 @@ export class Preload extends Phaser.Scene {
     this.load.image('item_mie_goreng', 'assets/items/item_mie_goreng.png');
     this.load.image('item_bakso', 'assets/items/item_bakso.png');
 
-    this.load.image('portrait_player_m', 'assets/portraits/portrait_player_m.webp');
-    this.load.image('portrait_player_f', 'assets/portraits/portrait_player_f.webp');
-    // Explicitly preload 3x3 player walk-cycle spritesheets (48x64) so both Male & Female always render
+    // Explicitly preload 5x3 player walk/idle spritesheets (48x64) & 3x2 rider sheets
     this.load.spritesheet('char_player_m_casual', 'assets/characters/char_player_m_casual.png', { frameWidth: 48, frameHeight: 64 });
     this.load.spritesheet('char_player_f_casual', 'assets/characters/char_player_f_casual.png', { frameWidth: 48, frameHeight: 64 });
     this.load.spritesheet('char_rider_m', 'assets/characters/char_rider_m.png', { frameWidth: 48, frameHeight: 64 });
@@ -336,29 +334,17 @@ export class Preload extends Phaser.Scene {
     this.load.spritesheet('npc_warga_mahasiswi', 'assets/npcs/npc_warga_mahasiswi.png', npcSheetCfg);
     this.load.spritesheet('npc_warga_pekerja', 'assets/npcs/npc_warga_pekerja.png', npcSheetCfg);
 
-    // Dialogue Portraits (v7 Anime Style)
-    this.load.image('portrait_ibu', 'assets/portraits/portrait_ibu.webp');
-    this.load.image('portrait_ayah', 'assets/portraits/portrait_ayah.webp');
-    this.load.image('portrait_teman_l', 'assets/portraits/portrait_teman_l.webp');
-    this.load.image('portrait_teman_p', 'assets/portraits/portrait_teman_p.webp');
-    this.load.image('portrait_penjual_kantin', 'assets/portraits/portrait_penjual_kantin.webp');
-    this.load.image('portrait_kasir_minimarket', 'assets/portraits/portrait_kasir_minimarket.webp');
-    this.load.image('portrait_penjaga_kosmetik', 'assets/portraits/portrait_penjaga_kosmetik.webp');
-    this.load.image('portrait_petugas_spbu', 'assets/portraits/portrait_petugas_spbu.webp');
-    this.load.image('portrait_penjaga_game', 'assets/portraits/portrait_penjaga_game.webp');
-    this.load.image('portrait_pak_anto', 'assets/portraits/portrait_pak_anto.webp');
-    this.load.image('portrait_coach_tegar', 'assets/portraits/portrait_coach_tegar.webp');
-    this.load.image('portrait_ustadz_farhan', 'assets/portraits/portrait_ustadz_farhan.webp');
-
-    // v8 Dual-District Exterior Terrain Plates
-    this.load.image('terrain_plate_hub', 'assets/terrain/terrain_plate_hub_v8.png');
-    this.load.image('terrain_plate_hub_v7', 'assets/terrain/terrain_plate_hub_v8.png');
+    // v8 Dual-District Exterior Terrain Plates (loaded ONCE each -> saves ~12 MB VRAM!)
     this.load.image('terrain_plate_hub_v8', 'assets/terrain/terrain_plate_hub_v8.png');
     this.load.image('terrain_plate_kota_v8', 'assets/terrain/terrain_plate_kota_v8.png');
 
-    // Retrieve asset manifest loaded in Boot scene
+    // Retrieve asset manifest loaded in Boot scene (skip audio & DOM-only portraits/legacy terrains from WebGL VRAM!)
     const manifest = this.cache.json.get('assetManifest');
-    const assets = (manifest?.assets || []).filter((a) => a.type !== 'audio');
+    const assets = (manifest?.assets || []).filter((a) =>
+      a.type !== 'audio' &&
+      !String(a.id || '').startsWith('portrait_') &&
+      !['terrain_plate_hub', 'terrain_plate_hub_v7', 'terrain_plate_v1'].includes(a.id)
+    );
 
     // Queue ready assets for loading
     loadAssets(this, assets);
@@ -367,7 +353,11 @@ export class Preload extends Phaser.Scene {
   create() {
     audioManager.init();
     const manifest = this.cache.json.get('assetManifest');
-    const assets = (manifest?.assets || []).filter((a) => a.type !== 'audio');
+    const assets = (manifest?.assets || []).filter((a) =>
+      a.type !== 'audio' &&
+      !String(a.id || '').startsWith('portrait_') &&
+      !['terrain_plate_hub', 'terrain_plate_hub_v7', 'terrain_plate_v1'].includes(a.id)
+    );
 
     // Create canvas textures for any placeholder assets
     createPlaceholders(this, assets);
