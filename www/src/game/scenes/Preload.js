@@ -378,7 +378,7 @@ export class Preload extends Phaser.Scene {
     this.load.image('icon_motor', 'assets/icons/icon_motor.png');
     this.load.image('prop_motor_parkir', 'assets/furniture/props/prop_motor_parkir.png');
 
-    // v12.2-v12.4 ALL 15 Canonical NPCs Upgraded to Anime Chibi Pixel 6-Frame (288x64 -> 6 x 48x64)
+    // v12.5 100% ALL 32 NPC Spritesheets Unified in Anime Chibi Pixel 6-Frame (288x64 -> 6 x 48x64)!
     const npcChibiCfg = { frameWidth: 48, frameHeight: 64 };
     this.load.spritesheet('npc_ibu', 'assets/npcs/npc_ibu.png', npcChibiCfg);
     this.load.spritesheet('npc_ayah', 'assets/npcs/npc_ayah.png', npcChibiCfg);
@@ -396,28 +396,24 @@ export class Preload extends Phaser.Scene {
     this.load.spritesheet('npc_bu_ratna', 'assets/npcs/npc_bu_ratna.png', npcChibiCfg);
     this.load.spritesheet('npc_pak_hendra', 'assets/npcs/npc_pak_hendra.png', npcChibiCfg);
     this.load.spritesheet('npc_kak_nadia', 'assets/npcs/npc_kak_nadia.png', npcChibiCfg);
-
-    // Remaining 16 Ambient NPCs (4-frame 32x64 until Fase 5 Chibi upgrade)
-    const npcSheetCfg = { frameWidth: 32, frameHeight: 64 };
-    // Ambient decorative school student animated pixel sprites (4-frame idle/breathe/blink)
-    this.load.spritesheet('npc_siswa_1', 'assets/npcs/npc_siswa_1.png', npcSheetCfg);
-    this.load.spritesheet('npc_siswa_2', 'assets/npcs/npc_siswa_2.png', npcSheetCfg);
-    this.load.spritesheet('npc_siswa_3', 'assets/npcs/npc_siswa_3.png', npcSheetCfg);
-    this.load.spritesheet('npc_siswa_4', 'assets/npcs/npc_siswa_4.png', npcSheetCfg);
-    this.load.spritesheet('npc_siswa_5', 'assets/npcs/npc_siswa_5.png', npcSheetCfg);
-    this.load.spritesheet('npc_siswa_6', 'assets/npcs/npc_siswa_6.png', npcSheetCfg);
-
-    // Time-Scheduled Ambient Citizen NPCs (Stardew x Citampi 4-frame animated, non-interactive)
-    this.load.spritesheet('npc_warga_bapak_peci', 'assets/npcs/npc_warga_bapak_peci.png', npcSheetCfg);
-    this.load.spritesheet('npc_warga_ibu_mukena', 'assets/npcs/npc_warga_ibu_mukena.png', npcSheetCfg);
-    this.load.spritesheet('npc_warga_pemuda_koko', 'assets/npcs/npc_warga_pemuda_koko.png', npcSheetCfg);
-    this.load.spritesheet('npc_warga_ibu_belanja', 'assets/npcs/npc_warga_ibu_belanja.png', npcSheetCfg);
-    this.load.spritesheet('npc_warga_bapak_belanja', 'assets/npcs/npc_warga_bapak_belanja.png', npcSheetCfg);
-    this.load.spritesheet('npc_warga_gym_pria', 'assets/npcs/npc_warga_gym_pria.png', npcSheetCfg);
-    this.load.spritesheet('npc_warga_gym_wanita', 'assets/npcs/npc_warga_gym_wanita.png', npcSheetCfg);
-    this.load.spritesheet('npc_warga_remaja_gamer', 'assets/npcs/npc_warga_remaja_gamer.png', npcSheetCfg);
-    this.load.spritesheet('npc_warga_mahasiswi', 'assets/npcs/npc_warga_mahasiswi.png', npcSheetCfg);
-    this.load.spritesheet('npc_warga_pekerja', 'assets/npcs/npc_warga_pekerja.png', npcSheetCfg);
+    // Ambient decorative school students (6-frame Anime Chibi Pixel)
+    this.load.spritesheet('npc_siswa_1', 'assets/npcs/npc_siswa_1.png', npcChibiCfg);
+    this.load.spritesheet('npc_siswa_2', 'assets/npcs/npc_siswa_2.png', npcChibiCfg);
+    this.load.spritesheet('npc_siswa_3', 'assets/npcs/npc_siswa_3.png', npcChibiCfg);
+    this.load.spritesheet('npc_siswa_4', 'assets/npcs/npc_siswa_4.png', npcChibiCfg);
+    this.load.spritesheet('npc_siswa_5', 'assets/npcs/npc_siswa_5.png', npcChibiCfg);
+    this.load.spritesheet('npc_siswa_6', 'assets/npcs/npc_siswa_6.png', npcChibiCfg);
+    // Time-Scheduled Ambient Citizen NPCs (6-frame Anime Chibi Pixel)
+    this.load.spritesheet('npc_warga_bapak_peci', 'assets/npcs/npc_warga_bapak_peci.png', npcChibiCfg);
+    this.load.spritesheet('npc_warga_ibu_mukena', 'assets/npcs/npc_warga_ibu_mukena.png', npcChibiCfg);
+    this.load.spritesheet('npc_warga_pemuda_koko', 'assets/npcs/npc_warga_pemuda_koko.png', npcChibiCfg);
+    this.load.spritesheet('npc_warga_ibu_belanja', 'assets/npcs/npc_warga_ibu_belanja.png', npcChibiCfg);
+    this.load.spritesheet('npc_warga_bapak_belanja', 'assets/npcs/npc_warga_bapak_belanja.png', npcChibiCfg);
+    this.load.spritesheet('npc_warga_gym_pria', 'assets/npcs/npc_warga_gym_pria.png', npcChibiCfg);
+    this.load.spritesheet('npc_warga_gym_wanita', 'assets/npcs/npc_warga_gym_wanita.png', npcChibiCfg);
+    this.load.spritesheet('npc_warga_remaja_gamer', 'assets/npcs/npc_warga_remaja_gamer.png', npcChibiCfg);
+    this.load.spritesheet('npc_warga_mahasiswi', 'assets/npcs/npc_warga_mahasiswi.png', npcChibiCfg);
+    this.load.spritesheet('npc_warga_pekerja', 'assets/npcs/npc_warga_pekerja.png', npcChibiCfg);
 
     // v8 Dual-District Exterior Terrain Plates (loaded ONCE each -> saves ~12 MB VRAM!)
     this.load.image('terrain_plate_hub_v8', 'assets/terrain/terrain_plate_hub_v8.png');
