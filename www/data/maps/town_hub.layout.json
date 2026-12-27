@@ -453,21 +453,21 @@
       ]
     },
     {
-      "id": "obj_warung_selatan",
-      "label": "Warung Kelontong",
-      "assetId": "bld_warung_kelontong",
+      "id": "obj_rumah_selatan_3",
+      "label": "",
+      "assetId": "bld_rumah_tetangga_3",
       "x": 33.4,
       "y": 36.4,
       "layer": "buildings",
       "footprint": {
-        "w": 5.4,
-        "h": 3.0
+        "w": 6.0,
+        "h": 3.2
       },
       "nightLights": [
         {
           "dx": -10,
-          "dy": -46,
-          "color": "0xFFE29A"
+          "dy": -48,
+          "color": "0xFFE4A2"
         }
       ]
     },
