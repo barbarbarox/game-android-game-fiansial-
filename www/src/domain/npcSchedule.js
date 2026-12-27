@@ -218,7 +218,7 @@ export const NPC_SCHEDULES = {
   npc_pak_anto: [
     { days: 'all', start: h(6, 0), end: h(12, 0), mapId: 'town_hub', x: 11.6, y: 26.4, activity: 'Patroli pagi kawasan Rumah, Pos Kamling & Masjid' },
     { days: 'all', start: h(12, 0), end: h(13, 30), mapId: 'masjid', x: 6, y: 12.5, activity: 'Sholat Dzuhur & istirahat di Masjid Kampung' },
-    { days: 'all', start: h(13, 30), end: h(22, 0), mapId: 'town_hub', x: 30.2, y: 27.0, activity: 'Menjaga ketertiban Alun-Alun & Jembatan Kampung' },
+    { days: 'all', start: h(13, 30), end: h(22, 0), mapId: 'town_hub', x: 32.6, y: 27.1, activity: 'Menjaga ketertiban Alun-Alun & Jembatan Kampung' },
     { days: 'all', start: h(22, 0), end: h(24, 0), mapId: 'town_hub', x: 3.4, y: 19.6, activity: 'Ronda malam di Pos Kamling RT 01' },
     { days: 'all', start: h(0, 0), end: h(6, 0), mapId: 'town_hub', x: 3.4, y: 19.6, activity: 'Ronda dini hari di Pos Kamling Kampung Halaman' }
   ],

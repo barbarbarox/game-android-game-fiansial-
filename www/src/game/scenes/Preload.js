@@ -94,6 +94,8 @@ export class Preload extends Phaser.Scene {
     this.load.image('prop_pkl_bakso', 'assets/props/prop_pkl_bakso.png');
     this.load.image('prop_pkl_angkringan', 'assets/props/prop_pkl_angkringan.png');
     this.load.image('prop_perosotan_ayunan', 'assets/props/prop_perosotan_ayunan.png');
+    this.load.image('prop_jungkat_jungkit', 'assets/props/prop_jungkat_jungkit.png');
+    this.load.image('prop_kuda_per', 'assets/props/prop_kuda_per.png');
     this.load.image('prop_gawang_kiri', 'assets/props/prop_gawang_kiri.png');
     this.load.image('prop_gawang_kanan', 'assets/props/prop_gawang_kanan.png');
     // v8 Decorative Metropolitan Downtown Landmarks

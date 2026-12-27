@@ -593,7 +593,17 @@
     },
     {
       "assetId": "prop_perosotan_ayunan",
-      "x": 24.4,
+      "x": 24.8,
+      "y": 26.3
+    },
+    {
+      "assetId": "prop_jungkat_jungkit",
+      "x": 28.4,
+      "y": 26.3
+    },
+    {
+      "assetId": "prop_kuda_per",
+      "x": 30.8,
       "y": 26.2
     },
     {
@@ -623,17 +633,12 @@
     },
     {
       "assetId": "prop_pkl_angkringan",
-      "x": 35.6,
+      "x": 35.8,
       "y": 26.4
     },
     {
       "assetId": "prop_bangku_taman_hias",
-      "x": 28.4,
-      "y": 25.6
-    },
-    {
-      "assetId": "prop_bangku_taman_hias",
-      "x": 31.6,
+      "x": 32.8,
       "y": 25.6
     },
     {
@@ -648,7 +653,7 @@
     },
     {
       "assetId": "prop_lampu_hias_gantung",
-      "x": 32.0,
+      "x": 33.0,
       "y": 26.0
     },
     {

@@ -1041,7 +1041,11 @@ export class MapManager {
       } else if (p.assetId?.includes('gerobak_') || p.assetId?.includes('pkl_') || p.assetId?.includes('tenda_pkl_')) {
         this._addStaticBody(px, py - 18, 68, 30);
       } else if (p.assetId?.includes('perosotan_')) {
-        this._addStaticBody(px, py - 20, 84, 34);
+        this._addStaticBody(px, py - 20, 112, 32);
+      } else if (p.assetId === 'prop_jungkat_jungkit') {
+        this._addStaticBody(px, py - 10, 62, 16);
+      } else if (p.assetId === 'prop_kuda_per') {
+        this._addStaticBody(px, py - 9, 24, 14);
       } else if (p.assetId === 'prop_tiang_listrik') {
         this._addStaticBody(px, py - 8, 14, 12);
       } else if (p.assetId === 'prop_pagar_kayu_panjang') {

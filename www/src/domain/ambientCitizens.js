@@ -47,7 +47,7 @@ export const AMBIENT_CITIZEN_SCHEDULES = [
     slots: [
       { start: h(4, 45),  end: h(6, 0),   mapId: 'masjid',   x: 13.5, y: 6.5 },
       { start: h(11, 45), end: h(13, 15), mapId: 'masjid',   x: 13.5, y: 6.5 },
-      { start: h(15, 30), end: h(17, 30), mapId: 'town_hub', x: 30.0, y: 27.0 },
+      { start: h(15, 30), end: h(17, 30), mapId: 'town_hub', x: 33.8, y: 27.1 },
       { start: h(17, 45), end: h(20, 15), mapId: 'masjid',   x: 13.5, y: 6.5 }
     ]
   },
