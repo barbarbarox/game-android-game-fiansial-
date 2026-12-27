@@ -21,7 +21,7 @@ export const AMBIENT_CITIZEN_SCHEDULES = [
     assetId: 'npc_warga_bapak_peci',
     slots: [
       { start: h(4, 30),  end: h(6, 0),   mapId: 'masjid',   x: 7.0,  y: 6.5 },
-      { start: h(6, 30),  end: h(8, 30),  mapId: 'town_hub', x: 13.5, y: 28.4 },
+      { start: h(6, 30),  end: h(8, 30),  mapId: 'town_hub', x: 12.0, y: 26.4 },
       { start: h(11, 45), end: h(13, 30), mapId: 'masjid',   x: 7.0,  y: 6.5 },
       { start: h(15, 0),  end: h(16, 30), mapId: 'masjid',   x: 7.0,  y: 6.5 },
       { start: h(17, 45), end: h(20, 30), mapId: 'masjid',   x: 7.0,  y: 6.5 }
@@ -47,7 +47,7 @@ export const AMBIENT_CITIZEN_SCHEDULES = [
     slots: [
       { start: h(4, 45),  end: h(6, 0),   mapId: 'masjid',   x: 13.5, y: 6.5 },
       { start: h(11, 45), end: h(13, 15), mapId: 'masjid',   x: 13.5, y: 6.5 },
-      { start: h(15, 30), end: h(17, 30), mapId: 'town_hub', x: 10.4, y: 29.0 },
+      { start: h(15, 30), end: h(17, 30), mapId: 'town_hub', x: 28.5, y: 16.8 },
       { start: h(17, 45), end: h(20, 15), mapId: 'masjid',   x: 13.5, y: 6.5 }
     ]
   },
@@ -58,7 +58,7 @@ export const AMBIENT_CITIZEN_SCHEDULES = [
     assetId: 'npc_warga_ibu_belanja',
     slots: [
       { start: h(7, 30),  end: h(10, 30), mapId: 'minimarket', x: 14.5, y: 12.6 },
-      { start: h(10, 30), end: h(12, 30), mapId: 'town_hub',   x: 26.2, y: 14.0 },
+      { start: h(10, 30), end: h(12, 30), mapId: 'town_hub',   x: 29.2, y: 12.0 },
       { start: h(16, 0),  end: h(19, 30), mapId: 'minimarket', x: 14.5, y: 12.6 }
     ]
   },
@@ -112,7 +112,7 @@ export const AMBIENT_CITIZEN_SCHEDULES = [
     assetId: 'npc_warga_mahasiswi',
     slots: [
       { start: h(9, 30),  end: h(13, 30), mapId: 'toko_kosmetik', x: 5.5,  y: 9.2 },
-      { start: h(13, 30), end: h(16, 0),  mapId: 'town_hub',      x: 33.8, y: 14.0 },
+      { start: h(13, 30), end: h(16, 0),  mapId: 'town_hub',      x: 33.0, y: 17.6 },
       { start: h(16, 0),  end: h(19, 30), mapId: 'toko_kosmetik', x: 5.5,  y: 9.2 }
     ]
   },
@@ -122,10 +122,10 @@ export const AMBIENT_CITIZEN_SCHEDULES = [
     id: 'warga_pekerja',
     assetId: 'npc_warga_pekerja',
     slots: [
-      { start: h(6, 15),  end: h(8, 0),   mapId: 'town_hub', x: 40.3, y: 14.1 },
+      { start: h(6, 15),  end: h(8, 0),   mapId: 'town_hub', x: 53.6, y: 13.4 },
       { start: h(8, 0),   end: h(9, 45),  mapId: 'spbu',     x: 11.0, y: 10.0 },
       { start: h(16, 30), end: h(18, 30), mapId: 'spbu',     x: 11.0, y: 10.0 },
-      { start: h(18, 30), end: h(20, 30), mapId: 'town_hub', x: 40.3, y: 14.1 }
+      { start: h(18, 30), end: h(20, 30), mapId: 'town_hub', x: 53.6, y: 13.4 }
     ]
   }
 ];

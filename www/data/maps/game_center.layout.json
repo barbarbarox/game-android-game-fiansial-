@@ -590,14 +590,14 @@
       "type": "exit",
       "targetMap": "town_hub",
       "targetSpawn": [
-        35,
-        30
+        54.4,
+        38.6
       ],
       "x": 10,
       "y": 14,
       "w": 2,
       "h": 1,
-      "prompt": "Tekan [E] Keluar ke Kawasan Awal"
+      "prompt": "Tekan [E] Keluar ke Kampung Halaman"
     }
   ],
   "npcs": [

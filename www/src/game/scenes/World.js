@@ -879,7 +879,7 @@ export class World extends Phaser.Scene {
         saveGame(store.getState());
         showEndingModal(uiContainer, store.getState(), {
           onContinueEndless: () => {
-            this.showPromptFeedback('Mode Bebas aktif! Kamu tetap bisa mengeksplorasi Kota Harmoni, bekerja & membuka Ending lain.', 4800);
+            this.showPromptFeedback('Kehidupan Pasca-SMA terus berlanjut! Bebas bergonta-ganti pekerjaan, naikkan stat & jalin relasi dengan seluruh warga.', 5000);
           },
           onOpenMonthlyReport: () => {
             const latest = store.getState();

@@ -62,11 +62,11 @@ export function openBusStopModal(container, store, originArea, onTravelComplete,
   badge.appendChild(createSvgIcon('bus', 18));
   const titleText = document.createElement('div');
   const h2 = document.createElement('h3');
-  h2.textContent = 'Halte Bus Trans-Harmoni';
+  h2.textContent = isFromHub ? 'Halte Bus Kampung Halaman' : 'Halte Bus Pusat Kota';
   const sub = document.createElement('span');
   sub.textContent = isFromHub
-    ? 'Lokasi saat ini: Kawasan Awal (Rumah, SMA & Sekitarnya)'
-    : 'Lokasi saat ini: Pusat Kota Harmoni (Distrik Kampus & Kantor)';
+    ? 'Lokasi saat ini: Kampung Halaman (Suasana Kabupaten)'
+    : 'Lokasi saat ini: Pusat Kota (Distrik Kampus, Karier & Hunian)';
   titleText.appendChild(h2);
   titleText.appendChild(sub);
   titleWrap.appendChild(badge);
@@ -111,17 +111,17 @@ export function openBusStopModal(container, store, originArea, onTravelComplete,
     : [
         {
           id: 'town_hub',
-          name: 'Kawasan Awal · Kota Harmoni Lama',
+          name: 'Kampung Halaman',
           tag: 'Rute Aktif · 15 Menit',
-          desc: 'Kawasan tempat tinggal awal: Rumah Orang Tua, SMA Negeri 1, Masjid Al-Harmoni, Mini Mart, Toko Kosmetik, SPBU, Gym & Game Center.',
-          note: 'Kembali ke rumah untuk istirahat, ambil uang saku, atau sekolah.',
+          desc: 'Suasana kabupaten yang asri: Rumah Orang Tua, SMA Negeri 1, Masjid Kampung, Alun-Alun & Lapangan Bermain, Sungai, PKL, Mini Mart, Toko Kosmetik, SPBU, Gym & Game Center.',
+          note: 'Pulang ke Kampung Halaman untuk bertemu keluarga, berdoa di Masjid, atau nostalgia bareng warga.',
           available: true,
           targetMap: 'town_hub',
           targetSpawn: 'from_bus'
         },
         {
           id: 'pantai_harmoni',
-          name: 'Kawasan Wisata Pantai Harmoni',
+          name: 'Kawasan Wisata Pesisir',
           tag: 'Rute Berikutnya',
           desc: 'Koridor pesisir dan wisata akhir pekan (segera dibuka pada update selanjutnya).',
           note: '',

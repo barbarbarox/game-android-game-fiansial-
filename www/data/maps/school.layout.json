@@ -571,13 +571,14 @@
       "type": "exit",
       "targetMap": "town_hub",
       "targetSpawn": [
-        10,
-        12
+        7.8,
+        11.4
       ],
       "x": 16,
       "y": 19,
       "w": 2,
-      "h": 1
+      "h": 1,
+      "prompt": "Tekan [E] Keluar ke Kampung Halaman"
     },
     {
       "id": "int_ujian_kelulusan",

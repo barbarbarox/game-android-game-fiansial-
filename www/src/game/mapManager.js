@@ -681,7 +681,7 @@ export class MapManager {
     // Rule 76 §4: Plate terrain with fallback to procedural ground
     const plateKey = layout.terrain?.assetId && this.scene.textures.exists(layout.terrain.assetId)
       ? layout.terrain.assetId
-      : 'terrain_plate_hub_v8';
+      : (this.scene.textures.exists('terrain_plate_kampung_v10') ? 'terrain_plate_kampung_v10' : 'terrain_plate_hub_v8');
     const usePlate = this.scene.textures.exists(plateKey) && (layout.terrain?.mode !== 'procedural');
 
     if (usePlate) {
@@ -938,6 +938,10 @@ export class MapManager {
         this._addStaticBody(px, py - 16, 102, 26);
       } else if (p.assetId?.includes('motor_')) {
         this._addStaticBody(px, py - 8, 22, 14);
+      } else if (p.assetId?.includes('gerobak_') || p.assetId?.includes('pkl_')) {
+        this._addStaticBody(px, py - 18, 64, 30);
+      } else if (p.assetId?.includes('perosotan_')) {
+        this._addStaticBody(px, py - 20, 84, 34);
       }
     }
   }

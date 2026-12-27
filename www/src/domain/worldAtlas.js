@@ -7,18 +7,23 @@
 export const WORLD_AREAS = {
   town_hub: {
     id: 'town_hub',
-    name: 'Kawasan Awal',
-    subtitle: 'Kota Harmoni Lama · Area SMA & Keluarga',
-    busInfo: 'Halte Bus di ujung Timur menuju Pusat Kota Harmoni.',
-    widthTiles: 46,
-    heightTiles: 32,
+    name: 'Kampung Halaman',
+    subtitle: 'Suasana Kabupaten · Rumah, SMA, Alun-Alun, Sungai & PKL',
+    busInfo: 'Halte Bus di ujung Timur Kampung Halaman menuju Pusat Kota.',
+    widthTiles: 60,
+    heightTiles: 40,
     roads: [
-      { x: 0, y: 15, w: 46, h: 2 },
-      { x: 20, y: 0, w: 2, h: 32 }
+      { x: 0, y: 13, w: 60, h: 2 },
+      { x: 18, y: 0, w: 2, h: 27 },
+      { x: 38, y: 14, w: 2, h: 20 },
+      { x: 2, y: 32, w: 57, h: 2 },
+      { x: 45, y: 14, w: 2, h: 20 }
     ],
     parks: [
-      { x: 1, y: 20, w: 18, h: 9 },
-      { x: 2, y: 3, w: 16, h: 10 }
+      { x: 21, y: 17, w: 17, h: 10 },
+      { x: 1, y: 17, w: 17, h: 10 },
+      { x: 42, y: 0, w: 2, h: 30 },
+      { x: 0, y: 29, w: 43, h: 2 }
     ],
     buildings: [
       {
@@ -27,7 +32,7 @@ export const WORLD_AREAS = {
         short: 'SMA',
         category: 'Pendidikan',
         color: '#3B82F6',
-        x: 9.5, y: 8.5,
+        x: 7.8, y: 8.8,
         hours: '07:00 – 17:00 (Sen–Jum)',
         access: 'Terbuka',
         desc: 'Sekolah tempat kamu menempuh kelas 12. Ikuti pelajaran kelas (+6 Kecerdasan, +3 Komunikasi, +3 Kerja Tim), baca buku di Perpustakaan (+5 Kecerdasan), jajan di Kantin Bu Sri, dan ikuti Ujian Kelulusan SMA.'
@@ -38,29 +43,41 @@ export const WORLD_AREAS = {
         short: 'Rumah',
         category: 'Hunian',
         color: '#10B981',
-        x: 5.8, y: 24.5,
+        x: 6.4, y: 24.0,
         hours: '24 Jam',
         access: 'Terbuka',
-        desc: 'Tempat tinggal utamamu selama SMA. Ambil uang saku bulanan dari Ibu, makan gratis di meja makan, simpan tabungan di Celengan Ayam, susun anggaran di meja belajar, dan istirahat tidur.'
+        desc: 'Rumah hangat keluargamu di Kampung Halaman, berdampingan dengan rumah tetangga dan Pos Kamling. Ambil uang saku bulanan dari Ibu, makan gratis, menabung di Celengan Ayam, dan istirahat tidur.'
       },
       {
         id: 'masjid',
-        name: 'Masjid Al-Harmoni',
+        name: 'Masjid Kampung',
         short: 'Masjid',
         category: 'Ibadah & Boost',
         color: '#059669',
-        x: 15.0, y: 24.5,
+        x: 14.6, y: 24.0,
         hours: '04:00 – 22:00',
         access: 'Terbuka',
-        desc: 'Tempat ibadah teduh bersama Ustadz Farhan. Pilih Doa Kelancaran Ilmu (boost 2x stat selama 3 aktivitas latihan), Doa Rezeki Keluarga (pemasukan tambahan saat pulang ke rumah), atau sedekah.'
+        desc: 'Masjid teduh Kampung Halaman bersama Ustadz Farhan. Pilih Doa Kelancaran Ilmu (boost 2x stat selama 3 aktivitas latihan), Doa Rezeki Keluarga (pemasukan tambahan saat pulang ke rumah), atau sedekah.'
+      },
+      {
+        id: 'alun_alun',
+        name: 'Alun-Alun & Lapangan Bermain',
+        short: 'Lapangan',
+        category: 'Taman & PKL',
+        color: '#22C55E',
+        decorative: true,
+        x: 29.0, y: 21.6,
+        hours: '24 Jam',
+        access: 'Terbuka',
+        desc: 'Jantung Kampung Halaman! Dilengkapi lapangan sepak bola berumput hijau, taman bermain anak (perosotan & ayunan), serta deretan PKL (Gerobak Es Krim, Bakso & Angkringan Sore).'
       },
       {
         id: 'minimarket',
-        name: 'Mini Mart Harmoni',
+        name: 'Mini Mart Kampung',
         short: 'Mart',
         category: 'Belanja',
         color: '#0EA5E9',
-        x: 27.0, y: 8.5,
+        x: 30.8, y: 8.8,
         hours: '07:00 – 22:00',
         access: 'Terbuka',
         desc: 'Belanja camilan, minuman, alat tulis, atau fotokopi catatan bersama Rian. Makanan & minuman yang dibeli bisa dimakan untuk mengisi energi atau diberikan sebagai hadiah ke NPC.'
@@ -71,32 +88,32 @@ export const WORLD_AREAS = {
         short: 'Cantik',
         category: 'Perawatan',
         color: '#EC4899',
-        x: 35.2, y: 8.5,
+        x: 38.0, y: 8.8,
         hours: '09:00 – 20:00',
         access: 'Terbuka',
         desc: 'Butik perawatan diri milik Mbak Maya. Lakukan perawatan di meja cermin atau beli skincare ramah pelajar untuk meningkatkan stat Penampilan (+5).'
       },
       {
         id: 'spbu',
-        name: 'SPBU Harmoni',
+        name: 'SPBU Kampung',
         short: 'SPBU',
         category: 'Transport',
         color: '#EF4444',
-        x: 27.5, y: 21.2,
+        x: 53.0, y: 21.5,
         hours: '06:00 – 23:00',
         access: 'Terbuka',
-        desc: 'Isi bensin motormu bersama Bang Dodi (pilih nominal atau full tank) serta cek angin ban gratis agar perjalanan keliling kota tetap lancar.'
+        desc: 'Isi bensin motormu bersama Bang Dodi di sisi timur jembatan sungai serta cek angin ban gratis agar perjalanan keliling kampung tetap lancar.'
       },
       {
         id: 'gym',
-        name: 'Gym Harmoni',
+        name: 'Gym Kebugaran',
         short: 'Gym',
         category: 'Latihan Fisik',
         color: '#F59E0B',
-        x: 26.8, y: 28.0,
+        x: 45.6, y: 36.2,
         hours: '06:00 – 21:00',
         access: 'Terbuka',
-        desc: 'Pusat kebugaran bersama Coach Tegar. Latihan beban, kardio treadmill, atau sesi privat untuk meningkatkan Kekuatan (memperbesar kapasitas Energi maksimum harian!).'
+        desc: 'Pusat kebugaran bersama Coach Tegar di seberang selatan Sungai Kampung. Latihan beban & kardio untuk meningkatkan Kekuatan dan kapasitas Energi maksimum harian.'
       },
       {
         id: 'game_center',
@@ -104,21 +121,33 @@ export const WORLD_AREAS = {
         short: 'Arcade',
         category: 'Hiburan & Tim',
         color: '#8B5CF6',
-        x: 35.5, y: 28.0,
+        x: 54.4, y: 36.2,
         hours: '10:00 – 22:00',
         access: 'Terbuka',
         desc: 'Arena arcade & esports bersama Kak Riko. Bermain co-op secara terkendali meningkatkan Kerja Tim, Komunikasi, sekaligus Kecerdasan.'
       },
       {
+        id: 'kos_kampung',
+        name: 'Deretan Kos & Rumah Warga',
+        short: 'Warga',
+        category: 'Permukiman',
+        color: '#D97706',
+        decorative: true,
+        x: 13.2, y: 36.2,
+        hours: 'Suasana Kampung',
+        access: 'Landmark',
+        desc: 'Deretan rumah warga, kos-kosan kampung, warung kelontong, dan Pos Kamling di selatan Sungai Kampung yang terhubung lewat 4 jembatan kayu.'
+      },
+      {
         id: 'halte_awal',
-        name: 'Halte Bus Trans-Harmoni',
+        name: 'Halte Bus Kampung Halaman',
         short: 'Halte',
         category: 'Transit Bus',
         color: '#2563EB',
-        x: 41.8, y: 14.5,
+        x: 55.4, y: 12.6,
         hours: '24 Jam',
         access: 'Transit',
-        desc: 'Halte bus di ujung timur Kawasan Awal. Naik Bus Trans-Harmoni (Rp3.000 / 15 menit) untuk menuju Pusat Kota Harmoni.'
+        desc: 'Halte bus di ujung timur Kampung Halaman (seberang Jembatan Timur). Naik Bus (Rp3.000 / 15 menit) untuk menuju Pusat Kota.'
       }
     ]
   },
@@ -126,8 +155,8 @@ export const WORLD_AREAS = {
   kota_pusat: {
     id: 'kota_pusat',
     name: 'Pusat Kota',
-    subtitle: 'Pusat Kota Harmoni · Distrik Kampus, Karier & Hunian',
-    busInfo: 'Halte Bus di ujung Barat kembali ke Kawasan Awal.',
+    subtitle: 'Distrik Kampus, Karier & Hunian Mandiri (Pasca-SMA)',
+    busInfo: 'Halte Bus di ujung Barat kembali ke Kampung Halaman.',
     widthTiles: 48,
     heightTiles: 32,
     roads: [

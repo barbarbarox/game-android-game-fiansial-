@@ -13,15 +13,15 @@ import { markChapterSeen } from './story.js';
 export const TUTORIAL_MAP_GRAPH = {
   home: { town_hub: { x: 5, y: 18 } },
   town_hub: {
-    home: { x: 5.5, y: 26 },
-    masjid: { x: 15, y: 26 },
-    school: { x: 10, y: 11 },
-    minimarket: { x: 27, y: 11 },
-    toko_kosmetik: { x: 35.5, y: 11 },
-    spbu: { x: 28, y: 22 },
-    gym: { x: 26.5, y: 29 },
-    game_center: { x: 35, y: 29 },
-    kota_pusat: { x: 41.8, y: 13.8 }
+    home: { x: 6.4, y: 25.4 },
+    masjid: { x: 14.6, y: 25.4 },
+    school: { x: 7.8, y: 10.6 },
+    minimarket: { x: 30.8, y: 10.6 },
+    toko_kosmetik: { x: 38.0, y: 10.6 },
+    spbu: { x: 53.0, y: 23.0 },
+    gym: { x: 45.6, y: 37.8 },
+    game_center: { x: 54.4, y: 37.8 },
+    kota_pusat: { x: 55.0, y: 13.0 }
   },
   kota_pusat: {
     town_hub: { x: 4.2, y: 12.8 },

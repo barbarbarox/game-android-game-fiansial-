@@ -20,35 +20,35 @@ export const LIFE_ENDINGS = {
   ending_sarjana: {
     id: 'ending_sarjana',
     chapterId: 'ending_sarjana',
-    badge: 'ENDING I · JALUR AKADEMIK',
+    badge: 'TONGGAK I · JALUR AKADEMIK',
     title: 'Sarjana Mandiri Berprestasi',
-    subtitle: 'Menembus Universitas Harmoni dengan kecerdasan, disiplin finansial, dan kemandirian sejati.',
+    subtitle: 'Menembus Universitas dengan kecerdasan, disiplin finansial, dan kemandirian sejati.',
     accent: '#2B6CB0',
     bgTint: '#EEF6FF',
     imageTemplate: 'assets/stories/ending_sarjana_{gender}.webp',
-    epilogueNote: 'Dengan prestasi akademik yang cemerlang dan tabungan yang terjaga rapi, masa depanmu di Universitas Harmoni terbuka luas menuju karier profesional kelas atas.'
+    epilogueNote: 'Ini bukan akhir permainan! Kamu tetap bisa melanjutkan kuliah, menaikkan seluruh kemampuan hingga 100, bergonta-ganti pekerjaan, dan mempererat hubungan dengan semua warga.'
   },
   ending_profesional: {
     id: 'ending_profesional',
     chapterId: 'ending_profesional',
-    badge: 'ENDING II · JALUR KARIER & KEMANDIRIAN',
+    badge: 'TONGGAK II · JALUR KARIER MANDIRI',
     title: 'Profesional Muda Merdeka Finansial',
-    subtitle: 'Meniti karier cemerlang di Pusat Kota Harmoni dengan hunian mandiri dan dana darurat kokoh.',
+    subtitle: 'Meniti karier cemerlang di Pusat Kota dengan hunian mandiri dan dana darurat kokoh.',
     accent: '#2E8B57',
     bgTint: '#ECFBF0',
     imageTemplate: 'assets/stories/ending_profesional_{gender}.webp',
-    epilogueNote: 'Etos kerjamu di Gedung Perkantoran Harmoni membuahkan kepercayaan besar. Kamu sukses membayar sewa tepat waktu sekaligus membangun fondasi kekayaan sejak usia muda.'
+    epilogueNote: 'Ini baru awal perjalanan kariermu! Kamu tetap bebas berpindah bidang kerja, upgrade hunian, mengambil kuliah, menaikkan stat, dan berinteraksi dengan seluruh karakter.'
   },
   ending_pejuang: {
     id: 'ending_pejuang',
     chapterId: 'ending_pejuang',
-    badge: 'ENDING III · JALUR KESEIMBANGAN & PERSAHABATAN',
-    title: 'Pejuang Mandiri & Sahabat Kota Harmoni',
-    subtitle: 'Tumbuh tangguh lewat pengalaman nyata, persahabatan erat, dan langkah mandiri di Kota Harmoni.',
+    badge: 'TONGGAK III · KESEIMBANGAN & PERSAHABATAN',
+    title: 'Pejuang Mandiri & Sahabat Kampung',
+    subtitle: 'Tumbuh tangguh lewat pengalaman nyata, persahabatan erat, dan langkah mandiri dari Kampung Halaman ke Pusat Kota.',
     accent: '#C46B2B',
     bgTint: '#FFF7E8',
     imageTemplate: 'assets/stories/ending_pejuang_{gender}.webp',
-    epilogueNote: 'Hidup bukan hanya tentang angka di rekening, tapi tentang karakter, ketangguhan menghadapi ujian, dan orang-orang yang tumbuh bersamamu di Kota Harmoni.'
+    epilogueNote: 'Perjalanan Pasca-SMA terus berlanjut tanpa batas! Terus latih kemampuanmu, coba berbagai karier baru, dan jalin kisah seru bersama semua warga.'
   }
 };
 

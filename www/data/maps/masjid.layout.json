@@ -344,14 +344,14 @@
       "type": "exit",
       "targetMap": "town_hub",
       "targetSpawn": [
-        15,
-        27
+        14.6,
+        26.2
       ],
       "x": 10,
       "y": 14,
       "w": 2,
       "h": 1,
-      "prompt": "Tekan [E] Keluar ke Kota Harmoni"
+      "prompt": "Tekan [E] Keluar ke Kampung Halaman"
     }
   ],
   "npcs": [

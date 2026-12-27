@@ -39,7 +39,7 @@ export function showEndingModal(container, state, opts = {}) {
   backdrop.className = 'lj-modal-backdrop lj-ending-backdrop';
   backdrop.setAttribute('role', 'dialog');
   backdrop.setAttribute('aria-modal', 'true');
-  backdrop.setAttribute('aria-label', `Epilog: ${ending.title}`);
+  backdrop.setAttribute('aria-label', `Tonggak Pencapaian: ${ending.title}`);
   activeEndingBackdrop = backdrop;
 
   const panel = document.createElement('div');
@@ -135,8 +135,8 @@ export function showEndingModal(container, state, opts = {}) {
   const contBtn = document.createElement('button');
   contBtn.type = 'button';
   contBtn.className = 'btn btn-primary';
-  contBtn.style.cssText = 'flex:1;min-width:190px;padding:10px 14px;font-size:12.5px;font-weight:900;';
-  contBtn.textContent = 'Lanjutkan Bermain (Mode Bebas)';
+  contBtn.style.cssText = 'flex:1;min-width:200px;padding:10px 14px;font-size:12.5px;font-weight:900;';
+  contBtn.textContent = 'Lanjutkan Kehidupan Pasca-SMA';
   contBtn.addEventListener('click', () => {
     audioManager.playSfx('ui_click');
     closeEndingModal();

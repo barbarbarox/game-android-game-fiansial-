@@ -12,18 +12,18 @@ import { NPC_REGISTRY } from './affinity.js';
 
 export const MAP_LABELS = {
   home: 'Rumah',
-  town_hub: 'Kawasan Awal (Jalanan)',
-  kota_pusat: 'Pusat Kota Harmoni',
+  town_hub: 'Kampung Halaman',
+  kota_pusat: 'Pusat Kota',
   school: 'SMA Negeri 1',
-  minimarket: 'Mini Mart',
+  minimarket: 'Mini Mart Kampung',
   toko_kosmetik: 'Toko Cantik Kosmetik',
-  spbu: 'SPBU Harmoni',
-  game_center: 'Game Center',
-  gym: 'Gym Harmoni',
-  masjid: 'Masjid Al-Harmoni',
+  spbu: 'SPBU Kampung',
+  game_center: 'Pixel Arena Game Center',
+  gym: 'Gym Kebugaran',
+  masjid: 'Masjid Kampung',
   kampus: 'Universitas Harmoni',
   kantor: 'Gedung Perkantoran',
-  hunian_kos: 'Rumah Kos Harmoni',
+  hunian_kos: 'Rumah Kos Pusat Kota',
   apartemen: 'Apartemen Studio'
 };
 
@@ -148,22 +148,22 @@ export const NPC_SPAWN_META = {
  */
 export const NPC_SCHEDULES = {
   npc_budi: [
-    // Senin-Jumat: berangkat -> SEKOLAH -> pulang di kota -> mabar di Game Center
-    { days: 'weekday', start: h(6, 0), end: h(7, 0), mapId: 'town_hub', x: 13, y: 14, activity: 'Berangkat menuju SMA Negeri 1' },
+    // Senin-Jumat: berangkat -> SEKOLAH -> nongkrong dekat Alun-Alun/PKL -> mabar di Game Center
+    { days: 'weekday', start: h(6, 0), end: h(7, 0), mapId: 'town_hub', x: 11.5, y: 13.0, activity: 'Berangkat menuju SMA Negeri 1' },
     { days: 'weekday', start: h(7, 0), end: h(14, 30), mapId: 'school', x: 13.0, y: 5.5, activity: 'Mengikuti pelajaran di SMA' },
-    { days: 'weekday', start: h(14, 30), end: h(17, 0), mapId: 'town_hub', x: 17, y: 14, activity: 'Pulang sekolah & santai di kota' },
+    { days: 'weekday', start: h(14, 30), end: h(17, 0), mapId: 'town_hub', x: 25.5, y: 16.5, activity: 'Jajan es krim & santai di Alun-Alun Kampung' },
     { days: 'weekday', start: h(17, 0), end: h(21, 0), mapId: 'game_center', x: 10.5, y: 6.0, activity: 'Main arcade di Game Center' },
-    // Sabtu-Minggu: olahraga pagi di Gym -> sore di Game Center
+    // Sabtu-Minggu: olahraga pagi di Gym -> sore di Alun-Alun -> Game Center
     { days: 'weekend', start: h(8, 0), end: h(12, 0), mapId: 'gym', x: 11, y: 11, activity: 'Latihan kebugaran akhir pekan' },
-    { days: 'weekend', start: h(12, 0), end: h(14, 0), mapId: 'town_hub', x: 24, y: 17, activity: 'Jalan santai di Kota Harmoni' },
+    { days: 'weekend', start: h(12, 0), end: h(14, 0), mapId: 'town_hub', x: 29.0, y: 21.5, activity: 'Main bola di Lapangan Kampung Halaman' },
     { days: 'weekend', start: h(14, 0), end: h(21, 0), mapId: 'game_center', x: 10.5, y: 6.0, activity: 'Mabar akhir pekan di Game Center' }
   ],
 
   npc_rani: [
-    // Senin-Jumat: SEKOLAH -> jalan kota / kosmetik -> mabar sore di Game Center
-    { days: 'weekday', start: h(6, 15), end: h(7, 0), mapId: 'town_hub', x: 16, y: 14, activity: 'Berangkat ke SMA Negeri 1' },
+    // Senin-Jumat: SEKOLAH -> jalan dekat Alun-Alun/Kosmetik -> mabar sore di Game Center
+    { days: 'weekday', start: h(6, 15), end: h(7, 0), mapId: 'town_hub', x: 14.5, y: 13.0, activity: 'Berangkat ke SMA Negeri 1' },
     { days: 'weekday', start: h(7, 0), end: h(14, 30), mapId: 'school', x: 14.5, y: 16.5, activity: 'Belajar & membaca di perpustakaan SMA' },
-    { days: 'weekday', start: h(14, 30), end: h(16, 30), mapId: 'town_hub', x: 37, y: 14, activity: 'Jalan sore dekat Toko Kosmetik' },
+    { days: 'weekday', start: h(14, 30), end: h(16, 30), mapId: 'town_hub', x: 35.8, y: 12.2, activity: 'Jalan sore dekat Toko Kosmetik' },
     { days: 'weekday', start: h(16, 30), end: h(20, 30), mapId: 'game_center', x: 8.5, y: 6.0, activity: 'Main rhythm & co-op di Game Center' },
     // Sabtu-Minggu: Toko Kosmetik pagi -> Pusat Kota siang -> Game Center sore
     { days: 'weekend', start: h(9, 0), end: h(13, 0), mapId: 'toko_kosmetik', x: 9.5, y: 6.5, activity: 'Melihat skincare di Toko Cantik' },
@@ -216,16 +216,16 @@ export const NPC_SCHEDULES = {
   ],
 
   npc_pak_anto: [
-    { days: 'all', start: h(6, 0), end: h(12, 0), mapId: 'town_hub', x: 12, y: 17, activity: 'Patroli pagi kawasan Rumah & Masjid' },
-    { days: 'all', start: h(12, 0), end: h(13, 30), mapId: 'masjid', x: 6, y: 12.5, activity: 'Sholat Dzuhur & istirahat di Masjid' },
-    { days: 'all', start: h(13, 30), end: h(22, 0), mapId: 'town_hub', x: 38, y: 14, activity: 'Menjaga ketertiban pusat Kota Harmoni' },
-    { days: 'all', start: h(22, 0), end: h(24, 0), mapId: 'town_hub', x: 24, y: 17, activity: 'Ronda malam Kota Harmoni' },
-    { days: 'all', start: h(0, 0), end: h(6, 0), mapId: 'town_hub', x: 24, y: 17, activity: 'Ronda dini hari Kota Harmoni' }
+    { days: 'all', start: h(6, 0), end: h(12, 0), mapId: 'town_hub', x: 11.2, y: 26.2, activity: 'Patroli pagi kawasan Rumah, Pos Kamling & Masjid' },
+    { days: 'all', start: h(12, 0), end: h(13, 30), mapId: 'masjid', x: 6, y: 12.5, activity: 'Sholat Dzuhur & istirahat di Masjid Kampung' },
+    { days: 'all', start: h(13, 30), end: h(22, 0), mapId: 'town_hub', x: 28.8, y: 26.6, activity: 'Menjaga ketertiban Alun-Alun & Jembatan Kampung' },
+    { days: 'all', start: h(22, 0), end: h(24, 0), mapId: 'town_hub', x: 5.5, y: 19.6, activity: 'Ronda malam di Pos Kamling RT 01' },
+    { days: 'all', start: h(0, 0), end: h(6, 0), mapId: 'town_hub', x: 5.5, y: 19.6, activity: 'Ronda dini hari di Pos Kamling Kampung Halaman' }
   ],
 
   npc_coach_tegar: [
-    { days: 'all', start: h(6, 0), end: h(7, 30), mapId: 'town_hub', x: 25, y: 17, activity: 'Jogging pagi di sekitar Gym Harmoni' },
-    { days: 'all', start: h(7, 30), end: h(21, 0), mapId: 'gym', x: 11, y: 7.5, activity: 'Melatih kebugaran di Gym Harmoni' }
+    { days: 'all', start: h(6, 0), end: h(7, 30), mapId: 'town_hub', x: 28.5, y: 19.5, activity: 'Jogging pagi mengelilingi Lapangan Kampung Halaman' },
+    { days: 'all', start: h(7, 30), end: h(21, 0), mapId: 'gym', x: 11, y: 7.5, activity: 'Melatih kebugaran di Gym' }
   ],
 
   npc_ustadz_farhan: [

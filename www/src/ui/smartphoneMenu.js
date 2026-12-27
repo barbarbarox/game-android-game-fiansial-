@@ -23,7 +23,7 @@ import { formatNpcWhereabouts, getNPCsAtMap } from '../domain/npcSchedule.js';
 import { normalizeBlessing } from '../domain/blessing.js';
 import { normalizeLifeStage, getLifeStageLabel } from '../domain/lifeStage.js';
 import { getHousingInfo, getPostSmaHousingOptions, normalizeHousing } from '../domain/housing.js';
-import { COLLEGE_TIERS, FULL_TIME_JOBS, PART_TIME_JOBS, normalizeCareer, meetsRequirements, getBestCollegeTier, getJobById } from '../domain/career.js';
+import { COLLEGE_TIERS, FULL_TIME_JOBS, PART_TIME_JOBS, normalizeCareer, meetsRequirements, getBestCollegeTier, getCollegeTierById, getJobById } from '../domain/career.js';
 import { WORLD_AREAS, resolveAreaForMap } from '../domain/worldAtlas.js';
 import { getOjekAreaContext, canOrderOjek, pickOjekDriver, OJEK_FLAT_FARE, OJEK_RIDE_MINUTES } from '../domain/ojekOnline.js';
 import { getHeartEventChapterForNpc, hasSeenChapter } from '../domain/story.js';
@@ -198,8 +198,8 @@ export function openSmartphoneMenu(container, store, options = {}) {
   const APP_TITLES = {
     profil: 'Info Karakter',
     kontak: 'Kontak & Keakraban',
-    peta: 'Harmoni Maps',
-    ojek: 'HarJek · Ojek Online',
+    peta: 'Peta Dunia',
+    ojek: 'Ojek Online',
     tabungan: 'Dompet & Tabungan',
     anggaran: 'Anggaran Bulanan',
     karier: 'Karier & Hunian',
@@ -1104,8 +1104,8 @@ export function openSmartphoneMenu(container, store, options = {}) {
     const banner = document.createElement('div');
     banner.className = `ph-info-banner ${isPostSma ? 'ok' : 'warn'}`;
     banner.textContent = isPostSma
-      ? `Status Pasca-SMA Aktif (${ls.age} Thn). Pilih hunian di Pusat Kota serta jalur Kuliah / Kerja sesuai statmu!`
-      : 'Saat ini kamu masih SMA (17 Thn). Naik Bus ke Pusat Kota untuk melihat gedungnya, lalu lulus di Papan Ujian SMA untuk membuka akses penuh!';
+      ? `Kehidupan Pasca-SMA Aktif (${ls.age} Thn · Shift: ${career.shiftsCompleted || 0}). Bebas bergonta-ganti pekerjaan, kuliah, sewa hunian & terus latih stat tanpa batas!`
+      : 'Saat ini kamu masih SMA (17 Thn) di Kampung Halaman. Naik Bus ke Pusat Kota untuk melihat gedungnya, lalu lulus di SMA untuk membuka kehidupan Pasca-SMA!';
     bodyEl.appendChild(banner);
 
     // 1. Hunian Sewa (Rumah Ortu vs Kos vs Apartemen)
@@ -1206,29 +1206,37 @@ export function openSmartphoneMenu(container, store, options = {}) {
     bodyEl.appendChild(cTitle);
 
     const bestTier = getBestCollegeTier(stats);
+    const curCollegeTier = career.collegeTierId ? getCollegeTierById(career.collegeTierId) : null;
+    const canUpgradeBeasiswa = Boolean(curCollegeTier && bestTier.monthlyTuition < curCollegeTier.monthlyTuition);
     const cCard = document.createElement('div');
     cCard.className = 'ph-card';
-    cCard.appendChild(Object.assign(document.createElement('strong'), { textContent: `Rekomendasi Jalur: ${bestTier.name}` }));
+    cCard.appendChild(Object.assign(document.createElement('strong'), {
+      textContent: curCollegeTier
+        ? `Status Kuliah: ${curCollegeTier.name}${canUpgradeBeasiswa ? ` (Bisa Upgrade ke ${bestTier.name}!)` : ''}`
+        : `Rekomendasi Jalur: ${bestTier.name}`
+    }));
     cCard.appendChild(Object.assign(document.createElement('div'), {
       className: 'ph-sub-hint',
-      textContent: `SPP: ${bestTier.monthlyTuition === 0 ? 'GRATIS (Beasiswa Penuh)' : `${rp(bestTier.monthlyTuition)}/bln`} · Kecerdasan kamu: ${stats.kecerdasan}/100`
+      textContent: `SPP Terbaik: ${bestTier.monthlyTuition === 0 ? 'GRATIS (Beasiswa Penuh)' : `${rp(bestTier.monthlyTuition)}/bln`} · Kecerdasan kamu: ${stats.kecerdasan}/100`
     }));
     const enrollBtn = document.createElement('button');
     enrollBtn.type = 'button';
-    const isEnrolled = career.collegeTierId === bestTier.id;
-    enrollBtn.className = isEnrolled ? 'ph-btn-sm ok' : (isPostSma ? 'ph-btn-sm primary' : 'ph-btn-sm locked');
-    enrollBtn.disabled = !isPostSma || isEnrolled;
-    enrollBtn.textContent = isEnrolled
-      ? (career.tuitionOverdue ? 'Terdaftar (UKT Menunggak)' : 'Terdaftar sebagai Mahasiswa')
+    const isEnrolledSame = career.collegeTierId === bestTier.id;
+    enrollBtn.className = isEnrolledSame ? 'ph-btn-sm ok' : (isPostSma ? 'ph-btn-sm primary' : 'ph-btn-sm locked');
+    enrollBtn.disabled = !isPostSma || isEnrolledSame;
+    enrollBtn.textContent = isEnrolledSame
+      ? (career.tuitionOverdue ? 'Terdaftar (UKT Menunggak)' : 'Terdaftar di Jalur Terbaik')
       : (isPostSma
-        ? (bestTier.monthlyTuition > 0 ? `Daftar Kuliah (${rp(bestTier.monthlyTuition)}/bln)` : 'Daftar Kuliah (Gratis UKT)')
+        ? (canUpgradeBeasiswa
+          ? `Upgrade ke ${bestTier.name} (${bestTier.monthlyTuition === 0 ? 'Gratis UKT!' : `${rp(bestTier.monthlyTuition)}/bln`})`
+          : (bestTier.monthlyTuition > 0 ? `Daftar Kuliah (${rp(bestTier.monthlyTuition)}/bln)` : 'Daftar Kuliah (Gratis UKT)'))
         : 'Lulus SMA Dulu');
-    if (isPostSma && !isEnrolled) {
+    if (isPostSma && !isEnrolledSame) {
       enrollBtn.addEventListener('click', () => {
         const cur = store.getState();
         const clk = cur.clock || { day: 1, month: 1, timeOfDay: 480 };
         let nextLedger = cur.ledger;
-        if (bestTier.monthlyTuition > 0) {
+        if (!canUpgradeBeasiswa && bestTier.monthlyTuition > 0) {
           if (getCash(cur.ledger) < bestTier.monthlyTuition) {
             showPhoneToast(`Kas belum cukup untuk UKT bulan pertama (${rp(bestTier.monthlyTuition)})!`);
             return;
@@ -1249,17 +1257,19 @@ export function openSmartphoneMenu(container, store, options = {}) {
         if (nextLedger !== cur.ledger) {
           emit(DOMAIN_EVENTS.CASH_CHANGED, { cash: getCash(nextLedger) });
         }
-        showPhoneToast(`Selamat! Resmi terdaftar di ${bestTier.name}!`);
+        showPhoneToast(canUpgradeBeasiswa
+          ? `Selamat! Beasiswa di-upgrade ke ${bestTier.name}!`
+          : `Selamat! Resmi terdaftar di ${bestTier.name}!`);
         navigateTo('karier');
       });
     }
     cCard.appendChild(enrollBtn);
     bodyEl.appendChild(cCard);
 
-    // 3. Pekerjaan Penuh Waktu & Sambilan (tampilkan SEMUA 4 karier penuh + 4 kerja sambilan!)
+    // 3. Pekerjaan Penuh Waktu & Sambilan (bebas bergonta-ganti kerja kapan saja di Pasca-SMA!)
     const jTitle = document.createElement('div');
     jTitle.className = 'ph-section-title';
-    jTitle.textContent = 'Peluang Karier & Kerja Sambilan';
+    jTitle.textContent = 'Peluang Karier & Ganti Pekerjaan Bebas';
     bodyEl.appendChild(jTitle);
 
     const jStack = document.createElement('div');
@@ -1268,6 +1278,7 @@ export function openSmartphoneMenu(container, store, options = {}) {
       const isPart = PART_TIME_JOBS.some(p => p.id === job.id);
       const reqCheck = meetsRequirements(stats, job.requirements);
       const isActive = (isPart ? career.partTimeJobId : career.jobId) === job.id;
+      const hasOtherJob = Boolean(isPart ? career.partTimeJobId : career.jobId) && !isActive;
       const card = document.createElement('div');
       card.className = `ph-card ${isActive ? 'ph-card-active' : ''}`;
 
@@ -1288,7 +1299,9 @@ export function openSmartphoneMenu(container, store, options = {}) {
         const applyBtn = document.createElement('button');
         applyBtn.type = 'button';
         applyBtn.className = 'ph-btn-sm primary';
-        applyBtn.textContent = isPart ? 'Ambil Kerja Sambilan' : 'Lamar Pekerjaan Ini';
+        applyBtn.textContent = hasOtherJob
+          ? (isPart ? 'Ganti Sambilan ke Sini' : 'Pindah Kerja ke Sini')
+          : (isPart ? 'Ambil Kerja Sambilan' : 'Lamar Pekerjaan Ini');
         applyBtn.addEventListener('click', () => {
           store.setState({
             lifeStage: isPart ? ls : { ...ls, pathway: 'kerja' },
@@ -1296,21 +1309,43 @@ export function openSmartphoneMenu(container, store, options = {}) {
               ? { ...career, partTimeJobId: job.id, partTimeTitle: job.title }
               : { ...career, pathway: 'kerja', jobId: job.id, jobTitle: job.title }
           });
-          showPhoneToast(`Diterima sebagai ${job.title}!`);
+          showPhoneToast(hasOtherJob
+            ? `Berhasil pindah karier ke ${job.title}!`
+            : `Diterima sebagai ${job.title}!`);
           navigateTo('karier');
         });
         card.appendChild(applyBtn);
       } else if (isActive) {
-        card.appendChild(Object.assign(document.createElement('div'), { className: 'ph-pill-ok', textContent: 'Pekerjaan Aktif' }));
+        const activeRow = document.createElement('div');
+        activeRow.className = 'ph-row-between';
+        activeRow.style.marginTop = '5px';
+        activeRow.appendChild(Object.assign(document.createElement('div'), { className: 'ph-pill-ok', textContent: 'Pekerjaan Aktif' }));
+        const resignBtn = document.createElement('button');
+        resignBtn.type = 'button';
+        resignBtn.className = 'ph-btn-sm secondary';
+        resignBtn.style.width = 'auto';
+        resignBtn.style.padding = '4px 10px';
+        resignBtn.textContent = 'Resign';
+        resignBtn.addEventListener('click', () => {
+          store.setState({
+            career: isPart
+              ? { ...career, partTimeJobId: null, partTimeTitle: null }
+              : { ...career, jobId: null, jobTitle: null }
+          });
+          showPhoneToast(`Kamu berhenti sementara dari ${job.title}. Bebas pilih karier lain kapan saja!`);
+          navigateTo('karier');
+        });
+        activeRow.appendChild(resignBtn);
+        card.appendChild(activeRow);
       }
       jStack.appendChild(card);
     });
     bodyEl.appendChild(jStack);
 
-    // 4. v10.0 Bab 5 & Epilog Masa Depan (3 Life Endings Evaluator!)
+    // 4. v10.5 Tonggak Pencapaian Pasca-SMA (Game Terus Berlanjut Tanpa Batas!)
     const endTitle = document.createElement('div');
     endTitle.className = 'ph-section-title';
-    endTitle.textContent = 'Bab 5 & Epilog Masa Depan';
+    endTitle.textContent = 'Tonggak Pencapaian Pasca-SMA';
     bodyEl.appendChild(endTitle);
 
     const endCheck = checkEndingEligibility(state);
@@ -1321,13 +1356,13 @@ export function openSmartphoneMenu(container, store, options = {}) {
     endCard.className = `ph-card ${endCheck.eligible ? 'ph-card-active' : ''}`;
     endCard.appendChild(Object.assign(document.createElement('strong'), {
       textContent: endCheck.eligible
-        ? `Prediksi Epilog: ${endPreview.ending.title}`
-        : 'Menuju Bab Puncak Kemandirian'
+        ? `Tonggak Aktif: ${endPreview.ending.title}`
+        : 'Menuju Bab 5 · Tonggak Kemandirian'
     }));
     endCard.appendChild(Object.assign(document.createElement('div'), {
       className: 'ph-sub-hint',
       textContent: endCheck.eligible
-        ? `Skor Kehidupan: ${endPreview.totalScore}/100 (Peringkat ${endPreview.rank}). Setelah Epilog, kamu tetap bebas lanjut bermain!`
+        ? `Skor Kehidupan: ${endPreview.totalScore}/100 (Peringkat ${endPreview.rank}). Fase Pasca-SMA bukan akhir — game terus berlanjut bebas!`
         : endCheck.reason
     }));
 
@@ -1337,7 +1372,7 @@ export function openSmartphoneMenu(container, store, options = {}) {
     endBtn.disabled = !endCheck.eligible || typeof options.onTriggerEnding !== 'function';
     endBtn.style.marginTop = '6px';
     endBtn.textContent = endCheck.eligible
-      ? (alreadyEnded ? 'Lihat Ulang Epilog & Rapor Akhir' : 'Buka Bab 5 & Epilog Masa Depan!')
+      ? (alreadyEnded ? 'Lihat Rapor Tonggak & Lanjut Main' : 'Buka Bab 5 & Tonggak Pencapaian!')
       : 'Belum Memenuhi Syarat Bab 5';
     if (endCheck.eligible && typeof options.onTriggerEnding === 'function') {
       endBtn.addEventListener('click', () => options.onTriggerEnding());

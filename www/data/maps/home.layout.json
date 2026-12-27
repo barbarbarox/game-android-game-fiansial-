@@ -879,13 +879,14 @@
       "type": "exit",
       "targetMap": "town_hub",
       "targetSpawn": [
-        6,
-        27
+        6.4,
+        26.2
       ],
       "x": 5,
       "y": 18,
       "w": 2,
-      "h": 1
+      "h": 1,
+      "prompt": "Tekan [E] Keluar ke Kampung Halaman"
     }
   ],
   "npcs": [

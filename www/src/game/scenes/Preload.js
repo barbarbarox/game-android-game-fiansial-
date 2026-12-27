@@ -12,9 +12,9 @@ export class Preload extends Phaser.Scene {
   }
 
   preload() {
-    // Drive the animated Kota Harmoni pixel-skyline boot loader directly!
+    // Drive the animated Kampung Halaman pixel-skyline boot loader directly!
     if (typeof window.__LJ_SET_LOAD_PROGRESS__ === 'function') {
-      window.__LJ_SET_LOAD_PROGRESS__(0.08, 'Menyiapkan Kota Harmoni...');
+      window.__LJ_SET_LOAD_PROGRESS__(0.08, 'Menyiapkan Kampung Halaman...');
     }
 
     this.load.on('progress', (value) => {
@@ -65,6 +65,20 @@ export class Preload extends Phaser.Scene {
     this.load.image('bld_kantor', 'assets/buildings/bld_kantor.png');
     this.load.image('bld_hunian_kos', 'assets/buildings/bld_hunian_kos.png');
     this.load.image('bld_apartemen', 'assets/buildings/bld_apartemen.png');
+    // v10.5 Kampung Halaman (Kabupaten) Terrain, Buildings, PKL & Playground Assets
+    this.load.image('terrain_plate_kampung_v10', 'assets/terrain/terrain_plate_kampung_v10.png');
+    this.load.image('bld_rumah_tetangga_1', 'assets/buildings/bld_rumah_tetangga_1.png');
+    this.load.image('bld_rumah_tetangga_2', 'assets/buildings/bld_rumah_tetangga_2.png');
+    this.load.image('bld_rumah_tetangga_3', 'assets/buildings/bld_rumah_tetangga_3.png');
+    this.load.image('bld_kos_kampung', 'assets/buildings/bld_kos_kampung.png');
+    this.load.image('bld_warung_kelontong', 'assets/buildings/bld_warung_kelontong.png');
+    this.load.image('bld_pos_kamling', 'assets/buildings/bld_pos_kamling.png');
+    this.load.image('prop_gerobak_eskrim', 'assets/props/prop_gerobak_eskrim.png');
+    this.load.image('prop_pkl_bakso', 'assets/props/prop_pkl_bakso.png');
+    this.load.image('prop_pkl_angkringan', 'assets/props/prop_pkl_angkringan.png');
+    this.load.image('prop_perosotan_ayunan', 'assets/props/prop_perosotan_ayunan.png');
+    this.load.image('prop_gawang_kiri', 'assets/props/prop_gawang_kiri.png');
+    this.load.image('prop_gawang_kanan', 'assets/props/prop_gawang_kanan.png');
     // v8 Decorative Metropolitan Downtown Landmarks
     this.load.image('bld_dekor_kafe', 'assets/buildings/bld_dekor_kafe.png');
     this.load.image('bld_dekor_bank', 'assets/buildings/bld_dekor_bank.png');

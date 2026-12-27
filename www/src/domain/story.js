@@ -196,13 +196,13 @@ export const STORY_CHAPTERS = [
     thumbnail: 'assets/stories/ch0_scene2_breakfast_{gender}.webp'
   },
 
-  // ── 3 ENDING KEHIDUPAN ─────────────────────────────────────────────────
+  // ── 3 TONGGAK PENCAPAIAN PASCA-SMA (PERMAINAN TERUS BERLANJUT!) ───────
   {
     id: 'ending_sarjana',
     category: 'ending',
-    number: 'Ending I',
+    number: 'Tonggak I',
     title: 'Sarjana Mandiri Berprestasi',
-    subtitle: 'Epilog jalur Universitas Harmoni — meraih beasiswa, prestasi akademik, dan tabungan sehat.',
+    subtitle: 'Tonggak jalur Universitas — meraih beasiswa, prestasi akademik & tetap bebas lanjut berkarier.',
     file: 'data/stories/ending_sarjana.json',
     trigger: 'ending_sarjana',
     thumbnail: 'assets/stories/ending_sarjana_{gender}.webp'
@@ -210,9 +210,9 @@ export const STORY_CHAPTERS = [
   {
     id: 'ending_profesional',
     category: 'ending',
-    number: 'Ending II',
+    number: 'Tonggak II',
     title: 'Profesional Muda Merdeka Finansial',
-    subtitle: 'Epilog jalur Perkantoran Harmoni — karier gemilang, hunian mandiri, dan dana darurat kokoh.',
+    subtitle: 'Tonggak jalur Perkantoran — karier gemilang, hunian mandiri & tetap bebas ganti pekerjaan.',
     file: 'data/stories/ending_profesional.json',
     trigger: 'ending_profesional',
     thumbnail: 'assets/stories/ending_profesional_{gender}.webp'
@@ -220,9 +220,9 @@ export const STORY_CHAPTERS = [
   {
     id: 'ending_pejuang',
     category: 'ending',
-    number: 'Ending III',
-    title: 'Pejuang Mandiri & Sahabat Kota Harmoni',
-    subtitle: 'Epilog jalur keseimbangan & persahabatan — tumbuh tangguh bersama keluarga dan warga kota.',
+    number: 'Tonggak III',
+    title: 'Pejuang Mandiri & Sahabat Kampung',
+    subtitle: 'Tonggak keseimbangan & persahabatan — tumbuh tangguh bersama keluarga & seluruh warga.',
     file: 'data/stories/ending_pejuang.json',
     trigger: 'ending_pejuang',
     thumbnail: 'assets/stories/ending_pejuang_{gender}.webp'
