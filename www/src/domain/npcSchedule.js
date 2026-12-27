@@ -116,6 +116,27 @@ export const NPC_SPAWN_META = {
     role: 'Pengurus Masjid',
     assetId: 'npc_ustadz_farhan',
     dialogId: 'dia_ustadz_masjid'
+  },
+  npc_bu_ratna: {
+    id: 'npc_bu_ratna',
+    name: 'Bu Ratna',
+    role: 'Pengelola Kos & Apartemen',
+    assetId: 'npc_bu_ratna',
+    dialogId: 'dia_ratna_kos'
+  },
+  npc_pak_hendra: {
+    id: 'npc_pak_hendra',
+    name: 'Pak Hendra',
+    role: 'Manajer HR Perkantoran',
+    assetId: 'npc_pak_hendra',
+    dialogId: 'dia_hendra_kantor'
+  },
+  npc_kak_nadia: {
+    id: 'npc_kak_nadia',
+    name: 'Kak Nadia',
+    role: 'Asisten Dosen & Senior',
+    assetId: 'npc_kak_nadia',
+    dialogId: 'dia_nadia_kampus'
   }
 };
 
@@ -209,6 +230,25 @@ export const NPC_SCHEDULES = {
 
   npc_ustadz_farhan: [
     { days: 'all', start: h(4, 0), end: h(22, 0), mapId: 'masjid', x: 14, y: 4.2, activity: 'Membimbing & melayani jamaah Masjid' }
+  ],
+
+  // ── 3 NPC Baru Pusat Kota Harmoni (Zero Overlap Guaranteed!) ──
+  npc_bu_ratna: [
+    { days: 'all', start: h(6, 0), end: h(13, 0), mapId: 'hunian_kos', x: 9.5, y: 6.2, activity: 'Mengecek kebersihan & buku sewa Rumah Kos' },
+    { days: 'all', start: h(13, 0), end: h(15, 30), mapId: 'kota_pusat', x: 14, y: 17, activity: 'Jalan santai & cek fasilitas kawasan Pusat Kota' },
+    { days: 'all', start: h(15, 30), end: h(21, 30), mapId: 'apartemen', x: 11.5, y: 9.5, activity: 'Mengelola lobi & kenyamanan Apartemen Studio' }
+  ],
+
+  npc_pak_hendra: [
+    { days: 'weekday', start: h(7, 30), end: h(18, 0), mapId: 'kantor', x: 15.5, y: 6.2, activity: 'Memimpin HR & wawancara karier di Perkantoran' },
+    { days: 'weekday', start: h(18, 0), end: h(20, 30), mapId: 'kota_pusat', x: 32, y: 14, activity: 'Santai sore habis jam kantor di Pusat Kota' },
+    { days: 'weekend', start: h(9, 0), end: h(14, 0), mapId: 'kota_pusat', x: 25, y: 16, activity: 'Ngopi akhir pekan di dekat Taman Air Mancur' }
+  ],
+
+  npc_kak_nadia: [
+    { days: 'weekday', start: h(7, 0), end: h(17, 30), mapId: 'kampus', x: 15.5, y: 6.0, activity: 'Membimbing mahasiswa & asistensi di Kampus' },
+    { days: 'weekday', start: h(17, 30), end: h(20, 0), mapId: 'kota_pusat', x: 18, y: 14, activity: 'Diskusi komunitas mahasiswa di Pusat Kota' },
+    { days: 'weekend', start: h(8, 30), end: h(16, 0), mapId: 'kampus', x: 15.5, y: 6.0, activity: 'Menyiapkan materi riset & beasiswa di Kampus' }
   ]
 };
 

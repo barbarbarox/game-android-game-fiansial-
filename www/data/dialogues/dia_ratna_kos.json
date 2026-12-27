@@ -1,0 +1,144 @@
+{
+  "id": "dia_ratna_kos",
+  "npcId": "npc_bu_ratna",
+  "npcName": "Bu Ratna",
+  "portrait": "assets/portraits/portrait_bu_ratna.webp",
+  "contextNodes": [
+    { "maps": ["apartemen"], "nodeId": "start_apartemen" },
+    { "maps": ["kota_pusat"], "nodeId": "start_kota" },
+    { "maps": ["hunian_kos"], "nodeId": "start" }
+  ],
+  "timeGreetings": {
+    "pagi": "Pagi, {player}! Udah rapi aja nih anak mandiri!",
+    "siang": "Siang, {player}! Gimana aktivitas hari ini?",
+    "sore": "Sore, {player}! Capek ya seharian di luar?",
+    "malam": "Malam, {player}! Jangan lupa kunci pintu sebelum tidur ya."
+  },
+  "variedChats": [
+    {
+      "text": "Kunci utama hidup ngekos tuh satu, Nak: selalu pisahin uang sewa bulanan begitu gajian atau awal bulan. Jangan dipakai jajan dulu ya!",
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Kalau kamarmu rapi dan nyaman, semangat belajar sama kerja juga ikut naik. Makanya Kos Eksklusif dan Apartemen Studio bikin bonus latihan makin terasa!",
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Ibu paling senang lihat anak muda yang baru lulus SMA udah berani atur rumah tangganya sendiri. Kalau ada kendala fasilitas, langsung bilang Bu Ratna ya!",
+      "expression": "proud",
+      "playerExpression": "happy"
+    }
+  ],
+  "nodes": {
+    "start": {
+      "id": "start",
+      "speaker": "npc",
+      "text": "Halo {player}! Nyaman kan tinggal di Rumah Kos Harmoni? Ibu barusan cek kebersihan koridor & buku tagihan bulanan nih.",
+      "textVariants": [
+        "Halo {player}! Nyaman kan tinggal di Rumah Kos Harmoni? Ibu barusan cek kebersihan koridor & buku tagihan bulanan nih.",
+        "Eh {player}, kipas sama meja belajarnya aman kan? Kalau mau upgrade ke Kos Eksklusif AC atau Apartemen Studio tinggal buka HP ya!"
+      ],
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Bu Ratna, aku mau cek opsi sewa Kos & Apartemen di HP!",
+          "next": null,
+          "effects": [{ "type": "open_karier" }]
+        },
+        {
+          "text": "Bagi tips mengatur biaya kos & makan harian dong Bu!",
+          "next": "tips_kos",
+          "effects": [
+            { "type": "add_affinity", "npcId": "npc_bu_ratna", "points": 8 },
+            { "type": "add_stats", "gains": { "finansial": 1 } }
+          ]
+        },
+        {
+          "text": "Kamar aman banget kok Bu, aku istirahat dulu ya!",
+          "next": "bye_ratna"
+        }
+      ]
+    },
+    "start_apartemen": {
+      "id": "start_apartemen",
+      "speaker": "npc",
+      "prependTimeGreeting": true,
+      "text": "Selamat datang di Apartemen Studio Harmoni, {player}! Punya dapur pribadi gini bikin kamu bisa masak gratis setiap hari sambil hemat besar lho!",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Aku mau cek status sewa & fasilitas hunian di HP, Bu.",
+          "next": null,
+          "effects": [{ "type": "open_karier" }]
+        },
+        {
+          "text": "Bener banget Bu! Masak sendiri di apartemen bikin pengeluaran makan turun drastis!",
+          "next": "apt_praise",
+          "effects": [
+            { "type": "add_affinity", "npcId": "npc_bu_ratna", "points": 10 },
+            { "type": "add_stats", "gains": { "finansial": 1 } }
+          ]
+        },
+        {
+          "text": "Makasih udah jaga apartemen selalu rapi ya Bu Ratna!",
+          "next": "bye_ratna"
+        }
+      ]
+    },
+    "start_kota": {
+      "id": "start_kota",
+      "speaker": "npc",
+      "skipTimeGreeting": true,
+      "text": "Eh {player}! Ketemu di Pusat Kota! Ibu lagi jalan cek lingkungan sekitar Kos sama Apartemen. Kamu lagi mau ke Kampus atau Kantor nih?",
+      "expression": "surprised",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Lagi muter Pusat Kota sambil ngecek rencana hidup mandiri nih Bu!",
+          "next": "kota_chat",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_bu_ratna", "points": 8 }]
+        },
+        {
+          "text": "Hati-hati di jalan ya Bu Ratna, sampai ketemu di hunian!",
+          "next": "bye_ratna"
+        }
+      ]
+    },
+    "tips_kos": {
+      "id": "tips_kos",
+      "speaker": "npc",
+      "text": "Aturan emas anak kos: biaya tempat tinggal idealnya jangan lebih dari 30% pemasukan bulananmu. Jadi sesuaikan pilihan Kos Sederhana, Kos AC, atau Apartemen sama gaji ya!",
+      "next": null,
+      "expression": "thinking",
+      "playerExpression": "happy"
+    },
+    "apt_praise": {
+      "id": "apt_praise",
+      "speaker": "npc",
+      "text": "Nah, itu dia mindset orang sukses! Apartemen memang sewanya lebih tinggi, tapi kalau dimaksimalkan buat masak sendiri & fokus belajar/kerja, hasilnya sepadan banget!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "proud"
+    },
+    "kota_chat": {
+      "id": "kota_chat",
+      "speaker": "npc",
+      "text": "Semangat terus ya {player}! Kalau sudah lulus SMA dan butuh tempat tinggal nyaman dekat kampus dan kantor, pintu Kos & Apartemen Bu Ratna selalu terbuka!",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    "bye_ratna": {
+      "id": "bye_ratna",
+      "speaker": "npc",
+      "text": "Sip, semangat terus ya Nak! Jangan lupa cek tanggal jatuh tempo sewa tiap awal bulan biar bebas tunggakan!",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    }
+  }
+}

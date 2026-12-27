@@ -1,0 +1,108 @@
+{
+  "id": "dia_hendra_kantor",
+  "npcId": "npc_pak_hendra",
+  "npcName": "Pak Hendra",
+  "portrait": "assets/portraits/portrait_pak_hendra.webp",
+  "contextNodes": [
+    { "maps": ["kota_pusat"], "nodeId": "start_kota" },
+    { "maps": ["kantor"], "nodeId": "start" }
+  ],
+  "timeGreetings": {
+    "pagi": "Selamat pagi, {player}! Siap berkarya dengan maksimal hari ini?",
+    "siang": "Siang, {player}! Jangan lupa makan siang biar fokus kerja tetap tajam.",
+    "sore": "Sore, {player}! Produktivitas sore ini mantap ya!",
+    "malam": "Malam, {player}! Kerja keras itu penting, tapi istirahat cukup juga kunci karier panjang."
+  },
+  "variedChats": [
+    {
+      "text": "Di dunia kerja nyata, nilai akademik saja nggak cukup — Komunikasi, Kerja Tim, Penampilan rapi, dan literasi Finansial itu paket lengkap yang bikin kamu cepat naik posisi!",
+      "expression": "proud",
+      "playerExpression": "thinking"
+    },
+    {
+      "text": "Kalau targetmu posisi puncak Analis Keuangan Junior (Rp3,9 juta/bulan), pastikan Kecerdasan ≥ 45 dan Finansial ≥ 40 ya. Pintu HR selalu terbuka buat talenta disiplin!",
+      "expression": "thinking",
+      "playerExpression": "surprised"
+    },
+    {
+      "text": "Bapak suka lihat lulusan baru yang rajin menyisihkan gaji ke tabungan. Ingat, gaji besar tanpa kendali anggaran tetap bisa habis di tengah bulan!",
+      "expression": "happy",
+      "playerExpression": "happy"
+    }
+  ],
+  "nodes": {
+    "start": {
+      "id": "start",
+      "speaker": "npc",
+      "text": "Selamat datang di Gedung Perkantoran Harmoni, {player}! Saya Pak Hendra, Manajer HR di sini. Mau melamar posisi baru atau konsultasi jalur karier?",
+      "textVariants": [
+        "Selamat datang di Gedung Perkantoran Harmoni, {player}! Saya Pak Hendra, Manajer HR di sini. Mau melamar posisi baru atau konsultasi jalur karier?",
+        "Halo {player}! Sudah siap ambil shift kerja hari ini atau mau cek lowongan posisi dengan gaji lebih tinggi?"
+      ],
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Buka daftar lowongan kerja & karier di HP dong, Pak Hendra!",
+          "next": null,
+          "effects": [{ "type": "open_karier" }]
+        },
+        {
+          "text": "Pak, skill apa yang paling dicari buat posisi gaji tertinggi?",
+          "next": "career_advice",
+          "effects": [
+            { "type": "add_affinity", "npcId": "npc_pak_hendra", "points": 10 },
+            { "type": "add_stats", "gains": { "komunikasi": 1, "finansial": 1 } }
+          ]
+        },
+        {
+          "text": "Siap Pak, saya lanjut ke meja kerja dulu ya!",
+          "next": "bye_hendra"
+        }
+      ]
+    },
+    "start_kota": {
+      "id": "start_kota",
+      "speaker": "npc",
+      "skipTimeGreeting": true,
+      "text": "Halo {player}! Kebetulan ketemu di Pusat Kota Harmoni. Lagi survei kawasan perkantoran ya? Bagus banget persiapkan diri sejak awal!",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Iya Pak! Saya mau siapin stat dari sekarang biar bisa kerja keren nanti!",
+          "next": "kota_encourage",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_pak_hendra", "points": 8 }]
+        },
+        {
+          "text": "Selamat beristirahat sore Pak Hendra!",
+          "next": "bye_hendra"
+        }
+      ]
+    },
+    "career_advice": {
+      "id": "career_advice",
+      "speaker": "npc",
+      "text": "Ada 4 jalur keren di sini: Operasional (entry-level), Marketing & PR (butuh Komunikasi 35 & Penampilan 30), Personal Trainer (Kekuatan 45 & Komunikasi 25), dan Analis Keuangan Junior (Kecerdasan 45 & Finansial 40 — gaji tertinggi!).",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "surprised"
+    },
+    "kota_encourage": {
+      "id": "kota_encourage",
+      "speaker": "npc",
+      "text": "Mantap! Begitu kamu lulus SMA, langsung mampir ke meja HR di Gedung Perkantoran. Saya tunggu lamaranmu ya!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "bye_hendra": {
+      "id": "bye_hendra",
+      "speaker": "npc",
+      "text": "Sukses selalu, {player}! Jaga integritas, terus belajar, dan kelola penghasilanmu dengan bijak.",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    }
+  }
+}

@@ -5,18 +5,18 @@
  * smartphone chassis (never clipped, unified light-pastel mobile theme, zero pure emojis!):
  *   1. Beranda (App Launcher Grid)
  *   2. Info Karakter (Profil, Umur, Tahap, 6 Kemampuan & Berkah Masjid)
- *   3. Kontak (12 NPC, Keakraban, Hadiah Favorit & Lokasi Real-Time)
+ *   3. Kontak (15 NPC, Keakraban, Hadiah Favorit & Lokasi Real-Time)
  *   4. Peta Dunia (Harmoni Maps — Peta Interaktif Kawasan Awal & Pusat Kota + Info Gedung)
- *   5. Tabungan (Buku Kas, Saldo Kas/Tabungan & Riwayat Transaksi)
- *   6. Anggaran (Perencana Pos Bulanan Interaktif)
+ *   5. Tabungan (Buku Kas, Saldo Kas/Tabungan, Rapor Bulanan & Riwayat Transaksi)
+ *   6. Anggaran (Perencana Pos Bulanan Interaktif + Realisasi Aktual vs Anggaran)
  *   7. Karier & Kos (Jalur Kuliah/Kerja Pasca-SMA & Sewa Kos vs Apartemen)
- *   8. Pengaturan (Simpan, Audio, Lewati Tutorial Sepenuhnya, Panduan, Keluar & Reset)
+ *   8. Pengaturan (Simpan, Ekspor/Impor Kode Save Offline, Audio, Lewati Tutorial & Reset)
  *
  * Anti-XSS: DOM creation + textContent only.
  */
 
 import { AccountId } from '../domain/accounts.js';
-import { getCash, getSavings, addEntry, createRentEntry, createTuitionEntry } from '../domain/ledger.js';
+import { getCash, getSavings, getTotalExpense, addEntry, createRentEntry, createTuitionEntry } from '../domain/ledger.js';
 import { STAT_DEFINITIONS, normalizeStats, getStatRank, getAverageStat, getEffectiveMaxEnergy } from '../domain/characterStats.js';
 import { NPC_REGISTRY, normalizeAffinity, getAffinityStageInfo, XP_PER_STAGE } from '../domain/affinity.js';
 import { formatNpcWhereabouts, getNPCsAtMap } from '../domain/npcSchedule.js';
@@ -28,7 +28,8 @@ import { WORLD_AREAS, resolveAreaForMap } from '../domain/worldAtlas.js';
 import { getOjekAreaContext, canOrderOjek, pickOjekDriver, OJEK_FLAT_FARE, OJEK_RIDE_MINUTES } from '../domain/ojekOnline.js';
 import { ITEMS_MAP } from '../domain/itemsCatalog.js';
 import { emit, DOMAIN_EVENTS } from '../domain/events.js';
-import { saveGame, resetSave } from '../state/persistence.js';
+import { saveGame, resetSave, exportSaveCode, importSaveCode } from '../state/persistence.js';
+import { showMonthlyReportModal } from './monthlyReportModal.js';
 import { audioManager } from '../game/audioManager.js';
 import { createSvgIcon } from './icons.js';
 
@@ -851,6 +852,19 @@ export function openSmartphoneMenu(container, store, options = {}) {
     hero.appendChild(split);
     bodyEl.appendChild(hero);
 
+    // v9.5 Rapor Keuangan Bulanan button (evaluates current month via domain/evaluation.js)
+    const reportBtn = document.createElement('button');
+    reportBtn.type = 'button';
+    reportBtn.className = 'ph-btn-primary';
+    reportBtn.textContent = `Lihat Rapor Keuangan Bulan ${state.clock?.month || 1}`;
+    reportBtn.addEventListener('click', () => {
+      audioManager.playSfx('ui_click');
+      const curState = store.getState();
+      closeSmartphoneMenu();
+      showMonthlyReportModal(container, curState, curState?.clock?.month || 1);
+    });
+    bodyEl.appendChild(reportBtn);
+
     const sec = document.createElement('div');
     sec.className = 'ph-section-title';
     sec.textContent = `Riwayat Transaksi (${entries.length})`;
@@ -906,12 +920,38 @@ export function openSmartphoneMenu(container, store, options = {}) {
     const draft = {};
     cats.forEach(c => { draft[c.key] = Math.min(maxSlider, Number(c.def) || 0); });
 
+    // v9.5 Compute real actual monthly spending & savings deposits from ledger
+    const curMonth = state.clock?.month || 1;
+    const ledger = state.ledger;
+    const monthSavDeposit = (ledger?.entries || [])
+      .filter(e => (e.month || 1) === curMonth)
+      .reduce((acc, e) => {
+        if (e.kind === 'savings_deposit') {
+          const amt = (e.lines || []).find(l => l.accountId === AccountId.TABUNGAN && l.side === 'D')?.amount || 0;
+          return acc + amt;
+        }
+        return acc;
+      }, 0);
+    const actualByCat = {
+      makan: getTotalExpense(ledger, curMonth, 'jajan'),
+      transport: getTotalExpense(ledger, curMonth, 'transportasi'),
+      pendidikan: getTotalExpense(ledger, curMonth, 'sekolah') +
+        getTotalExpense(ledger, curMonth, 'pendidikan') +
+        getTotalExpense(ledger, curMonth, 'sewa'),
+      hiburan: getTotalExpense(ledger, curMonth, 'hiburan') +
+        getTotalExpense(ledger, curMonth, 'gym') +
+        getTotalExpense(ledger, curMonth, 'perawatanDiri') +
+        getTotalExpense(ledger, curMonth, 'komunikasi') +
+        getTotalExpense(ledger, curMonth, 'lainLain'),
+      tabungan: monthSavDeposit,
+    };
+
     const sumCard = document.createElement('div');
     sumCard.className = 'ph-card ph-budget-sum';
     const sumTop = document.createElement('div');
     sumTop.className = 'ph-row-between';
     const sumLbl = document.createElement('span');
-    sumLbl.textContent = isPostSma ? 'Alokasi Pendapatan Bulan Ini' : 'Total Alokasi Bulan Ini';
+    sumLbl.textContent = isPostSma ? `Alokasi Bulan ${curMonth}` : `Total Alokasi Bulan ${curMonth}`;
     const sumVal = document.createElement('strong');
     sumTop.append(sumLbl, sumVal);
     const sumRem = document.createElement('div');
@@ -950,13 +990,50 @@ export function openSmartphoneMenu(container, store, options = {}) {
       slider.step = '25000';
       slider.value = String(draft[c.key]);
       slider.className = 'ph-range';
+
+      // Actual vs Budget progress bar
+      const actualVal = actualByCat[c.key] || 0;
+      const actMeta = document.createElement('div');
+      actMeta.className = 'ph-row-between';
+      actMeta.style.cssText = 'font-size:10px;color:#6E5A46;margin-top:2px;';
+      const actLabel = document.createElement('span');
+      const actPctEl = document.createElement('strong');
+      actMeta.append(actLabel, actPctEl);
+
+      const track = document.createElement('div');
+      track.className = 'ph-bar-track sm';
+      const fill = document.createElement('div');
+      fill.className = 'ph-bar-fill';
+      track.appendChild(fill);
+
+      const updateActualBar = () => {
+        const targetVal = draft[c.key] || 0;
+        const pct = targetVal > 0 ? Math.round((actualVal / targetVal) * 100) : (actualVal > 0 ? 100 : 0);
+        const clamped = Math.min(100, pct);
+        fill.style.width = `${clamped}%`;
+        if (c.key === 'tabungan') {
+          actLabel.textContent = `Tersetor: ${rp(actualVal)}`;
+          fill.style.background = pct >= 100 ? '#16A34A' : '#3B82F6';
+          actPctEl.style.color = pct >= 100 ? '#15803D' : '#1D4ED8';
+          actPctEl.textContent = `${pct}% target`;
+        } else {
+          actLabel.textContent = `Terpakai: ${rp(actualVal)}`;
+          const isOver = targetVal > 0 ? actualVal > targetVal : actualVal > 0;
+          fill.style.background = isOver ? '#DC2626' : (pct >= 80 ? '#D97706' : '#22C55E');
+          actPctEl.style.color = isOver ? '#B91C1C' : (pct >= 80 ? '#B45309' : '#15803D');
+          actPctEl.textContent = isOver ? `${pct}% (Lewat!)` : `${pct}%`;
+        }
+      };
+
       slider.addEventListener('input', () => {
         draft[c.key] = Number(slider.value);
         valSpan.textContent = rp(draft[c.key]);
+        updateActualBar();
         refreshSummary();
       });
 
-      card.append(top, slider);
+      updateActualBar();
+      card.append(top, slider, actMeta, track);
       list.appendChild(card);
     });
     bodyEl.appendChild(list);
@@ -1246,6 +1323,79 @@ export function openSmartphoneMenu(container, store, options = {}) {
       s1.appendChild(exitBtn);
     }
     bodyEl.appendChild(s1);
+
+    // 1b. v9.5 Offline Save Backup / Transfer Code (Web <-> Android without database)
+    const sBackup = document.createElement('div');
+    sBackup.className = 'ph-card ph-stack';
+    sBackup.appendChild(Object.assign(document.createElement('strong'), { textContent: 'Cadangkan & Pindah Save (Offline)' }));
+    sBackup.appendChild(Object.assign(document.createElement('div'), {
+      className: 'ph-sub-hint',
+      textContent: 'Salin Kode Save untuk backup atau pindah progres antara Web & Android tanpa server.'
+    }));
+
+    const codeBox = document.createElement('textarea');
+    codeBox.rows = 3;
+    codeBox.placeholder = 'Tempel kode LJ95:... di sini untuk impor, atau klik Ekspor di bawah.';
+    codeBox.style.cssText = 'width:100%;font-family:monospace;font-size:10px;padding:7px 8px;border-radius:8px;border:1.5px solid #D5C3AA;background:#FFFDF8;color:#3D2616;resize:vertical;box-sizing:border-box;';
+
+    const backupStatus = document.createElement('div');
+    backupStatus.className = 'ph-sub-hint';
+    backupStatus.style.display = 'none';
+
+    const backupRow = document.createElement('div');
+    backupRow.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:6px;';
+
+    const exportBtn = document.createElement('button');
+    exportBtn.type = 'button';
+    exportBtn.className = 'ph-btn-sm primary';
+    exportBtn.textContent = 'Ekspor & Salin';
+    exportBtn.addEventListener('click', async () => {
+      const exp = exportSaveCode(store.getState());
+      if (!exp?.success || !exp.code) {
+        showPhoneToast(exp?.error || 'Gagal membuat kode save.');
+        return;
+      }
+      const code = exp.code;
+      codeBox.value = code;
+      codeBox.focus();
+      codeBox.select();
+      let copied = false;
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(code);
+          copied = true;
+        }
+      } catch (_) { /* Android WebView fallback: textarea already selected */ }
+      backupStatus.style.display = 'block';
+      backupStatus.style.color = '#15803D';
+      backupStatus.textContent = copied
+        ? `Kode tersalin (${code.length} karakter)! Simpan di catatan atau kirim ke perangkat lain.`
+        : `Kode siap (${code.length} karakter) — tahan & salin teks di kotak atas.`;
+      showPhoneToast(copied ? 'Kode Save disalin ke clipboard!' : 'Kode Save siap disalin!');
+    });
+
+    const importBtn = document.createElement('button');
+    importBtn.type = 'button';
+    importBtn.className = 'ph-btn-sm amber';
+    importBtn.textContent = 'Impor Save';
+    importBtn.addEventListener('click', () => {
+      const res = importSaveCode(codeBox.value);
+      if (!res?.success) {
+        backupStatus.style.display = 'block';
+        backupStatus.style.color = '#B91C1C';
+        backupStatus.textContent = res?.error || 'Kode save tidak valid.';
+        return;
+      }
+      backupStatus.style.display = 'block';
+      backupStatus.style.color = '#15803D';
+      backupStatus.textContent = `Save "${res.state?.character?.name || 'Pemain'}" valid! Memuat ulang...`;
+      showPhoneToast('Save berhasil diimpor! Memuat ulang...');
+      setTimeout(() => window.location.reload(), 650);
+    });
+
+    backupRow.append(exportBtn, importBtn);
+    sBackup.append(codeBox, backupRow, backupStatus);
+    bodyEl.appendChild(sBackup);
 
     // 2. Pengaturan Audio
     const s2 = document.createElement('div');

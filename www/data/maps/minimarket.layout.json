@@ -30,21 +30,22 @@
   "walls": [
     {
       "x": 1,
-      "y": 1,
+      "y": 0,
       "w": 22,
-      "h": 1
+      "h": 2,
+      "role": "back_wall"
     },
     {
       "x": 1,
-      "y": 1,
+      "y": 0,
       "w": 1,
-      "h": 16
+      "h": 17
     },
     {
       "x": 22,
-      "y": 1,
+      "y": 0,
       "w": 1,
-      "h": 16
+      "h": 17
     },
     {
       "x": 1,
@@ -272,6 +273,49 @@
       "w": 1,
       "h": 1,
       "collidable": true
+    },
+    {
+      "id": "mini_jam_dinding",
+      "assetId": "furn_jam_dinding",
+      "label": "Jam Dinding Toko",
+      "class_": "wall_decor",
+      "x": 10.5,
+      "y": 0.45,
+      "w": 1,
+      "h": 1,
+      "collidable": false
+    },
+    {
+      "id": "mini_poster_promo",
+      "assetId": "furn_papan_pengumuman",
+      "label": "Info Promo Hemat",
+      "class_": "wall_decor",
+      "x": 14.5,
+      "y": 0.35,
+      "w": 2.5,
+      "h": 1.2,
+      "collidable": false
+    },
+    {
+      "id": "mini_keset",
+      "assetId": "furn_keset_dapur",
+      "label": "Keset Masuk",
+      "class_": "floor_decal",
+      "x": 11,
+      "y": 15.4,
+      "w": 2,
+      "h": 1,
+      "collidable": false
+    },
+    {
+      "id": "mini_tanaman",
+      "assetId": "furn_tanaman_kantor",
+      "label": "Tanaman Sudut",
+      "x": 2.2,
+      "y": 13.8,
+      "w": 1.2,
+      "h": 1.8,
+      "collidable": true
     }
   ],
   "interactables": [
@@ -339,6 +383,79 @@
         }
       ],
       "dialogId": "dia_maya_minimarket"
+    }
+  ],
+  "interiorTheme": {
+    "brightInterior": true,
+    "voidColor": "#2B3542",
+    "wallCrown": "#2C5E9E",
+    "wallUpper": "#F9FBF9",
+    "wallStripe": "#E34A3B",
+    "wallStripe2": "#2F82D6",
+    "wallLower": "#E2ECF5",
+    "wallBase": "#446380",
+    "wallSide": "#B7C9DC"
+  },
+  "indoorLights": [
+    {
+      "x": 7,
+      "y": 6,
+      "radius": 230,
+      "color": "#FFFFFF",
+      "intensity": 0.15
+    },
+    {
+      "x": 17,
+      "y": 6,
+      "radius": 230,
+      "color": "#FFFFFF",
+      "intensity": 0.15
+    },
+    {
+      "x": 7,
+      "y": 13,
+      "radius": 220,
+      "color": "#F8FCFF",
+      "intensity": 0.14
+    },
+    {
+      "x": 17,
+      "y": 13,
+      "radius": 220,
+      "color": "#F8FCFF",
+      "intensity": 0.14
+    }
+  ],
+  "floorDetails": [
+    {
+      "kind": "sunbeam",
+      "x": 9.5,
+      "y": 12.5,
+      "w": 5.0,
+      "h": 3.5,
+      "color": "#FFFBE0",
+      "alpha": 0.22,
+      "slantTiles": 0.6
+    },
+    {
+      "kind": "text",
+      "x": 12.0,
+      "y": 6.0,
+      "label": "LORONG SNACK & MINUMAN",
+      "fontSize": 9,
+      "color": "#486680",
+      "stroke": "#FFFFFF",
+      "strokeThickness": 2
+    },
+    {
+      "kind": "text",
+      "x": 6.0,
+      "y": 15.6,
+      "label": "KASIR",
+      "fontSize": 8,
+      "color": "#B63E32",
+      "stroke": "#FFFFFF",
+      "strokeThickness": 2
     }
   ]
 }

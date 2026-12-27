@@ -70,6 +70,12 @@ export class NPCManager {
       npc_riko: 'npc_penjaga_game',
       npc_penjaga_game: 'npc_penjaga_game',
       npc_operator_game: 'npc_penjaga_game',
+      npc_bu_ratna: 'npc_bu_ratna',
+      npc_ratna: 'npc_bu_ratna',
+      npc_pak_hendra: 'npc_pak_hendra',
+      npc_hendra: 'npc_pak_hendra',
+      npc_kak_nadia: 'npc_kak_nadia',
+      npc_nadia: 'npc_kak_nadia',
     };
 
     // Individual assetId (e.g. npc_siswa_1, npc_warga_bapak_peci, npc_budi) takes top priority
@@ -328,6 +334,9 @@ export class NPCManager {
     if (id === 'npc_rani' || id === 'npc_siti') return 'dia_rani_game';
     if (id === 'npc_coach_tegar') return 'dia_coach_gym';
     if (id === 'npc_ustadz_farhan') return 'dia_ustadz_masjid';
+    if (id === 'npc_bu_ratna' || id === 'npc_ratna') return 'dia_ratna_kos';
+    if (id === 'npc_pak_hendra' || id === 'npc_hendra') return 'dia_hendra_kantor';
+    if (id === 'npc_kak_nadia' || id === 'npc_nadia') return 'dia_nadia_kampus';
     return null;
   }
 

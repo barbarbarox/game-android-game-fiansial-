@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "id": "kantor",
   "displayName": "Gedung Perkantoran Harmoni",
   "type": "interior",
@@ -30,21 +30,22 @@
   "walls": [
     {
       "x": 1,
-      "y": 1,
+      "y": 0,
       "w": 20,
-      "h": 1
+      "h": 2,
+      "role": "back_wall"
     },
     {
       "x": 1,
-      "y": 1,
+      "y": 0,
       "w": 1,
-      "h": 14
+      "h": 15
     },
     {
       "x": 20,
-      "y": 1,
+      "y": 0,
       "w": 1,
-      "h": 14
+      "h": 15
     },
     {
       "x": 1,
@@ -110,33 +111,138 @@
   ],
   "furniture": [
     {
+      "id": "knt_jendela_1",
+      "assetId": "furn_jendela_kantor",
+      "label": "Jendela Kantor Kiri",
+      "class_": "wall_decor",
+      "x": 2.8,
+      "y": 0.2,
+      "w": 3.2,
+      "h": 1.65,
+      "collidable": false
+    },
+    {
+      "id": "knt_jam",
+      "assetId": "furn_jam_dinding",
+      "label": "Jam Dinding Kantor",
+      "class_": "wall_decor",
+      "x": 6.6,
+      "y": 0.45,
+      "w": 1.1,
+      "h": 1.1,
+      "collidable": false
+    },
+    {
+      "id": "knt_jendela_2",
+      "assetId": "furn_jendela_kantor",
+      "label": "Jendela Kantor Tengah",
+      "class_": "wall_decor",
+      "x": 8.8,
+      "y": 0.2,
+      "w": 3.2,
+      "h": 1.65,
+      "collidable": false
+    },
+    {
+      "id": "knt_info",
+      "assetId": "furn_papan_pengumuman",
+      "label": "Papan Lowongan & Target",
+      "class_": "wall_decor",
+      "x": 12.6,
+      "y": 0.3,
+      "w": 2.6,
+      "h": 1.4,
+      "collidable": false
+    },
+    {
+      "id": "knt_jendela_3",
+      "assetId": "furn_jendela_kantor",
+      "label": "Jendela Kantor Kanan",
+      "class_": "wall_decor",
+      "x": 15.8,
+      "y": 0.2,
+      "w": 3.2,
+      "h": 1.65,
+      "collidable": false
+    },
+    {
+      "id": "knt_arsip1",
+      "assetId": "furn_rak_arsip_kantor",
+      "label": "Rak Arsip Kiri",
+      "x": 2.2,
+      "y": 2.2,
+      "w": 1.8,
+      "h": 2.2,
+      "collidable": true
+    },
+    {
       "id": "knt_desk1",
       "assetId": "furn_meja_kantor_pc",
       "label": "Workstation 1",
-      "x": 3.5,
-      "y": 3,
-      "w": 3,
-      "h": 2,
+      "x": 4.4,
+      "y": 2.7,
+      "w": 3.0,
+      "h": 2.0,
       "collidable": true
+    },
+    {
+      "id": "knt_kursi1",
+      "assetId": "furn_kursi_belajar",
+      "label": "Kursi Kerja 1",
+      "x": 5.4,
+      "y": 4.7,
+      "w": 1.0,
+      "h": 1.0,
+      "collidable": false
     },
     {
       "id": "knt_desk2",
       "assetId": "furn_meja_kantor_pc",
       "label": "Workstation 2",
-      "x": 9.5,
-      "y": 3,
-      "w": 3,
-      "h": 2,
+      "x": 9.2,
+      "y": 2.7,
+      "w": 3.0,
+      "h": 2.0,
       "collidable": true
+    },
+    {
+      "id": "knt_kursi2",
+      "assetId": "furn_kursi_belajar",
+      "label": "Kursi Kerja 2",
+      "x": 10.2,
+      "y": 4.7,
+      "w": 1.0,
+      "h": 1.0,
+      "collidable": false
     },
     {
       "id": "knt_desk3",
       "assetId": "furn_meja_kantor_pc",
       "label": "Workstation 3",
-      "x": 15.5,
-      "y": 3,
-      "w": 3,
-      "h": 2,
+      "x": 14.0,
+      "y": 2.7,
+      "w": 3.0,
+      "h": 2.0,
+      "collidable": true
+    },
+    {
+      "id": "knt_kursi3",
+      "assetId": "furn_kursi_belajar",
+      "label": "Kursi Kerja 3",
+      "x": 15.0,
+      "y": 4.7,
+      "w": 1.0,
+      "h": 1.0,
+      "collidable": false
+    },
+    {
+      "id": "knt_arsip2",
+      "assetId": "furn_rak_arsip_kantor",
+      "label": "Rak Arsip HR",
+      "x": 17.8,
+      "y": 2.2,
+      "w": 1.9,
+      "h": 2.2,
       "collidable": true
     },
     {
@@ -144,30 +250,120 @@
       "assetId": "furn_meja_kantor_pc",
       "label": "Meja Kerja Kamu",
       "x": 6.5,
-      "y": 8,
-      "w": 3,
-      "h": 2,
+      "y": 8.0,
+      "w": 3.0,
+      "h": 2.0,
       "collidable": true
+    },
+    {
+      "id": "knt_kursi4",
+      "assetId": "furn_kursi_belajar",
+      "label": "Kursi Kerja Kamu",
+      "x": 7.5,
+      "y": 10.0,
+      "w": 1.0,
+      "h": 1.0,
+      "collidable": false
     },
     {
       "id": "knt_desk5",
       "assetId": "furn_meja_kerja_modern",
       "label": "Meja HR & Karier",
-      "x": 13,
-      "y": 8,
-      "w": 3,
-      "h": 2,
+      "x": 13.0,
+      "y": 8.0,
+      "w": 3.0,
+      "h": 2.0,
       "collidable": true
     },
     {
-      "id": "knt_info",
-      "assetId": "furn_papan_pengumuman",
-      "label": "Papan Lowongan Kerja",
-      "x": 14,
-      "y": 1.4,
-      "w": 3,
-      "h": 1.5,
-      "class_": "wall_decor",
+      "id": "knt_kursi5",
+      "assetId": "furn_kursi_belajar",
+      "label": "Kursi Wawancara HR",
+      "x": 14.0,
+      "y": 10.0,
+      "w": 1.0,
+      "h": 1.0,
+      "collidable": false
+    },
+    {
+      "id": "knt_sofa",
+      "assetId": "furn_sofa_tunggu",
+      "label": "Sofa Tunggu Pelamar",
+      "x": 2.4,
+      "y": 11.4,
+      "w": 3.0,
+      "h": 1.8,
+      "collidable": true
+    },
+    {
+      "id": "knt_meja_tamu",
+      "assetId": "furn_meja_tamu",
+      "label": "Meja Majalah Lobi",
+      "x": 6.0,
+      "y": 12.2,
+      "w": 1.8,
+      "h": 1.3,
+      "collidable": true
+    },
+    {
+      "id": "knt_tanaman_1",
+      "assetId": "furn_tanaman_kantor",
+      "label": "Tanaman Lobi Kiri",
+      "x": 2.3,
+      "y": 7.4,
+      "w": 1.2,
+      "h": 1.9,
+      "collidable": true
+    },
+    {
+      "id": "knt_kopi",
+      "assetId": "furn_mesin_kopi_kantor",
+      "label": "Mesin Kopi Kantor",
+      "x": 18.2,
+      "y": 8.2,
+      "w": 1.3,
+      "h": 2.1,
+      "collidable": true
+    },
+    {
+      "id": "knt_dispenser",
+      "assetId": "furn_dispenser_galon",
+      "label": "Dispenser Air Kantor",
+      "x": 16.8,
+      "y": 11.8,
+      "w": 1.1,
+      "h": 1.9,
+      "collidable": true
+    },
+    {
+      "id": "knt_arsip3",
+      "assetId": "furn_rak_arsip_kantor",
+      "label": "Rak Arsip Dokumen",
+      "x": 18.0,
+      "y": 11.6,
+      "w": 1.8,
+      "h": 2.2,
+      "collidable": true
+    },
+    {
+      "id": "knt_tanaman_2",
+      "assetId": "furn_tanaman_kantor",
+      "label": "Tanaman Lobi Kanan",
+      "x": 14.6,
+      "y": 12.6,
+      "w": 1.2,
+      "h": 1.9,
+      "collidable": true
+    },
+    {
+      "id": "knt_keset",
+      "assetId": "furn_keset_dapur",
+      "label": "Keset Lobi Kantor",
+      "class_": "floor_decal",
+      "x": 10.0,
+      "y": 13.8,
+      "w": 2.0,
+      "h": 1.0,
       "collidable": false
     }
   ],
@@ -207,5 +403,108 @@
       "prompt": "Tekan [E] Keluar ke Pusat Kota Harmoni"
     }
   ],
-  "npcs": []
+  "npcs": [],
+  "interiorTheme": {
+    "brightInterior": true,
+    "voidColor": "#26303D",
+    "wallCrown": "#2C5682",
+    "wallUpper": "#F4F7FB",
+    "wallStripe": "#2E6DA8",
+    "wallStripe2": "#42B09C",
+    "wallLower": "#D4DFEC",
+    "wallBase": "#39526D",
+    "wallSide": "#A8BAD0"
+  },
+  "indoorLights": [
+    {
+      "x": 6.5,
+      "y": 5.5,
+      "radius": 230,
+      "color": "#F8FCFF",
+      "intensity": 0.16
+    },
+    {
+      "x": 15.5,
+      "y": 5.5,
+      "radius": 230,
+      "color": "#F8FCFF",
+      "intensity": 0.16
+    },
+    {
+      "x": 6.5,
+      "y": 11,
+      "radius": 220,
+      "color": "#FFFDF4",
+      "intensity": 0.14
+    },
+    {
+      "x": 15.5,
+      "y": 11,
+      "radius": 220,
+      "color": "#FFFDF4",
+      "intensity": 0.14
+    }
+  ],
+  "floorDetails": [
+    {
+      "kind": "sunbeam",
+      "x": 3.2,
+      "y": 2.0,
+      "w": 3.2,
+      "h": 5.0,
+      "color": "#FFFDE6",
+      "alpha": 0.22,
+      "slantTiles": 0.9
+    },
+    {
+      "kind": "sunbeam",
+      "x": 9.4,
+      "y": 2.0,
+      "w": 3.2,
+      "h": 5.0,
+      "color": "#FFFDE6",
+      "alpha": 0.22,
+      "slantTiles": 0.9
+    },
+    {
+      "kind": "sunbeam",
+      "x": 15.5,
+      "y": 2.0,
+      "w": 3.2,
+      "h": 5.0,
+      "color": "#FFFDE6",
+      "alpha": 0.22,
+      "slantTiles": 0.9
+    },
+    {
+      "kind": "text",
+      "x": 8.0,
+      "y": 7.55,
+      "label": "ZONA KERJA SHIFT",
+      "fontSize": 8,
+      "color": "#35567A",
+      "stroke": "#F4F7FB",
+      "strokeThickness": 2
+    },
+    {
+      "kind": "text",
+      "x": 14.5,
+      "y": 7.55,
+      "label": "DIVISI HR & KARIER",
+      "fontSize": 8,
+      "color": "#2B7A6C",
+      "stroke": "#F4F7FB",
+      "strokeThickness": 2
+    },
+    {
+      "kind": "text",
+      "x": 17.5,
+      "y": 11.4,
+      "label": "PANTRY KOPI",
+      "fontSize": 8,
+      "color": "#6E5034",
+      "stroke": "#F4F7FB",
+      "strokeThickness": 2
+    }
+  ]
 }

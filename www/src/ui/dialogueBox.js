@@ -859,6 +859,12 @@ function executeEffects(effects = []) {
         break;
       }
 
+      case 'open_karier': {
+        closeDialogue();
+        document.dispatchEvent(new CustomEvent('lj:openPanel', { detail: { panel: 'karier' } }));
+        break;
+      }
+
       default:
         console.warn(`[Dialogue] Effect tipe tidak dikenal / tidak di-whitelist: ${eff.type}`);
     }

@@ -11,10 +11,10 @@ import { getTotalIncome, getTotalExpense, getCash, getSavings } from './ledger.j
  * @param {object} config
  * @returns {object} month summary
  */
-export function evaluateMonth(ledger, month, config) {
+export function evaluateMonth(ledger, month, config = {}) {
   const income = getTotalIncome(ledger, month);
   const expense = getTotalExpense(ledger, month);
-  const categories = config.categories ?? {};
+  const categories = config?.categories ?? {};
 
   const categoryBreakdown = Object.keys(categories).map(catId => ({
     categoryId: catId,
@@ -39,8 +39,8 @@ export function evaluateMonth(ledger, month, config) {
  * @param {object} config
  * @returns {object} phase1Result
  */
-export function evaluatePhase1(ledger, config) {
-  const months = config.months ?? 2;
+export function evaluatePhase1(ledger, config = {}) {
+  const months = config?.months ?? 2;
   const monthResults = [];
 
   for (let m = 1; m <= months; m++) {

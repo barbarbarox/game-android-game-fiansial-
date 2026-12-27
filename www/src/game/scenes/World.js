@@ -11,15 +11,12 @@
 import { PlayerController } from '../player.js';
 import { NPCManager } from '../npc.js';
 import { createHUD } from '../../ui/hud.js';
-import { createCashbookModal } from '../../ui/cashbook.js';
-import { createBudgetModal } from '../../ui/budgetPanel.js';
 import { createShopModal, closeShopModal } from '../../ui/shopPanel.js';
-import { createSettingsModal } from '../../ui/settings.js';
-import { createCreditsModal } from '../../ui/credits.js';
-import { createStatusModal, closeStatusModal, isStatusModalOpen } from '../../ui/statusPanel.js';
 import { openSmartphoneMenu, closeSmartphoneMenu, isSmartphoneOpen } from '../../ui/smartphoneMenu.js';
 import { openBusStopModal, closeBusStopModal } from '../../ui/busStopModal.js';
 import { createMasjidModal, closeMasjidModal } from '../../ui/masjidPanel.js';
+import { createDecisionModal, closeDecisionModal, isDecisionModalOpen } from '../../ui/decisionDialog.js';
+import { showMonthlyReportModal, closeMonthlyReportModal } from '../../ui/monthlyReportModal.js';
 import { playStoryChapter, isStoryCutsceneOpen } from '../../ui/storyCutscene.js';
 import { LightingSystem } from '../effects/lightingSystem.js';
 import { audioManager } from '../audioManager.js';
@@ -27,9 +24,10 @@ import { createProceduralTiles } from '../../assets-gen/groundTiles.js';
 import { saveGame } from '../../state/persistence.js';
 import {
   addEntry, createAllowanceEntry, createSavingsDepositEntry, createSavingsWithdrawEntry,
-  createExpenseEntry, createRezekiEntry, createSalaryEntry, createRentEntry, createTuitionEntry,
+  createExpenseEntry, createIncomeEntry, createRezekiEntry, createSalaryEntry, createRentEntry, createTuitionEntry,
   getCash, getSavings
 } from '../../domain/ledger.js';
+import { createEventEngine, pickEvent, consumeEvent, serializeEngine, deserializeEngine } from '../../domain/eventEngine.js';
 import { advanceTime, isLocationOpen, formatClock, getTimeUntilWakeup, getTimeOfDay, DEFAULT_OPENING_HOURS } from '../../domain/clock.js';
 import { ACTIVITY_STAT_GAINS, applyStatGain, formatStatGainTokens, getEffectiveMaxEnergy } from '../../domain/characterStats.js';
 import { claimPendingRezeki } from '../../domain/blessing.js';
@@ -45,7 +43,7 @@ import { createHotbar } from '../../ui/hotbar.js';
 import { changeEnergy, calculateActivityDrain, canPerformActivity, DEFAULT_ENERGY_CONFIG } from '../../domain/energy.js';
 import { useItem, createInventory, addItem as domainAddItem } from '../../domain/inventory.js';
 import { ITEMS_MAP } from '../../domain/itemsCatalog.js';
-import { canMountVehicle } from '../../domain/vehicle.js';
+import { canMountVehicle, refuelPercent } from '../../domain/vehicle.js';
 import { canOrderOjek, createOjekExpense, pickOjekDriver, OJEK_RIDE_MINUTES } from '../../domain/ojekOnline.js';
 import { NavigationGrid } from '../navigationGrid.js';
 import { findBestInteractionTarget } from '../interactionTarget.js';
@@ -206,11 +204,23 @@ export class World extends Phaser.Scene {
       };
       document.addEventListener('lj:openPanel', this._onOpenPanelEvent);
 
+      // v9.5 Financial Dilemma Event Engine (E01-E11)
+      const eventsData = this.cache.json.get('eventsData') || { version: 1, events: [] };
+      const initEvState = store.getState();
+      if (initEvState?.eventEngine && typeof initEvState.eventEngine.rngState === 'number') {
+        this._eventEngine = deserializeEngine(eventsData, initEvState.eventEngine);
+      } else {
+        this._eventEngine = createEventEngine(eventsData, initEvState?.seed || ((Date.now() & 0x7fffffff) || 1));
+      }
+
       // v7 Multi-Stat Gains & v8.5 Tactile SFX on Activity / Cash / Stats / Savings / Budget!
       this._unsubscribers = [
         subscribe(DOMAIN_EVENTS.ACTIVITY_COMPLETED, (payload) => {
           if (payload?.activityId) {
             this._grantActivityStats(payload.activityId);
+            if (payload.activityId !== 'tidur' && payload.activityId !== 'makan_rumah') {
+              setTimeout(() => this._maybeTriggerFinancialEvent('activity', 0.35), 700);
+            }
           }
         }),
         subscribe(DOMAIN_EVENTS.SAVINGS_DEPOSITED, () => {
@@ -510,6 +520,44 @@ export class World extends Phaser.Scene {
     for (const ev of events) {
       if (!ev) continue;
 
+      if (ev.type === 'dayChanged') {
+        const cur = store.getState();
+        if (cur) {
+          const clk = cur.clock || { day: 1, month: 1, totalDays: 1, timeOfDay: 360 };
+          const totalDaysNow = clk.totalDays ?? ((clk.month - 1) * 30 + clk.day);
+          const flags = { ...(cur.flags || {}) };
+          let ledger = cur.ledger;
+          let changed = false;
+
+          // Resolve pending friend loan (E10) when due
+          if (flags.pendingLoan && totalDaysNow >= (flags.pendingLoan.dueTotalDay || 0)) {
+            const loan = flags.pendingLoan;
+            delete flags.pendingLoan;
+            changed = true;
+            if (Math.random() <= (loan.returnChance ?? 0.7)) {
+              const inc = createIncomeEntry(clk.day, clk.month, loan.amount, 'Pengembalian pinjaman teman', clk.timeOfDay || 360);
+              const lRes = addEntry(ledger, inc);
+              if (!lRes.error) {
+                ledger = lRes.ledger;
+                this.showPromptFeedback(`Temanmu menepati janji & mengembalikan Rp${loan.amount.toLocaleString('id-ID')}!`, 4500);
+              }
+            } else {
+              this.showPromptFeedback(`Sayang sekali, temanmu belum bisa mengembalikan pinjaman Rp${loan.amount.toLocaleString('id-ID')}.`, 4500);
+            }
+          }
+
+          if (changed) {
+            store.setState({ ledger, flags });
+            if (ledger !== cur.ledger) {
+              emit(DOMAIN_EVENTS.CASH_CHANGED, { cash: getCash(ledger) });
+            }
+          }
+
+          // Trigger a daily real-life financial dilemma (E01-E11) with gentle delay
+          setTimeout(() => this._maybeTriggerFinancialEvent('dayChanged', 0.65), 1400);
+        }
+      }
+
       if (ev.type === 'monthChanged') {
         const cur = store.getState();
         if (!cur) continue;
@@ -610,6 +658,15 @@ export class World extends Phaser.Scene {
         } else {
           this.showPromptFeedback(`Selamat datang di Bulan ${ev.newMonth}! Jangan lupa cek anggaran & uang saku.`, 4200);
         }
+
+        // v9.5 Automatically present the Monthly Financial Evaluation Report Card!
+        const completedMonth = ev.oldMonth || Math.max(1, (ev.newMonth || 2) - 1);
+        const uiContainer = document.getElementById('ui-container') || document.body;
+        const reportNotices = [...notices];
+        setTimeout(() => {
+          if (isStoryCutsceneOpen() || document.querySelector('#dialogue-overlay.visible')) return;
+          showMonthlyReportModal(uiContainer, store.getState(), completedMonth, { notices: reportNotices });
+        }, 600);
       }
 
       if (ev.type === 'yearChanged') {
@@ -1682,6 +1739,146 @@ export class World extends Phaser.Scene {
     startDialogue('dia_ibu_home', 'npc_ibu', null, { startNodeOverride: 'allowance_reminder_wakeup' });
   }
 
+  /**
+   * v9.5 Trigger a random Financial Dilemma Event (E01–E11) from events.phase1.json.
+   * Respects tutorial lock, open overlays, and max 1 event/day pacing (unless forced via debug).
+   */
+  _maybeTriggerFinancialEvent(source = 'dayChanged', chance = 0.55, force = false) {
+    if (!this._eventEngine) return null;
+    const store = this.game.registry.get('store');
+    if (!store) return null;
+    const st = store.getState();
+    if (!st || !st.ledger) return null;
+
+    // Never interrupt tutorial, cutscenes, dialogues, phone, or another modal
+    if (!force && st.tutorial?.active && !st.tutorial?.completed) return null;
+    if (isStoryCutsceneOpen() || isSmartphoneOpen() || isDecisionModalOpen()) return null;
+    if (document.querySelector('#dialogue-overlay.visible') || document.querySelector('.lj-modal-backdrop')) return null;
+
+    const clk = st.clock || { day: 1, month: 1, timeOfDay: 480 };
+    const dayKey = `${clk.month || 1}-${clk.day || 1}`;
+    if (!force && st.flags?.lastEventKey === dayKey) return null;
+
+    const gas = st.gasoline ?? 100;
+    const effectiveChance = (gas <= 20) ? Math.max(chance, 0.9) : chance;
+    if (!force && Math.random() > effectiveChance) return null;
+
+    // Normalize day cycle [1..30] so repeatable dilemmas stay active across Month 2+ & Post-SMA
+    const cycleDay = (((clk.day || 1) - 1) % 30) + 1;
+    const picked = pickEvent(
+      this._eventEngine,
+      { cash: getCash(st.ledger), gasoline: gas },
+      cycleDay,
+      1
+    );
+    if (!picked) return null;
+
+    if (!picked.repeatable) {
+      this._eventEngine = consumeEvent(this._eventEngine, picked.id);
+    }
+
+    const flags = { ...(st.flags || {}), lastEventKey: dayKey };
+    store.setState({
+      flags,
+      eventEngine: serializeEngine(this._eventEngine)
+    });
+
+    const uiContainer = document.getElementById('ui-container') || document.body;
+    createDecisionModal(uiContainer, picked, store.getState(), (choice) => {
+      return this._resolveFinancialEventChoice(picked, choice);
+    });
+    return picked;
+  }
+
+  _resolveFinancialEventChoice(eventData, choice) {
+    const store = this.game.registry.get('store');
+    if (!store || !choice) return { summary: '' };
+    const st = store.getState();
+    const clk = st.clock || { day: 1, month: 1, totalDays: 1, timeOfDay: 480 };
+    let ledger = st.ledger;
+    let gasoline = st.gasoline ?? 100;
+    const flags = { ...(st.flags || {}) };
+    const summaryParts = [];
+
+    const effects = Array.isArray(choice.effects) ? choice.effects : [];
+    for (const eff of effects) {
+      if (!eff || typeof eff !== 'object') continue;
+      if (eff.type === 'income' && eff.amount > 0) {
+        const res = addEntry(ledger, createIncomeEntry(clk.day, clk.month, eff.amount, eff.description || 'Pemasukan tambahan', clk.timeOfDay));
+        if (!res.error) {
+          ledger = res.ledger;
+          summaryParts.push(`+Rp${eff.amount.toLocaleString('id-ID')} Kas`);
+        }
+      } else if (eff.type === 'savings_withdraw' && eff.amount > 0) {
+        const res = addEntry(ledger, createSavingsWithdrawEntry(clk.day, clk.month, eff.amount, clk.timeOfDay));
+        if (!res.error) {
+          ledger = res.ledger;
+          summaryParts.push(`Tarik Tabungan Rp${eff.amount.toLocaleString('id-ID')}`);
+        }
+      } else if (eff.type === 'ledger' && eff.amount < 0) {
+        const amt = Math.abs(eff.amount);
+        const res = addEntry(ledger, createExpenseEntry(clk.day, clk.month, eff.categoryId || 'lainLain', amt, eff.description || 'Pengeluaran', clk.timeOfDay));
+        if (!res.error) {
+          ledger = res.ledger;
+          summaryParts.push(`-Rp${amt.toLocaleString('id-ID')}`);
+        }
+      } else if (eff.type === 'savings_deposit' && eff.amount > 0) {
+        const res = addEntry(ledger, createSavingsDepositEntry(clk.day, clk.month, eff.amount, clk.timeOfDay, 'Tabungan dari keputusan finansial'));
+        if (!res.error) {
+          ledger = res.ledger;
+          summaryParts.push(`+Rp${eff.amount.toLocaleString('id-ID')} Tabungan`);
+        }
+      } else if (eff.type === 'gasoline' && eff.amount > 0) {
+        const refRes = refuelPercent({ gasoline }, eff.amount, 500);
+        gasoline = refRes?.newGasoline ?? Math.min(100, gasoline + eff.amount);
+        summaryParts.push(`Bensin ${gasoline}%`);
+      } else if (eff.type === 'flag' && eff.key) {
+        flags[eff.key] = eff.value ?? true;
+      } else if (eff.type === 'loan_out' && eff.amount > 0) {
+        const res = addEntry(ledger, createExpenseEntry(clk.day, clk.month, 'lainLain', eff.amount, 'Meminjamkan uang ke teman', clk.timeOfDay));
+        if (!res.error) {
+          ledger = res.ledger;
+          const totalDaysNow = clk.totalDays ?? ((clk.month - 1) * 30 + clk.day);
+          flags.pendingLoan = {
+            amount: eff.amount,
+            returnChance: eff.returnChance ?? 0.7,
+            dueTotalDay: totalDaysNow + (eff.returnDays || 7)
+          };
+          summaryParts.push(`Pinjamkan Rp${eff.amount.toLocaleString('id-ID')}`);
+        }
+      }
+    }
+
+    // Reward Finansial literacy stat (+2 for disciplined/saving choices, +1 otherwise)
+    const isWise = (Array.isArray(choice.metrics) && choice.metrics.includes('disiplin')) ||
+      effects.some(e => e?.type === 'savings_deposit') ||
+      effects.length === 0;
+    const finGain = isWise ? 2 : 1;
+    const statRes = applyStatGain(st.stats, { finansial: finGain }, null, 0);
+    summaryParts.push(`+${finGain} Finansial`);
+
+    const updates = {
+      ledger,
+      gasoline,
+      flags,
+      stats: statRes.stats,
+      eventsResolved: (st.eventsResolved || 0) + 1,
+      eventEngine: serializeEngine(this._eventEngine)
+    };
+    if (effects.some(e => e?.type === 'savings_deposit')) {
+      updates.savingsEver = true;
+    }
+
+    store.setState(updates);
+    if (ledger !== st.ledger) {
+      emit(DOMAIN_EVENTS.CASH_CHANGED, { cash: getCash(ledger) });
+      emit(DOMAIN_EVENTS.SAVINGS_CHANGED, { savings: getSavings(ledger) });
+    }
+    emit(DOMAIN_EVENTS.STATS_CHANGED, statRes.stats);
+    saveGame(store.getState());
+    return { summary: summaryParts.join(' · ') };
+  }
+
   _exitToMainMenu() {
     const store = this.game.registry.get('store');
     if (store && this._player?.sprite) {
@@ -1733,7 +1930,10 @@ export class World extends Phaser.Scene {
       }
     }
     this._unsubscribers = [];
-    closeStatusModal();
+    closeDecisionModal();
+    closeMonthlyReportModal();
+    closeBusStopModal();
+    closeSmartphoneMenu();
     closeMasjidModal();
     this.scene.stop('World');
     this.scene.start('MainMenu');
@@ -1870,8 +2070,10 @@ export class World extends Phaser.Scene {
         if (ch) return playStoryChapter(ch.file, this.game.registry.get('store'));
         return false;
       },
-      openStatus: (tab = 'profil') => createStatusModal(document.getElementById('ui-container') || document.body, this.game.registry.get('store'), tab, (m) => this.showPromptFeedback(m, 3500)),
+      openStatus: (tab = 'profil') => this._openSmartphone?.(tab),
       openMasjid: () => createMasjidModal(document.getElementById('ui-container') || document.body, this.game.registry.get('store'), (m) => this.showPromptFeedback(m, 3500)),
+      triggerEvent: () => this._maybeTriggerFinancialEvent('debug', 1.0, true),
+      openMonthlyReport: (monthNum) => showMonthlyReportModal(document.getElementById('ui-container') || document.body, this.game.registry.get('store')?.getState(), monthNum),
       graduateNow: () => {
         const s = this.game.registry.get('store');
         if (!s) return null;

@@ -16,16 +16,16 @@ import { getNPCsAtMap, getMapNpcScheduleSignature } from '../domain/npcSchedule.
 import { getAmbientCitizensAtMap, getAmbientCitizensSignature } from '../domain/ambientCitizens.js';
 import { audioManager } from './audioManager.js';
 
-/** Floor colour palette for interior tiles */
+/** Floor colour palette for interior tiles (v9.5 unified bright Citampi x Stardew palettes) */
 const FLOOR_COLORS = {
-  lantai_kayu_kamar: { base: 0x8D6346, line: 0x6E4C33 },
-  keramik_kamar_mandi: { base: 0x4A88B8, line: 0x34658B },
-  keramik_ruang_tamu: { base: 0xC8B898, line: 0xA89878 },
-  keramik_dapur: { base: 0x98A8A0, line: 0x788880 },
-  lantai_koridor: { base: 0xB0A088, line: 0x887860 },
-  lantai_kelas: { base: 0x7C5C43, line: 0x5C3E28 },
-  lantai_kantin: { base: 0xA89878, line: 0x887858 },
-  keramik_minimarket: { base: 0xE0E0D8, line: 0xB8B8B0 },
+  lantai_kayu_kamar: { base: 0xD2A97B, line: 0xB38658, plank: true },
+  keramik_kamar_mandi: { base: 0x9AD0EC, alt: 0x88C2E2, line: 0x6DA9CC, checker: true },
+  keramik_ruang_tamu: { base: 0xEFE4CD, alt: 0xE7D9BC, line: 0xD2C1A0, checker: true },
+  keramik_dapur: { base: 0xDCE8E2, alt: 0xCFE0D7, line: 0xB2C9BE, checker: true },
+  lantai_koridor: { base: 0xE6DEC9, alt: 0xDDD3BA, line: 0xC6B99E, checker: true },
+  lantai_kelas: { base: 0xD4B083, line: 0xB79062, plank: true },
+  lantai_kantin: { base: 0xEFE3CC, alt: 0xE4D4B8, line: 0xCEBA99, checker: true },
+  keramik_minimarket: { base: 0xF5F7F2, alt: 0xEAF0E8, line: 0xD4DFD2, checker: true },
   keramik_kosmetik_pastel: { base: 0xF5E1E9, alt: 0xEED4DF, line: 0xDEC0CD, checker: true },
   // v9.1 Bright SPBU Harmoni Multi-Zone Flooring
   lantai_kios_spbu: { base: 0xD4DAE2, line: 0xBAC3CE },
@@ -43,12 +43,13 @@ const FLOOR_COLORS = {
   lantai_gym_turf: { base: 0x7BC680, line: 0x62AC68 },
   lantai_gym_karet: { base: 0xC4D1DE, line: 0xA8B8C8 },
   lantai_gym_resepsi: { base: 0xF6EFE2, alt: 0xECE2D0, line: 0xD8CBB4, checker: true },
-  lantai_masjid: { base: 0xD8D4C2, line: 0xB4AE98 },
-  lantai_masjid_karpet: { base: 0x2E7D5E, line: 0x215E46 },
-  lantai_kos: { base: 0xB8A68E, line: 0x96846E },
-  lantai_apartemen: { base: 0xA47E5A, line: 0x826042 },
-  lantai_kampus: { base: 0xD0C8B8, line: 0xADA494 },
-  lantai_kantor: { base: 0x606C82, line: 0x4A556A },
+  // v9.5 Bright Sunlit Masjid & Post-SMA Pusat Kota Interiors
+  lantai_masjid: { base: 0xF2ECDC, alt: 0xE8E0CB, line: 0xD2C7AE, checker: true },
+  lantai_masjid_karpet: { base: 0x2F8564, line: 0x22684D },
+  lantai_kos: { base: 0xDEC49E, line: 0xC2A378, plank: true },
+  lantai_apartemen: { base: 0xDFBE94, line: 0xC49E70, plank: true },
+  lantai_kampus: { base: 0xEFEAE0, alt: 0xE4DDD0, line: 0xCFC5B4, checker: true },
+  lantai_kantor: { base: 0xE4EBF3, alt: 0xD8E2EE, line: 0xBFCBDA, checker: true },
 };
 
 /** Exterior ground colour palette */

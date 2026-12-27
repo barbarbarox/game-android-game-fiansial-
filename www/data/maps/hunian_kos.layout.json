@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "id": "hunian_kos",
   "displayName": "Rumah Kos Harmoni",
   "type": "interior",
@@ -30,21 +30,22 @@
   "walls": [
     {
       "x": 1,
-      "y": 1,
+      "y": 0,
       "w": 16,
-      "h": 1
+      "h": 2,
+      "role": "back_wall"
     },
     {
       "x": 1,
-      "y": 1,
+      "y": 0,
       "w": 1,
-      "h": 13
+      "h": 14
     },
     {
       "x": 16,
-      "y": 1,
+      "y": 0,
       "w": 1,
-      "h": 13
+      "h": 14
     },
     {
       "x": 1,
@@ -110,65 +111,199 @@
   ],
   "furniture": [
     {
+      "id": "kos_jendela",
+      "assetId": "furn_jendela",
+      "label": "Jendela Kamar Kos",
+      "class_": "wall_decor",
+      "x": 4.6,
+      "y": 0.25,
+      "w": 2.2,
+      "h": 1.5,
+      "collidable": false
+    },
+    {
+      "id": "kos_ac",
+      "assetId": "furn_ac_dinding",
+      "label": "AC Kamar Kos",
+      "class_": "wall_decor",
+      "x": 7.5,
+      "y": 0.35,
+      "w": 2.2,
+      "h": 1.0,
+      "collidable": false
+    },
+    {
+      "id": "kos_aturan",
+      "assetId": "furn_papan_aturan_kos",
+      "label": "Papan Tata Tertib Kos",
+      "class_": "wall_decor",
+      "x": 10.2,
+      "y": 0.3,
+      "w": 2.2,
+      "h": 1.4,
+      "collidable": false
+    },
+    {
+      "id": "kos_jam",
+      "assetId": "furn_jam_dinding",
+      "label": "Jam Dinding Kos",
+      "class_": "wall_decor",
+      "x": 13.2,
+      "y": 0.45,
+      "w": 1.1,
+      "h": 1.1,
+      "collidable": false
+    },
+    {
       "id": "kos_kasur",
       "assetId": "furn_kasur_single",
       "label": "Kasur Kos",
-      "x": 3,
+      "x": 2.4,
       "y": 2.2,
-      "w": 2,
-      "h": 3,
+      "w": 2.1,
+      "h": 2.9,
+      "collidable": true
+    },
+    {
+      "id": "kos_nakas",
+      "assetId": "furn_nakas_lampu",
+      "label": "Nakas & Lampu Tidur",
+      "x": 4.6,
+      "y": 2.3,
+      "w": 1.1,
+      "h": 1.5,
       "collidable": true
     },
     {
       "id": "kos_lemari",
       "assetId": "furn_lemari_pakaian",
-      "label": "Lemari Kos",
-      "x": 6,
+      "label": "Lemari Pakaian Kos",
+      "x": 6.0,
       "y": 2.2,
-      "w": 2,
-      "h": 3,
+      "w": 2.1,
+      "h": 2.6,
       "collidable": true
     },
     {
-      "id": "kos_ac",
-      "assetId": "furn_ac_dinding",
-      "label": "AC Kamar",
-      "x": 9,
-      "y": 1.4,
-      "w": 2,
-      "h": 1,
-      "class_": "wall_decor",
-      "collidable": false
+      "id": "kos_rak_buku",
+      "assetId": "furn_rak_buku",
+      "label": "Rak Buku & Perlengkapan",
+      "x": 9.8,
+      "y": 2.2,
+      "w": 1.8,
+      "h": 2.5,
+      "collidable": true
     },
     {
       "id": "kos_meja",
       "assetId": "furn_meja_kerja_modern",
       "label": "Meja Belajar / Kerja",
-      "x": 12,
-      "y": 2.5,
-      "w": 3,
-      "h": 2,
+      "x": 12.2,
+      "y": 2.3,
+      "w": 3.2,
+      "h": 2.0,
+      "collidable": true
+    },
+    {
+      "id": "kos_kursi",
+      "assetId": "furn_kursi_belajar",
+      "label": "Kursi Belajar",
+      "x": 13.3,
+      "y": 4.3,
+      "w": 1.0,
+      "h": 1.0,
+      "collidable": false
+    },
+    {
+      "id": "kos_karpet",
+      "assetId": "furn_karpet_tamu",
+      "label": "Karpet Kamar Kos",
+      "class_": "floor_decal",
+      "x": 6.8,
+      "y": 6.8,
+      "w": 4.4,
+      "h": 3.0,
+      "collidable": false
+    },
+    {
+      "id": "kos_sofa",
+      "assetId": "furn_sofa_single",
+      "label": "Kursi Santai Kos",
+      "x": 2.4,
+      "y": 7.2,
+      "w": 1.8,
+      "h": 1.9,
+      "collidable": true
+    },
+    {
+      "id": "kos_meja_kecil",
+      "assetId": "furn_meja_tamu",
+      "label": "Meja Kopi Kecil",
+      "x": 4.5,
+      "y": 7.8,
+      "w": 1.8,
+      "h": 1.3,
       "collidable": true
     },
     {
       "id": "kos_kipas",
       "assetId": "furn_kipas_berdiri",
-      "label": "Kipas Angin",
-      "x": 3,
-      "y": 8.5,
-      "w": 1,
-      "h": 2,
+      "label": "Kipas Angin Berdiri",
+      "x": 2.4,
+      "y": 10.2,
+      "w": 1.1,
+      "h": 2.0,
       "collidable": true
     },
     {
-      "id": "kos_karpet",
-      "assetId": "furn_karpet_tamu",
-      "label": "Karpet Kamar",
-      "x": 7,
-      "y": 6.5,
-      "w": 4,
-      "h": 3,
+      "id": "kos_tanaman",
+      "assetId": "furn_tanaman_kantor",
+      "label": "Tanaman Hias Kos",
+      "x": 4.0,
+      "y": 10.4,
+      "w": 1.2,
+      "h": 1.9,
+      "collidable": true
+    },
+    {
+      "id": "kos_dispenser",
+      "assetId": "furn_dispenser_galon",
+      "label": "Dispenser Air Minum",
+      "x": 14.4,
+      "y": 7.2,
+      "w": 1.2,
+      "h": 2.0,
+      "collidable": true
+    },
+    {
+      "id": "kos_ricecooker",
+      "assetId": "furn_kabinet_ricecooker",
+      "label": "Kabinet Rice Cooker",
+      "x": 12.6,
+      "y": 10.2,
+      "w": 1.8,
+      "h": 1.9,
+      "collidable": true
+    },
+    {
+      "id": "kos_sampah",
+      "assetId": "furn_tempat_sampah",
+      "label": "Tempat Sampah",
+      "x": 14.6,
+      "y": 10.8,
+      "w": 1.0,
+      "h": 1.2,
+      "collidable": true
+    },
+    {
+      "id": "kos_keset",
+      "assetId": "furn_keset_dapur",
+      "label": "Keset Pintu Kos",
       "class_": "floor_decal",
+      "x": 8.0,
+      "y": 11.9,
+      "w": 2.0,
+      "h": 1.0,
       "collidable": false
     }
   ],
@@ -219,5 +354,70 @@
       "prompt": "Tekan [E] Keluar ke Pusat Kota Harmoni"
     }
   ],
-  "npcs": []
+  "npcs": [],
+  "interiorTheme": {
+    "brightInterior": true,
+    "voidColor": "#342B22",
+    "wallCrown": "#865732",
+    "wallUpper": "#FBF5E8",
+    "wallStripe": "#59A372",
+    "wallLower": "#DFC49C",
+    "wallBase": "#6D4424",
+    "wallSide": "#C29A6D"
+  },
+  "indoorLights": [
+    {
+      "x": 6,
+      "y": 5.5,
+      "radius": 200,
+      "color": "#FFF7DE",
+      "intensity": 0.15
+    },
+    {
+      "x": 12,
+      "y": 5.5,
+      "radius": 200,
+      "color": "#FFF7DE",
+      "intensity": 0.15
+    },
+    {
+      "x": 9,
+      "y": 10,
+      "radius": 190,
+      "color": "#FFF5D8",
+      "intensity": 0.13
+    }
+  ],
+  "floorDetails": [
+    {
+      "kind": "sunbeam",
+      "x": 4.8,
+      "y": 2.0,
+      "w": 2.8,
+      "h": 4.8,
+      "color": "#FFF9D8",
+      "alpha": 0.24,
+      "slantTiles": 0.8
+    },
+    {
+      "kind": "text",
+      "x": 4.0,
+      "y": 5.8,
+      "label": "AREA TIDUR",
+      "fontSize": 8,
+      "color": "#6E4C30",
+      "stroke": "#FBF5E8",
+      "strokeThickness": 2
+    },
+    {
+      "kind": "text",
+      "x": 13.5,
+      "y": 5.6,
+      "label": "MEJA BELAJAR",
+      "fontSize": 8,
+      "color": "#6E4C30",
+      "stroke": "#FBF5E8",
+      "strokeThickness": 2
+    }
+  ]
 }

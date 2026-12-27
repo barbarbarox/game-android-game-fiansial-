@@ -291,19 +291,27 @@ export class Preload extends Phaser.Scene {
       ['furn_timbangan_gym', 'assets/furniture/gym/furn_timbangan_gym.png'],
       ['furn_karpet_masuk_gym', 'assets/furniture/gym/furn_karpet_masuk_gym.png'],
 
-      // v7 Masjid Al-Harmoni
+      // v7/v9.5 Masjid Al-Harmoni
       ['furn_karpet_sajadah', 'assets/furniture/masjid/furn_karpet_sajadah.png'],
       ['furn_mimbar', 'assets/furniture/masjid/furn_mimbar.png'],
       ['furn_rak_alquran', 'assets/furniture/masjid/furn_rak_alquran.png'],
       ['furn_jam_shalat', 'assets/furniture/masjid/furn_jam_shalat.png'],
       ['furn_kotak_amal', 'assets/furniture/masjid/furn_kotak_amal.png'],
+      ['furn_jendela_masjid', 'assets/furniture/masjid/furn_jendela_masjid.png'],
+      ['furn_kaligrafi_masjid', 'assets/furniture/masjid/furn_kaligrafi_masjid.png'],
 
-      // v7 Post-SMA: Kos, Apartemen, Kampus, Kantor
+      // v7/v9.5 Post-SMA: Kos, Apartemen, Kampus, Kantor
       ['furn_ac_dinding', 'assets/furniture/hunian/furn_ac_dinding.png'],
       ['furn_kasur_apartemen', 'assets/furniture/hunian/furn_kasur_apartemen.png'],
       ['furn_meja_kerja_modern', 'assets/furniture/hunian/furn_meja_kerja_modern.png'],
+      ['furn_papan_aturan_kos', 'assets/furniture/hunian/furn_papan_aturan_kos.png'],
       ['furn_podium_kuliah', 'assets/furniture/kampus/furn_podium_kuliah.png'],
+      ['furn_proyektor_kampus', 'assets/furniture/kampus/furn_proyektor_kampus.png'],
       ['furn_meja_kantor_pc', 'assets/furniture/kantor/furn_meja_kantor_pc.png'],
+      ['furn_jendela_kantor', 'assets/furniture/kantor/furn_jendela_kantor.png'],
+      ['furn_rak_arsip_kantor', 'assets/furniture/kantor/furn_rak_arsip_kantor.png'],
+      ['furn_mesin_kopi_kantor', 'assets/furniture/kantor/furn_mesin_kopi_kantor.png'],
+      ['furn_tanaman_kantor', 'assets/furniture/kantor/furn_tanaman_kantor.png'],
     ];
 
     for (const [key, path] of furnitureFiles) {
@@ -353,6 +361,10 @@ export class Preload extends Phaser.Scene {
     this.load.spritesheet('npc_coach_tegar', 'assets/npcs/npc_coach_tegar.png', npcSheetCfg);
     this.load.spritesheet('npc_ustadz_farhan', 'assets/npcs/npc_ustadz_farhan.png', npcSheetCfg);
     this.load.spritesheet('npc_pak_anto', 'assets/npcs/npc_pak_anto.png', npcSheetCfg);
+    // v9.5 Pusat Kota Post-SMA Canonical NPCs (4-frame Stardew x Citampi animated)
+    this.load.spritesheet('npc_bu_ratna', 'assets/npcs/npc_bu_ratna.png', npcSheetCfg);
+    this.load.spritesheet('npc_pak_hendra', 'assets/npcs/npc_pak_hendra.png', npcSheetCfg);
+    this.load.spritesheet('npc_kak_nadia', 'assets/npcs/npc_kak_nadia.png', npcSheetCfg);
     // Ambient decorative school student animated pixel sprites (4-frame idle/breathe/blink)
     this.load.spritesheet('npc_siswa_1', 'assets/npcs/npc_siswa_1.png', npcSheetCfg);
     this.load.spritesheet('npc_siswa_2', 'assets/npcs/npc_siswa_2.png', npcSheetCfg);

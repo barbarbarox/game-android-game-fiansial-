@@ -44,21 +44,22 @@
   "walls": [
     {
       "x": 1,
-      "y": 1,
+      "y": 0,
       "w": 30,
-      "h": 1
+      "h": 2,
+      "role": "back_wall"
     },
     {
       "x": 1,
-      "y": 1,
+      "y": 0,
       "w": 1,
-      "h": 20
+      "h": 21
     },
     {
       "x": 30,
-      "y": 1,
+      "y": 0,
       "w": 1,
-      "h": 20
+      "h": 21
     },
     {
       "x": 1,
@@ -70,31 +71,35 @@
       "x": 1,
       "y": 10,
       "w": 6,
-      "h": 1
+      "h": 1,
+      "role": "back_wall"
     },
     {
       "x": 9,
       "y": 10,
       "w": 6,
-      "h": 1
+      "h": 1,
+      "role": "back_wall"
     },
     {
       "x": 15,
-      "y": 1,
+      "y": 0,
       "w": 1,
-      "h": 10
+      "h": 11
     },
     {
       "x": 16,
       "y": 10,
       "w": 5,
-      "h": 1
+      "h": 1,
+      "role": "back_wall"
     },
     {
       "x": 23,
       "y": 10,
       "w": 8,
-      "h": 1
+      "h": 1,
+      "role": "back_wall"
     }
   ],
   "colliders": [
@@ -703,6 +708,119 @@
         }
       ],
       "dialogId": "dia_sri_kantin"
+    }
+  ],
+  "interiorTheme": {
+    "brightInterior": true,
+    "voidColor": "#2D3442",
+    "wallCrown": "#4D6A8A",
+    "wallUpper": "#F8F6EE",
+    "wallStripe": "#3D8AD4",
+    "wallStripe2": "#E8B84B",
+    "wallLower": "#D3E1EE",
+    "wallBase": "#445C78",
+    "wallSide": "#A8BBD0"
+  },
+  "indoorLights": [
+    {
+      "x": 8.5,
+      "y": 6,
+      "radius": 230,
+      "color": "#FFFBE8",
+      "intensity": 0.14
+    },
+    {
+      "x": 23.5,
+      "y": 6,
+      "radius": 230,
+      "color": "#FFF7E0",
+      "intensity": 0.14
+    },
+    {
+      "x": 9,
+      "y": 16,
+      "radius": 230,
+      "color": "#FFFDF0",
+      "intensity": 0.14
+    },
+    {
+      "x": 22,
+      "y": 16,
+      "radius": 230,
+      "color": "#FFFDF0",
+      "intensity": 0.14
+    }
+  ],
+  "floorDetails": [
+    {
+      "kind": "sunbeam",
+      "x": 3.8,
+      "y": 2.0,
+      "w": 3.0,
+      "h": 5.2,
+      "color": "#FFF9D8",
+      "alpha": 0.22,
+      "slantTiles": 1.0
+    },
+    {
+      "kind": "sunbeam",
+      "x": 19.5,
+      "y": 2.0,
+      "w": 3.0,
+      "h": 5.2,
+      "color": "#FFF9D8",
+      "alpha": 0.22,
+      "slantTiles": 1.0
+    },
+    {
+      "kind": "sunbeam",
+      "x": 11.0,
+      "y": 11.0,
+      "w": 3.2,
+      "h": 5.2,
+      "color": "#FFF9D8",
+      "alpha": 0.18,
+      "slantTiles": 0.9
+    },
+    {
+      "kind": "text",
+      "x": 8.5,
+      "y": 9.4,
+      "label": "RUANG KELAS XII",
+      "fontSize": 9,
+      "color": "#523B26",
+      "stroke": "#FAF5EA",
+      "strokeThickness": 2
+    },
+    {
+      "kind": "text",
+      "x": 23.5,
+      "y": 9.4,
+      "label": "KANTIN BU SRI",
+      "fontSize": 9,
+      "color": "#6E4F2C",
+      "stroke": "#FAF5EA",
+      "strokeThickness": 2
+    },
+    {
+      "kind": "text",
+      "x": 8.0,
+      "y": 19.5,
+      "label": "PERPUSTAKAAN",
+      "fontSize": 9,
+      "color": "#495C74",
+      "stroke": "#FAF5EA",
+      "strokeThickness": 2
+    },
+    {
+      "kind": "text",
+      "x": 24.0,
+      "y": 19.5,
+      "label": "KORIDOR & UJIAN",
+      "fontSize": 9,
+      "color": "#495C74",
+      "stroke": "#FAF5EA",
+      "strokeThickness": 2
     }
   ]
 }

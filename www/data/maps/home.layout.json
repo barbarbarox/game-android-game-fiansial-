@@ -62,21 +62,22 @@
   "walls": [
     {
       "x": 1,
-      "y": 1,
+      "y": 0,
       "w": 28,
-      "h": 1
+      "h": 2,
+      "role": "back_wall"
     },
     {
       "x": 1,
-      "y": 1,
+      "y": 0,
       "w": 1,
-      "h": 18
+      "h": 19
     },
     {
       "x": 28,
-      "y": 1,
+      "y": 0,
       "w": 1,
-      "h": 18
+      "h": 19
     },
     {
       "x": 1,
@@ -94,37 +95,41 @@
       "x": 1,
       "y": 9,
       "w": 3,
-      "h": 1
+      "h": 1,
+      "role": "back_wall"
     },
     {
       "x": 6,
       "y": 9,
       "w": 8,
-      "h": 1
+      "h": 1,
+      "role": "back_wall"
     },
     {
       "x": 16,
       "y": 9,
       "w": 7,
-      "h": 1
+      "h": 1,
+      "role": "back_wall"
     },
     {
       "x": 25,
       "y": 9,
       "w": 4,
-      "h": 1
+      "h": 1,
+      "role": "back_wall"
     },
     {
       "x": 10,
-      "y": 1,
+      "y": 0,
       "w": 1,
-      "h": 8
+      "h": 9
     },
     {
       "x": 20,
-      "y": 1,
+      "y": 0,
       "w": 1,
-      "h": 8
+      "h": 9
     },
     {
       "x": 14,
@@ -939,6 +944,125 @@
         }
       ],
       "dialogId": "dia_ayah_home"
+    }
+  ],
+  "interiorTheme": {
+    "brightInterior": true,
+    "voidColor": "#342A22",
+    "wallCrown": "#8A5630",
+    "wallUpper": "#FAF3E3",
+    "wallStripe": "#5BA86B",
+    "wallLower": "#DFC49C",
+    "wallBase": "#6E4524",
+    "wallSide": "#C29A6D"
+  },
+  "indoorLights": [
+    {
+      "x": 6,
+      "y": 5.5,
+      "radius": 200,
+      "color": "#FFF6DC",
+      "intensity": 0.14
+    },
+    {
+      "x": 15,
+      "y": 5.5,
+      "radius": 200,
+      "color": "#FFF6DC",
+      "intensity": 0.14
+    },
+    {
+      "x": 24,
+      "y": 5.5,
+      "radius": 170,
+      "color": "#E8F7FF",
+      "intensity": 0.12
+    },
+    {
+      "x": 8,
+      "y": 14.5,
+      "radius": 230,
+      "color": "#FFF7E0",
+      "intensity": 0.15
+    },
+    {
+      "x": 21,
+      "y": 14.5,
+      "radius": 230,
+      "color": "#FFF7E0",
+      "intensity": 0.15
+    }
+  ],
+  "floorDetails": [
+    {
+      "kind": "sunbeam",
+      "x": 4.5,
+      "y": 2.0,
+      "w": 2.8,
+      "h": 4.5,
+      "color": "#FFF9D6",
+      "alpha": 0.22,
+      "slantTiles": 0.9
+    },
+    {
+      "kind": "sunbeam",
+      "x": 14.5,
+      "y": 2.0,
+      "w": 2.8,
+      "h": 4.5,
+      "color": "#FFF9D6",
+      "alpha": 0.22,
+      "slantTiles": 0.9
+    },
+    {
+      "kind": "sunbeam",
+      "x": 18.5,
+      "y": 10.0,
+      "w": 3.2,
+      "h": 5.0,
+      "color": "#FFF8D4",
+      "alpha": 0.2,
+      "slantTiles": 1.0
+    },
+    {
+      "kind": "text",
+      "x": 6.0,
+      "y": 8.3,
+      "label": "KAMAR KAMU",
+      "fontSize": 8,
+      "color": "#6E4C30",
+      "stroke": "#FAF3E3",
+      "strokeThickness": 2
+    },
+    {
+      "kind": "text",
+      "x": 15.5,
+      "y": 8.3,
+      "label": "KAMAR ORTU",
+      "fontSize": 8,
+      "color": "#6E4C30",
+      "stroke": "#FAF3E3",
+      "strokeThickness": 2
+    },
+    {
+      "kind": "text",
+      "x": 8.0,
+      "y": 18.2,
+      "label": "RUANG TAMU",
+      "fontSize": 9,
+      "color": "#6E4C30",
+      "stroke": "#FAF3E3",
+      "strokeThickness": 2
+    },
+    {
+      "kind": "text",
+      "x": 21.5,
+      "y": 18.2,
+      "label": "DAPUR & MAKAN",
+      "fontSize": 9,
+      "color": "#496E5B",
+      "stroke": "#F2FAF6",
+      "strokeThickness": 2
     }
   ]
 }

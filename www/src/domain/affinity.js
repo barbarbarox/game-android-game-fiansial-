@@ -155,6 +155,36 @@ export const NPC_REGISTRY = {
     favorites: ['air_mineral', 'pisang', 'roti_isi', 'teh_kemasan'],
     favReply: 'MasyaAllah, terima kasih banyak nak atas {item}-nya. Semoga sedekah dan kebaikanmu dibalas berlipat ganda.',
     normalReply: 'Jazakallahu khairan nak atas {item}-nya. Semoga hatimu selalu dilapangkan.'
+  },
+  npc_bu_ratna: {
+    id: 'npc_bu_ratna',
+    name: 'Bu Ratna',
+    role: 'Pengelola Kos & Apartemen',
+    location: 'Pusat Kota · Hunian',
+    portrait: 'assets/portraits/portrait_bu_ratna.webp',
+    favorites: ['teh_kemasan', 'pisang', 'roti_isi', 'jus_kotak'],
+    favReply: 'Aduh, makasih banyak lho nak! {item} ini favorit Ibu banget buat temen ngecek kamar kos. Penghuni teladan nih!',
+    normalReply: 'Wah terima kasih ya nak atas {item}-nya! Sopan sekali kamu.'
+  },
+  npc_pak_hendra: {
+    id: 'npc_pak_hendra',
+    name: 'Pak Hendra',
+    role: 'Manajer HR Perkantoran',
+    location: 'Gedung Perkantoran Harmoni',
+    portrait: 'assets/portraits/portrait_pak_hendra.webp',
+    favorites: ['es_teh', 'nasi_goreng', 'air_mineral', 'roti_isi'],
+    favReply: 'Wah pas sekali! {item} ini bikin fokus meeting siang makin tajam. Inisiatif yang bagus, terima kasih banyak!',
+    normalReply: 'Terima kasih ya atas {item}-nya. Sikap perhatian seperti ini nilai plus di dunia kerja.'
+  },
+  npc_kak_nadia: {
+    id: 'npc_kak_nadia',
+    name: 'Kak Nadia',
+    role: 'Asisten Dosen & Senior',
+    location: 'Universitas Harmoni',
+    portrait: 'assets/portraits/portrait_kak_nadia.webp',
+    favorites: ['coklat_batang', 'jus_kotak', 'susu_kotak', 'mie_cup'],
+    favReply: 'Yeay! {item} penyelamat lembur riset kampus nih! Makasih banyak ya, kamu peka banget deh!',
+    normalReply: 'Wah makasih ya buat {item}-nya! Semangat terus kuliah dan nabungnya!'
   }
 };
 
@@ -172,7 +202,10 @@ export function resolveCanonicalNpcId(npcId) {
     npc_doni: 'npc_bang_dodi',
     npc_petugas_spbu: 'npc_bang_dodi',
     npc_riko: 'npc_operator_game',
-    npc_penjaga_game: 'npc_operator_game'
+    npc_penjaga_game: 'npc_operator_game',
+    npc_ratna: 'npc_bu_ratna',
+    npc_hendra: 'npc_pak_hendra',
+    npc_nadia: 'npc_kak_nadia'
   };
   return aliases[npcId] || npcId;
 }
