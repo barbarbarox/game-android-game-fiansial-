@@ -128,14 +128,16 @@ export class NPCManager {
     let body;
     const { textureKey, frame } = this._resolveAnimatedTexture(def);
     let hasIdleAnim = false;
+    let totalFrames = 1;
 
     if (textureKey) {
-      body = scene.add.sprite(x, y + 4, textureKey, frame);
-      body.setOrigin(0.5, 0.95);
-      body.setDepth(y + 14);
       const tex = scene.textures.get(textureKey);
-      const totalFrames = tex ? Math.max(1, tex.frameTotal - 1) : 1;
-      // 4-frame Stardew x Citampi idle spritesheet (0=Idle, 1=Inhale, 2=Blink, 3=Micro-Gesture)
+      totalFrames = tex ? Math.max(1, tex.frameTotal - 1) : 1;
+      const isChibi6 = totalFrames >= 6 && !textureKey.startsWith('npc_sheet_');
+      body = scene.add.sprite(x, isChibi6 ? y + 3 : y + 4, textureKey, frame);
+      body.setOrigin(0.5, isChibi6 ? 1.0 : 0.95);
+      body.setDepth(y + 14);
+      // 4-frame legacy OR 6-frame v12.2 Chibi Anime Pixel idle spritesheet
       hasIdleAnim = totalFrames >= 4 && !textureKey.startsWith('npc_sheet_');
     } else {
       body = scene.add.container(x, y);
@@ -147,16 +149,19 @@ export class NPCManager {
       body.add([torso, head, outline]);
     }
 
-    // Desynchronized per-NPC idle breathing, blink & micro-gesture timers so no two NPCs sync robotically!
+    // Desynchronized per-NPC idle breathing, blink, nod/glance & happy-greet timers!
     const nowMs = scene.time?.now || 0;
+    const isChibi6 = totalFrames >= 6 && Boolean(textureKey) && !textureKey.startsWith('npc_sheet_');
     const idleState = {
       hasIdleAnim,
+      isChibi6,
       breathPeriodMs: 1750 + Math.random() * 600,
       breathOffsetMs: Math.random() * 2300,
       nextBlinkAt: nowMs + 1600 + Math.random() * 3800,
       blinkUntil: 0,
-      nextGestureAt: nowMs + 4200 + Math.random() * 6800,
+      nextGestureAt: nowMs + 4200 + Math.random() * 6200,
       gestureUntil: 0,
+      gestureFrame: 3,
       lastFrame: frame,
     };
 
@@ -189,32 +194,34 @@ export class NPCManager {
       displayName = def.altName || `${displayName} (NPC)`;
     }
 
-    const label = scene.add.text(x, y - 64, displayName, {
-      font: 'bold 10px sans-serif',
+    const labelOffsetY = isChibi6 ? 59 : 64;
+    const promptOffsetY = isChibi6 ? 80 : 88;
+    const label = scene.add.text(x, y - labelOffsetY, displayName, {
+      font: 'bold 10px "Pixelify Sans", sans-serif',
       fill: '#FBF6EA',
-      backgroundColor: '#121A2E',
-      padding: { x: 5, y: 2 },
+      backgroundColor: '#3B200E',
+      padding: { x: 6, y: 2 },
     });
     label.setOrigin(0.5, 1);
     label.setDepth(600);
 
-    // Floating interaction prompt bubble — Melayang di atas label nama (y - 88)
-    const promptBubble = scene.add.container(x, y - 88);
+    // Floating interaction prompt bubble — Melayang di atas label nama
+    const promptBubble = scene.add.container(x, y - promptOffsetY);
     promptBubble.setDepth(1500);
     promptBubble.setVisible(false);
 
-    const promptBg = scene.add.rectangle(0, 0, 96, 20, 0x1F2A44, 0.95);
-    promptBg.setStrokeStyle(1, 0xD9A441);
+    const promptBg = scene.add.rectangle(0, 0, 96, 20, 0xFFF8E6, 0.96);
+    promptBg.setStrokeStyle(2, 0x5E3418);
     const promptText = scene.add.text(0, 0, '[E] Bicara', {
-      font: 'bold 10px sans-serif',
-      fill: '#D9A441',
+      font: 'bold 10px "Pixelify Sans", sans-serif',
+      fill: '#4A250C',
     }).setOrigin(0.5);
     promptBubble.add([promptBg, promptText]);
 
     // Subtle floating tween for prompt
     scene.tweens.add({
       targets: promptBubble,
-      y: y - 92,
+      y: y - (promptOffsetY + 4),
       duration: 600,
       yoyo: true,
       repeat: -1,
@@ -245,17 +252,21 @@ export class NPCManager {
       st.nextBlinkAt = time + 3000 + Math.random() * 3200;
     }
 
-    // Trigger subtle life micro-gesture (frame 3: hand shift / warm smile / glance) every ~6 - 12s
+    // Trigger subtle life micro-gesture (nod [3] or glance [5] on 6-frame chibi sheets!) every ~5.5 - 11s
     if (time >= st.nextGestureAt) {
-      st.gestureUntil = time + 720 + Math.random() * 380;
-      st.nextGestureAt = time + 6000 + Math.random() * 6200;
+      st.gestureUntil = time + 720 + Math.random() * 420;
+      st.nextGestureAt = time + 5500 + Math.random() * 5800;
+      st.gestureFrame = (st.isChibi6 && Math.random() < 0.5) ? 5 : 3;
     }
 
     let nextFrame = 0;
-    if (time < st.blinkUntil) {
+    if (st.isChibi6 && npc.inRange && !npc.decorative) {
+      // Warm happy smiling eyes (^ ^) when player walks up to greet this NPC!
+      nextFrame = 4;
+    } else if (time < st.blinkUntil) {
       nextFrame = 2; // Soft eye blink
     } else if (time < st.gestureUntil) {
-      nextFrame = 3; // Warm micro-gesture / gaze
+      nextFrame = st.gestureFrame || 3; // Warm nod or subtle sideways glance
     } else {
       const phase = ((time + st.breathOffsetMs) % st.breathPeriodMs) / st.breathPeriodMs;
       nextFrame = (phase >= 0.48 && phase < 0.92) ? 1 : 0; // Gentle inhale chest/head rise
@@ -265,7 +276,7 @@ export class NPCManager {
       st.lastFrame = nextFrame;
       npc.body.setFrame(nextFrame);
       if (npc.shadow && typeof npc.shadow.setScale === 'function') {
-        npc.shadow.setScale(nextFrame === 1 ? 0.94 : 1.0, 1.0);
+        npc.shadow.setScale((nextFrame === 1 || nextFrame === 4) ? 0.94 : 1.0, 1.0);
       }
     }
   }

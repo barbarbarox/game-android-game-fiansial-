@@ -378,15 +378,17 @@ export class Preload extends Phaser.Scene {
     this.load.image('icon_motor', 'assets/icons/icon_motor.png');
     this.load.image('prop_motor_parkir', 'assets/furniture/props/prop_motor_parkir.png');
 
-    // v8.6 Individual Animated 4-Frame Stardew x Citampi NPC Spritesheets (128x64 -> 4 x 32x64)
-    // Frames: 0=Idle, 1=Inhale/Breathe, 2=Blink, 3=Micro-Gesture
+    // v12.2 Upgraded Anime Chibi Pixel 6-Frame NPCs (288x64 -> 6 x 48x64: Idle/Breathe/Blink/Nod/HappyGreet/Glance)
+    const npcChibiCfg = { frameWidth: 48, frameHeight: 64 };
+    this.load.spritesheet('npc_ibu', 'assets/npcs/npc_ibu.png', npcChibiCfg);
+    this.load.spritesheet('npc_ayah', 'assets/npcs/npc_ayah.png', npcChibiCfg);
+    this.load.spritesheet('npc_budi', 'assets/npcs/npc_budi.png', npcChibiCfg);
+    this.load.spritesheet('npc_budi_v6', 'assets/npcs/npc_budi_v6.png', npcChibiCfg);
+    this.load.spritesheet('npc_siti', 'assets/npcs/npc_siti.png', npcChibiCfg);
+    this.load.spritesheet('npc_penjual_kantin', 'assets/npcs/npc_penjual_kantin.png', npcChibiCfg);
+
+    // Remaining NPCs (4-frame 32x64 until Fases 3-5 Chibi upgrades)
     const npcSheetCfg = { frameWidth: 32, frameHeight: 64 };
-    this.load.spritesheet('npc_ibu', 'assets/npcs/npc_ibu.png', npcSheetCfg);
-    this.load.spritesheet('npc_ayah', 'assets/npcs/npc_ayah.png', npcSheetCfg);
-    this.load.spritesheet('npc_budi', 'assets/npcs/npc_budi.png', npcSheetCfg);
-    this.load.spritesheet('npc_budi_v6', 'assets/npcs/npc_budi_v6.png', npcSheetCfg);
-    this.load.spritesheet('npc_siti', 'assets/npcs/npc_siti.png', npcSheetCfg);
-    this.load.spritesheet('npc_penjual_kantin', 'assets/npcs/npc_penjual_kantin.png', npcSheetCfg);
     this.load.spritesheet('npc_kasir_minimarket', 'assets/npcs/npc_kasir_minimarket.png', npcSheetCfg);
     this.load.spritesheet('npc_penjaga_kosmetik', 'assets/npcs/npc_penjaga_kosmetik.png', npcSheetCfg);
     this.load.spritesheet('npc_petugas_spbu', 'assets/npcs/npc_petugas_spbu.png', npcSheetCfg);
