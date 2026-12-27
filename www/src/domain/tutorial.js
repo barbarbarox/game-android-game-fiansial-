@@ -32,11 +32,11 @@ export const TUTORIAL_MAP_GRAPH = {
   },
   school: { town_hub: { x: 16, y: 19 } },
   minimarket: { town_hub: { x: 12, y: 16 } },
-  toko_kosmetik: { town_hub: { x: 11, y: 14 } },
-  spbu: { town_hub: { x: 12, y: 16 } },
-  game_center: { town_hub: { x: 13, y: 16 } },
-  masjid: { town_hub: { x: 11, y: 15 } },
-  gym: { town_hub: { x: 11, y: 15 } },
+  toko_kosmetik: { town_hub: { x: 10, y: 14 } },
+  spbu: { town_hub: { x: 11, y: 16 } },
+  game_center: { town_hub: { x: 10, y: 14 } },
+  masjid: { town_hub: { x: 10, y: 14 } },
+  gym: { town_hub: { x: 10, y: 14 } },
   kampus: { kota_pusat: { x: 10, y: 14 } },
   kantor: { kota_pusat: { x: 10, y: 14 } },
   hunian_kos: { kota_pusat: { x: 8, y: 12 } },
@@ -45,28 +45,28 @@ export const TUTORIAL_MAP_GRAPH = {
 
 export const TARGET_COORDINATES = {
   home: {
-    npc_ibu: { x: 17, y: 12, label: 'Ibu' },
-    meja_makan: { x: 21, y: 15, label: 'Meja Makan' },
-    celengan_ayam: { x: 7, y: 2.5, label: 'Celengan Ayam' },
-    kasur_single: { x: 5, y: 3, label: 'Kasur Tidur' }
+    npc_ibu: { x: 20, y: 13.5, label: 'Ibu' },
+    meja_makan: { x: 18.5, y: 15.4, label: 'Meja Makan' },
+    celengan_ayam: { x: 6.8, y: 2.5, label: 'Celengan Ayam' },
+    kasur_single: { x: 4.5, y: 3, label: 'Kasur Tidur' }
   },
   school: {
-    meja_siswa_kursi: { x: 7, y: 4, label: 'Meja Kelas' },
-    npc_penjual_kantin: { x: 20, y: 3, label: 'Kantin Sekolah' },
-    meja_baca: { x: 6, y: 17, label: 'Meja Perpustakaan' },
-    npc_budi: { x: 10, y: 14, label: 'Budi' }
+    meja_siswa_kursi: { x: 6.5, y: 4.2, label: 'Meja Kelas' },
+    npc_penjual_kantin: { x: 22, y: 4, label: 'Kantin Sekolah' },
+    meja_baca: { x: 5, y: 17, label: 'Meja Perpustakaan' },
+    npc_budi: { x: 13.0, y: 5.5, label: 'Budi' }
   },
   minimarket: {
-    npc_kasir_minimarket: { x: 13, y: 8, label: 'Kasir Mini Mart' }
+    npc_kasir_minimarket: { x: 5, y: 12, label: 'Kasir Mini Mart' }
   },
   toko_kosmetik: {
-    npc_penjaga_kosmetik: { x: 11, y: 7, label: 'Mbak Maya (Kosmetik)' }
+    npc_penjaga_kosmetik: { x: 14, y: 9, label: 'Mbak Maya (Kosmetik)' }
   },
   spbu: {
-    npc_petugas_spbu: { x: 12, y: 8, label: 'Bang Dodi (SPBU)' }
+    npc_petugas_spbu: { x: 7, y: 5, label: 'Bang Dodi (SPBU)' }
   },
   game_center: {
-    arcade_a: { x: 10, y: 8, label: 'Mesin Arcade' }
+    arcade_a: { x: 2.4, y: 4.7, label: 'Mesin Arcade' }
   }
 };
 
@@ -127,7 +127,7 @@ export function buildSkipTutorialPatch(state) {
 
   // 2. Deposit Rp150.000 starter savings into Celengan Ayam if savings still Rp0
   if (ledger && getSavings(ledger) === 0 && getCash(ledger) >= 150000) {
-    const dep = createSavingsDepositEntry(clk.day || 1, clk.month || 1, 150000, 'Tabungan awal (Siap Main)', clk.timeOfDay ?? 480);
+    const dep = createSavingsDepositEntry(clk.day || 1, clk.month || 1, 150000, clk.timeOfDay ?? 480, 'Tabungan awal (Siap Main)');
     const r2 = addEntry(ledger, dep);
     if (!r2.error) ledger = r2.ledger;
   }
@@ -158,7 +158,7 @@ export function buildSkipTutorialPatch(state) {
   );
 
   // 6. Top up energy & gasoline cleanly
-  const maxE = getEffectiveMaxEnergy(stats, state?.housing?.currentId || 'rumah_ortu');
+  const maxE = getEffectiveMaxEnergy(stats, state?.housing?.currentHousingId || state?.housing?.currentId || 'rumah_ortu');
   const energy = {
     ...(state?.energy || {}),
     current: maxE,
@@ -489,13 +489,13 @@ export class TutorialManager {
 
     const actId = payload?.activityId;
 
-    if (step.id === 'T04' && (actId === 'makan_rumah' || actId === 'makan')) {
+    if (step.id === 'T04' && (actId === 'makan_rumah' || actId === 'sarapan_rumah' || actId === 'makan')) {
       this.advanceStep();
     } else if (step.id === 'T09' && (actId === 'pelajaran_sekolah' || actId === 'ikut_pelajaran_sesi1')) {
       this.advanceStep();
     } else if (step.id === 'T12' && (actId === 'pelajaran_sekolah' || actId === 'ikut_pelajaran_sesi2')) {
       this.advanceStep();
-    } else if (step.id === 'T13' && (actId === 'baca_perpustakaan' || actId === 'baca_buku')) {
+    } else if (step.id === 'T13' && (actId === 'baca_perpustakaan' || actId === 'baca_buku' || actId === 'baca_perpus')) {
       this.advanceStep();
     } else if (step.id === 'T18' && (actId === 'main_game' || actId === 'game_arcade')) {
       this.advanceStep();
@@ -611,28 +611,36 @@ export class TutorialManager {
     const uiContainer = document.getElementById('ui-container') || document.body;
     const modal = document.createElement('div');
     modal.className = 'lj-modal-backdrop tutorial-finish-modal';
-    modal.innerHTML = `
-      <div class="lj-modal-dialog" style="max-width: 440px; text-align: center; background: #1F2A44; border: 2px solid #D9A441; border-radius: 14px; padding: 22px; color: #F7EEDA; box-shadow: 0 14px 40px rgba(0,0,0,0.8);">
-        <h2 style="color: #D9A441; font-size: 18px; margin-bottom: 10px;">${wasSkipped ? 'Mode Bermain Bebas Siap!' : 'Tutorial Hari Pertama Selesai!'}</h2>
-        <p style="font-size: 13px; line-height: 1.5; margin-bottom: 12px;">
-          ${wasSkipped
-            ? 'Tutorial dilewati sepenuhnya! Karaktermu sudah disiapkan: Uang Saku Rp1.000.000 diterima, Tabungan Celengan Rp150.000 terisi, Anggaran bulan ini aktif, Bensin 85%, Energi 100%, dan Stat awal sudah bertambah.'
-            : 'Hebat! Kamu telah mempelajari semua dasar kehidupan finansial: menerima uang saku, menyusun anggaran, menabung, mengelola energi, belanja bijak, dan bermotor.'}
-        </p>
-        <p style="font-size: 12px; color: #9FB3C8; margin-bottom: 18px;">
-          Semua lokasi di Kawasan Awal maupun Bus Trans-Harmoni ke Pusat Kota kini bebas kamu jelajahi!
-        </p>
-        <button type="button" class="lj-btn primary" id="btn-finish-tutorial" style="padding: 9px 22px; font-weight: bold;">Mulai Bermain Bebas</button>
-      </div>
-    `;
-    uiContainer.appendChild(modal);
 
-    const btn = modal.querySelector('#btn-finish-tutorial');
-    if (btn) {
-      btn.addEventListener('click', () => {
-        modal.remove();
-      });
-    }
+    const dialog = document.createElement('div');
+    dialog.className = 'lj-modal-dialog';
+    dialog.style.cssText = 'max-width:440px;text-align:center;background:linear-gradient(180deg,#FFFDF6 0%,#F7ECDA 100%);border:3px solid #7A4B26;border-radius:16px;padding:22px;color:#3D2616;box-shadow:0 6px 0 #4D2D15,0 14px 36px rgba(0,0,0,0.4);';
+
+    const h2 = document.createElement('h2');
+    h2.style.cssText = 'color:#4D2D15;font-size:18px;font-weight:900;margin-bottom:10px;';
+    h2.textContent = wasSkipped ? 'Mode Bermain Bebas Siap!' : 'Tutorial Hari Pertama Selesai!';
+
+    const p1 = document.createElement('p');
+    p1.style.cssText = 'font-size:13px;line-height:1.5;color:#52341C;margin-bottom:10px;';
+    p1.textContent = wasSkipped
+      ? 'Tutorial dilewati sepenuhnya! Karaktermu sudah disiapkan: Uang Saku Rp1.000.000 diterima, Tabungan Celengan Rp150.000 terisi, Anggaran bulan ini aktif, Bensin 85%, Energi 100%, dan Stat awal sudah bertambah.'
+      : 'Hebat! Kamu telah mempelajari semua dasar kehidupan finansial: menerima uang saku, menyusun anggaran, menabung, mengelola energi, belanja bijak, dan bermotor.';
+
+    const p2 = document.createElement('p');
+    p2.style.cssText = 'font-size:12px;color:#7A5638;margin-bottom:16px;';
+    p2.textContent = 'Semua lokasi di Kawasan Awal maupun Bus Trans-Harmoni ke Pusat Kota kini bebas kamu jelajahi!';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.id = 'btn-finish-tutorial';
+    btn.className = 'btn btn-primary';
+    btn.style.cssText = 'padding:10px 24px;font-weight:800;';
+    btn.textContent = 'Mulai Bermain Bebas';
+    btn.addEventListener('click', () => modal.remove());
+
+    dialog.append(h2, p1, p2, btn);
+    modal.appendChild(dialog);
+    uiContainer.appendChild(modal);
   }
 }
 

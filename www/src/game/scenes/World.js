@@ -26,15 +26,16 @@ import { audioManager } from '../audioManager.js';
 import { createProceduralTiles } from '../../assets-gen/groundTiles.js';
 import { saveGame } from '../../state/persistence.js';
 import {
-  addEntry, createAllowanceEntry, createSavingsDepositEntry,
-  createExpenseEntry, createRezekiEntry, createSalaryEntry, getCash
+  addEntry, createAllowanceEntry, createSavingsDepositEntry, createSavingsWithdrawEntry,
+  createExpenseEntry, createRezekiEntry, createSalaryEntry, createRentEntry, createTuitionEntry,
+  getCash, getSavings
 } from '../../domain/ledger.js';
 import { advanceTime, isLocationOpen, formatClock, getTimeUntilWakeup, getTimeOfDay, DEFAULT_OPENING_HOURS } from '../../domain/clock.js';
 import { ACTIVITY_STAT_GAINS, applyStatGain, formatStatGainTokens, getEffectiveMaxEnergy } from '../../domain/characterStats.js';
 import { claimPendingRezeki } from '../../domain/blessing.js';
-import { checkGraduationEligibility, graduateToPostSMA } from '../../domain/lifeStage.js';
-import { getHousingInfo } from '../../domain/housing.js';
-import { getJobById } from '../../domain/career.js';
+import { checkGraduationEligibility, graduateToPostSMA, normalizeLifeStage } from '../../domain/lifeStage.js';
+import { getHousingInfo, normalizeHousing } from '../../domain/housing.js';
+import { getJobById, getCollegeTierById, normalizeCareer } from '../../domain/career.js';
 import { hasSeenChapter, getChapterMeta } from '../../domain/story.js';
 import { MapManager } from '../mapManager.js';
 import { showTimeSkip } from '../../ui/timeSkip.js';
@@ -215,6 +216,37 @@ export class World extends Phaser.Scene {
         subscribe(DOMAIN_EVENTS.SAVINGS_DEPOSITED, () => {
           this._grantActivityStats('setor_tabungan');
           audioManager.playSfx('coin');
+          const cur = store.getState();
+          if (cur && getSavings(cur.ledger) >= 100000) {
+            const m4 = (cur.missions || []).find(m => m.id === 'M4');
+            if (m4 && !m4.completed) {
+              const missions = cur.missions.map(m => m.id === 'M4' ? { ...m, completed: true } : m);
+              store.setState({ missions });
+              emit(DOMAIN_EVENTS.MISSION_CHANGED, { missions });
+            }
+          }
+        }),
+        subscribe(DOMAIN_EVENTS.REFUELED, () => {
+          const cur = store.getState();
+          if (cur) {
+            const m3 = (cur.missions || []).find(m => m.id === 'M3');
+            if (m3 && !m3.completed) {
+              const missions = cur.missions.map(m => m.id === 'M3' ? { ...m, completed: true } : m);
+              store.setState({ missions });
+              emit(DOMAIN_EVENTS.MISSION_CHANGED, { missions });
+            }
+          }
+        }),
+        subscribe(DOMAIN_EVENTS.BLESSING_ACTIVATED, () => {
+          const cur = store.getState();
+          if (cur) {
+            const m5 = (cur.missions || []).find(m => m.id === 'M5');
+            if (m5 && !m5.completed) {
+              const missions = cur.missions.map(m => m.id === 'M5' ? { ...m, completed: true } : m);
+              store.setState({ missions });
+              emit(DOMAIN_EVENTS.MISSION_CHANGED, { missions });
+            }
+          }
         }),
         subscribe(DOMAIN_EVENTS.BUDGET_SET, () => {
           this._grantActivityStats('susun_anggaran');
@@ -433,7 +465,7 @@ export class World extends Phaser.Scene {
     const isExterior = this._mapManager?.currentLayout?.type === 'exterior'
       || this._mapManager?.currentMapId === 'town_hub';
 
-    if (!isExterior) {
+    if (!isExterior || this._tutorialManager?.isClockPaused()) {
       this._clockTimerMs = 0;
       return;
     }
@@ -450,15 +482,145 @@ export class World extends Phaser.Scene {
       const state = store.getState();
       if (!state || !state.clock) return;
 
-      const { clock: newClock } = advanceTime(state.clock, minutesToAdvance, 'tick');
+      const { clock: newClock, events } = advanceTime(state.clock, minutesToAdvance, 'tick');
       this._updateEnergyDrain(minutesToAdvance, 'tick');
 
       store.setState({
         clock: newClock
       });
 
+      if (events && events.length > 0) {
+        this._handleClockEvents(events);
+      }
+
       this._updateAmbientLight(newClock.timeOfDay);
       this._mapManager?.syncNPCsForTime?.();
+    }
+  }
+
+  /**
+   * Process clock lifecycle events: monthly rent, monthly college tuition (UKT),
+   * Mission M6 (end-of-month positive cash), and yearly age increment!
+   */
+  _handleClockEvents(events = []) {
+    if (!Array.isArray(events) || events.length === 0) return;
+    const store = this.game.registry.get('store');
+    if (!store) return;
+
+    for (const ev of events) {
+      if (!ev) continue;
+
+      if (ev.type === 'monthChanged') {
+        const cur = store.getState();
+        if (!cur) continue;
+        let ledger = cur.ledger;
+        const clk = cur.clock || { day: 1, month: ev.newMonth || 2, timeOfDay: 360 };
+        const updates = {};
+        const notices = [];
+
+        // 1. Complete Mission M6 ("Pertahankan Kas > Rp0 Sampai Akhir Bulan")
+        if (getCash(ledger) > 0) {
+          const m6 = (cur.missions || []).find(m => m.id === 'M6');
+          if (m6 && !m6.completed) {
+            updates.missions = (cur.missions || []).map(m => m.id === 'M6' ? { ...m, completed: true } : m);
+            updates.month1NoBroke = true;
+            notices.push('Misi M6 Selesai (Kas positif di akhir bulan)!');
+          }
+        }
+
+        // Helper: pay mandatory Post-SMA monthly bill from Cash, falling back to Savings auto-withdraw if needed
+        const payMonthlyBill = (amount, makeEntryFn, label) => {
+          if (amount <= 0) return { paid: true };
+          let cash = getCash(ledger);
+          if (cash < amount) {
+            const shortfall = amount - cash;
+            const sav = getSavings(ledger);
+            if (sav >= shortfall) {
+              const wdRes = addEntry(ledger, createSavingsWithdrawEntry(clk.day, ev.newMonth, shortfall, clk.timeOfDay || 360));
+              if (!wdRes.error) {
+                ledger = wdRes.ledger;
+                notices.push(`Tarik Tabungan Rp${shortfall.toLocaleString('id-ID')} untuk ${label}`);
+              }
+            }
+          }
+          if (getCash(ledger) >= amount) {
+            const billRes = addEntry(ledger, makeEntryFn());
+            if (!billRes.error) {
+              ledger = billRes.ledger;
+              notices.push(`${label} -Rp${amount.toLocaleString('id-ID')}`);
+              return { paid: true };
+            }
+          }
+          notices.push(`Tunggakan ${label} Rp${amount.toLocaleString('id-ID')} (Kas & Tabungan kurang!)`);
+          return { paid: false };
+        };
+
+        const ls = normalizeLifeStage(cur.lifeStage, clk);
+        if (ls.stage === 'post_sma') {
+          // 2. Post-SMA Monthly Housing Rent
+          const hState = normalizeHousing(cur.housing);
+          const hInfo = getHousingInfo(hState);
+          if (hInfo.monthlyRent > 0 && hState.lastRentPaidMonth !== ev.newMonth) {
+            const res = payMonthlyBill(
+              hInfo.monthlyRent,
+              () => createRentEntry(clk.day, ev.newMonth, hInfo.monthlyRent, hInfo.name, clk.timeOfDay || 360),
+              `Sewa ${hInfo.name}`
+            );
+            updates.housing = {
+              ...hState,
+              lastRentPaidMonth: res.paid ? ev.newMonth : hState.lastRentPaidMonth,
+              rentOverdue: !res.paid
+            };
+          }
+
+          // 3. Post-SMA Monthly College Tuition (UKT/SPP)
+          const cState = normalizeCareer(cur.career);
+          if (cState.collegeTierId && cState.lastTuitionPaidMonth !== ev.newMonth) {
+            const tier = getCollegeTierById(cState.collegeTierId);
+            if (tier && tier.monthlyTuition > 0) {
+              const res = payMonthlyBill(
+                tier.monthlyTuition,
+                () => createTuitionEntry(clk.day, ev.newMonth, tier.monthlyTuition, tier.name, clk.timeOfDay || 360),
+                `UKT ${tier.name}`
+              );
+              updates.career = {
+                ...cState,
+                lastTuitionPaidMonth: res.paid ? ev.newMonth : cState.lastTuitionPaidMonth,
+                tuitionOverdue: !res.paid
+              };
+            }
+          }
+        }
+
+        if (ledger !== cur.ledger) {
+          updates.ledger = ledger;
+        }
+        if (Object.keys(updates).length > 0) {
+          store.setState(updates);
+          if (updates.ledger) {
+            emit(DOMAIN_EVENTS.CASH_CHANGED, { cash: getCash(updates.ledger) });
+            emit(DOMAIN_EVENTS.SAVINGS_CHANGED, { savings: getSavings(updates.ledger) });
+          }
+          if (updates.missions) {
+            emit(DOMAIN_EVENTS.MISSION_CHANGED, { missions: updates.missions });
+          }
+        }
+        if (notices.length > 0) {
+          this.showPromptFeedback(`Bulan ${ev.newMonth}: ${notices.join(' · ')}`, 5200);
+        } else {
+          this.showPromptFeedback(`Selamat datang di Bulan ${ev.newMonth}! Jangan lupa cek anggaran & uang saku.`, 4200);
+        }
+      }
+
+      if (ev.type === 'yearChanged') {
+        const cur = store.getState();
+        if (!cur) continue;
+        const ls = normalizeLifeStage(cur.lifeStage, cur.clock);
+        const nextLS = { ...ls, age: Math.max(ls.age + 1, 17 + ((ev.newYear || 1) - 1)) };
+        store.setState({ lifeStage: nextLS });
+        emit(DOMAIN_EVENTS.LIFE_STAGE_CHANGED, nextLS);
+        this.showPromptFeedback(`Selamat Ulang Tahun! Usiamu kini ${nextLS.age} tahun!`, 4500);
+      }
     }
   }
 
@@ -511,13 +673,13 @@ export class World extends Phaser.Scene {
     // 2. Story Cutscene Auto-Triggers (ALL 6 buildings enabled for BOTH Male & Female!)
     const gender = (st.character?.gender === 'f' || st.gender === 'f') ? 'f' : 'm';
     const BUILDING_INTRO_STORY = {
-      school:        { id: 'ch1_sekolah',         genders: ['m', 'f'] },
-      masjid:        { id: 'ch2_masjid',          genders: ['m', 'f'] },
-      minimarket:    { id: 'ch_intro_minimarket', genders: ['m', 'f'] },
-      spbu:          { id: 'ch_intro_spbu',       genders: ['m', 'f'] },
-      toko_kosmetik: { id: 'ch_intro_kosmetik',   genders: ['m', 'f'] },
-      gym:           { id: 'ch_intro_gym',        genders: ['m', 'f'] },
-      game_center:   { id: 'ch_intro_arcade',     genders: ['m', 'f'] }
+      school: { id: 'ch1_sekolah', genders: ['m', 'f'] },
+      masjid: { id: 'ch2_masjid', genders: ['m', 'f'] },
+      minimarket: { id: 'ch_intro_minimarket', genders: ['m', 'f'] },
+      spbu: { id: 'ch_intro_spbu', genders: ['m', 'f'] },
+      toko_kosmetik: { id: 'ch_intro_kosmetik', genders: ['m', 'f'] },
+      gym: { id: 'ch_intro_gym', genders: ['m', 'f'] },
+      game_center: { id: 'ch_intro_arcade', genders: ['m', 'f'] }
     };
     const introEntry = BUILDING_INTRO_STORY[mapId];
     const introChapterId = (introEntry && introEntry.genders.includes(gender)) ? introEntry.id : null;
@@ -568,12 +730,18 @@ export class World extends Phaser.Scene {
     }
 
     // Complete Mission M5 ("Latih Kemampuan di Sekolah / Gym / Masjid")
-    if (['ikut_pelajaran', 'pelajaran_sekolah', 'baca_perpustakaan', 'gym_kardio', 'gym_beban', 'gym_coach', 'perawatan_kosmetik', 'main_game'].includes(activityId)) {
-      updates.missions = (st.missions || []).map(m => m.id === 'M5' ? { ...m, completed: true } : m);
+    if (['ikut_pelajaran', 'pelajaran_sekolah', 'baca_perpustakaan', 'baca_buku', 'baca_perpus', 'gym_kardio', 'gym_beban', 'gym_coach', 'perawatan_kosmetik', 'main_game', 'doa_ketenangan', 'doa_masjid', 'kuliah_kelas'].includes(activityId)) {
+      const m5 = (st.missions || []).find(m => m.id === 'M5');
+      if (m5 && !m5.completed) {
+        updates.missions = (st.missions || []).map(m => m.id === 'M5' ? { ...m, completed: true } : m);
+      }
     }
 
     store.setState(updates);
     emit(DOMAIN_EVENTS.STATS_CHANGED, res.stats);
+    if (updates.missions) {
+      emit(DOMAIN_EVENTS.MISSION_CHANGED, { missions: updates.missions });
+    }
 
     const tokens = formatStatGainTokens(res.appliedGains);
     if (tokens.length > 0) {
@@ -622,7 +790,7 @@ export class World extends Phaser.Scene {
   }
 
   _useHotbarItem(slotIndex) {
-    if (document.querySelector('.dialogue-panel:not([style*="display: none"])')) return;
+    if (document.querySelector('#dialogue-overlay.visible')) return;
 
     const store = this.game.registry.get('store');
     if (!store) return;
@@ -643,6 +811,8 @@ export class World extends Phaser.Scene {
       inventory: res.inventory,
       energy: nextEnergy.state
     });
+    emit(DOMAIN_EVENTS.ENERGY_CHANGED, nextEnergy.state);
+    emit(DOMAIN_EVENTS.ITEM_USED, { item: res.item });
 
     const minutes = res.item.consumeMinutes || 3;
     if (window.__LJ__?.advanceTime) {
@@ -765,29 +935,39 @@ export class World extends Phaser.Scene {
       }
       this._clockTimerMs = 0;
 
-      // 4. Record attendanceMissed++ & reset energy to 50%
+      // 4. Record attendanceMissed++ (only while in SMA) & reset energy to 50% of max
       const postState = store.getState();
-      const updatedSchool = {
-        ...(postState.school || {}),
-        attendanceMissed: (postState.school?.attendanceMissed || 0) + 1
+      const isPostSma = postState.lifeStage?.stage === 'post_sma';
+      const updatedSchool = isPostSma
+        ? (postState.school || {})
+        : {
+            ...(postState.school || {}),
+            attendanceMissed: (postState.school?.attendanceMissed || 0) + 1
+          };
+      const maxE = postState.energy?.max || 100;
+      const wakeEnergy = Math.round(maxE * 0.5);
+      const nextEnergyState = {
+        current: wakeEnergy,
+        max: maxE,
+        exhaustionCount: (postState.energy?.exhaustionCount || 0) + 1,
+        warn50Triggered: false,
+        warn25Triggered: false
       };
 
       store.setState({
         school: updatedSchool,
-        energy: {
-          current: 50,
-          max: postState.energy?.max || 100,
-          exhaustionCount: (postState.energy?.exhaustionCount || 0) + 1,
-          warn50Triggered: false,
-          warn25Triggered: false
-        }
+        energy: nextEnergyState
       });
 
-      emit(DOMAIN_EVENTS.ENERGY_CHANGED, 50);
+      emit(DOMAIN_EVENTS.ENERGY_CHANGED, nextEnergyState);
 
-      // 5. Load home map at bed position (x=5, y=5)
-      await this._mapManager.loadMap('home', 'default');
-      if (this._player) {
+      // 5. Wake up at active housing (Kos / Apartemen if Post-SMA, else Rumah Orang Tua)
+      const activeHousing = getHousingInfo(postState.housing);
+      const wakeMap = (isPostSma && activeHousing?.mapId && activeHousing.mapId !== 'home')
+        ? activeHousing.mapId
+        : 'home';
+      await this._mapManager.loadMap(wakeMap, 'default');
+      if (this._player && wakeMap === 'home') {
         this._player.sprite.x = 5 * 32;
         this._player.sprite.y = 5 * 32;
         this._player.facing = 'down';
@@ -817,14 +997,14 @@ export class World extends Phaser.Scene {
       const rec = Math.round((DEFAULT_ENERGY_CONFIG.sleepRecoveryPerHour * minutes) / 60);
       const res = changeEnergy(energyState, Math.max(rec, 50));
       store.setState({ energy: res.state });
-      emit(DOMAIN_EVENTS.ENERGY_CHANGED, res.state.current);
+      emit(DOMAIN_EVENTS.ENERGY_CHANGED, res.state);
       return;
     }
 
-    if (reason === 'makan_rumah') {
+    if (reason === 'makan_rumah' || reason === 'sarapan_rumah') {
       const res = changeEnergy(energyState, 40);
       store.setState({ energy: res.state });
-      emit(DOMAIN_EVENTS.ENERGY_CHANGED, res.state.current);
+      emit(DOMAIN_EVENTS.ENERGY_CHANGED, res.state);
       return;
     }
 
@@ -832,7 +1012,7 @@ export class World extends Phaser.Scene {
       const rec = Math.round((DEFAULT_ENERGY_CONFIG.restRecoveryPerHour * minutes) / 60);
       const res = changeEnergy(energyState, rec);
       store.setState({ energy: res.state });
-      emit(DOMAIN_EVENTS.ENERGY_CHANGED, res.state.current);
+      emit(DOMAIN_EVENTS.ENERGY_CHANGED, res.state);
       return;
     }
 
@@ -845,7 +1025,7 @@ export class World extends Phaser.Scene {
     if (drain > 0) {
       const res = changeEnergy(energyState, -drain);
       store.setState({ energy: res.state });
-      emit(DOMAIN_EVENTS.ENERGY_CHANGED, res.state.current);
+      emit(DOMAIN_EVENTS.ENERGY_CHANGED, res.state);
 
       if (res.nowExhausted) {
         this._triggerExhaustionSequence();
@@ -868,7 +1048,7 @@ export class World extends Phaser.Scene {
         this._passiveMinuteAccumulator %= 40;
         const res = changeEnergy(energyState, -pDrain);
         store.setState({ energy: res.state });
-        emit(DOMAIN_EVENTS.ENERGY_CHANGED, res.state.current);
+        emit(DOMAIN_EVENTS.ENERGY_CHANGED, res.state);
 
         if (res.nowExhausted) {
           this._triggerExhaustionSequence();
@@ -959,7 +1139,7 @@ export class World extends Phaser.Scene {
   }
 
   _toggleVehicle() {
-    if (document.querySelector('.dialogue-panel:not([style*="display: none"])')) return;
+    if (document.querySelector('#dialogue-overlay.visible')) return;
     if (this._mapManager?.isTransitioning) return;
     if (!this._player) return;
 
@@ -1142,7 +1322,6 @@ export class World extends Phaser.Scene {
           if (store) {
             const cur = store.getState();
             const updates = {
-              gasoline: 100,
               energy: { current: wakeE, max: maxE, exhaustionCount: cur?.energy?.exhaustionCount || 0, warn50Triggered: false, warn25Triggered: false }
             };
             // Apartemen Studio Fresh Morning bonus (+1 Penampilan!)
@@ -1151,6 +1330,7 @@ export class World extends Phaser.Scene {
               updates.stats = sRes.stats;
             }
             store.setState(updates);
+            emit(DOMAIN_EVENTS.ENERGY_CHANGED, updates.energy);
           }
           emit(DOMAIN_EVENTS.ACTIVITY_COMPLETED, { activityId: 'tidur', action: 'sleep' });
           // If the player hasn't claimed this month's allowance yet (and is waking up at Home),
@@ -1244,8 +1424,8 @@ export class World extends Phaser.Scene {
       const jobId = st?.career?.jobId || st?.career?.partTimeJobId;
       const job = getJobById(jobId);
       if (!job) {
-        this.showPromptFeedback('Pilih pekerjaan atau kerja sambilan dulu di Meja HR / Panel Karier [C]!', 3500);
-        createStatusModal(uiContainer, store, 'karier', (m) => this.showPromptFeedback(m, 3500));
+        this.showPromptFeedback('Pilih pekerjaan atau kerja sambilan dulu di aplikasi Karier & Kos di HP!', 3500);
+        if (this._openSmartphone) this._openSmartphone('karier');
         return;
       }
       const isPartTime = !st.career?.jobId && Boolean(st.career?.partTimeJobId);
@@ -1279,15 +1459,18 @@ export class World extends Phaser.Scene {
       return;
     }
 
-    // 2b. Makan di rumah (Rule 74 §1: makan_rumah +40 Energi, 20 menit, gratis)
+    // 2b. Makan di rumah / Masak di Apartemen (+40 Energi, 20 menit, gratis)
     if (int.activityId === 'makan_rumah' || int.action === 'eat_home') {
+      const inApt = this._mapManager?.currentMapId === 'apartemen';
       showTimeSkip({
-        title: 'Makan di Dapur Ibu',
+        title: inApt ? 'Masak di Dapur Apartemen' : 'Makan di Dapur Ibu',
         minutes: 20,
         costText: '+40 Energi (Gratis)',
         onComplete: () => {
           if (window.__LJ__) window.__LJ__.advanceTime(20, 'makan_rumah');
-          this.showPromptFeedback('Makan masakan Ibu yang lezat (+40 Energi)');
+          this.showPromptFeedback(inApt
+            ? 'Masak sendiri di dapur apartemen yang nyaman (+40 Energi)'
+            : 'Makan masakan Ibu yang lezat (+40 Energi)');
           emit(DOMAIN_EVENTS.ACTIVITY_COMPLETED, { activityId: 'makan_rumah', action: 'eat_home' });
         }
       });
@@ -1309,9 +1492,17 @@ export class World extends Phaser.Scene {
         this.showPromptFeedback(res.error);
         return;
       }
-      store.setState({ ledger: res.ledger, savingsEver: true });
-      emit(DOMAIN_EVENTS.CASH_CHANGED, getCash(res.ledger));
+      const newSav = getSavings(res.ledger);
+      const nextMissions = newSav >= 100000
+        ? (state.missions || []).map(m => m.id === 'M4' ? { ...m, completed: true } : m)
+        : state.missions;
+      store.setState({ ledger: res.ledger, savingsEver: true, missions: nextMissions });
+      emit(DOMAIN_EVENTS.CASH_CHANGED, { cash: getCash(res.ledger) });
+      emit(DOMAIN_EVENTS.SAVINGS_CHANGED, { savings: newSav });
       emit(DOMAIN_EVENTS.SAVINGS_DEPOSITED, { amount: 100000 });
+      if (nextMissions !== state.missions) {
+        emit(DOMAIN_EVENTS.MISSION_CHANGED, { missions: nextMissions });
+      }
       this.showPromptFeedback('Menyisihkan Rp100.000 ke Celengan Ayam!');
       return;
     }
@@ -1360,8 +1551,13 @@ export class World extends Phaser.Scene {
         return;
       }
 
-      // v7 Paid activity cost check (Gym, Perawatan Kosmetik, etc.)
-      const actCost = int.cost || actEntry?.cost || 0;
+      // v7/v9.3 Paid activity cost check (Gym, Perawatan Kosmetik, Arcade, Mesin Capit, etc.)
+      const computedHourly = (typeof actEntry?.costPerHour === 'number' && actEntry.costPerHour > 0)
+        ? Math.round((actEntry.costPerHour * actMinutes) / 60)
+        : 0;
+      const actCost = (typeof int.cost === 'number' && int.cost > 0)
+        ? int.cost
+        : ((typeof actEntry?.cost === 'number' && actEntry.cost > 0) ? actEntry.cost : computedHourly);
       if (typeof actCost === 'number' && actCost > 0) {
         if (getCash(st?.ledger) < actCost) {
           this.showPromptFeedback(`Kas belum cukup! Butuh Rp${actCost.toLocaleString('id-ID')}.`, 3200);
@@ -1388,6 +1584,32 @@ export class World extends Phaser.Scene {
             if (!lRes.error) {
               store.setState({ ledger: lRes.ledger });
               emit(DOMAIN_EVENTS.CASH_CHANGED, { cash: getCash(lRes.ledger) });
+            }
+          }
+          // Record school attendance & fun Claw Machine prize roll
+          if (store && (int.activityId === 'pelajaran_sekolah' || int.activityId === 'ikut_pelajaran')) {
+            const cur = store.getState();
+            store.setState({
+              school: {
+                ...(cur.school || {}),
+                attendanceCount: (cur.school?.attendanceCount || 0) + 1
+              }
+            });
+          }
+          if (store && int.activityId === 'claw_machine') {
+            if (Math.random() < 0.45) {
+              const prizes = ['coklat_batang', 'keripik', 'jus_kotak'];
+              const prizeId = prizes[Math.floor(Math.random() * prizes.length)];
+              const cur = store.getState();
+              const addRes = domainAddItem(cur.inventory || createInventory(5), prizeId, 1);
+              if (addRes.ok) {
+                store.setState({ inventory: addRes.inventory });
+                const label = ITEMS_MAP[prizeId]?.label || prizeId;
+                this.showPromptFeedback(`Yeay! Capit berhasil dapat hadiah ${label} masuk tas!`, 3800);
+                audioManager.playSfx('success');
+              }
+            } else {
+              this.showPromptFeedback('Yah, capitnya meleset tipis! Lumayan seru buat hiburan.', 3200);
             }
           }
           if (window.__LJ__) window.__LJ__.advanceTime(actMinutes, int.activityId);
@@ -1470,7 +1692,11 @@ export class World extends Phaser.Scene {
       });
     }
     if (this._hudElement) {
-      this._hudElement.remove();
+      if (typeof this._hudElement.destroy === 'function') {
+        this._hudElement.destroy();
+      } else {
+        this._hudElement.remove();
+      }
       this._hudElement = null;
     }
     if (this._hotbar) {
@@ -1565,6 +1791,9 @@ export class World extends Phaser.Scene {
         const { clock: newClock, events } = advanceTime(state.clock, minutes, reason);
         store.setState({ clock: newClock });
         this._updateEnergyDrain(minutes, reason);
+        if (events && events.length > 0) {
+          this._handleClockEvents(events);
+        }
         this._updateAmbientLight(newClock.timeOfDay);
         this._mapManager?.syncNPCsForTime?.();
         return { clock: newClock, events };

@@ -62,7 +62,7 @@
           "showIf": { "maps": ["school"] },
           "next": "suggest_library",
           "effects": [
-            { "type": "start_activity", "activityId": "baca_perpus" },
+            { "type": "start_activity", "activityId": "baca_perpustakaan" },
             { "type": "add_affinity", "npcId": "npc_budi", "points": 10 },
             { "type": "set_flag", "flagKey": "peer_pressure_wise", "value": true }
           ]
@@ -177,13 +177,13 @@
       "playerExpression": "happy",
       "choices": [
         {
-          "text": "Gaskeun Bud! Mabar arcade co-op sekarang (Rp25.000)",
+          "text": "Gaskeun Bud! Mabar arcade co-op sekarang (Rp15.000)",
           "showIf": { "maps": ["game_center"] },
-          "requires": { "minCash": 25000 },
-          "disabledReason": "Kas belum cukup (butuh Rp25.000)",
+          "requires": { "minCash": 15000 },
+          "disabledReason": "Kas belum cukup (butuh Rp15.000)",
           "next": "accept_arcade",
           "effects": [
-            { "type": "ledger_expense", "categoryId": "BEBAN_HIBURAN", "amount": 25000, "description": "Main arcade co-op bareng Budi" },
+            { "type": "ledger_expense", "categoryId": "BEBAN_HIBURAN", "amount": 15000, "description": "Main arcade co-op bareng Budi" },
             { "type": "start_activity", "activityId": "main_game" },
             { "type": "add_affinity", "npcId": "npc_budi", "points": 12 }
           ]

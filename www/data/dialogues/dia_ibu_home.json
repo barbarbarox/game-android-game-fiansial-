@@ -4,10 +4,40 @@
   "npcName": "Ibu",
   "portrait": "assets/portraits/portrait_ibu.webp",
   "contextNodes": [
-    { "maps": ["minimarket"], "nodeId": "start_minimarket" },
-    { "maps": ["home"], "times": ["malam"], "nodeId": "start_home_malam" },
-    { "maps": ["home"], "times": ["siang", "sore"], "nodeId": "start_home_siang_sore" },
-    { "maps": ["home"], "times": ["pagi"], "nodeId": "start" }
+    {
+      "maps": [
+        "minimarket"
+      ],
+      "nodeId": "start_minimarket"
+    },
+    {
+      "maps": [
+        "home"
+      ],
+      "times": [
+        "malam"
+      ],
+      "nodeId": "start_home_malam"
+    },
+    {
+      "maps": [
+        "home"
+      ],
+      "times": [
+        "siang",
+        "sore"
+      ],
+      "nodeId": "start_home_siang_sore"
+    },
+    {
+      "maps": [
+        "home"
+      ],
+      "times": [
+        "pagi"
+      ],
+      "nodeId": "start"
+    }
   ],
   "timeGreetings": {
     "pagi": "Pagi, Nak!",
@@ -53,22 +83,43 @@
       "choices": [
         {
           "text": "Bu, aku mau ambil uang saku bulan ke-{month} dong!",
-          "showIf": { "maps": ["home"], "allowanceDue": true },
+          "showIf": {
+            "maps": [
+              "home"
+            ],
+            "allowanceDue": true
+          },
           "next": "allowance_given"
         },
         {
           "text": "Ibu masak apa nih pagi ini? Wangi banget!",
-          "showIf": { "maps": ["home"] },
+          "showIf": {
+            "maps": [
+              "home"
+            ]
+          },
           "next": "ask_breakfast"
         },
         {
           "text": "Bu, bagi tips hemat buat anak SMA dong!",
-          "showIf": { "maps": ["home"], "allowanceDue": false },
+          "showIf": {
+            "maps": [
+              "home"
+            ],
+            "allowanceDue": false
+          },
           "next": "saving_tip"
         },
         {
           "text": "Aku pamit berangkat dulu ya Bu, doain lancar!",
-          "showIf": { "maps": ["home"], "times": ["pagi"] },
+          "showIf": {
+            "maps": [
+              "home"
+            ],
+            "times": [
+              "pagi"
+            ]
+          },
           "next": "say_goodbye"
         }
       ]
@@ -89,18 +140,33 @@
       "choices": [
         {
           "text": "Bu, aku belum ambil uang saku bulan ke-{month} nih!",
-          "showIf": { "maps": ["home"], "allowanceDue": true },
+          "showIf": {
+            "maps": [
+              "home"
+            ],
+            "allowanceDue": true
+          },
           "next": "allowance_given"
         },
         {
           "text": "Laper nih Bu! Di meja makan ada masakan apa hari ini?",
-          "showIf": { "maps": ["home"] },
+          "showIf": {
+            "maps": [
+              "home"
+            ]
+          },
           "next": "ask_lunch"
         },
         {
           "text": "Tadi aku latihan & keliling kota Bu, seru banget!",
           "next": "chat_day_story",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_ibu", "points": 8 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ibu",
+              "points": 8
+            }
+          ]
         },
         {
           "text": "Aku mau beres-beres dulu ya Bu, nanti ngobrol lagi!",
@@ -123,18 +189,33 @@
       "choices": [
         {
           "text": "Bu, sebelum tidur aku ambil uang saku bulan ke-{month} ya!",
-          "showIf": { "maps": ["home"], "allowanceDue": true },
+          "showIf": {
+            "maps": [
+              "home"
+            ],
+            "allowanceDue": true
+          },
           "next": "allowance_given"
         },
         {
           "text": "Makan malam bareng dulu yuk Bu sebelum tidur!",
-          "showIf": { "maps": ["home"] },
+          "showIf": {
+            "maps": [
+              "home"
+            ]
+          },
           "next": "ask_dinner"
         },
         {
           "text": "Makasih ya Bu udah jagain rumah. Selamat malam!",
           "next": "goodnight_ibu",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_ibu", "points": 6 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ibu",
+              "points": 6
+            }
+          ]
         }
       ]
     },
@@ -155,8 +236,17 @@
           "text": "Sini aku bantu pilihin belanjaan Ibu!",
           "next": "help_groceries",
           "effects": [
-            { "type": "add_affinity", "npcId": "npc_ibu", "points": 10 },
-            { "type": "add_stats", "gains": { "komunikasi": 1 } }
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ibu",
+              "points": 10
+            },
+            {
+              "type": "add_stats",
+              "gains": {
+                "komunikasi": 1
+              }
+            }
           ]
         },
         {
@@ -202,14 +292,24 @@
       "expression": "proud",
       "playerExpression": "happy",
       "effects": [
-        { "type": "grant_allowance" },
-        { "type": "set_flag", "flagKey": "received_allowance_month1", "value": true }
+        {
+          "type": "grant_allowance"
+        },
+        {
+          "type": "set_flag",
+          "flagKey": "received_allowance_month1",
+          "value": true
+        }
       ],
       "choices": [
         {
           "text": "Siap Bu! Aku langsung cek anggaran di HP sekarang.",
           "next": "budget_reminder",
-          "effects": [{ "type": "open_budget" }]
+          "effects": [
+            {
+              "type": "open_budget"
+            }
+          ]
         },
         {
           "text": "Makasih banyak ya Bu, sayang Ibu!",
@@ -235,7 +335,12 @@
         {
           "text": "Wah mantap! Aku sarapan dulu ya Bu.",
           "next": null,
-          "effects": [{ "type": "start_activity", "activityId": "sarapan_rumah" }]
+          "effects": [
+            {
+              "type": "start_activity",
+              "activityId": "makan_rumah"
+            }
+          ]
         },
         {
           "text": "Nanti aja deh Bu, aku masih kenyang.",
@@ -253,7 +358,12 @@
         {
           "text": "Asyik! Aku makan dulu ya Bu!",
           "next": null,
-          "effects": [{ "type": "start_activity", "activityId": "makan_rumah" }]
+          "effects": [
+            {
+              "type": "start_activity",
+              "activityId": "makan_rumah"
+            }
+          ]
         },
         {
           "text": "Bentar lagi ya Bu, aku istirahat sebentar dulu.",
@@ -271,7 +381,12 @@
         {
           "text": "Oke Bu, aku makan malam dulu!",
           "next": null,
-          "effects": [{ "type": "start_activity", "activityId": "makan_rumah" }]
+          "effects": [
+            {
+              "type": "start_activity",
+              "activityId": "makan_rumah"
+            }
+          ]
         },
         {
           "text": "Aku masih kenyang Bu, mau langsung istirahat aja.",

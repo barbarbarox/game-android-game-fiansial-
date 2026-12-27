@@ -198,11 +198,12 @@
       "targetObject": "mesin_arcade",
       "durationOptions": [60, 120, 180],
       "defaultDuration": 60,
-      "costPerHour": 10000,
+      "cost": 15000,
+      "costPerHour": 15000,
       "category": "hiburan",
-      "description": "Bermain game arcade seru di game center (Rp10.000/jam).",
+      "description": "Bermain game arcade seru di game center (Rp15.000/jam).",
       "effects": [
-        { "type": "expense_per_hour", "category": "hiburan", "rate": 10000, "label": "Main arcade game center" }
+        { "type": "expense_per_hour", "category": "hiburan", "rate": 15000, "label": "Main arcade game center" }
       ]
     },
     {

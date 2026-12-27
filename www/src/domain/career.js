@@ -131,7 +131,9 @@ export function createCareerState() {
     partTimeTitle: null,
     shiftsCompleted: 0,
     classesAttended: 0,
-    lastSalaryMonth: 0
+    lastSalaryMonth: 0,
+    lastTuitionPaidMonth: 0,
+    tuitionOverdue: false
   };
 }
 

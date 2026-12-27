@@ -85,6 +85,7 @@ export const ACTIVITY_STAT_GAINS = {
   pelajaran_sekolah:  { kecerdasan: 6, komunikasi: 3, kerjaTim: 3 },
   baca_perpustakaan:  { kecerdasan: 5 },
   baca_buku:          { kecerdasan: 5 },
+  baca_perpus:        { kecerdasan: 5 },
   // Rumah (belajar di rumah lebih rendah dari sekolah/perpustakaan)
   belajar_mandiri:    { kecerdasan: 2 },
   nonton_tv:          { finansial: 2 },
@@ -97,10 +98,18 @@ export const ACTIVITY_STAT_GAINS = {
   // Toko Kosmetik
   perawatan_kosmetik: { penampilan: 5 },
   pakai_skincare:     { penampilan: 3 },
+  konsultasi_skincare:{ penampilan: 3 },
+  tester_skincare:    { penampilan: 2 },
   // Game Center (multi-stat: kerja tim + komunikasi + kecerdasan)
   main_game:          { kerjaTim: 5, komunikasi: 4, kecerdasan: 2 },
+  claw_machine:       { kerjaTim: 1, komunikasi: 1 },
+  nonton_turnamen:    { kerjaTim: 2, komunikasi: 1 },
   nongkrong_kafe:     { komunikasi: 3, kerjaTim: 2 },
   nonton_mini:        { komunikasi: 1 },
+  // Minimarket & SPBU
+  fotokopi:           { kecerdasan: 1 },
+  isi_angin:          { finansial: 1 },
+  pompa_angin_ban:    { finansial: 1 },
   // Interaksi & Finansial
   ngobrol_npc:        { komunikasi: 2 },
   setor_tabungan:     { finansial: 2 },
@@ -214,7 +223,9 @@ export function applyStatGain(currentStats, baseGains, blessingState = null, hou
   const appliedGains = {};
 
   for (const [key, rawVal] of positiveEntries) {
-    const computed = Math.max(1, Math.round(rawVal * masjidMult * housingMult));
+    const rawScaled = rawVal * masjidMult * housingMult;
+    // Use Math.ceil when housing bonus is active so +10%/+15% perks always grant at least +1 bonus on small stats!
+    const computed = Math.max(1, housingMult > 1 ? Math.ceil(rawScaled - 1e-9) : Math.round(rawScaled));
     const prev = nextStats[key];
     nextStats[key] = clampStat(prev + computed);
     const actualDelta = nextStats[key] - prev;

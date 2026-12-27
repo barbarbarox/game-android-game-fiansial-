@@ -52,7 +52,7 @@ export class MainMenu extends Phaser.Scene {
     const verBg = this.add.rectangle(width - 12, height - 10, 212, 20, 0x4E3018, 0.72)
       .setOrigin(1, 1).setStrokeStyle(1, 0xD8B074, 0.8).setDepth(19);
     verBg.setVisible(true);
-    this.add.text(width - 20, height - 14, 'v9.0 · Life Journey — Kota Harmoni', {
+    this.add.text(width - 20, height - 14, 'v9.3 · Life Journey — Kota Harmoni', {
       font: 'bold 10px sans-serif',
       fill: '#FFF5DC',
     }).setOrigin(1, 1).setDepth(20);
@@ -513,7 +513,7 @@ export class MainMenu extends Phaser.Scene {
               character: { name: 'Raka', gender: 'm' },
               housing: 'rumah_ortu',
               lifeStage: { stage: 'sma', age: 17 },
-              stats: { kekuatan: 15, kepintaran: 15, komunikasi: 15, penampilan: 15, kerjaTim: 15, finansial: 15 },
+              stats: { kekuatan: 15, kecerdasan: 15, komunikasi: 15, penampilan: 15, kerjaTim: 15, finansial: 15 },
               blessing: { statBoostCharges: 0 },
               affinity: {},
               story: { seenChapters: [] },

@@ -43,11 +43,13 @@ export const CATEGORY_ACCOUNT_MAP = {
   pendidikan: AccountId.BEBAN_PENDIDIKAN,
   kuliah: AccountId.BEBAN_PENDIDIKAN,
   lainLain: AccountId.BEBAN_LAIN,
-  // Direct AccountId passthrough support
+  // Direct AccountId passthrough support (+ legacy aliases)
   BEBAN_JAJAN: AccountId.BEBAN_JAJAN,
   BEBAN_TRANSPORTASI: AccountId.BEBAN_TRANSPORTASI,
+  BEBAN_TRANSPORT: AccountId.BEBAN_TRANSPORTASI,
   BEBAN_SEKOLAH: AccountId.BEBAN_SEKOLAH,
   BEBAN_PERAWATAN_DIRI: AccountId.BEBAN_PERAWATAN_DIRI,
+  BEBAN_PRIBADI: AccountId.BEBAN_PERAWATAN_DIRI,
   BEBAN_HIBURAN: AccountId.BEBAN_HIBURAN,
   BEBAN_KOMUNIKASI: AccountId.BEBAN_KOMUNIKASI,
   BEBAN_GYM: AccountId.BEBAN_GYM,

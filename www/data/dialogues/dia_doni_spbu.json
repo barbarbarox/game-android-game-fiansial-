@@ -52,7 +52,7 @@
           "disabledReason": "Kas belum cukup (butuh Rp20.000)",
           "next": "fill_gas",
           "effects": [
-            { "type": "ledger_expense", "categoryId": "BEBAN_TRANSPORT", "amount": 20000, "description": "Isi bensin motor 2 liter di SPBU" },
+            { "type": "ledger_expense", "categoryId": "BEBAN_TRANSPORTASI", "amount": 20000, "description": "Isi bensin motor 2 liter di SPBU" },
             { "type": "refuel", "percent": 40, "amount": 20000 },
             { "type": "start_activity", "activityId": "isi_bensin_motor" }
           ]

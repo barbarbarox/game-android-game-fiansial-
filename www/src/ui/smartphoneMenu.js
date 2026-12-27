@@ -16,14 +16,14 @@
  */
 
 import { AccountId } from '../domain/accounts.js';
-import { getCash, getSavings, addEntry, createRentEntry } from '../domain/ledger.js';
+import { getCash, getSavings, addEntry, createRentEntry, createTuitionEntry } from '../domain/ledger.js';
 import { STAT_DEFINITIONS, normalizeStats, getStatRank, getAverageStat, getEffectiveMaxEnergy } from '../domain/characterStats.js';
 import { NPC_REGISTRY, normalizeAffinity, getAffinityStageInfo, XP_PER_STAGE } from '../domain/affinity.js';
 import { formatNpcWhereabouts, getNPCsAtMap } from '../domain/npcSchedule.js';
 import { normalizeBlessing } from '../domain/blessing.js';
 import { normalizeLifeStage, getLifeStageLabel } from '../domain/lifeStage.js';
 import { getHousingInfo, getPostSmaHousingOptions, normalizeHousing } from '../domain/housing.js';
-import { COLLEGE_TIERS, FULL_TIME_JOBS, PART_TIME_JOBS, normalizeCareer, meetsRequirements, getBestCollegeTier } from '../domain/career.js';
+import { COLLEGE_TIERS, FULL_TIME_JOBS, PART_TIME_JOBS, normalizeCareer, meetsRequirements, getBestCollegeTier, getJobById } from '../domain/career.js';
 import { WORLD_AREAS, resolveAreaForMap } from '../domain/worldAtlas.js';
 import { getOjekAreaContext, canOrderOjek, pickOjekDriver, OJEK_FLAT_FARE, OJEK_RIDE_MINUTES } from '../domain/ojekOnline.js';
 import { ITEMS_MAP } from '../domain/itemsCatalog.js';
@@ -889,24 +889,29 @@ export function openSmartphoneMenu(container, store, options = {}) {
   // ── APP 5: ANGGARAN BULANAN INTERAKTIF ─────────────────────────────────
   function renderAnggaran() {
     const state = store?.getState?.() || {};
-    const TARGET = 1000000;
+    const activeJob = state.career?.jobId ? getJobById(state.career.jobId) : null;
+    const isPostSma = state.lifeStage?.stage === 'post_sma';
+    const TARGET = (isPostSma && activeJob?.monthlySalary)
+      ? Math.max(1000000, activeJob.monthlySalary)
+      : 1000000;
+    const maxSlider = Math.max(600000, Math.round(TARGET * 0.65));
     const saved = state.budget || {};
     const cats = [
       { key: 'makan', label: 'Makan & Jajan', def: saved.makan ?? 300000 },
       { key: 'transport', label: 'Transport & Bensin', def: saved.transport ?? 150000 },
-      { key: 'pendidikan', label: 'Pendidikan & Buku', def: saved.pendidikan ?? 150000 },
+      { key: 'pendidikan', label: 'Pendidikan & Sewa', def: saved.pendidikan ?? 150000 },
       { key: 'hiburan', label: 'Hiburan & Gym', def: saved.hiburan ?? 100000 },
       { key: 'tabungan', label: 'Target Tabungan', def: saved.tabungan ?? 300000 },
     ];
     const draft = {};
-    cats.forEach(c => { draft[c.key] = Number(c.def) || 0; });
+    cats.forEach(c => { draft[c.key] = Math.min(maxSlider, Number(c.def) || 0); });
 
     const sumCard = document.createElement('div');
     sumCard.className = 'ph-card ph-budget-sum';
     const sumTop = document.createElement('div');
     sumTop.className = 'ph-row-between';
     const sumLbl = document.createElement('span');
-    sumLbl.textContent = 'Total Alokasi Bulan Ini';
+    sumLbl.textContent = isPostSma ? 'Alokasi Pendapatan Bulan Ini' : 'Total Alokasi Bulan Ini';
     const sumVal = document.createElement('strong');
     sumTop.append(sumLbl, sumVal);
     const sumRem = document.createElement('div');
@@ -921,7 +926,7 @@ export function openSmartphoneMenu(container, store, options = {}) {
       sumVal.style.color = diff < 0 ? '#DC2626' : '#059669';
       sumRem.textContent = diff >= 0
         ? `Sisa belum dialokasikan: ${rp(diff)}`
-        : `Melebihi uang saku sebesar ${rp(Math.abs(diff))}!`;
+        : `Melebihi pagu sebesar ${rp(Math.abs(diff))}!`;
     }
 
     const list = document.createElement('div');
@@ -941,7 +946,7 @@ export function openSmartphoneMenu(container, store, options = {}) {
       const slider = document.createElement('input');
       slider.type = 'range';
       slider.min = '0';
-      slider.max = '600000';
+      slider.max = String(maxSlider);
       slider.step = '25000';
       slider.value = String(draft[c.key]);
       slider.className = 'ph-range';
@@ -963,7 +968,7 @@ export function openSmartphoneMenu(container, store, options = {}) {
     saveBtn.addEventListener('click', () => {
       const total = Object.values(draft).reduce((a, b) => a + b, 0);
       if (total > TARGET) {
-        showPhoneToast('Total anggaran melebihi Rp1.000.000!');
+        showPhoneToast(`Total anggaran melebihi ${rp(TARGET)}!`);
         return;
       }
       const cur = store.getState();
@@ -1051,9 +1056,35 @@ export function openSmartphoneMenu(container, store, options = {}) {
         card.appendChild(btn);
       } else if (isCur) {
         const badge = document.createElement('div');
-        badge.className = 'ph-pill-ok';
-        badge.textContent = 'Hunian Aktif Saat Ini';
+        badge.className = housing.rentOverdue ? 'ph-pill-sky' : 'ph-pill-ok';
+        badge.textContent = housing.rentOverdue ? 'Tunggakan Sewa Bulan Ini!' : 'Hunian Aktif Saat Ini';
         card.appendChild(badge);
+        if (housing.rentOverdue && opt.monthlyRent > 0) {
+          const payBtn = document.createElement('button');
+          payBtn.type = 'button';
+          payBtn.className = 'ph-btn-sm amber';
+          payBtn.textContent = `Lunasi Sewa (${rp(opt.monthlyRent)})`;
+          payBtn.addEventListener('click', () => {
+            const cur = store.getState();
+            if (getCash(cur.ledger) < opt.monthlyRent) {
+              showPhoneToast(`Kas kurang! Butuh ${rp(opt.monthlyRent)}.`);
+              return;
+            }
+            const clk = cur.clock || { day: 1, month: 1, timeOfDay: 480 };
+            const rEntry = createRentEntry(clk.day, clk.month, opt.monthlyRent, `Pelunasan Sewa ${opt.name}`, clk.timeOfDay);
+            const lRes = addEntry(cur.ledger, rEntry);
+            if (!lRes.error) {
+              store.setState({
+                ledger: lRes.ledger,
+                housing: { ...housing, lastRentPaidMonth: clk.month, rentOverdue: false }
+              });
+              emit(DOMAIN_EVENTS.CASH_CHANGED, { cash: getCash(lRes.ledger) });
+              showPhoneToast(`Sewa ${opt.name} bulan ini lunas!`);
+              navigateTo('karier');
+            }
+          });
+          card.appendChild(payBtn);
+        }
       }
       hStack.appendChild(card);
     });
@@ -1078,13 +1109,37 @@ export function openSmartphoneMenu(container, store, options = {}) {
     const isEnrolled = career.collegeTierId === bestTier.id;
     enrollBtn.className = isEnrolled ? 'ph-btn-sm ok' : (isPostSma ? 'ph-btn-sm primary' : 'ph-btn-sm locked');
     enrollBtn.disabled = !isPostSma || isEnrolled;
-    enrollBtn.textContent = isEnrolled ? 'Terdaftar sebagai Mahasiswa' : (isPostSma ? 'Daftar Kuliah Jalur Ini' : 'Lulus SMA Dulu');
+    enrollBtn.textContent = isEnrolled
+      ? (career.tuitionOverdue ? 'Terdaftar (UKT Menunggak)' : 'Terdaftar sebagai Mahasiswa')
+      : (isPostSma
+        ? (bestTier.monthlyTuition > 0 ? `Daftar Kuliah (${rp(bestTier.monthlyTuition)}/bln)` : 'Daftar Kuliah (Gratis UKT)')
+        : 'Lulus SMA Dulu');
     if (isPostSma && !isEnrolled) {
       enrollBtn.addEventListener('click', () => {
+        const cur = store.getState();
+        const clk = cur.clock || { day: 1, month: 1, timeOfDay: 480 };
+        let nextLedger = cur.ledger;
+        if (bestTier.monthlyTuition > 0) {
+          if (getCash(cur.ledger) < bestTier.monthlyTuition) {
+            showPhoneToast(`Kas belum cukup untuk UKT bulan pertama (${rp(bestTier.monthlyTuition)})!`);
+            return;
+          }
+          const tEntry = createTuitionEntry(clk.day, clk.month, bestTier.monthlyTuition, bestTier.name, clk.timeOfDay);
+          const lRes = addEntry(cur.ledger, tEntry);
+          if (lRes.error) {
+            showPhoneToast(lRes.error);
+            return;
+          }
+          nextLedger = lRes.ledger;
+        }
         store.setState({
+          ledger: nextLedger,
           lifeStage: { ...ls, pathway: 'kuliah' },
-          career: { ...career, collegeTierId: bestTier.id }
+          career: { ...career, collegeTierId: bestTier.id, lastTuitionPaidMonth: clk.month, tuitionOverdue: false }
         });
+        if (nextLedger !== cur.ledger) {
+          emit(DOMAIN_EVENTS.CASH_CHANGED, { cash: getCash(nextLedger) });
+        }
         showPhoneToast(`Selamat! Resmi terdaftar di ${bestTier.name}!`);
         navigateTo('karier');
       });
@@ -1092,7 +1147,7 @@ export function openSmartphoneMenu(container, store, options = {}) {
     cCard.appendChild(enrollBtn);
     bodyEl.appendChild(cCard);
 
-    // 3. Pekerjaan Penuh Waktu & Sambilan
+    // 3. Pekerjaan Penuh Waktu & Sambilan (tampilkan SEMUA 4 karier penuh + 4 kerja sambilan!)
     const jTitle = document.createElement('div');
     jTitle.className = 'ph-section-title';
     jTitle.textContent = 'Peluang Karier & Kerja Sambilan';
@@ -1100,7 +1155,7 @@ export function openSmartphoneMenu(container, store, options = {}) {
 
     const jStack = document.createElement('div');
     jStack.className = 'ph-stack';
-    [...FULL_TIME_JOBS.slice(0, 3), ...PART_TIME_JOBS.slice(0, 2)].forEach(job => {
+    [...FULL_TIME_JOBS, ...PART_TIME_JOBS].forEach(job => {
       const isPart = PART_TIME_JOBS.some(p => p.id === job.id);
       const reqCheck = meetsRequirements(stats, job.requirements);
       const isActive = (isPart ? career.partTimeJobId : career.jobId) === job.id;

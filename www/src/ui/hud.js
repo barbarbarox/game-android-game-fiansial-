@@ -407,23 +407,25 @@ export function createHUD(
     }
   }
 
+  const unsubs = [];
   if (store) {
     updateUI(store.getState());
-    store.subscribe(updateUI);
+    unsubs.push(store.subscribe(updateUI));
   }
 
-  subscribe(DOMAIN_EVENTS.FUEL_CHANGED, (payload) => {
+  unsubs.push(subscribe(DOMAIN_EVENTS.FUEL_CHANGED, (payload) => {
     const gasPercent = Math.max(0, Math.min(100, Math.round(payload.gasoline ?? 100)));
     fuelText.textContent = `${gasPercent}%`;
     fuelFill.style.width = `${gasPercent}%`;
     fuelFill.className = 'hm-fuel-fill';
     if (gasPercent < 30) fuelFill.classList.add('danger');
     else if (gasPercent < 60) fuelFill.classList.add('warning');
-  });
+  }));
 
-  subscribe(DOMAIN_EVENTS.ENERGY_CHANGED, (payload) => {
+  unsubs.push(subscribe(DOMAIN_EVENTS.ENERGY_CHANGED, (payload) => {
+    const storeMax = store?.getState?.()?.energy?.max ?? 100;
     const current = typeof payload === 'number' ? payload : (payload?.current ?? 100);
-    const max = (typeof payload === 'object' && payload?.max !== undefined) ? payload.max : 100;
+    const max = (typeof payload === 'object' && payload?.max !== undefined) ? payload.max : storeMax;
     const energyPct = max > 0 ? Math.max(0, Math.min(100, Math.round((current / max) * 100))) : 0;
     energyText.textContent = `${energyPct}%`;
     energyFill.style.width = `${energyPct}%`;
@@ -434,25 +436,37 @@ export function createHUD(
       energyFill.style.backgroundColor = '#6F9262';
       energyFill.classList.remove('danger');
     }
-  });
+  }));
 
-  subscribe(DOMAIN_EVENTS.CASH_CHANGED, (payload) => {
-    if (payload.cash !== undefined) cashVal.textContent = rupiahFormatter.format(payload.cash);
-  });
+  unsubs.push(subscribe(DOMAIN_EVENTS.CASH_CHANGED, (payload) => {
+    const c = typeof payload === 'number' ? payload : payload?.cash;
+    if (c !== undefined) cashVal.textContent = rupiahFormatter.format(c);
+  }));
 
-  subscribe(DOMAIN_EVENTS.SAVINGS_CHANGED, (payload) => {
-    if (payload.savings !== undefined) savingsVal.textContent = rupiahFormatter.format(payload.savings);
-  });
+  unsubs.push(subscribe(DOMAIN_EVENTS.SAVINGS_CHANGED, (payload) => {
+    const s = typeof payload === 'number' ? payload : payload?.savings;
+    if (s !== undefined) savingsVal.textContent = rupiahFormatter.format(s);
+  }));
 
-  subscribe(DOMAIN_EVENTS.MISSION_CHANGED, (payload) => {
+  unsubs.push(subscribe(DOMAIN_EVENTS.MISSION_CHANGED, (payload) => {
     const missions = payload.missions || [];
     const activeM = missions.find(m => !m.completed);
     missionTitle.textContent = activeM ? activeM.title : 'Semua Selesai';
-  });
+  }));
 
-  subscribe(DOMAIN_EVENTS.TIME_CHANGED, (payload) => {
+  unsubs.push(subscribe(DOMAIN_EVENTS.TIME_CHANGED, (payload) => {
     applyClockToHUD(payload.clock || payload || {});
-  });
+  }));
+
+  hudElement.destroy = () => {
+    for (const u of unsubs) {
+      if (typeof u === 'function') {
+        try { u(); } catch (_) {}
+      }
+    }
+    unsubs.length = 0;
+    hudElement.remove();
+  };
 
   return hudElement;
 }

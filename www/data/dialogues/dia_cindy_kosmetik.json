@@ -46,21 +46,22 @@
           "effects": [{ "type": "open_shop", "shopId": "toko_kosmetik" }]
         },
         {
-          "text": "Beli paket Lip Balm & Sunscreen Remaja (Rp25.000)",
+          "text": "Beli paket Lip Balm & Sunscreen Remaja (Rp25.000 · +5 Penampilan)",
           "showIf": { "maps": ["toko_kosmetik"] },
           "requires": { "minCash": 25000 },
           "disabledReason": "Kas belum cukup (butuh Rp25.000)",
           "next": "buy_skincare",
           "effects": [
-            { "type": "ledger_expense", "categoryId": "BEBAN_PRIBADI", "amount": 25000, "description": "Beli lip balm & sunscreen remaja" },
+            { "type": "ledger_expense", "categoryId": "BEBAN_PERAWATAN_DIRI", "amount": 25000, "description": "Beli lip balm & sunscreen remaja" },
+            { "type": "add_stats", "gains": { "penampilan": 2 } },
             { "type": "start_activity", "activityId": "konsultasi_skincare" }
           ]
         },
         {
-          "text": "Coba tester pelembab kulit dulu dong Mbak (Gratis)",
+          "text": "Coba tester pelembab kulit dulu dong Mbak (Gratis · +2 Penampilan)",
           "showIf": { "maps": ["toko_kosmetik"] },
           "next": "test_product",
-          "effects": [{ "type": "start_activity", "activityId": "konsultasi_skincare" }]
+          "effects": [{ "type": "start_activity", "activityId": "tester_skincare" }]
         },
         {
           "text": "Cuma cuci mata lihat etalase dulu ya, Mbak Maya!",

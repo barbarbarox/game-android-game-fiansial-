@@ -30,10 +30,21 @@ def clean_and_copy():
         shutil.rmtree(WWW)
     WWW.mkdir(parents=True, exist_ok=True)
 
-    # Copy index.html + core directories cleanly
+    # Copy index.html + core directories cleanly (excluding dev-only planning JSONs & legacy dialogues)
     shutil.copy2(WEB_ROOT / "index.html", WWW / "index.html")
-    for sub in ("src", "data", "vendor"):
+    for sub in ("src", "vendor"):
         shutil.copytree(WEB_ROOT / sub, WWW / sub)
+
+    DEV_DATA_PREFIXES = ("asset-briefs", "furniture-catalog", "v4.config", "v6.config", "v7-ai-cg-queue", "asset-identity", "items-types.v5")
+    LEGACY_DIALOGUES = {"ayah.json", "ibu.json", "penjual.json", "teman.json"}
+    def ignore_dev_data(cur_dir, names):
+        cur_name = Path(cur_dir).name
+        ignored = [n for n in names if n.startswith(DEV_DATA_PREFIXES)]
+        if cur_name == "dialogues":
+            ignored.extend(n for n in names if n in LEGACY_DIALOGUES)
+        return ignored
+
+    shutil.copytree(WEB_ROOT / "data", WWW / "data", ignore=ignore_dev_data)
 
     # Copy assets excluding dev-only folders (_raw, _rejected) & unused legacy terrain files
     UNUSED_TERRAIN = {
@@ -79,7 +90,7 @@ def optimize_stories_and_portraits():
             saved_bytes += (orig_size - new_size)
             converted += 1
 
-    # Update references in www/src, www/data, www/assets/asset-manifest.json
+    # Update any remaining story/portrait/background .png refs to .webp inside www/ ONLY
     pat_path = re.compile(r"(assets/(?:stories|portraits|backgrounds)/[^\"'`\s?]+)\.png\b")
     pat_expr = re.compile(r"(_\$\{expr\})\.png\b")
     pat_fb = re.compile(r"replace\('_f\.png',\s*'_m\.png'\)")

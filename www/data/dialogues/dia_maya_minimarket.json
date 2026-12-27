@@ -54,24 +54,31 @@
           "effects": [
             { "type": "ledger_expense", "categoryId": "BEBAN_JAJAN", "amount": 8000, "description": "Beli roti dan air mineral di minimarket" },
             { "type": "inventory_add", "itemId": "roti_isi", "count": 1 },
+            { "type": "inventory_add", "itemId": "air_mineral", "count": 1 },
             { "type": "start_activity", "activityId": "beli_snack_mini" }
           ]
         },
         {
-          "text": "Beli Buku Tulis & Pulpen (Rp7.500)",
+          "text": "Beli Buku Tulis & Pulpen (Rp7.500 · +2 Kecerdasan)",
           "showIf": { "maps": ["minimarket"] },
           "requires": { "minCash": 7500 },
           "disabledReason": "Kas belum cukup (butuh Rp7.500)",
           "next": "buy_stationery",
-          "effects": [{ "type": "ledger_expense", "categoryId": "BEBAN_PENDIDIKAN", "amount": 7500, "description": "Beli buku tulis & pulpen" }]
+          "effects": [
+            { "type": "ledger_expense", "categoryId": "BEBAN_PENDIDIKAN", "amount": 7500, "description": "Beli buku tulis & pulpen" },
+            { "type": "add_stats", "gains": { "kecerdasan": 2 } }
+          ]
         },
         {
-          "text": "Fotokopi catatan pelajaran (Rp2.000)",
+          "text": "Fotokopi catatan pelajaran (Rp2.000 · +1 Kecerdasan)",
           "showIf": { "maps": ["minimarket"] },
           "requires": { "minCash": 2000 },
           "disabledReason": "Kas belum cukup (butuh Rp2.000)",
           "next": "photocopy",
-          "effects": [{ "type": "ledger_expense", "categoryId": "BEBAN_PENDIDIKAN", "amount": 2000, "description": "Fotokopi catatan sekolah" }]
+          "effects": [
+            { "type": "ledger_expense", "categoryId": "BEBAN_PENDIDIKAN", "amount": 2000, "description": "Fotokopi catatan sekolah" },
+            { "type": "add_stats", "gains": { "kecerdasan": 1 } }
+          ]
         },
         {
           "text": "Cuma numpang ngadem sambil lihat-lihat dulu, Rian.",

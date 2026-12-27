@@ -78,7 +78,8 @@ export function showItemActionPopup(anchorEl, location, slotIndex, slotData, sto
 
   const energyState = state.energy || { current: 100, max: 100 };
   const energyCur = energyState.current ?? 100;
-  if (energyCur >= 95 && (itemDef.energy || 0) > 0) {
+  const energyMax = energyState.max ?? 100;
+  if (energyCur >= Math.round(energyMax * 0.95) && (itemDef.energy || 0) > 0) {
     useBtn.disabled = true;
     useBtn.title = 'Energimu masih sangat penuh (>= 95%)!';
   }
@@ -133,23 +134,25 @@ export function showItemActionPopup(anchorEl, location, slotIndex, slotData, sto
   });
   btnsWrap.appendChild(moveBtn);
 
-  // --- Buang ---
+  // --- Buang (2-tap inline confirmation — zero native browser confirm()!) ---
   const discardBtn = document.createElement('button');
   discardBtn.type = 'button';
   discardBtn.className = 'item-action-btn btn-discard';
   discardBtn.textContent = 'Buang';
+  let armedDiscard = false;
 
-  discardBtn.addEventListener('click', () => {
-    const priceText = itemDef.price ? `(Rp${itemDef.price.toLocaleString('id-ID')})` : '';
-    const confirmMsg = `Membuang makanan = membuang uang ${priceText}. Yakin ingin membuang 1 ${itemDef.label || slotData.itemId}?`;
-    
-    // We can use confirm() or an inline confirmation
-    if (window.confirm(confirmMsg)) {
-      const res = discardItem(state.inventory, location, slotIndex, 1);
-      if (res.ok) {
-        store.setState({ inventory: res.inventory });
-        showFloatingToast(`Membuang 1 ${itemDef.label}`);
-      }
+  discardBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!armedDiscard) {
+      armedDiscard = true;
+      const priceText = itemDef.price ? ` (-Rp${itemDef.price.toLocaleString('id-ID')})` : '';
+      discardBtn.textContent = `Yakin Buang?${priceText}`;
+      return;
+    }
+    const res = discardItem(state.inventory, location, slotIndex, 1);
+    if (res.ok) {
+      store.setState({ inventory: res.inventory });
+      showFloatingToast(`Membuang 1 ${itemDef.label}`);
     }
     hideItemActionPopup();
   });

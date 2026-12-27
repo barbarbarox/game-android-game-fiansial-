@@ -1,16 +1,25 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; media-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>Life Journey — Simulasi Kehidupan Finansial SMA</title>
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2345AB4D'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23FFE074'/%3E%3Cpath d='M16 10v12M12 14c0-2 8-2 8 0s-8 2-8 4 8 2 8 0' stroke='%234A2B13' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="src/ui/tokens.css?v=92">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2345AB4D'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23FFE074'/%3E%3Cpath d='M16 10v12M12 14c0-2 8-2 8 0s-8 2-8 4 8 2 8 0' stroke='%234A2B13' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="src/ui/tokens.css?v=93">
   <link rel="stylesheet" href="mobile/mobile-controls.css">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body, html {
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body,
+    html {
       width: 100%;
       height: 100%;
       background-color: #1A2B48;
@@ -21,6 +30,7 @@
       justify-content: center;
       align-items: center;
     }
+
     #game-wrapper {
       position: relative;
       width: 960px;
@@ -32,6 +42,7 @@
       border-radius: 6px;
       background: #1A2B48;
     }
+
     #game-container {
       position: absolute;
       inset: 0;
@@ -39,6 +50,7 @@
       height: 100%;
       image-rendering: pixelated;
     }
+
     #ui-container {
       position: absolute;
       inset: 0;
@@ -47,7 +59,10 @@
       pointer-events: none;
       z-index: 100;
     }
-    #ui-container > * { pointer-events: auto; }
+
+    #ui-container>* {
+      pointer-events: auto;
+    }
 
     /* =========================================================================
      * Life Journey v9.0 — Animated Pixel-Art Sunrise Skyline Boot Loader
@@ -65,17 +80,20 @@
       background: linear-gradient(180deg, #253663 0%, #5A4B7C 38%, #E48B62 72%, #FFE09E 100%);
       transition: opacity 0.32s ease, visibility 0.32s ease;
     }
+
     #lj-boot-loader.fade-out {
       opacity: 0;
       visibility: hidden;
       pointer-events: none;
     }
+
     .lj-px-loader-frame {
       padding: 6px;
       background: #7A4B26;
       border-radius: 16px;
       box-shadow: 0 8px 0 #4D2D15, 0 14px 32px rgba(26, 14, 6, 0.45);
     }
+
     .lj-px-loader {
       font-size: clamp(3px, 0.52vw, 4.5px);
       position: relative;
@@ -84,22 +102,25 @@
       overflow: hidden;
       border-radius: 2.5em;
       border: 0.7em solid #FFF6DC;
-      background: linear-gradient(
-        180deg,
-        #1B2B5C 0em,
-        #364B87 6em,
-        #7B6299 12em,
-        #DC7A6A 18em,
-        #F7A85C 23em,
-        #FFE082 26em,
-        #23466E 26em,
-        #183152 36em
-      );
+      background: linear-gradient(180deg,
+          #1B2B5C 0em,
+          #364B87 6em,
+          #7B6299 12em,
+          #DC7A6A 18em,
+          #F7A85C 23em,
+          #FFE082 26em,
+          #23466E 26em,
+          #183152 36em);
     }
+
     /* Twinkling dawn stars */
     .lj-px-loader::before {
       content: "";
-      position: absolute; left: 0; top: 0; width: 1em; height: 1em;
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1em;
+      height: 1em;
       pointer-events: none;
       box-shadow:
         5em 3em 0 #FFFFFF, 12em 2em 0 #FFF3B0, 19em 5em 0 #FFE6D6,
@@ -108,10 +129,15 @@
         43em 8em 0 #FFF3B099, 57em 8em 0 #FFFFFF99;
       animation: ljStars 1.6s steps(2, end) infinite;
     }
+
     /* Waterfront promenade & warm shimmering water reflections */
     .lj-px-loader::after {
       content: "";
-      position: absolute; left: 0; top: 26em; width: 64em; height: 10em;
+      position: absolute;
+      left: 0;
+      top: 26em;
+      width: 64em;
+      height: 10em;
       pointer-events: none;
       background:
         linear-gradient(90deg,
@@ -131,37 +157,56 @@
         linear-gradient(90deg, transparent 29em, #FF996677 29em 35em, transparent 35em) 0 8em / 64em 1em no-repeat;
       animation: ljWaves 1.2s steps(2, end) infinite;
     }
+
     /* Stepped sunrise golden sun */
     .lj-px-loader .sun {
-      position: absolute; left: 23em; top: 10em; width: 18em; height: 16em;
-      clip-path: polygon(
-        6em 0em, 12em 0em, 12em 1em, 14em 1em, 14em 2em, 15em 2em, 15em 3em,
-        16em 3em, 16em 4em, 17em 4em, 17em 6em, 18em 6em, 18em 12em, 17em 12em,
-        17em 14em, 16em 14em, 16em 15em, 15em 15em, 15em 16em, 3em 16em, 3em 15em,
-        2em 15em, 2em 14em, 1em 14em, 1em 12em, 0em 12em, 0em 6em, 1em 6em,
-        1em 4em, 2em 4em, 2em 3em, 3em 3em, 3em 2em, 4em 2em, 4em 1em, 6em 1em
-      );
+      position: absolute;
+      left: 23em;
+      top: 10em;
+      width: 18em;
+      height: 16em;
+      clip-path: polygon(6em 0em, 12em 0em, 12em 1em, 14em 1em, 14em 2em, 15em 2em, 15em 3em,
+          16em 3em, 16em 4em, 17em 4em, 17em 6em, 18em 6em, 18em 12em, 17em 12em,
+          17em 14em, 16em 14em, 16em 15em, 15em 15em, 15em 16em, 3em 16em, 3em 15em,
+          2em 15em, 2em 14em, 1em 14em, 1em 12em, 0em 12em, 0em 6em, 1em 6em,
+          1em 4em, 2em 4em, 2em 3em, 3em 3em, 3em 2em, 4em 2em, 4em 1em, 6em 1em);
       background: linear-gradient(180deg,
-        #FFF9B0 0em 5em, transparent 5em 6em,
-        #FFDD67 6em 9em, transparent 9em 10em,
-        #FFB14E 10em 12em, transparent 12em 13em,
-        #F27D52 13em 14.5em, transparent 14.5em 15.2em,
-        #E05A47 15.2em 16em);
+          #FFF9B0 0em 5em, transparent 5em 6em,
+          #FFDD67 6em 9em, transparent 9em 10em,
+          #FFB14E 10em 12em, transparent 12em 13em,
+          #F27D52 13em 14.5em, transparent 14.5em 15.2em,
+          #E05A47 15.2em 16em);
     }
+
     .lj-px-loader .skyline {
-      position: absolute; left: 0; top: 4em; width: 64em; height: 22em; overflow: hidden;
+      position: absolute;
+      left: 0;
+      top: 4em;
+      width: 64em;
+      height: 22em;
+      overflow: hidden;
     }
+
     .lj-px-loader .tower {
-      position: absolute; bottom: 0; transform: translateY(100%);
+      position: absolute;
+      bottom: 0;
+      transform: translateY(100%);
       animation: ljBuildTown 5.2s steps(9, end) infinite;
     }
+
     .lj-px-loader .tower::after {
-      content: ""; position: absolute; opacity: 0;
+      content: "";
+      position: absolute;
+      opacity: 0;
       animation: ljGlowIgnite 5.2s steps(2, end) infinite;
     }
+
     /* 1. Rumah Orang Tua (Terracotta roof) */
     .lj-px-loader .t1 {
-      left: 6em; width: 8em; height: 11em; animation-delay: 0s;
+      left: 6em;
+      width: 8em;
+      height: 11em;
+      animation-delay: 0s;
       clip-path: polygon(3em 0em, 5em 0em, 5em 1em, 7em 1em, 7em 2em, 8em 2em, 8em 11em, 0em 11em, 0em 2em, 1em 2em, 1em 1em, 3em 1em);
       background:
         linear-gradient(90deg, #C85A32 0 6em, #963C1E 6em 8em) 0 0em / 8em 3em no-repeat,
@@ -169,10 +214,22 @@
         linear-gradient(90deg, transparent 1em, #FFE66D 1em 2em, transparent 2em 4em, #FFE66D 4em 5em, transparent 5em) 0 7em / 8em 1em no-repeat,
         linear-gradient(90deg, #F5E1BE 0 6em, #CBA87C 6em 8em);
     }
-    .lj-px-loader .t1::after { left: 3em; top: 8em; width: 2em; height: 3em; background: #8B572A; animation-delay: 0s; }
+
+    .lj-px-loader .t1::after {
+      left: 3em;
+      top: 8em;
+      width: 2em;
+      height: 3em;
+      background: #8B572A;
+      animation-delay: 0s;
+    }
+
     /* 2. SMA Negeri 1 Harmoni (with flag!) */
     .lj-px-loader .t2 {
-      left: 15em; width: 9em; height: 14em; animation-delay: 0.2s;
+      left: 15em;
+      width: 9em;
+      height: 14em;
+      animation-delay: 0.2s;
       clip-path: polygon(4em 0em, 5em 0em, 5em 3em, 8em 3em, 8em 4em, 9em 4em, 9em 14em, 0em 14em, 0em 4em, 1em 4em, 1em 3em, 4em 3em);
       background:
         linear-gradient(90deg, #C95B34 0 7em, #943A1C 7em 9em) 0 3em / 9em 2em no-repeat,
@@ -180,34 +237,70 @@
         linear-gradient(90deg, transparent 1em, #FFE66D 1em 2em, transparent 2em 4em, #FFE66D 4em 5em, transparent 5em 6em, #FFE66D 6em 7em, transparent 7em) 0 9em / 9em 1em no-repeat,
         linear-gradient(90deg, #FFF5E0 0 7em, #D4C0A0 7em 9em);
     }
-    .lj-px-loader .t2::after { left: 5em; top: 0; width: 2em; height: 1em; background: #E63946; box-shadow: 0 1em 0 #FFFFFF; animation-delay: 0.2s; }
+
+    .lj-px-loader .t2::after {
+      left: 5em;
+      top: 0;
+      width: 2em;
+      height: 1em;
+      background: #E63946;
+      box-shadow: 0 1em 0 #FFFFFF;
+      animation-delay: 0.2s;
+    }
+
     /* 3. Masjid Al-Harmoni (Centerpiece Emerald Dome + Crescent) */
     .lj-px-loader .t3 {
-      left: 25em; width: 10em; height: 19em; animation-delay: 0.4s;
-      clip-path: polygon(
-        4em 0em, 6em 0em, 6em 2em, 7em 2em, 7em 3em, 8em 3em, 8em 5em, 9em 5em, 9em 7em,
-        10em 7em, 10em 19em, 0em 19em, 0em 7em, 1em 7em, 1em 5em, 2em 5em, 2em 3em, 3em 3em, 3em 2em, 4em 2em
-      );
+      left: 25em;
+      width: 10em;
+      height: 19em;
+      animation-delay: 0.4s;
+      clip-path: polygon(4em 0em, 6em 0em, 6em 2em, 7em 2em, 7em 3em, 8em 3em, 8em 5em, 9em 5em, 9em 7em,
+          10em 7em, 10em 19em, 0em 19em, 0em 7em, 1em 7em, 1em 5em, 2em 5em, 2em 3em, 3em 3em, 3em 2em, 4em 2em);
       background:
         linear-gradient(90deg, #2FA866 0 7em, #1C7546 7em 10em) 0 2em / 10em 6em no-repeat,
         linear-gradient(90deg, transparent 2em, #FFE880 2em 3em, transparent 3em 4em, #FFE880 4em 6em, transparent 6em 7em, #FFE880 7em 8em, transparent 8em) 0 10em / 10em 2em no-repeat,
         linear-gradient(90deg, transparent 2em, #FFE880 2em 3em, transparent 3em 4em, #FFE880 4em 6em, transparent 6em 7em, #FFE880 7em 8em, transparent 8em) 0 13em / 10em 2em no-repeat,
         linear-gradient(90deg, #FFF7E4 0 7em, #D6C3A0 7em 10em);
     }
-    .lj-px-loader .t3::after { left: 4.5em; top: 0; width: 1em; height: 2em; background: #FFD447; box-shadow: 0 0 1.2em #FFD447; animation-delay: 0.4s; }
+
+    .lj-px-loader .t3::after {
+      left: 4.5em;
+      top: 0;
+      width: 1em;
+      height: 2em;
+      background: #FFD447;
+      box-shadow: 0 0 1.2em #FFD447;
+      animation-delay: 0.4s;
+    }
+
     /* 4. Mini Mart Harmoni (Blue-Red Storefront) */
     .lj-px-loader .t4 {
-      left: 36em; width: 8em; height: 12em; animation-delay: 0.3s;
+      left: 36em;
+      width: 8em;
+      height: 12em;
+      animation-delay: 0.3s;
       clip-path: polygon(1em 0em, 7em 0em, 7em 1em, 8em 1em, 8em 12em, 0em 12em, 0em 1em, 1em 1em);
       background:
         linear-gradient(90deg, #E64B3C 0 2em, #FFFFFF 2em 4em, #2B82D9 4em 6em, #C2382B 6em 8em) 0 2em / 8em 2em no-repeat,
         linear-gradient(90deg, transparent 1em, #A8EDFF 1em 3em, transparent 3em 4em, #FFE66D 4em 6em, transparent 6em) 0 6em / 8em 2em no-repeat,
         linear-gradient(90deg, #F6EFE2 0 6em, #CCC0AC 6em 8em);
     }
-    .lj-px-loader .t4::after { left: 1em; top: 0; width: 6em; height: 1em; background: #FFD166; animation-delay: 0.3s; }
+
+    .lj-px-loader .t4::after {
+      left: 1em;
+      top: 0;
+      width: 6em;
+      height: 1em;
+      background: #FFD166;
+      animation-delay: 0.3s;
+    }
+
     /* 5. Apartemen & Gedung Kota Harmoni */
     .lj-px-loader .t5 {
-      left: 45em; width: 7em; height: 17em; animation-delay: 0.15s;
+      left: 45em;
+      width: 7em;
+      height: 17em;
+      animation-delay: 0.15s;
       clip-path: polygon(0em 0em, 5em 0em, 5em 1em, 7em 1em, 7em 17em, 0em 17em);
       background:
         linear-gradient(90deg, transparent 1em, #FFE66D 1em 2em, transparent 2em 3em, #80ED99 3em 4em, transparent 4em) 0 3em / 7em 1em no-repeat,
@@ -217,10 +310,22 @@
         linear-gradient(90deg, transparent 1em, #FFE66D 1em 2em, transparent 2em 3em, #80ED99 3em 4em, transparent 4em) 0 11em / 7em 1em no-repeat,
         linear-gradient(90deg, #4B6FA8 0 5em, #2D4670 5em 7em);
     }
-    .lj-px-loader .t5::after { left: 0; top: 0; width: 5em; height: 1em; background: #80ED99; animation-delay: 0.15s; }
+
+    .lj-px-loader .t5::after {
+      left: 0;
+      top: 0;
+      width: 5em;
+      height: 1em;
+      background: #80ED99;
+      animation-delay: 0.15s;
+    }
+
     /* 6. Universitas & Kafe Kota */
     .lj-px-loader .t6 {
-      left: 53em; width: 6em; height: 10em; animation-delay: 0.45s;
+      left: 53em;
+      width: 6em;
+      height: 10em;
+      animation-delay: 0.45s;
       clip-path: polygon(1em 0em, 5em 0em, 5em 1em, 6em 1em, 6em 10em, 0em 10em, 0em 1em, 1em 1em);
       background:
         linear-gradient(90deg, transparent 1em, #FFE66D 1em 2em, transparent 2em 3em, #FFE66D 3em 4em, transparent 4em) 0 3em / 6em 1em no-repeat,
@@ -228,15 +333,36 @@
         linear-gradient(90deg, transparent 1em, #FFE66D 1em 2em, transparent 2em 3em, #FFE66D 3em 4em, transparent 4em) 0 7em / 6em 1em no-repeat,
         linear-gradient(90deg, #3DA88F 0 4em, #24705E 4em 6em);
     }
-    .lj-px-loader .t6::after { left: 1em; top: 0; width: 4em; height: 1em; background: #FFD166; animation-delay: 0.45s; }
+
+    .lj-px-loader .t6::after {
+      left: 1em;
+      top: 0;
+      width: 4em;
+      height: 1em;
+      background: #FFD166;
+      animation-delay: 0.45s;
+    }
 
     /* Foreground swaying pixel tropical palms */
     .lj-px-loader .palms {
-      position: absolute; left: 0; top: 11em; width: 64em; height: 15em; pointer-events: none;
+      position: absolute;
+      left: 0;
+      top: 11em;
+      width: 64em;
+      height: 15em;
+      pointer-events: none;
     }
-    .lj-px-loader .palms::before, .lj-px-loader .palms::after {
-      content: ""; position: absolute; left: 0; top: 0; width: 1em; height: 1em;
+
+    .lj-px-loader .palms::before,
+    .lj-px-loader .palms::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 1em;
+      height: 1em;
     }
+
     .lj-px-loader .palms::before {
       box-shadow:
         3em 14em 0 #263A24, 3em 13em 0 #263A24, 3em 12em 0 #263A24, 3em 11em 0 #263A24,
@@ -247,6 +373,7 @@
         2em 7em 0 #1F4D2A, 6em 7em 0 #1F4D2A;
       animation: ljPalmLeft 2.4s steps(2, end) infinite;
     }
+
     .lj-px-loader .palms::after {
       box-shadow:
         60em 14em 0 #263A24, 60em 13em 0 #263A24, 60em 12em 0 #263A24, 60em 11em 0 #263A24,
@@ -257,20 +384,90 @@
         57em 8em 0 #1F4D2A, 61em 8em 0 #1F4D2A;
       animation: ljPalmRight 2.4s steps(2, end) infinite;
     }
+
     @keyframes ljBuildTown {
-      0%, 8%   { transform: translateY(100%); }
-      36%, 82% { transform: translateY(0%); }
-      96%, 100%{ transform: translateY(100%); }
+
+      0%,
+      8% {
+        transform: translateY(100%);
+      }
+
+      36%,
+      82% {
+        transform: translateY(0%);
+      }
+
+      96%,
+      100% {
+        transform: translateY(100%);
+      }
     }
+
     @keyframes ljGlowIgnite {
-      0%, 34%  { opacity: 0; }
-      40%, 80% { opacity: 1; }
-      86%, 100%{ opacity: 0; }
+
+      0%,
+      34% {
+        opacity: 0;
+      }
+
+      40%,
+      80% {
+        opacity: 1;
+      }
+
+      86%,
+      100% {
+        opacity: 0;
+      }
     }
-    @keyframes ljStars { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
-    @keyframes ljWaves { 0%, 100% { transform: translateX(0em); } 50% { transform: translateX(1em); } }
-    @keyframes ljPalmLeft  { 0%, 100% { transform: translateX(0em); } 50% { transform: translateX(1em); } }
-    @keyframes ljPalmRight { 0%, 100% { transform: translateX(0em); } 50% { transform: translateX(-1em); } }
+
+    @keyframes ljStars {
+
+      0%,
+      100% {
+        opacity: 1;
+      }
+
+      50% {
+        opacity: 0.45;
+      }
+    }
+
+    @keyframes ljWaves {
+
+      0%,
+      100% {
+        transform: translateX(0em);
+      }
+
+      50% {
+        transform: translateX(1em);
+      }
+    }
+
+    @keyframes ljPalmLeft {
+
+      0%,
+      100% {
+        transform: translateX(0em);
+      }
+
+      50% {
+        transform: translateX(1em);
+      }
+    }
+
+    @keyframes ljPalmRight {
+
+      0%,
+      100% {
+        transform: translateX(0em);
+      }
+
+      50% {
+        transform: translateX(-1em);
+      }
+    }
 
     .lj-load-caption {
       display: flex;
@@ -279,6 +476,7 @@
       gap: 7px;
       width: min(320px, 78vw);
     }
+
     .lj-load-title {
       font-size: 16px;
       font-weight: 900;
@@ -286,6 +484,7 @@
       text-shadow: 0 2px 0 #4D2D15;
       letter-spacing: 0.4px;
     }
+
     .lj-load-bar-track {
       width: 100%;
       height: 16px;
@@ -296,6 +495,7 @@
       box-shadow: 0 3px 0 #4A2A12;
       overflow: hidden;
     }
+
     .lj-load-bar-fill {
       width: 6%;
       height: 100%;
@@ -303,6 +503,7 @@
       background: linear-gradient(180deg, #6CE074 0%, #44AD4C 100%);
       transition: width 0.14s ease-out;
     }
+
     .lj-load-status {
       font-size: 11px;
       font-weight: 800;
@@ -314,6 +515,7 @@
     }
   </style>
 </head>
+
 <body>
   <div id="game-wrapper">
     <div id="game-container"></div>
@@ -361,7 +563,8 @@
     };
   </script>
   <script src="vendor/phaser.min.js"></script>
-  <script type="module" src="src/game/main.js?v=92"></script>
+  <script type="module" src="src/game/main.js?v=93"></script>
   <script src="mobile/mobile-bridge.js"></script>
 </body>
+
 </html>

@@ -383,11 +383,11 @@ export class MapManager {
 
     // Walls (supports crisp 2-tone bright Stardew/Citampi architectural walls via interiorTheme!)
     if (iTheme) {
-      const wallCrown  = this._parseHexColor(iTheme.wallCrown, 0x7A4E2D);
-      const wallUpper  = this._parseHexColor(iTheme.wallUpper, 0xF5EFE2);
-      const wallLower  = this._parseHexColor(iTheme.wallLower, 0xD2A97B);
-      const wallBase   = this._parseHexColor(iTheme.wallBase, 0x6B4326);
-      const wallSide   = this._parseHexColor(iTheme.wallSide, 0x8F6844);
+      const wallCrown = this._parseHexColor(iTheme.wallCrown, 0x7A4E2D);
+      const wallUpper = this._parseHexColor(iTheme.wallUpper, 0xF5EFE2);
+      const wallLower = this._parseHexColor(iTheme.wallLower, 0xD2A97B);
+      const wallBase = this._parseHexColor(iTheme.wallBase, 0x6B4326);
+      const wallSide = this._parseHexColor(iTheme.wallSide, 0x8F6844);
       const wallStripe = iTheme.wallStripe ? this._parseHexColor(iTheme.wallStripe, 0x4AB266) : null;
       const wallStripe2 = iTheme.wallStripe2 ? this._parseHexColor(iTheme.wallStripe2, 0x2C82C9) : null;
 

@@ -283,9 +283,25 @@ export async function createShopModal(container, store, shopId, options = {}) {
     capBadge.textContent = `Hotbar ${curInv.hotbar.filter(s => s).length}/5 · Ransel ${curInv.backpack.filter(s => s).length}/20`;
   }
 
+  // Inline non-blocking notification pill inside shop (replaces native browser alert()!)
+  const shopNotice = document.createElement('div');
+  shopNotice.className = 'shop-inline-notice hidden';
+  shopNotice.style.cssText = 'display:none;padding:6px 10px;border-radius:8px;font-size:11.5px;font-weight:800;margin-bottom:8px;background:#FFF0EC;border:1.5px solid #D96B52;color:#8E2B19;';
+  let noticeTimer = null;
+  function showShopNotice(msg, isError = true) {
+    shopNotice.textContent = msg;
+    shopNotice.style.display = 'block';
+    shopNotice.style.background = isError ? '#FFF0EC' : '#ECFBF0';
+    shopNotice.style.borderColor = isError ? '#D96B52' : '#45AB4D';
+    shopNotice.style.color = isError ? '#8E2B19' : '#1E6126';
+    clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(() => { shopNotice.style.display = 'none'; }, 2800);
+  }
+  contentCol.appendChild(shopNotice);
+
   // 4. Special Mode: SPBU Fuel Refuel
   if (shopDef.kind === 'fuel' || targetShopId === 'spbu') {
-    renderFuelPanel(contentCol, store, shopDef, rupiah, setVendorSpeech, vendor, updateStatusBadges);
+    renderFuelPanel(contentCol, store, shopDef, rupiah, setVendorSpeech, vendor, updateStatusBadges, showShopNotice);
     bodyLayout.appendChild(contentCol);
     modal.appendChild(bodyLayout);
 
@@ -451,11 +467,11 @@ export async function createShopModal(container, store, shopId, options = {}) {
         if (shopDef.modes && shopDef.modes.includes('makan_di_tempat')) {
           const modeSelect = document.createElement('select');
           modeSelect.className = 'shop-mode-select';
-          
+
           const optBungkus = document.createElement('option');
           optBungkus.value = 'bungkus';
           optBungkus.textContent = 'Bungkus (Tas)';
-          
+
           const optMakan = document.createElement('option');
           optMakan.value = 'makan_di_tempat';
           optMakan.textContent = 'Makan di tempat';
@@ -506,7 +522,7 @@ export async function createShopModal(container, store, shopId, options = {}) {
 
           if (freshCash < totalCost) {
             setVendorSpeech(vendor.noCash);
-            alert('Uang kas tidak mencukupi!');
+            showShopNotice('Uang kas tidak mencukupi!');
             return;
           }
 
@@ -514,7 +530,7 @@ export async function createShopModal(container, store, shopId, options = {}) {
             const addCheck = canAdd(freshState.inventory, item.id, qty);
             if (!addCheck.canAdd) {
               setVendorSpeech(vendor.bagFull);
-              alert(addCheck.reason || 'Tas penuh! Kapasitas hotbar dan ransel sudah mencapai batas maksimal.');
+              showShopNotice(addCheck.reason || 'Tas penuh! Kapasitas hotbar dan ransel sudah mencapai batas maksimal.');
               return;
             }
 
@@ -530,13 +546,13 @@ export async function createShopModal(container, store, shopId, options = {}) {
             );
             const ledgerRes = addEntry(freshState.ledger, expEntry);
             if (ledgerRes.error) {
-              alert(ledgerRes.error);
+              showShopNotice(ledgerRes.error);
               return;
             }
 
             const invRes = addItem(freshState.inventory, item.id, qty);
             if (!invRes.ok && !invRes.success) {
-              alert(invRes.reason || 'Gagal menambahkan item ke tas!');
+              showShopNotice(invRes.reason || 'Gagal menambahkan item ke tas!');
               return;
             }
 
@@ -546,15 +562,16 @@ export async function createShopModal(container, store, shopId, options = {}) {
             });
 
             emit(DOMAIN_EVENTS.ITEM_ACQUIRED, { itemId: item.id, count: qty });
-            emit(DOMAIN_EVENTS.CASH_CHANGED, getCash(ledgerRes.ledger));
+            emit(DOMAIN_EVENTS.CASH_CHANGED, { cash: getCash(ledgerRes.ledger) });
             emit(DOMAIN_EVENTS.INVENTORY_CHANGED, invRes.inventory);
             emit(DOMAIN_EVENTS.PURCHASE_COMPLETED, { shopId, item, quantity: qty });
 
             setVendorSpeech(vendor.bought);
+            showShopNotice(`Berhasil membeli ${qty}x ${item.label}!`, false);
             updateStatusBadges();
             renderItems();
           } else {
-            // Makan di tempat: consume immediately
+            // Makan di tempat: consume immediately (respect dynamic max energy!)
             const clock = freshState.clock || {};
             const expEntry = createExpenseEntry(
               clock.day || 1,
@@ -566,13 +583,19 @@ export async function createShopModal(container, store, shopId, options = {}) {
             );
             const ledgerRes = addEntry(freshState.ledger, expEntry);
             if (ledgerRes.error) {
-              alert(ledgerRes.error);
+              showShopNotice(ledgerRes.error);
               return;
             }
 
             const curEnergy = freshState.energy?.current || 100;
+            const maxEnergy = freshState.energy?.max || 100;
             const energyAdd = (item.energy || 15) * qty;
-            const newEnergy = Math.min(100, curEnergy + energyAdd);
+            const newEnergy = Math.min(maxEnergy, curEnergy + energyAdd);
+            const nextEnergyState = {
+              ...(freshState.energy || { max: maxEnergy, exhaustionCount: 0 }),
+              current: newEnergy,
+              max: maxEnergy
+            };
 
             if (window.__LJ__?.advanceTime) {
               window.__LJ__.advanceTime((item.consumeMinutes || 3) * qty, `Makan ${item.label}`);
@@ -580,17 +603,15 @@ export async function createShopModal(container, store, shopId, options = {}) {
 
             store.setState({
               ledger: ledgerRes.ledger,
-              energy: {
-                ...(freshState.energy || { max: 100, exhaustionCount: 0 }),
-                current: newEnergy
-              }
+              energy: nextEnergyState
             });
 
-            emit(DOMAIN_EVENTS.ENERGY_CHANGED, newEnergy);
-            emit(DOMAIN_EVENTS.CASH_CHANGED, getCash(ledgerRes.ledger));
+            emit(DOMAIN_EVENTS.ENERGY_CHANGED, nextEnergyState);
+            emit(DOMAIN_EVENTS.CASH_CHANGED, { cash: getCash(ledgerRes.ledger) });
             emit(DOMAIN_EVENTS.PURCHASE_COMPLETED, { shopId, item, quantity: qty });
 
             setVendorSpeech(vendor.bought);
+            showShopNotice(`Nikmat! +${energyAdd} Energi`, false);
             updateStatusBadges();
             renderItems();
           }
@@ -656,7 +677,7 @@ export async function createShopModal(container, store, shopId, options = {}) {
           const cash = getCash(freshState.ledger);
           if (cash < good.price) {
             setVendorSpeech(vendor.noCash);
-            alert('Uang kas tidak mencukupi!');
+            showShopNotice('Uang kas tidak mencukupi!');
             return;
           }
 
@@ -676,7 +697,7 @@ export async function createShopModal(container, store, shopId, options = {}) {
           );
           const ledgerRes = addEntry(freshState.ledger, expEntry);
           if (ledgerRes.error) {
-            alert(ledgerRes.error);
+            showShopNotice(ledgerRes.error);
             return;
           }
 
@@ -690,9 +711,10 @@ export async function createShopModal(container, store, shopId, options = {}) {
           }
 
           store.setState(updates);
-          emit(DOMAIN_EVENTS.CASH_CHANGED, getCash(ledgerRes.ledger));
+          emit(DOMAIN_EVENTS.CASH_CHANGED, { cash: getCash(ledgerRes.ledger) });
           emit(DOMAIN_EVENTS.PURCHASE_COMPLETED, { shopId, item: good, quantity: 1 });
           setVendorSpeech(vendor.bought);
+          showShopNotice(`Berhasil membeli ${good.label}!`, false);
           updateStatusBadges();
           renderItems();
         });
@@ -735,7 +757,7 @@ export async function createShopModal(container, store, shopId, options = {}) {
   document.addEventListener('keydown', activeKeydownHandler);
 }
 
-function renderFuelPanel(contentCol, store, shopDef, rupiah, setVendorSpeech, vendor, updateStatusBadges) {
+function renderFuelPanel(contentCol, store, shopDef, rupiah, setVendorSpeech, vendor, updateStatusBadges, showShopNotice = () => {}) {
   const container = document.createElement('div');
   container.className = 'shop-items-container';
 
@@ -798,14 +820,14 @@ function renderFuelPanel(contentCol, store, shopDef, rupiah, setVendorSpeech, ve
       const freshGas = freshState.gasoline ?? 100;
       if (freshGas >= 100) {
         setVendorSpeech(vendor.tankFull);
-        alert('Tangki bensin sudah penuh 100%!');
+        showShopNotice('Tangki bensin sudah penuh 100%!');
         return;
       }
 
       const freshCash = getCash(freshState.ledger);
       if (freshCash < cost) {
         setVendorSpeech(vendor.noCash);
-        alert('Uang kas tidak mencukupi!');
+        showShopNotice('Uang kas tidak mencukupi!');
         return;
       }
 
@@ -828,7 +850,7 @@ function renderFuelPanel(contentCol, store, shopDef, rupiah, setVendorSpeech, ve
         );
         const ledgerRes = addEntry(freshState.ledger, expEntry);
         if (ledgerRes.error) {
-          alert(ledgerRes.error);
+          showShopNotice(ledgerRes.error);
           return;
         }
 
@@ -836,14 +858,19 @@ function renderFuelPanel(contentCol, store, shopDef, rupiah, setVendorSpeech, ve
           window.__LJ__.advanceTime(10, 'Isi bensin motor');
         }
 
+        const nextMissions = (freshState.missions || []).map(m =>
+          m.id === 'M3' ? { ...m, completed: true } : m
+        );
         store.setState({
           ledger: ledgerRes.ledger,
-          gasoline: res.newGasoline
+          gasoline: res.newGasoline,
+          missions: nextMissions
         });
 
         emit(DOMAIN_EVENTS.FUEL_CHANGED, { gasoline: res.newGasoline, percent: res.newGasoline });
         emit(DOMAIN_EVENTS.REFUELED, { amount: res.cost, addedPercent: res.addedPercent });
-        emit(DOMAIN_EVENTS.CASH_CHANGED, getCash(ledgerRes.ledger));
+        emit(DOMAIN_EVENTS.CASH_CHANGED, { cash: getCash(ledgerRes.ledger) });
+        emit(DOMAIN_EVENTS.MISSION_CHANGED, { missions: nextMissions });
 
         setVendorSpeech(vendor.bought);
         updateStatusBadges();
@@ -858,12 +885,13 @@ function renderFuelPanel(contentCol, store, shopDef, rupiah, setVendorSpeech, ve
   contentCol.appendChild(container);
 }
 
-// Global listener for 'lj:openShop' custom event
+// Global listener for 'lj:openShop' custom event (mount inside #ui-container for responsive Android scaling!)
 document.addEventListener('lj:openShop', (e) => {
   const shopId = e.detail?.shopId || 'kantin_sekolah';
   const filter = e.detail?.category || null;
   const store = window.__LJ__?.getStore?.();
   if (store) {
-    createShopModal(document.body, store, shopId, { categoryFilter: filter });
+    const uiHost = document.getElementById('ui-container') || document.body;
+    createShopModal(uiHost, store, shopId, { categoryFilter: filter });
   }
 });

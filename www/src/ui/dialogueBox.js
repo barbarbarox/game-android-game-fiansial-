@@ -102,9 +102,10 @@ const VALID_EXPRESSIONS = new Set(['neutral', 'happy', 'proud', 'surprised', 'th
 function resolveExpressionSrc(baseSrc, expression = 'neutral') {
   if (!baseSrc) return '';
   const expr = VALID_EXPRESSIONS.has(expression) ? expression : 'neutral';
-  const m = String(baseSrc).match(/portrait_([a-z0-9_]+)\.png$/i);
+  const m = String(baseSrc).match(/portrait_([a-z0-9_]+)\.(png|webp)$/i);
   if (!m) return baseSrc;
-  return `assets/portraits/expressions/${m[1]}_${expr}.webp`;
+  const ext = m[2].toLowerCase();
+  return `assets/portraits/expressions/${m[1]}_${expr}.${ext}`;
 }
 
 function setPortraitExpression(side, expression = 'neutral') {
@@ -271,7 +272,7 @@ function triggerVariedChat() {
     pool.push(
       { text: 'Senang sekali bisa mengobrol santai denganmu hari ini, {player}!', expression: 'happy', playerExpression: 'happy' },
       { text: 'Jangan lupa jaga kesehatan, latih kemampuanmu, dan sisihkan sebagian uang untuk tabungan masa depan ya!', expression: 'thinking', playerExpression: 'neutral' },
-      { text: 'Kalau kamu sudah lulus SMA nanti, Kota Harmoni punya banyak peluang keren di Distrik Timur!', expression: 'proud', playerExpression: 'happy' }
+      { text: 'Kalau kamu sudah lulus SMA nanti, naik Bus ke Pusat Kota Harmoni — banyak peluang kuliah & karier keren di sana!', expression: 'proud', playerExpression: 'happy' }
     );
   }
 
@@ -620,7 +621,10 @@ function renderChoices(choices) {
     let disabled = false;
     let reason = '';
 
-    if (choice.requires?.minCash && cash < choice.requires.minCash) {
+    if (Array.isArray(choice.effects) && choice.effects.some(e => e?.type === 'refuel') && (state.gasoline ?? 100) >= 100) {
+      disabled = true;
+      reason = '(Tangki bensin sudah penuh 100%)';
+    } else if (choice.requires?.minCash && cash < choice.requires.minCash) {
       disabled = true;
       reason = choice.disabledReason || `(Kurang Rp${(choice.requires.minCash - cash).toLocaleString('id-ID')})`;
     } else if (choice.requires?.allowanceDue && !ctx.allowanceDue) {

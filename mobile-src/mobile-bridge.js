@@ -194,6 +194,12 @@
     return g.scene.getScene('World') || null;
   }
 
+  function isBackpackVisible() {
+    const bp = document.querySelector('.backpack-modal-overlay');
+    if (!bp) return false;
+    return bp.style.display !== 'none' && getComputedStyle(bp).display !== 'none';
+  }
+
   function isAnyBlockingOverlayOpen() {
     return Boolean(
       document.querySelector('.lj-story-overlay') ||
@@ -201,6 +207,10 @@
       document.querySelector('.lj-phone-overlay') ||
       document.querySelector('.dialogue-overlay.visible') ||
       document.querySelector('.lj-modal-backdrop') ||
+      document.querySelector('.timeskip-overlay:not(.hidden)') ||
+      document.querySelector('.exhaustion-blackout-overlay') ||
+      document.querySelector('.item-action-popup') ||
+      isBackpackVisible() ||
       document.getElementById('lj-exit-dialog')
     );
   }
@@ -373,6 +383,14 @@
     const exitDlg = document.getElementById('lj-exit-dialog');
     if (exitDlg) { exitDlg.remove(); return; }
 
+    // 1b. Close floating item action popup or Backpack modal if open
+    const itemPopup = document.querySelector('.item-action-popup');
+    if (itemPopup) { itemPopup.remove(); return; }
+    if (isBackpackVisible()) {
+      const bpClose = document.querySelector('.backpack-close-btn');
+      if (bpClose) { bpClose.click(); return; }
+    }
+
     // 2. Navigate back inside HarmoniOS Smartphone or close it
     const phoneBack = document.querySelector('.lj-phone-back-btn');
     if (phoneBack && phoneBack.offsetParent !== null) { phoneBack.click(); return; }
@@ -435,9 +453,17 @@
               audioManager._currentAudio.pause();
               window.__LJ_BGM_WAS_PLAYING__ = true;
             }
-          } else if (window.__LJ_BGM_WAS_PLAYING__) {
-            window.__LJ_BGM_WAS_PLAYING__ = false;
-            audioManager._currentAudio?.play?.().catch(() => {});
+            if (audioManager._sfxCtx && audioManager._sfxCtx.state === 'running') {
+              audioManager._sfxCtx.suspend().catch(() => {});
+            }
+          } else {
+            if (window.__LJ_BGM_WAS_PLAYING__) {
+              window.__LJ_BGM_WAS_PLAYING__ = false;
+              audioManager._currentAudio?.play?.().catch(() => {});
+            }
+            if (audioManager._sfxCtx && audioManager._sfxCtx.state === 'suspended') {
+              audioManager._sfxCtx.resume().catch(() => {});
+            }
           }
         } catch (_) {}
       });

@@ -20,7 +20,7 @@ export const STORY_CHAPTERS = [
     subtitle: 'Berdiskusi dengan Budi tentang cita-cita kuliah, kerja, dan melatih kemampuan.',
     file: 'data/stories/ch1_sekolah.json',
     trigger: 'first_enter_school',
-    thumbnail: 'assets/stories/ch1_scene1_corridor.webp'
+    thumbnail: 'assets/stories/ch1_scene1_corridor_m.webp'
   },
   {
     id: 'ch2_masjid',
@@ -83,7 +83,7 @@ export const STORY_CHAPTERS = [
     subtitle: 'Hari kelulusan SMA dan langkah pertama menuju kehidupan dewasa.',
     file: 'data/stories/ch3_kelulusan.json',
     trigger: 'graduation',
-    thumbnail: 'assets/stories/ch3_scene1_graduation.webp'
+    thumbnail: 'assets/stories/ch3_scene1_graduation_m.webp'
   }
 ];
 

@@ -215,14 +215,15 @@ export function createExpenseEntry(day, month, categoryId, amount, description, 
 }
 
 /** Create savings deposit entry: transfer from kas to tabungan. */
-export function createSavingsDepositEntry(day, month, amount, minuteOfDay = 360) {
+export function createSavingsDepositEntry(day, month, amount, minuteOfDay = 360, description = 'Setor tabungan') {
   const safeAmt = Math.max(0, Math.round(amount));
+  const safeMin = typeof minuteOfDay === 'number' && Number.isFinite(minuteOfDay) ? minuteOfDay : 360;
   return {
     day,
     month,
-    minuteOfDay,
+    minuteOfDay: safeMin,
     kind: 'savings_deposit',
-    description: 'Setor tabungan',
+    description: typeof description === 'string' && description ? description : 'Setor tabungan',
     categoryId: null,
     lines: [
       { accountId: AccountId.TABUNGAN,    side: 'D', amount: safeAmt },
@@ -303,6 +304,11 @@ export function createSalaryEntry(day, month, amount, description, minuteOfDay =
 /** Create monthly rent expense entry (Post-SMA housing) */
 export function createRentEntry(day, month, amount, housingName = 'Sewa Hunian', minuteOfDay = 360) {
   return createExpenseEntry(day, month, 'sewa', amount, `Sewa bulanan: ${housingName}`, minuteOfDay);
+}
+
+/** Create monthly college tuition (UKT/SPP) expense entry (Post-SMA college) */
+export function createTuitionEntry(day, month, amount, tierName = 'SPP Kuliah', minuteOfDay = 360) {
+  return createExpenseEntry(day, month, 'pendidikan', amount, `Biaya Kuliah: ${tierName}`, minuteOfDay);
 }
 
 /**

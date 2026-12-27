@@ -46,13 +46,13 @@
           "effects": [{ "type": "open_shop", "shopId": "game_center_kafe" }]
         },
         {
-          "text": "Sewa mesin arcade & PC co-op 1 jam Kak! (Rp20.000)",
+          "text": "Sewa mesin arcade & PC co-op 1 jam Kak! (Rp15.000)",
           "showIf": { "maps": ["game_center"] },
-          "requires": { "minCash": 20000 },
-          "disabledReason": "Kas belum cukup (butuh Rp20.000)",
+          "requires": { "minCash": 15000 },
+          "disabledReason": "Kas belum cukup (butuh Rp15.000)",
           "next": "play_game",
           "effects": [
-            { "type": "ledger_expense", "categoryId": "BEBAN_HIBURAN", "amount": 20000, "description": "Main game arcade 1 jam" },
+            { "type": "ledger_expense", "categoryId": "BEBAN_HIBURAN", "amount": 15000, "description": "Main game arcade 1 jam" },
             { "type": "start_activity", "activityId": "main_game" }
           ]
         },

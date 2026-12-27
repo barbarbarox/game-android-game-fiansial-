@@ -272,11 +272,18 @@ export function createSettingsModal(container, onClose, onOpenCredits, onExitToM
   resetBtn.type = 'button';
   resetBtn.className = 'btn btn-negative';
   resetBtn.textContent = 'Hapus Progres (Mulai Ulang)';
+  let armedReset = false;
   resetBtn.addEventListener('click', () => {
-    if (confirm('Apakah Anda yakin ingin menghapus seluruh progres permainan dan mulai dari awal?')) {
-      resetSave();
-      window.location.reload();
+    if (!armedReset) {
+      armedReset = true;
+      resetBtn.textContent = 'Klik Sekali Lagi untuk Konfirmasi Hapus!';
+      statusToast.textContent = 'Peringatan: Seluruh data tersimpan akan dihapus permanen.';
+      statusToast.className = 'settings-toast';
+      statusToast.style.display = 'block';
+      return;
     }
+    resetSave();
+    window.location.reload();
   });
 
   bottomActions.appendChild(creditsBtn);

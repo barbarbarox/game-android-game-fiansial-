@@ -180,7 +180,7 @@ export function openBusStopModal(container, store, originArea, onTravelComplete,
         if (!fareFree && store) {
           const cur = store.getState();
           const clk = cur.clock || { day: 1, month: 1, timeOfDay: 480 };
-          const exp = createExpenseEntry(clk.day, clk.month, 'BEBAN_TRANSPORT', BUS_FARE, `Tiket Bus Trans-Harmoni ke ${r.name}`, clk.timeOfDay);
+          const exp = createExpenseEntry(clk.day, clk.month, 'BEBAN_TRANSPORTASI', BUS_FARE, `Tiket Bus Trans-Harmoni ke ${r.name}`, clk.timeOfDay);
           const lRes = addEntry(cur.ledger, exp);
           if (!lRes.error) {
             store.setState({ ledger: lRes.ledger });
