@@ -277,6 +277,11 @@ export class MapManager {
       this.scene._player.sprite.x = (spawnX + 0.5) * tileSize;
       this.scene._player.sprite.y = (spawnY + 0.5) * tileSize;
     }
+    // Always verify spawn / saved position against active colliders so exiting ANY building
+    // or loading a save can NEVER leave the player stuck inside a car, wall, or prop!
+    if (this.scene._player?.ensureSafePosition) {
+      this.scene._player.ensureSafePosition(this._colliderRects);
+    }
     if (this.scene._player?.syncVisuals) {
       this.scene._player.syncVisuals();
     }

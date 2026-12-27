@@ -1326,8 +1326,11 @@ export class World extends Phaser.Scene {
           const py = (dropOff[1] + 0.5) * ts;
           this._player.clearPath();
           this._player.sprite.setPosition(px, py);
+          if (this._player.ensureSafePosition && this._mapManager) {
+            this._player.ensureSafePosition(this._mapManager.getColliderRects());
+          }
           if (this._player.syncVisuals) this._player.syncVisuals();
-          store.setState({ playerPos: { x: px, y: py } });
+          store.setState({ playerPos: { x: this._player.sprite.x, y: this._player.sprite.y } });
           saveGame(store.getState());
           this.showPromptFeedback(`Tiba di depan ${dest.name} bersama ${drv.name}!`, 3500);
         } else if (this._mapManager) {

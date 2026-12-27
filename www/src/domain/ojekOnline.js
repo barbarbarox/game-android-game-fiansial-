@@ -34,7 +34,7 @@ export const OJEK_DROPOFF_COORDS = {
   gym:           [40.4, 37.6],
   game_center:   [50.8, 37.6],
   kos_kampung:   [16.8, 37.6],
-  halte_awal:    [54.4, 13.6],
+  halte_awal:    [51.8, 12.6],
 
   // ── Pusat Kota Harmoni (kota_pusat) ───────────────────────────────
   halte_kota:          [4.2, 13.5],

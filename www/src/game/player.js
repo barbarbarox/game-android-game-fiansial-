@@ -203,6 +203,8 @@ export class PlayerController {
       this.isMounted = true;
       this.isMounting = false;
       this._updateVehicleAppearance(true);
+      const cols = this.scene?._mapManager?.getColliderRects?.();
+      if (cols) this.ensureSafePosition(cols);
       if (this._store) {
         this._store.setState({ vehicle: { mounted: true } });
       }
@@ -225,6 +227,8 @@ export class PlayerController {
       onComplete: () => {
         this.sprite.y = startY;
         this.isMounting = false;
+        const cols = this.scene?._mapManager?.getColliderRects?.();
+        if (cols) this.ensureSafePosition(cols);
         this._spawnDustParticles(this.sprite.x, this.sprite.y);
         if (this._store) {
           this._store.setState({ vehicle: { mounted: true } });
@@ -378,6 +382,15 @@ export class PlayerController {
     }
 
     const dt = delta / 1000;
+    // Feet collision box (Rule 73 §5: 16x10 px normal, 24x12 px mounted)
+    const hw = this.isMounted ? 12 : 8;
+    const hh = this.isMounted ? 6 : 5;
+
+    // Anti-stuck invariant: if player EVER overlaps a collider (e.g. spawn, mount,
+    // tight car/prop corner, or saved position), push out smoothly to nearest clear pixel!
+    if (colliders && colliders.length > 0 && this._collidesAt(this.sprite.x, this.sprite.y, hw, hh, colliders)) {
+      this.ensureSafePosition(colliders);
+    }
 
     // 1. Manual keyboard input cancels click-to-move immediately
     if (hasManual) {
@@ -411,33 +424,11 @@ export class PlayerController {
       this.moving = this.vx !== 0 || this.vy !== 0;
       if (!this.moving) return;
 
-      const nx = this.sprite.x + this.vx * dt;
-      const ny = this.sprite.y + this.vy * dt;
-
-      // Feet collision box (Rule 73 §5: 16x10 px normal, 24x12 px mounted)
-      const hw = this.isMounted ? 12 : 8;
-      const hh = this.isMounted ? 6 : 5;
-
-      const canX = !this._collidesAt(nx, this.sprite.y, hw, hh, colliders);
-      const canY = !this._collidesAt(this.sprite.x, ny, hw, hh, colliders);
-
-      if (canX) {
-        this.sprite.x = nx;
-        this.shadow.x = nx;
-      }
-      if (canY) {
-        this.sprite.y = ny;
-        this.shadow.y = ny;
-      }
-
-      // Depth sort: lower Y = in front
-      this.sprite.setDepth(this.sprite.y);
-      this.shadow.setDepth(this.sprite.y - 1);
-      this._updateIndicator();
+      this._moveWithCollision(this.vx * dt, this.vy * dt, hw, hh, colliders);
       return;
     }
 
-    // 2. Click-to-Move Path Following (Gate H5)
+    // 2. Click-to-Move Path Following (Gate H5 — now collision-safe!)
     if (this._isClickMoving && this._path.length > 0) {
       const wp = this._path[0];
       const dx = wp.x - this.sprite.x;
@@ -445,10 +436,13 @@ export class PlayerController {
       const dist = Math.hypot(dx, dy);
 
       if (dist <= Math.max(4, effSpeed * dt * 1.1)) {
-        this.sprite.x = wp.x;
-        this.sprite.y = wp.y;
-        this.shadow.x = wp.x;
-        this.shadow.y = wp.y;
+        // Only snap directly if waypoint is collision-free
+        if (!this._collidesAt(wp.x, wp.y, hw, hh, colliders)) {
+          this.sprite.x = wp.x;
+          this.sprite.y = wp.y;
+          this.shadow.x = wp.x;
+          this.shadow.y = wp.y;
+        }
         this._path.shift();
 
         if (this._path.length === 0) {
@@ -470,17 +464,19 @@ export class PlayerController {
           this.facing = dy > 0 ? 'down' : 'up';
         }
 
-        const nx = this.sprite.x + this.vx * dt;
-        const ny = this.sprite.y + this.vy * dt;
+        const prevX = this.sprite.x;
+        const prevY = this.sprite.y;
+        this._moveWithCollision(this.vx * dt, this.vy * dt, hw, hh, colliders);
 
-        this.sprite.x = nx;
-        this.sprite.y = ny;
-        this.shadow.x = nx;
-        this.shadow.y = ny;
-
-        this.sprite.setDepth(this.sprite.y);
-        this.shadow.setDepth(this.sprite.y - 1);
-        this._updateIndicator();
+        // If click-to-move hit an unexpected obstacle and made zero progress, stop gracefully
+        if (Math.hypot(this.sprite.x - prevX, this.sprite.y - prevY) < 0.05) {
+          const target = this._targetInteractable;
+          this.clearPath();
+          if (target && this.scene && this.scene._onArrivalAtTarget) {
+            const dTarget = Math.hypot((target.x || wp.x) - this.sprite.x, (target.y || wp.y) - this.sprite.y);
+            if (dTarget < 72) this.scene._onArrivalAtTarget(target);
+          }
+        }
         return;
       }
     }
@@ -488,6 +484,121 @@ export class PlayerController {
     this.vx = 0;
     this.vy = 0;
     this.moving = false;
+  }
+
+  /**
+   * Sequential X-then-Y collision movement with smooth corner-sliding assist.
+   * Eliminates diagonal corner trapping (moving into car/prop/wall corners).
+   */
+  _moveWithCollision(stepX, stepY, hw, hh, colliders) {
+    let curX = this.sprite.x;
+    let curY = this.sprite.y;
+
+    // 1. Resolve horizontal step first
+    if (stepX !== 0) {
+      const nx = curX + stepX;
+      if (!this._collidesAt(nx, curY, hw, hh, colliders)) {
+        curX = nx;
+      } else if (Math.abs(stepY) < 0.01) {
+        // Gentle corner-slide assist (up to 7px) so player glides smoothly around car bumpers & doorways
+        const nudge = Math.min(Math.abs(stepX), 2.2);
+        for (const dir of [-1, 1]) {
+          if (!this._collidesAt(nx, curY + dir * 7, hw, hh, colliders) &&
+              !this._collidesAt(curX, curY + dir * nudge, hw, hh, colliders)) {
+            curY += dir * nudge;
+            break;
+          }
+        }
+      }
+    }
+
+    // 2. Resolve vertical step against the UPDATED curX (never the stale old X!)
+    if (stepY !== 0) {
+      const ny = curY + stepY;
+      if (!this._collidesAt(curX, ny, hw, hh, colliders)) {
+        curY = ny;
+      } else if (Math.abs(stepX) < 0.01) {
+        const nudge = Math.min(Math.abs(stepY), 2.2);
+        for (const dir of [-1, 1]) {
+          if (!this._collidesAt(curX + dir * 7, ny, hw, hh, colliders) &&
+              !this._collidesAt(curX + dir * nudge, curY, hw, hh, colliders)) {
+            curX += dir * nudge;
+            break;
+          }
+        }
+      }
+    }
+
+    this.sprite.x = curX;
+    this.sprite.y = curY;
+    this.shadow.x = curX;
+    this.shadow.y = curY;
+    this.sprite.setDepth(curY);
+    this.shadow.setDepth(curY - 1);
+    this._updateIndicator();
+  }
+
+  /**
+   * Find the nearest collision-free pixel if (x, y) overlaps any static collider.
+   * Uses Minimum Translation Vector (MTV) push-out first, with an outward spiral fallback.
+   * Guarantees player can NEVER become permanently stuck inside a car, building, or prop.
+   */
+  resolveSafePosition(x, y, colliders, customHw = null, customHh = null) {
+    const hw = customHw ?? (this.isMounted ? 12 : 8);
+    const hh = customHh ?? (this.isMounted ? 6 : 5);
+    if (!colliders || colliders.length === 0 || !this._collidesAt(x, y, hw, hh, colliders)) {
+      return { x, y, moved: false };
+    }
+
+    // Fast path: MTV push-out from the overlapping collider (prefers pushing southward onto street/floor)
+    let bestX = x;
+    let bestY = y;
+    for (const c of colliders) {
+      if (x + hw > c.x && x - hw < c.x + c.w && y + hh > c.y && y - hh < c.y + c.h) {
+        const candidates = [
+          { x, y: c.y + c.h + hh + 2 },       // south (front of building/car)
+          { x, y: c.y - hh - 2 },             // north
+          { x: c.x - hw - 2, y },             // west
+          { x: c.x + c.w + hw + 2, y }        // east
+        ];
+        candidates.sort((a, b) => Math.hypot(a.x - x, a.y - y) - Math.hypot(b.x - x, b.y - y));
+        for (const cand of candidates) {
+          if (!this._collidesAt(cand.x, cand.y, hw, hh, colliders)) {
+            return { x: cand.x, y: cand.y, moved: true };
+          }
+        }
+      }
+    }
+
+    // Fallback: spiral outward search (4px rings up to 112px) — always escapes multi-collider wedges!
+    const dirs = [
+      [0, 1], [1, 0], [-1, 0], [0, -1],
+      [1, 1], [-1, 1], [1, -1], [-1, -1]
+    ];
+    for (let r = 4; r <= 112; r += 4) {
+      for (const [dx, dy] of dirs) {
+        const tx = x + dx * r;
+        const ty = y + dy * r;
+        if (!this._collidesAt(tx, ty, hw, hh, colliders)) {
+          bestX = tx;
+          bestY = ty;
+          return { x: bestX, y: bestY, moved: true };
+        }
+      }
+    }
+    return { x, y, moved: false };
+  }
+
+  ensureSafePosition(colliders) {
+    if (!this.sprite || !colliders) return false;
+    const res = this.resolveSafePosition(this.sprite.x, this.sprite.y, colliders);
+    if (res.moved) {
+      this.sprite.x = res.x;
+      this.sprite.y = res.y;
+      this.syncVisuals();
+      return true;
+    }
+    return false;
   }
 
   _updateIndicator() {

@@ -81,19 +81,30 @@ export class NavigationGrid {
    * @returns {Array<{x: number, y: number}>}
    */
   findPath(startX, startY, targetX, targetY) {
-    const start = this.worldToGrid(startX, startY);
+    let start = this.worldToGrid(startX, startY);
     let target = this.worldToGrid(targetX, targetY);
+    let exactStartOk = true;
+    let exactTargetOk = true;
 
-    if (start.col === target.col && start.row === target.row) {
-      return [{ x: targetX, y: targetY }];
+    // If start cell is clipped by collider inflation, step to nearest walkable cell so A* never stalls
+    if (!this.isWalkable(start.col, start.row)) {
+      const safeStart = this._findNearestWalkable(start.col, start.row, target.col, target.row);
+      if (!safeStart) return [];
+      start = safeStart;
+      exactStartOk = false;
     }
 
-    // If destination cell is blocked (e.g. user clicked directly on bed, NPC, or counter),
-    // find nearest walkable neighbor cell to target
+    // If destination cell is blocked (e.g. user clicked directly on car, bed, NPC, or counter),
+    // find nearest walkable neighbor cell and NEVER overwrite it with the blocked clicked pixel!
     if (!this.isWalkable(target.col, target.row)) {
       const nearest = this._findNearestWalkable(target.col, target.row, start.col, start.row);
       if (!nearest) return [];
       target = nearest;
+      exactTargetOk = false;
+    }
+
+    if (start.col === target.col && start.row === target.row) {
+      return [exactTargetOk ? { x: targetX, y: targetY } : this.gridToWorld(target.col, target.row)];
     }
 
     const totalCells = this.cols * this.rows;
@@ -208,10 +219,10 @@ export class NavigationGrid {
     }
     rawPath.reverse();
 
-    // Replace first node with exact start and last node with exact target if walkable
+    // Replace first/last nodes with exact coordinates ONLY when those cells are actually walkable!
     if (rawPath.length > 0) {
-      rawPath[0] = { x: startX, y: startY };
-      rawPath[rawPath.length - 1] = { x: targetX, y: targetY };
+      if (exactStartOk) rawPath[0] = { x: startX, y: startY };
+      if (exactTargetOk) rawPath[rawPath.length - 1] = { x: targetX, y: targetY };
     }
 
     // Path smoothing
