@@ -1,0 +1,60 @@
+{
+  "id": "ch5_puncak_kemandirian",
+  "number": "Bab 5",
+  "title": "Satu Langkah Menuju Masa Depan",
+  "bgm": "story_emotional",
+  "completionRewards": {
+    "stats": {
+      "finansial": 4,
+      "komunikasi": 3
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "image": "assets/stories/ch3_scene2_newchapter_{gender}.webp",
+      "camera": "zoom_in_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Senja keemasan menyelimuti langit Kota Harmoni. Rasanya baru kemarin kamu bangun pagi di kamar rumah orang tua sambil memegang uang saku pertama di kelas 12 SMA..."
+    },
+    {
+      "id": "b2",
+      "image": "assets/stories/ch3_scene2_newchapter_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Banyak banget yang udah kulalui: belajar nyusun anggaran dari nol, nahan godaan FOMO, jaga kesehatan di Gym, berdoa di Masjid, sampai akhirnya bisa berdiri di Pusat Kota Harmoni ini."
+    },
+    {
+      "id": "b3",
+      "image": "assets/stories/ch2b_family_crisis_{gender}.webp",
+      "ifFlag": "helped_family_motor",
+      "speaker": "Ayah",
+      "speakerType": "npc",
+      "text": "Ayah sama Ibu sampai hari ini masih suka cerita ke tetangga, betapa bangganya kami waktu kamu bantu servis motor dari celenganmu sendiri. Dari situ Ayah yakin kamu pasti berhasil di kota!"
+    },
+    {
+      "id": "b4",
+      "image": "assets/stories/ch4_pusat_kota_{gender}.webp",
+      "camera": "pan_left",
+      "speaker": "Bu Ratna",
+      "speakerType": "npc",
+      "text": "Ibu juga saksi mata perjalananmu di Pusat Kota, {player}. Belajar mengatur uang sewa, kerja keras, dan tetap ramah ke semua warga — nggak semua anak muda sanggup sekuat kamu."
+    },
+    {
+      "id": "b5",
+      "image": "assets/stories/ending_pejuang_{gender}.webp",
+      "camera": "zoom_out_slow",
+      "speaker": "Budi",
+      "speakerType": "npc",
+      "text": "Woy {player}! Lihat deh ke belakang dan ke depan — dari anak SMA yang bingung mau nabung gimana, sekarang kamu udah punya jalur hidupmu sendiri. Keren banget sih perjalanan kita!"
+    },
+    {
+      "id": "b6",
+      "image": "assets/stories/ending_pejuang_{gender}.webp",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Setiap pilihan, rupiah yang kamu sisihkan, ilmu yang kamu pelajari, dan pertemanan yang kamu jaga kini bermuara pada satu babak penutup yang menentukan masa depanmu..."
+    }
+  ]
+}

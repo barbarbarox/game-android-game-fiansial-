@@ -1,0 +1,46 @@
+{
+  "id": "ending_sarjana",
+  "number": "Ending I",
+  "title": "Sarjana Mandiri Berprestasi",
+  "bgm": "story_emotional",
+  "beats": [
+    {
+      "id": "b1",
+      "image": "assets/stories/ending_sarjana_{gender}.webp",
+      "camera": "zoom_in_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Cahaya sore keemasan jatuh di pelataran Universitas Harmoni. Di tanganmu tergenggam surat penghargaan prestasi akademik dan beasiswa — buah manis dari ribuan jam belajar dan disiplin sejak SMA."
+    },
+    {
+      "id": "b2",
+      "image": "assets/stories/ending_sarjana_{gender}.webp",
+      "speaker": "Kak Nadia",
+      "speakerType": "npc",
+      "text": "Selamat ya, {player}!! Kamu bukti nyata kalau anak muda bisa kuliah berprestasi tanpa bikin orang tua terbebani biaya, karena kamu udah jago mengelola beasiswa, waktu, dan keuangan sendiri!"
+    },
+    {
+      "id": "b3",
+      "image": "assets/stories/ending_sarjana_{gender}.webp",
+      "camera": "pan_right",
+      "speaker": "Rani",
+      "speakerType": "npc",
+      "text": "Aaa ikut bangga banget!! Inget nggak dulu kita cuma ngobrol di koridor SMA soal impian masuk kampus ini? Sekarang kita beneran berdiri di sini dengan kepala tegak!"
+    },
+    {
+      "id": "b4",
+      "image": "assets/stories/ending_sarjana_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Terima kasih Kak Nadia, Rani, Ayah, Ibu, dan semua orang di Kota Harmoni. Ilmu yang kuperjuangkan dan literasi finansial yang kubangun akan jadi sayapku untuk terbang lebih tinggi lagi!"
+    },
+    {
+      "id": "b5",
+      "image": "assets/stories/ending_sarjana_{gender}.webp",
+      "camera": "zoom_out_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "ENDING I TERCAPAI — SARJANA MANDIRI BERPRESTASI. Kisah akademismu di Kota Harmoni baru saja membuka gerbang peluang yang tak terbatas."
+    }
+  ]
+}

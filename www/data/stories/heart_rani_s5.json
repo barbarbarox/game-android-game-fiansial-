@@ -1,0 +1,92 @@
+{
+  "id": "heart_rani_s5",
+  "number": "Side-Story · Rani ♥5",
+  "title": "Rani di Bawah Tekanan Beasiswa",
+  "bgm": "story_emotional",
+  "completionRewards": {
+    "stats": {
+      "kecerdasan": 5,
+      "komunikasi": 4
+    },
+    "affinity": {
+      "npc_rani": 25
+    },
+    "flag": {
+      "key": "rani_heart5_done",
+      "value": true
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "image": "assets/stories/ch1_scene2_future_{gender}.webp",
+      "camera": "zoom_in_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Menjelang sore di sudut baca, Rani menunduk di depan tumpukan buku latihan ujian. Wajahnya tampak lelah dan cemas — sangat berbeda dari Rani yang biasanya ceria."
+    },
+    {
+      "id": "b2",
+      "image": "assets/stories/ch1_scene2_future_{gender}.webp",
+      "speaker": "Rani",
+      "speakerType": "npc",
+      "text": "Eh {player}... maaf ya aku agak berantakan hari ini. Semalam aku begadang sampai jam 2 karena takut banget nilai ujianku kurang buat dapat Beasiswa Penuh Universitas Harmoni..."
+    },
+    {
+      "id": "b3",
+      "image": "assets/stories/ch1_scene2_future_{gender}.webp",
+      "speaker": "Rani",
+      "speakerType": "npc",
+      "text": "Orang tuaku kan penghasilannya pas-pasan. Kalau aku nggak lolos beasiswa, aku takut banget nggak bisa lanjut kuliah..."
+    },
+    {
+      "id": "b4",
+      "image": "assets/stories/ch1_scene2_future_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Rani, tarik napas pelan dulu ya...",
+      "choices": [
+        {
+          "text": "Ajak Rani bikin jadwal belajar terukur + istirahat cukup biar nggak tumbang saat ujian!",
+          "effects": {
+            "stats": {
+              "kecerdasan": 3,
+              "komunikasi": 3
+            },
+            "affinity": {
+              "npc_rani": 20
+            }
+          },
+          "reply": {
+            "speaker": "Rani",
+            "text": "Makasih banyak, {player}... dengar kamu bilang gitu bikin dadaku lega banget. Bener juga, kalau aku jatuh sakit malah semua usahaku jadi sia-sia."
+          }
+        },
+        {
+          "text": "Ingatkan Rani bahwa jalur Beasiswa Parsial + Kerja Sambilan juga bisa jadi rencana cadangan aman!",
+          "effects": {
+            "stats": {
+              "finansial": 4,
+              "komunikasi": 2
+            },
+            "affinity": {
+              "npc_rani": 20
+            }
+          },
+          "reply": {
+            "speaker": "Rani",
+            "text": "Iya ya! Punya rencana cadangan keuangan bikin aku nggak setakut tadi. Yuk kita belajar bareng dengan tenang — kita pasti bisa masuk Universitas Harmoni!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "image": "assets/stories/ending_sarjana_{gender}.webp",
+      "camera": "zoom_out_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Senyum tulus kembali merekah di wajah Rani. Bersama-sama kalian membagi catatan dan menatap masa depan kuliah dengan langkah yang jauh lebih mantap."
+    }
+  ]
+}

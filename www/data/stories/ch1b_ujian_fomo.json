@@ -1,0 +1,149 @@
+{
+  "id": "ch1b_ujian_fomo",
+  "number": "Bab 1.5",
+  "title": "Ujian FOMO di Pixel Arena",
+  "bgm": "story_warm",
+  "completionRewards": {
+    "stats": {
+      "finansial": 2
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "image": "assets/stories/ch1b_fomo_arcade_{gender}.webp",
+      "camera": "zoom_in_slow",
+      "speaker": "Budi",
+      "speakerType": "npc",
+      "text": "Woy {player}, pas banget ketemu! Liat nih brosur turnamen e-sport antar-SMA di Pixel Arena minggu depan — plus ada jaket tim limited edition! Keren parah kan?!"
+    },
+    {
+      "id": "b2",
+      "image": "assets/stories/ch1b_fomo_arcade_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Keren sih, Bud... tapi patungannya berapa dulu nih? Jangan sampai bikin dompet kering tengah bulan."
+    },
+    {
+      "id": "b3",
+      "image": "assets/stories/ch1b_fomo_arcade_{gender}.webp",
+      "speaker": "Budi",
+      "speakerType": "npc",
+      "text": "Totalnya Rp180.000 aja kok udah dapet slot VIP turnamen sama jaket angkatan! Ayolah ikut, masa anak kelas 12 nggak kompak? Nanti nyesel lho kalau cuma jadi penonton!"
+    },
+    {
+      "id": "b4",
+      "image": "assets/stories/ch1b_fomo_arcade_{gender}.webp",
+      "camera": "pan_left",
+      "speaker": "Rani",
+      "speakerType": "npc",
+      "text": "Eh tunggu dulu, Bud... Rp180.000 itu hampir seperlima uang saku sebulan lho! Kalau langsung dibakar buat jaket sama tiket VIP, gimana nasib uang bensin, makan, sama target tabungan akhir SMA?"
+    },
+    {
+      "id": "b5",
+      "image": "assets/stories/ch1b_fomo_arcade_{gender}.webp",
+      "speaker": "Budi",
+      "speakerType": "npc",
+      "text": "Yah, Rani mah realistis banget... Sekali-sekali lah! Gimana menurutmu, {player}? Kamu mau ikutan gas bareng aku atau punya ide lain?"
+    },
+    {
+      "id": "b6",
+      "image": "assets/stories/ch1b_fomo_arcade_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Hmm... Rp180.000 bukan uang kecil, tapi aku juga nggak mau hubungan pertemanan renggang. Keputusanku...",
+      "choices": [
+        {
+          "text": "Negosiasi jadi kru/peserta reguler hemat Rp25.000 bareng Kak Riko",
+          "requireStat": {
+            "stat": "komunikasi",
+            "min": 18,
+            "label": "Komunikasi"
+          },
+          "requireCash": 25000,
+          "effects": {
+            "expense": {
+              "amount": 25000,
+              "categoryId": "hiburan",
+              "description": "Daftar turnamen reguler hemat (Bab 1.5)"
+            },
+            "stats": {
+              "komunikasi": 4,
+              "finansial": 5,
+              "kerjaTim": 3
+            },
+            "affinity": {
+              "npc_budi": 15,
+              "npc_rani": 20,
+              "npc_operator_game": 15
+            },
+            "flag": {
+              "key": "fomo_choice",
+              "value": "negotiate"
+            }
+          },
+          "reply": {
+            "speaker": "Rani",
+            "text": "Brilian banget sih kamu, {player}! Tadi aku cek ke Kak Riko, jalur reguler cuma Rp25.000 dan kita tetap bisa main satu tim tanpa beli jaket mahal! Budi juga setuju tuh!"
+          }
+        },
+        {
+          "text": "Ikut paket VIP + jaket limited edition (-Rp180.000 Kas)",
+          "requireCash": 180000,
+          "effects": {
+            "expense": {
+              "amount": 180000,
+              "categoryId": "hiburan",
+              "description": "Paket VIP Turnamen & Jaket FOMO (Bab 1.5)"
+            },
+            "stats": {
+              "kerjaTim": 4,
+              "penampilan": 2
+            },
+            "affinity": {
+              "npc_budi": 25,
+              "npc_rani": 5
+            },
+            "flag": {
+              "key": "fomo_choice",
+              "value": "spend"
+            }
+          },
+          "reply": {
+            "speaker": "Budi",
+            "text": "GOKIL!! Emang sahabat terbaik lu, {player}! Tapi habis ini beneran deh kita kudu irit makan di rumah biar nggak bokek akhir bulan, haha!"
+          }
+        },
+        {
+          "text": "Tolak dengan sopan — prioritaskan target tabungan masa depan",
+          "effects": {
+            "stats": {
+              "finansial": 4,
+              "kecerdasan": 2
+            },
+            "affinity": {
+              "npc_rani": 15,
+              "npc_budi": 5
+            },
+            "flag": {
+              "key": "fomo_choice",
+              "value": "save"
+            }
+          },
+          "reply": {
+            "speaker": "Budi",
+            "text": "Yah, agak sedih sih nggak bareng... tapi jujur salut juga sama disiplinmu, {player}. Gue doain tabunganmu cepet tembus target ya, nanti gue traktir es teh pas menang!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b7",
+      "image": "assets/stories/intro_arcade_{gender}.webp",
+      "camera": "zoom_out_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Ujian terbesar keuangan remaja sering kali bukan kebutuhan mendesak, melainkan rasa takut ketinggalan tren (FOMO). Pilihanmu hari ini tercatat dalam perjalanan kedewasaanmu."
+    }
+  ]
+}

@@ -20,11 +20,19 @@
       "text": "Selamat lulus, Nak {player}! Ibu terharu banget lihat kamu tumbuh makin dewasa, makin jago banyak hal, dan udah pintar ngatur keuangan sendiri."
     },
     {
+      "id": "b2_fam",
+      "image": "assets/stories/ch3_scene1_graduation_{gender}.webp",
+      "ifFlag": "helped_family_motor",
+      "speaker": "Ayah",
+      "speakerType": "npc",
+      "text": "Apalagi Ayah nggak akan pernah lupa malam waktu kamu relain tabunganmu buat bantu servis motor Ayah. Dari situ Ayah yakin seratus persen kamu sudah siap hidup mandiri, Nak!"
+    },
+    {
       "id": "b3",
       "image": "assets/stories/ch3_scene1_graduation_{gender}.webp",
       "speaker": "Ayah",
       "speakerType": "npc",
-      "text": "Mulai hari ini, Pusat Kota Harmoni terbuka lebar buatmu! Semua kemampuan yang kamu bangun selama SMA sekarang siap jadi tiket buat beasiswa kuliah atau karier impianmu."
+      "text": "Mulai hari ini, Pusat Kota Harmoni terbuka lebar buatmu! Naik Bus Trans-Harmoni ke sana — semua kemampuan yang kamu bangun selama SMA sekarang siap jadi tiket beasiswa kuliah atau karier impianmu."
     },
     {
       "id": "b4",

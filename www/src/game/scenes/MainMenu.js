@@ -41,7 +41,7 @@ export class MainMenu extends Phaser.Scene {
     const meta = this.cache.json.get('meta') || {
       gameTitle: 'Life Journey',
       subtitle: 'Simulasi Kehidupan, Kemampuan & Literasi Finansial',
-      version: '9.5'
+      version: '10.0'
     };
 
     this._createScenicBackground(width, height);
@@ -52,7 +52,7 @@ export class MainMenu extends Phaser.Scene {
     const verBg = this.add.rectangle(width - 12, height - 10, 212, 20, 0x4E3018, 0.72)
       .setOrigin(1, 1).setStrokeStyle(1, 0xD8B074, 0.8).setDepth(19);
     verBg.setVisible(true);
-    this.add.text(width - 20, height - 14, 'v9.5 · Life Journey — Kota Harmoni', {
+    this.add.text(width - 20, height - 14, 'v10.0 · Life Journey — Kota Harmoni', {
       font: 'bold 10px sans-serif',
       fill: '#FFF5DC',
     }).setOrigin(1, 1).setDepth(20);
@@ -478,19 +478,24 @@ export class MainMenu extends Phaser.Scene {
     const grid = document.createElement('div');
     grid.className = 'lj-gallery-grid';
 
+    const savedGender = (savedState?.character?.gender === 'f' || savedState?.gender === 'f') ? 'f' : 'm';
+
     STORY_CHAPTERS.forEach(ch => {
       const isOpen = unlocked.has(ch.id);
       const card = document.createElement('div');
       card.className = `lj-gallery-card ${isOpen ? 'unlocked' : 'locked'}`;
 
       const thumb = document.createElement('img');
-      thumb.src = ch.thumbnail;
+      thumb.src = String(ch.thumbnail || '').replace(/{gender}/g, savedGender);
       thumb.alt = ch.title;
       thumb.className = 'lj-gallery-thumb';
       if (!isOpen) thumb.style.filter = 'grayscale(1) brightness(0.45)';
 
       const info = document.createElement('div');
       info.className = 'lj-gallery-info';
+      const chBadge = document.createElement('span');
+      chBadge.style.cssText = 'font-size:10px;font-weight:800;color:#8D5B2B;text-transform:uppercase;letter-spacing:0.4px;';
+      chBadge.textContent = ch.number || 'Cerita';
       const chTitle = document.createElement('strong');
       chTitle.textContent = ch.title;
       const chSub = document.createElement('div');
@@ -527,6 +532,7 @@ export class MainMenu extends Phaser.Scene {
         });
       }
 
+      info.appendChild(chBadge);
       info.appendChild(chTitle);
       info.appendChild(chSub);
       info.appendChild(playBtn);

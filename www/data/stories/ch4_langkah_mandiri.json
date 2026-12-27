@@ -1,0 +1,145 @@
+{
+  "id": "ch4_langkah_mandiri",
+  "number": "Bab 4",
+  "title": "Kunci Kamar & Hari Pertama di Pusat Kota",
+  "bgm": "story_warm",
+  "completionRewards": {
+    "stats": {
+      "komunikasi": 3,
+      "finansial": 3
+    },
+    "affinity": {
+      "npc_bu_ratna": 20,
+      "npc_pak_hendra": 15,
+      "npc_kak_nadia": 15
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "image": "assets/stories/ch4_pusat_kota_{gender}.webp",
+      "camera": "zoom_in_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Pagi pertama setelah resmi lulus SMA. Bus Trans-Harmoni menurunkanmu di Pusat Kota Harmoni — tempat Universitas Harmoni, Gedung Perkantoran, Rumah Kos, dan Apartemen Studio kini terbuka lebar untukmu."
+    },
+    {
+      "id": "b2",
+      "image": "assets/stories/ch4_pusat_kota_{gender}.webp",
+      "speaker": "Bu Ratna",
+      "speakerType": "npc",
+      "text": "Halo, kamu pasti {player} ya? Selamat datang di kawasan hunian Pusat Kota! Saya Bu Ratna, pengelola Rumah Kos dan Apartemen Studio Harmoni."
+    },
+    {
+      "id": "b3",
+      "image": "assets/stories/ch4_pusat_kota_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Halo Bu Ratna! Rasanya masih agak deg-degan sekaligus bangga banget akhirnya bisa melangkah ke babak hidup mandiri di Pusat Kota."
+    },
+    {
+      "id": "b4",
+      "image": "assets/stories/ch4_pusat_kota_{gender}.webp",
+      "camera": "pan_right",
+      "speaker": "Bu Ratna",
+      "speakerType": "npc",
+      "text": "Wajar banget, Nak! Pesan Ibu cuma satu: di fase dewasa, tagihan sewa kamar dan biaya kuliah itu berjalan otomatis tiap tanggal 1 bulan baru. Jadi pastikan kamu selalu sisihkan kas atau tabungan sebelum habis jajan ya!"
+    },
+    {
+      "id": "b5",
+      "image": "assets/stories/ch3_scene2_newchapter_{gender}.webp",
+      "camera": "zoom_in_slow",
+      "speaker": "Kak Nadia",
+      "speakerType": "npc",
+      "text": "Halo {player}! Kalau kamu ambil jalur kuliah di Universitas Harmoni, mampir aja ngobrol sama aku ya — stat Kecerdasanmu bisa langsung menghemat UKT lewat beasiswa, dan kamu tetap bisa kerja sambilan!"
+    },
+    {
+      "id": "b6",
+      "image": "assets/stories/ch3_scene2_newchapter_{gender}.webp",
+      "speaker": "Pak Hendra",
+      "speakerType": "npc",
+      "text": "Dan kalau kamu siap langsung berkarier profesional di Gedung Perkantoran, pintu divisi HR saya selalu terbuka. Tunjukkan kinerja shift yang konsisten dan terus asah kemampuanmu!"
+    },
+    {
+      "id": "b7",
+      "image": "assets/stories/ch4_pusat_kota_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Terima kasih banyak semuanya! Fokus utamaku di Pusat Kota Harmoni adalah...",
+      "choices": [
+        {
+          "text": "Mengejar Beasiswa & prestasi akademik di Universitas Harmoni!",
+          "effects": {
+            "stats": {
+              "kecerdasan": 4,
+              "komunikasi": 2
+            },
+            "affinity": {
+              "npc_kak_nadia": 25,
+              "npc_bu_ratna": 10
+            },
+            "flag": {
+              "key": "post_sma_ambition",
+              "value": "kuliah"
+            }
+          },
+          "reply": {
+            "speaker": "Kak Nadia",
+            "text": "Mantap!! Nanti kita bareng-bareng bikin jadwal kuliah + nabung yang seimbang biar kamu lulus dengan predikat terbaik!"
+          }
+        },
+        {
+          "text": "Langsung berkarier penuh waktu & membangun kekayaan mandiri!",
+          "effects": {
+            "stats": {
+              "finansial": 4,
+              "kerjaTim": 2
+            },
+            "affinity": {
+              "npc_pak_hendra": 25,
+              "npc_bu_ratna": 10
+            },
+            "flag": {
+              "key": "post_sma_ambition",
+              "value": "kerja"
+            }
+          },
+          "reply": {
+            "speaker": "Pak Hendra",
+            "text": "Sikap yang mantap! Langsung cek portal Karier di HP-mu dan temui saya di lantai kerja kalau sudah siap ambil shift!"
+          }
+        },
+        {
+          "text": "Menyeimbangkan kuliah, kerja sambilan, dan merawat hubungan dengan semua orang!",
+          "effects": {
+            "stats": {
+              "komunikasi": 3,
+              "kerjaTim": 3
+            },
+            "affinity": {
+              "npc_bu_ratna": 20,
+              "npc_kak_nadia": 15,
+              "npc_pak_hendra": 15
+            },
+            "flag": {
+              "key": "post_sma_ambition",
+              "value": "balance"
+            }
+          },
+          "reply": {
+            "speaker": "Bu Ratna",
+            "text": "Hebat! Orang yang bisa menjaga keseimbangan antara ilmu, penghasilan, dan kebaikan hati pasti sukses di mana pun berada."
+          }
+        }
+      ]
+    },
+    {
+      "id": "b8",
+      "image": "assets/stories/ch4_pusat_kota_{gender}.webp",
+      "camera": "zoom_out_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Kini Pusat Kota Harmoni resmi menjadi rumah barumu. Kelola sewa hunian, jalur kuliah atau karier, serta tabunganmu — hingga tiba waktunya membuka Bab 5 & Epilog Masa Depan!"
+    }
+  ]
+}

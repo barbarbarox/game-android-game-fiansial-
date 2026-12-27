@@ -1,0 +1,93 @@
+{
+  "id": "heart_budi_s5",
+  "number": "Side-Story · Budi ♥5",
+  "title": "Budi & Jebakan Cicilan Konsol",
+  "bgm": "story_warm",
+  "completionRewards": {
+    "stats": {
+      "kerjaTim": 5,
+      "finansial": 4
+    },
+    "affinity": {
+      "npc_budi": 25
+    },
+    "flag": {
+      "key": "budi_heart5_done",
+      "value": true
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "image": "assets/stories/ch1b_fomo_arcade_{gender}.webp",
+      "camera": "zoom_in_slow",
+      "speaker": "Budi",
+      "speakerType": "npc",
+      "text": "Eh {player}, syukurlah ketemu! Gue mau curhat serius nih, cuma lu doang yang gue percaya soal beginian... Tadi di HP muncul iklan cicilan tanpa syarat buat beli konsol game baru Rp1,5 juta."
+    },
+    {
+      "id": "b2",
+      "image": "assets/stories/ch1b_fomo_arcade_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Waduh, tahan dulu Bud! Coba lihat detail bunga sama biaya adminnya deh — aplikasi cicilan ilegal kayak gitu bunganya bisa mencekik sampai dua kali lipat lho!"
+    },
+    {
+      "id": "b3",
+      "image": "assets/stories/ch1b_fomo_arcade_{gender}.webp",
+      "camera": "pan_left",
+      "speaker": "Budi",
+      "speakerType": "npc",
+      "text": "Hah?! Seriusan? Gue kira cuma bayar Rp150.000 per minggu terus beres... pantesan syaratnya aneh banget minta akses kontak segala. Untung gue belum klik setuju!"
+    },
+    {
+      "id": "b4",
+      "image": "assets/stories/intro_arcade_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Sini kita bikin rencana bareng, Bud! Solusi terbaik buat kamu...",
+      "choices": [
+        {
+          "text": "Bantu Budi bikin tabel target tabungan Rp250.000/bulan selama 6 bulan (0% utang!)",
+          "effects": {
+            "stats": {
+              "finansial": 4,
+              "komunikasi": 2
+            },
+            "affinity": {
+              "npc_budi": 20
+            }
+          },
+          "reply": {
+            "speaker": "Budi",
+            "text": "Wih masuk akal banget!! Enam bulan nabung tenang tanpa dikejar penagih utang, terus bisa beli tunai! Lu beneran penyelamat hidup gue, {player}!"
+          }
+        },
+        {
+          "text": "Ajak Budi main bareng di Pixel Arena tiap akhir pekan sambil kerja sambilan nanti",
+          "effects": {
+            "stats": {
+              "kerjaTim": 4,
+              "komunikasi": 2
+            },
+            "affinity": {
+              "npc_budi": 20
+            }
+          },
+          "reply": {
+            "speaker": "Budi",
+            "text": "Bener juga ya! Main bareng di Pixel Arena jauh lebih seru dan hemat daripada berutang demi konsol. Makasih udah selalu jaga gue, bro!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "image": "assets/stories/intro_arcade_{gender}.webp",
+      "camera": "zoom_out_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Budi menghapus aplikasi cicilan ilegal itu di depanmu sambil tersenyum lega. Ikatan persahabatan kalian kini semakin erat — saling menjaga bukan hanya saat senang, tapi juga dalam keputusan finansial!"
+    }
+  ]
+}

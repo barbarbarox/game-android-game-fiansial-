@@ -1,0 +1,46 @@
+{
+  "id": "ending_pejuang",
+  "number": "Ending III",
+  "title": "Pejuang Mandiri & Sahabat Kota Harmoni",
+  "bgm": "story_emotional",
+  "beats": [
+    {
+      "id": "b1",
+      "image": "assets/stories/ending_pejuang_{gender}.webp",
+      "camera": "zoom_in_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Lampu-lampu Taman Kota Harmoni mulai menyala keemasan di bawah langit senja. Di sekeliling air mancur, keluarga dan sahabat-sahabat terbaikmu berkumpul mengangkat gelas es teh untuk merayakan perjalananmu."
+    },
+    {
+      "id": "b2",
+      "image": "assets/stories/ending_pejuang_{gender}.webp",
+      "speaker": "Budi",
+      "speakerType": "npc",
+      "text": "Cheers buat {player}!! Orang paling tangguh di angkatan kita! Jatuh bangun ngatur uang saku, ngejar skill, sampai hidup mandiri — tapi nggak pernah lupa sama sahabat dan warga kota!"
+    },
+    {
+      "id": "b3",
+      "image": "assets/stories/ending_pejuang_{gender}.webp",
+      "camera": "pan_right",
+      "speaker": "Ibu",
+      "speakerType": "npc",
+      "text": "Ibu sama Ayah bahagia sekali lihat kamu tumbuh bukan cuma jadi anak yang mandiri, tapi juga rendah hati, hangat, dan disayang banyak orang di Kota Harmoni ini, Nak."
+    },
+    {
+      "id": "b4",
+      "image": "assets/stories/ending_pejuang_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Rasanya semua lelah selama ini terbayar lunas. Belajar mengelola uang dan melatih kemampuan bikin aku lebih tenang menatap masa depan — apalagi tahu aku nggak pernah berjalan sendirian!"
+    },
+    {
+      "id": "b5",
+      "image": "assets/stories/ending_pejuang_{gender}.webp",
+      "camera": "zoom_out_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "ENDING III TERCAPAI — PEJUANG MANDIRI & SAHABAT KOTA HARMONI. Keseimbangan hidup, ketangguhan finansial, dan ketulusan persahabatan akan selalu menjadi kekayaan terbesar dalam hidupmu."
+    }
+  ]
+}

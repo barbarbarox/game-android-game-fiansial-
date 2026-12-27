@@ -1,0 +1,143 @@
+{
+  "id": "ch2b_dana_darurat",
+  "number": "Bab 2.5",
+  "title": "Malam Ketika Motor Ayah Mogok",
+  "bgm": "story_emotional",
+  "completionRewards": {
+    "stats": {
+      "finansial": 3
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "image": "assets/stories/ch2b_family_crisis_{gender}.webp",
+      "camera": "zoom_in_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Hujan turun rintik-rintik malam ini di Kota Harmoni. Saat melangkah keluar kamar, kamu mendengar Ayah dan Ibu berbicara pelan di meja makan dengan raut wajah sedikit cemas."
+    },
+    {
+      "id": "b2",
+      "image": "assets/stories/ch2b_family_crisis_{gender}.webp",
+      "speaker": "Ayah",
+      "speakerType": "npc",
+      "text": "Tadi pulang kerja mesin motor Ayah tiba-tiba mati total, Bu. Kata bengkel harus ganti komponen Rp250.000 malam ini biar besok pagi bisa dipakai kerja lagi..."
+    },
+    {
+      "id": "b3",
+      "image": "assets/stories/ch2b_family_crisis_{gender}.webp",
+      "speaker": "Ibu",
+      "speakerType": "npc",
+      "text": "Waduh, pos belanja bulan ini baru aja dipakai bayar listrik, Yah. Jangan bilang ke {player} dulu ya, kasihan lagi fokus persiapan kelas 12 biar nggak kepikiran..."
+    },
+    {
+      "id": "b4",
+      "image": "assets/stories/ch2b_family_crisis_{gender}.webp",
+      "camera": "pan_right",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Ayah... Ibu... aku dengar semuanya. Selama ini Ayah sama Ibu selalu kerja keras demi aku — kali ini biarkan aku ikut bantu!"
+    },
+    {
+      "id": "b5",
+      "image": "assets/stories/ch2b_family_crisis_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Aku melihat isi celengan dan dompetku sekarang...",
+      "choices": [
+        {
+          "text": "Tarik Rp250.000 dari Celengan Ayam untuk bantu servis motor Ayah!",
+          "requireSavings": 250000,
+          "effects": {
+            "savingsWithdraw": {
+              "amount": 250000,
+              "categoryId": "lainLain",
+              "description": "Dana Darurat: Bantu servis motor Ayah"
+            },
+            "stats": {
+              "finansial": 8,
+              "komunikasi": 3
+            },
+            "affinity": {
+              "npc_ayah": 40,
+              "npc_ibu": 40
+            },
+            "flag": {
+              "key": "helped_family_motor",
+              "value": true
+            }
+          },
+          "reply": {
+            "speaker": "Ibu",
+            "text": "Ya Allah, Nak... mata Ibu sampai berkaca-kaca. Ternyata tabungan yang kamu kumpulkan pelan-pelan selama ini benar-benar jadi penolong keluarga kita malam ini. Terima kasih banyak, {player}..."
+          }
+        },
+        {
+          "text": "Bantu penuh Rp250.000 langsung dari Uang Kas pribadimu",
+          "requireCash": 250000,
+          "effects": {
+            "expense": {
+              "amount": 250000,
+              "categoryId": "lainLain",
+              "description": "Bantu servis motor Ayah dari Kas"
+            },
+            "stats": {
+              "finansial": 6,
+              "komunikasi": 3
+            },
+            "affinity": {
+              "npc_ayah": 35,
+              "npc_ibu": 35
+            },
+            "flag": {
+              "key": "helped_family_motor",
+              "value": true
+            }
+          },
+          "reply": {
+            "speaker": "Ayah",
+            "text": "Ayah benar-benar bangga sama kamu, {player}. Bukan soal nominalnya, tapi karena kamu sudah belajar bertanggung jawab dan peduli pada keluarga."
+          }
+        },
+        {
+          "text": "Peluk Ayah & Ibu, bantu tenaga di bengkel & jadikan ini tekad membangun Dana Darurat",
+          "effects": {
+            "stats": {
+              "finansial": 3,
+              "komunikasi": 2
+            },
+            "affinity": {
+              "npc_ayah": 18,
+              "npc_ibu": 18
+            },
+            "flag": {
+              "key": "helped_family_motor",
+              "value": false
+            }
+          },
+          "reply": {
+            "speaker": "Ayah",
+            "text": "Nggak apa-apa, Nak, uang Ayah masih bisa diusahakan kok. Yang penting kamu sekarang tahu betapa berharganya punya Dana Darurat — suatu hari nanti kamu pasti siap."
+          }
+        }
+      ]
+    },
+    {
+      "id": "b6",
+      "image": "assets/stories/ch2b_family_crisis_{gender}.webp",
+      "ifFlag": "helped_family_motor",
+      "speaker": "Ayah",
+      "speakerType": "npc",
+      "text": "Ayah janji nggak akan melupakan kebaikanmu malam ini, {player}. Kamu sudah membuktikan bahwa anak kelas 12 pun bisa menjadi sandaran yang hebat saat rajin menabung!"
+    },
+    {
+      "id": "b7",
+      "image": "assets/stories/ch2b_family_crisis_{gender}.webp",
+      "camera": "zoom_out_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Di balik suara hujan malam itu, satu pelajaran tertanam dalam di hatimu: menabung bukan soal pelit, melainkan bentuk kasih sayang untuk melindungi diri sendiri dan orang-orang tercinta."
+    }
+  ]
+}

@@ -15,6 +15,10 @@ import { applyStatGain, formatStatGainTokens } from '../domain/characterStats.js
 import { addAffinityPoints } from '../domain/affinity.js';
 import { markChapterSeen } from '../domain/story.js';
 import { getHousingInfo } from '../domain/housing.js';
+import {
+  addEntry, createExpenseEntry, createIncomeEntry, createSavingsWithdrawEntry,
+  getCash, getSavings
+} from '../domain/ledger.js';
 import { emit, DOMAIN_EVENTS } from '../domain/events.js';
 import { audioManager } from '../game/audioManager.js';
 import { createSvgIcon } from './icons.js';
@@ -238,6 +242,9 @@ export async function playStoryChapter(chapterOrFile, store, onComplete = null, 
       let nextStats = cur.stats;
       let nextBlessing = cur.blessing;
       let nextAffinity = cur.affinity;
+      let nextLedger = cur.ledger;
+      let nextFlags = { ...(cur.flags || {}) };
+      let nextEnergy = cur.energy;
 
       if (chapter.completionRewards) {
         if (chapter.completionRewards.stats) {
@@ -255,16 +262,46 @@ export async function playStoryChapter(chapterOrFile, store, onComplete = null, 
           }
           completionSummary.push('Keakraban Naik!');
         }
+        if (chapter.completionRewards.income && chapter.completionRewards.income.amount > 0) {
+          const clk = cur.clock || { day: 1, month: 1, timeOfDay: 480 };
+          const inc = chapter.completionRewards.income;
+          const lRes = addEntry(nextLedger, createIncomeEntry(clk.day, clk.month, inc.amount, inc.description || 'Bonus Cerita', clk.timeOfDay));
+          if (!lRes.error) {
+            nextLedger = lRes.ledger;
+            completionSummary.push(`+Rp${inc.amount.toLocaleString('id-ID')}`);
+          }
+        }
+        if (chapter.completionRewards.maxEnergyBonus > 0 && nextEnergy) {
+          const bonus = chapter.completionRewards.maxEnergyBonus;
+          nextEnergy = {
+            ...nextEnergy,
+            max: (nextEnergy.max || 100) + bonus,
+            current: Math.min((nextEnergy.max || 100) + bonus, (nextEnergy.current || 100) + bonus)
+          };
+          completionSummary.push(`+${bonus} Maks Energi`);
+        }
+        if (chapter.completionRewards.flag && chapter.completionRewards.flag.key) {
+          nextFlags[chapter.completionRewards.flag.key] = chapter.completionRewards.flag.value ?? true;
+        }
       }
 
       store.setState({
         story: nextStory,
         stats: nextStats,
         blessing: nextBlessing,
-        affinity: nextAffinity
+        affinity: nextAffinity,
+        ledger: nextLedger,
+        flags: nextFlags,
+        energy: nextEnergy
       });
       if (chapter.completionRewards?.stats) {
         emit(DOMAIN_EVENTS.STATS_CHANGED, nextStats);
+      }
+      if (nextLedger !== cur.ledger) {
+        emit(DOMAIN_EVENTS.CASH_CHANGED, { cash: getCash(nextLedger) });
+      }
+      if (nextEnergy !== cur.energy) {
+        emit(DOMAIN_EVENTS.ENERGY_CHANGED, nextEnergy);
       }
     }
     emit(DOMAIN_EVENTS.STORY_COMPLETED, { chapterId: chapter.id, rewards: completionSummary });
@@ -341,20 +378,53 @@ export async function playStoryChapter(chapterOrFile, store, onComplete = null, 
     }, 20);
   }
 
+  function evaluateChoiceGate(ch) {
+    if (opts.replayMode) return { disabled: false, reason: '' };
+    const st = store?.getState?.() || state;
+    if (ch.requireStat && ch.requireStat.stat) {
+      const curVal = st.stats?.[ch.requireStat.stat] ?? 0;
+      if (curVal < (ch.requireStat.min || 0)) {
+        const label = ch.requireStat.label || ch.requireStat.stat;
+        return { disabled: true, reason: `Butuh ${label} ≥ ${ch.requireStat.min} (saat ini ${curVal})` };
+      }
+    }
+    if (typeof ch.requireSavings === 'number' && ch.requireSavings > 0) {
+      const sav = getSavings(st.ledger);
+      if (sav < ch.requireSavings) {
+        return { disabled: true, reason: `Butuh Tabungan ≥ Rp${ch.requireSavings.toLocaleString('id-ID')}` };
+      }
+    }
+    if (typeof ch.requireCash === 'number' && ch.requireCash > 0) {
+      const cash = getCash(st.ledger);
+      if (cash < ch.requireCash) {
+        return { disabled: true, reason: `Butuh Kas ≥ Rp${ch.requireCash.toLocaleString('id-ID')}` };
+      }
+    }
+    return { disabled: false, reason: '' };
+  }
+
   function onLineDone(choices) {
     if (Array.isArray(choices) && choices.length > 0) {
       waitingForChoice = true;
       choicesWrap.replaceChildren();
       choices.forEach((ch, idx) => {
+        const gate = evaluateChoiceGate(ch);
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'lj-story-choice-btn';
-        btn.textContent = `${idx + 1}. ${subTokens(ch.text, store?.getState?.() || state)}`;
-        btn.addEventListener('click', (e) => {
-          e.stopPropagation();
-          audioManager.playSfx('ui_click');
-          selectChoice(ch);
-        });
+        btn.className = `lj-story-choice-btn${gate.disabled ? ' is-locked' : ''}`;
+        btn.disabled = gate.disabled;
+        const baseLabel = `${idx + 1}. ${subTokens(ch.text, store?.getState?.() || state)}`;
+        btn.textContent = gate.disabled ? `${baseLabel}  [${gate.reason}]` : baseLabel;
+        if (gate.disabled) {
+          btn.style.opacity = '0.58';
+          btn.style.cursor = 'not-allowed';
+        } else {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            audioManager.playSfx('ui_click');
+            selectChoice(ch);
+          });
+        }
         choicesWrap.appendChild(btn);
       });
       choicesWrap.classList.remove('hidden');
@@ -368,13 +438,68 @@ export async function playStoryChapter(chapterOrFile, store, onComplete = null, 
     choicesWrap.classList.add('hidden');
     choicesWrap.replaceChildren();
 
-    // Apply real stat & affinity rewards if playing (not gallery replay)
+    // Apply real stat, affinity, ledger & narrative flag rewards if playing (not gallery replay)
     if (store && !opts.replayMode && choice.effects) {
       const cur = store.getState();
+      const clk = cur.clock || { day: 1, month: 1, timeOfDay: 480 };
       const toastParts = [];
       let nextStats = cur.stats;
       let nextBlessing = cur.blessing;
       let nextAffinity = cur.affinity;
+      let nextLedger = cur.ledger;
+      let nextFlags = { ...(cur.flags || {}) };
+
+      if (choice.effects.savingsWithdraw && choice.effects.savingsWithdraw.amount > 0) {
+        const amt = choice.effects.savingsWithdraw.amount;
+        const wd = addEntry(nextLedger, createSavingsWithdrawEntry(clk.day, clk.month, amt, clk.timeOfDay));
+        if (!wd.error) {
+          nextLedger = wd.ledger;
+          const exp = addEntry(nextLedger, createExpenseEntry(
+            clk.day, clk.month,
+            choice.effects.savingsWithdraw.categoryId || 'lainLain',
+            amt,
+            choice.effects.savingsWithdraw.description || 'Dana Darurat dari Tabungan',
+            clk.timeOfDay
+          ));
+          if (!exp.error) {
+            nextLedger = exp.ledger;
+            toastParts.push(`Dana Darurat Rp${amt.toLocaleString('id-ID')}`);
+          }
+        }
+      }
+
+      if (choice.effects.expense && choice.effects.expense.amount > 0) {
+        const amt = choice.effects.expense.amount;
+        const exp = addEntry(nextLedger, createExpenseEntry(
+          clk.day, clk.month,
+          choice.effects.expense.categoryId || 'lainLain',
+          amt,
+          choice.effects.expense.description || 'Pengeluaran Cerita',
+          clk.timeOfDay
+        ));
+        if (!exp.error) {
+          nextLedger = exp.ledger;
+          toastParts.push(`-Rp${amt.toLocaleString('id-ID')}`);
+        }
+      }
+
+      if (choice.effects.income && choice.effects.income.amount > 0) {
+        const amt = choice.effects.income.amount;
+        const inc = addEntry(nextLedger, createIncomeEntry(
+          clk.day, clk.month,
+          amt,
+          choice.effects.income.description || 'Bonus Cerita',
+          clk.timeOfDay
+        ));
+        if (!inc.error) {
+          nextLedger = inc.ledger;
+          toastParts.push(`+Rp${amt.toLocaleString('id-ID')}`);
+        }
+      }
+
+      if (choice.effects.flag && choice.effects.flag.key) {
+        nextFlags[choice.effects.flag.key] = choice.effects.flag.value ?? true;
+      }
 
       if (choice.effects.stats) {
         const housing = getHousingInfo(cur.housing);
@@ -391,15 +516,21 @@ export async function playStoryChapter(chapterOrFile, store, onComplete = null, 
           nextAffinity = aRes.affinity;
         }
         audioManager.playSfx('affinity_up');
-        toastParts.push('♥ Keakraban Naik!');
+        toastParts.push('Keakraban Naik!');
       }
 
       store.setState({
         stats: nextStats,
         blessing: nextBlessing,
-        affinity: nextAffinity
+        affinity: nextAffinity,
+        ledger: nextLedger,
+        flags: nextFlags
       });
       emit(DOMAIN_EVENTS.STATS_CHANGED, nextStats);
+      if (nextLedger !== cur.ledger) {
+        emit(DOMAIN_EVENTS.CASH_CHANGED, { cash: getCash(nextLedger) });
+        emit(DOMAIN_EVENTS.SAVINGS_CHANGED, { savings: getSavings(nextLedger) });
+      }
       if (toastParts.length > 0) {
         showRewardToast(toastParts.join(' · '));
       }
@@ -415,6 +546,21 @@ export async function playStoryChapter(chapterOrFile, store, onComplete = null, 
   }
 
   function showBeat(idx) {
+    // Skip conditional beats whose flag conditions do not match
+    while (idx < chapter.beats.length) {
+      const candidate = chapter.beats[idx];
+      const curFlags = (store?.getState?.() || state)?.flags || {};
+      if (candidate?.ifFlag && !curFlags[candidate.ifFlag]) {
+        idx++;
+        continue;
+      }
+      if (candidate?.ifNotFlag && curFlags[candidate.ifNotFlag]) {
+        idx++;
+        continue;
+      }
+      break;
+    }
+    beatIdx = idx;
     if (idx >= chapter.beats.length) {
       finishChapter();
       return;
@@ -428,7 +574,7 @@ export async function playStoryChapter(chapterOrFile, store, onComplete = null, 
       if (!currentSrc) {
         currentSrc = imgPath;
         attachStoryFallback(imgA, imgPath);
-        imgA.src = `${imgPath}?v=85`;
+        imgA.src = `${imgPath}?v=100`;
         imgA.className = `lj-story-cg active ${beat.camera || 'zoom_in_slow'}`;
       } else {
         swapImage(imgPath, beat.camera);

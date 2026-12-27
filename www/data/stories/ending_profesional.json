@@ -1,0 +1,46 @@
+{
+  "id": "ending_profesional",
+  "number": "Ending II",
+  "title": "Profesional Muda Merdeka Finansial",
+  "bgm": "story_emotional",
+  "beats": [
+    {
+      "id": "b1",
+      "image": "assets/stories/ending_profesional_{gender}.webp",
+      "camera": "zoom_in_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Dari balkon kaca Gedung Perkantoran Harmoni, panorama senja Pusat Kota terbentang gemerlap. Di usiamu yang masih sangat muda, kamu baru saja menandatangani kontrak promosi jabatan!"
+    },
+    {
+      "id": "b2",
+      "image": "assets/stories/ending_profesional_{gender}.webp",
+      "speaker": "Pak Hendra",
+      "speakerType": "npc",
+      "text": "Selamat, {player}! Selama bertahun-tahun di divisi HR, jarang sekali saya melihat lulusan muda yang etos kerjanya rapi, komunikasinya matang, dan sudah punya literasi keuangan sekuat kamu."
+    },
+    {
+      "id": "b3",
+      "image": "assets/stories/ending_profesional_{gender}.webp",
+      "camera": "pan_left",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Terima kasih atas kepercayaannya, Pak Hendra. Semua ini berawal dari kebiasaan kecil: mencatat setiap pengeluaran, rutin latihan skill, dan berani hidup mandiri tanpa bergantung pada orang lain."
+    },
+    {
+      "id": "b4",
+      "image": "assets/stories/ending_profesional_{gender}.webp",
+      "speaker": "Pak Hendra",
+      "speakerType": "npc",
+      "text": "Sewa hunian lunas tepat waktu, dana darurat aman, karier menanjak — kamu sudah resmi memegang kendali penuh atas masa depan finansialmu sendiri. Terus rendah hati dan menginspirasi!"
+    },
+    {
+      "id": "b5",
+      "image": "assets/stories/ending_profesional_{gender}.webp",
+      "camera": "zoom_out_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "ENDING II TERCAPAI — PROFESIONAL MUDA MERDEKA FINANSIAL. Kerja keras dan kecerdasan mengelola uang mengantarkanmu menjadi pionir muda kebanggaan Kota Harmoni."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "heart_keluarga_s5",
+  "number": "Side-Story · Keluarga ♥5",
+  "title": "Catatan Tua Ayah & Resep Rahasia Ibu",
+  "bgm": "story_emotional",
+  "completionRewards": {
+    "stats": {
+      "finansial": 5,
+      "komunikasi": 3
+    },
+    "affinity": {
+      "npc_ibu": 25,
+      "npc_ayah": 25
+    },
+    "income": {
+      "amount": 150000,
+      "description": "Hadiah kenang-kenangan tabungan dari Ayah & Ibu (Side-Story ♥5)"
+    },
+    "flag": {
+      "key": "keluarga_heart5_done",
+      "value": true
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "image": "assets/stories/ch0_scene2_breakfast_{gender}.webp",
+      "camera": "zoom_in_slow",
+      "speaker": "Ibu",
+      "speakerType": "npc",
+      "text": "{player}, duduk sebentar sama Ayah dan Ibu yuk. Karena kamu udah sedekat ini dan selalu rajin ngobrol serta perhatian ke rumah, Ibu mau nunjukin satu barang berharga yang Ibu simpan sejak kamu masih bayi."
+    },
+    {
+      "id": "b2",
+      "image": "assets/stories/ch0_scene2_breakfast_{gender}.webp",
+      "speaker": "Ayah",
+      "speakerType": "npc",
+      "text": "Haha, ini buku kas tulis tangan pertama Ayah sama Ibu waktu baru pindah ke Kota Harmoni dulu! Lihat tuh, dari beli beras, cicilan rumah, sampai nabung recehan buat sekolahmu — semuanya dicatat rapi."
+    },
+    {
+      "id": "b3",
+      "image": "assets/stories/ch2b_family_crisis_{gender}.webp",
+      "camera": "pan_left",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Ya ampun... tulisan tangan Ibu rapi banget, sampai uang jajan waktu aku SD juga ada catatannya. Baru kerasa sekarang betapa besar perjuangan Ayah sama Ibu selama ini..."
+    },
+    {
+      "id": "b4",
+      "image": "assets/stories/ch0_scene2_breakfast_{gender}.webp",
+      "speaker": "Ibu",
+      "speakerType": "npc",
+      "text": "Ini ada sedikit tambahan Rp150.000 dari Ibu sama Ayah buat bekal tabunganmu, Nak. Jangan lupa: sejauh apa pun kamu melangkah nanti, rumah ini akan selalu jadi tempatmu pulang."
+    },
+    {
+      "id": "b5",
+      "image": "assets/stories/ch0_scene2_breakfast_{gender}.webp",
+      "camera": "zoom_out_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Kehangatan di meja makan hari itu menjadi pengingat paling indah: di balik setiap catatan angka keuangan, selalu ada cinta dan doa keluarga yang menjaga langkahmu."
+    }
+  ]
+}

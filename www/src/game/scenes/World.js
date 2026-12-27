@@ -17,6 +17,7 @@ import { openBusStopModal, closeBusStopModal } from '../../ui/busStopModal.js';
 import { createMasjidModal, closeMasjidModal } from '../../ui/masjidPanel.js';
 import { createDecisionModal, closeDecisionModal, isDecisionModalOpen } from '../../ui/decisionDialog.js';
 import { showMonthlyReportModal, closeMonthlyReportModal } from '../../ui/monthlyReportModal.js';
+import { showEndingModal, closeEndingModal } from '../../ui/endingModal.js';
 import { playStoryChapter, isStoryCutsceneOpen } from '../../ui/storyCutscene.js';
 import { LightingSystem } from '../effects/lightingSystem.js';
 import { audioManager } from '../audioManager.js';
@@ -34,7 +35,9 @@ import { claimPendingRezeki } from '../../domain/blessing.js';
 import { checkGraduationEligibility, graduateToPostSMA, normalizeLifeStage } from '../../domain/lifeStage.js';
 import { getHousingInfo, normalizeHousing } from '../../domain/housing.js';
 import { getJobById, getCollegeTierById, normalizeCareer } from '../../domain/career.js';
-import { hasSeenChapter, getChapterMeta } from '../../domain/story.js';
+import { hasSeenChapter, getChapterMeta, getHeartEventChapterForNpc } from '../../domain/story.js';
+import { checkEndingEligibility, evaluateLifeEnding } from '../../domain/ending.js';
+import { NPC_REGISTRY } from '../../domain/affinity.js';
 import { MapManager } from '../mapManager.js';
 import { showTimeSkip } from '../../ui/timeSkip.js';
 import { startDialogue, chooseOption, getDialogueState, closeDialogue } from '../../ui/dialogueBox.js';
@@ -174,6 +177,8 @@ export class World extends Phaser.Scene {
             }
           },
           onOrderOjek: (dest, driver) => this._handleOjekOrder(dest, driver),
+          onPlayStoryChapter: (chapterId) => this._playChapterById(chapterId),
+          onTriggerEnding: () => this._triggerEndingSequence(),
           onFeedback: (m, d) => this.showPromptFeedback(m, d || 3200)
         });
       };
@@ -270,6 +275,11 @@ export class World extends Phaser.Scene {
         }),
         subscribe(DOMAIN_EVENTS.LIFE_STAGE_CHANGED, () => {
           audioManager.playSfx('success');
+        }),
+        subscribe(DOMAIN_EVENTS.AFFINITY_CHANGED, (payload) => {
+          if (payload?.stageUp && payload?.newStage >= 5 && payload?.npcId) {
+            this._handleAffinityStage5(payload.npcId, payload.newStage);
+          }
         })
       ];
 
@@ -665,7 +675,17 @@ export class World extends Phaser.Scene {
         const reportNotices = [...notices];
         setTimeout(() => {
           if (isStoryCutsceneOpen() || document.querySelector('#dialogue-overlay.visible')) return;
-          showMonthlyReportModal(uiContainer, store.getState(), completedMonth, { notices: reportNotices });
+          showMonthlyReportModal(uiContainer, store.getState(), completedMonth, {
+            notices: reportNotices,
+            onClose: () => {
+              // v10.0 Auto-prompt Bab 5 & Epilogue when Post-SMA enters Month 3+ for the first time!
+              const latest = store.getState();
+              if ((ev.newMonth || 1) >= 3 && latest?.lifeStage?.stage === 'post_sma' &&
+                !hasSeenChapter(latest.story, 'ch5_puncak_kemandirian')) {
+                setTimeout(() => this._triggerEndingSequence(), 450);
+              }
+            }
+          });
         }, 600);
       }
 
@@ -727,37 +747,163 @@ export class World extends Phaser.Scene {
       }
     }
 
-    // 2. Story Cutscene Auto-Triggers (ALL 6 buildings enabled for BOTH Male & Female!)
+    // 2. Story Cutscene Auto-Triggers (v10.0 Main Arc + Building Intros for BOTH Male & Female!)
     const gender = (st.character?.gender === 'f' || st.gender === 'f') ? 'f' : 'm';
-    const BUILDING_INTRO_STORY = {
-      school: { id: 'ch1_sekolah', genders: ['m', 'f'] },
-      masjid: { id: 'ch2_masjid', genders: ['m', 'f'] },
-      minimarket: { id: 'ch_intro_minimarket', genders: ['m', 'f'] },
-      spbu: { id: 'ch_intro_spbu', genders: ['m', 'f'] },
-      toko_kosmetik: { id: 'ch_intro_kosmetik', genders: ['m', 'f'] },
-      gym: { id: 'ch_intro_gym', genders: ['m', 'f'] },
-      game_center: { id: 'ch_intro_arcade', genders: ['m', 'f'] }
-    };
-    const introEntry = BUILDING_INTRO_STORY[mapId];
-    const introChapterId = (introEntry && introEntry.genders.includes(gender)) ? introEntry.id : null;
-    if (introChapterId && !hasSeenChapter(st.story, introChapterId)) {
-      const ch = getChapterMeta(introChapterId);
+    const tutDone = !st.tutorial?.active || Boolean(st.tutorial?.completed);
+    const clk = st.clock || { day: 1, month: 1, totalDays: 0 };
+    const totalDays = Math.max(clk.totalDays ?? 0, ((clk.month || 1) - 1) * 30 + ((clk.day || 1) - 1));
+    const isPostSma = st.lifeStage?.stage === 'post_sma';
+
+    let nextChapterId = null;
+
+    // Priority A: Bab 4 (Post-SMA first arrival inside any Pusat Kota building)
+    if (isPostSma && ['hunian_kos', 'apartemen', 'kampus', 'kantor'].includes(mapId) &&
+      !hasSeenChapter(st.story, 'ch4_langkah_mandiri')) {
+      nextChapterId = 'ch4_langkah_mandiri';
+    }
+    // Priority B: Bab 1.5 (FOMO Dilemma at School or Pixel Arena on Day 6+)
+    else if (tutDone && !isPostSma && totalDays >= 5 && ['school', 'game_center'].includes(mapId) &&
+      hasSeenChapter(st.story, 'ch1_sekolah') && !hasSeenChapter(st.story, 'ch1b_ujian_fomo')) {
+      nextChapterId = 'ch1b_ujian_fomo';
+    }
+    // Priority C: Bab 2.5 (Emotional Emergency Fund Crisis at Home on Day 12+ or Month 2+)
+    else if (tutDone && mapId === 'home' && totalDays >= 11 &&
+      !hasSeenChapter(st.story, 'ch2b_dana_darurat')) {
+      nextChapterId = 'ch2b_dana_darurat';
+    }
+    // Priority D: First-visit Building Intro Chapters
+    else {
+      const BUILDING_INTRO_STORY = {
+        school: { id: 'ch1_sekolah', genders: ['m', 'f'] },
+        masjid: { id: 'ch2_masjid', genders: ['m', 'f'] },
+        minimarket: { id: 'ch_intro_minimarket', genders: ['m', 'f'] },
+        spbu: { id: 'ch_intro_spbu', genders: ['m', 'f'] },
+        toko_kosmetik: { id: 'ch_intro_kosmetik', genders: ['m', 'f'] },
+        gym: { id: 'ch_intro_gym', genders: ['m', 'f'] },
+        game_center: { id: 'ch_intro_arcade', genders: ['m', 'f'] }
+      };
+      const introEntry = BUILDING_INTRO_STORY[mapId];
+      const introChapterId = (introEntry && introEntry.genders.includes(gender)) ? introEntry.id : null;
+      if (introChapterId && !hasSeenChapter(st.story, introChapterId)) {
+        nextChapterId = introChapterId;
+      }
+    }
+
+    if (nextChapterId) {
+      const ch = getChapterMeta(nextChapterId);
       if (ch) {
         setTimeout(() => {
-          // Guard against player leaving the map before the 350ms intro delay fires
           if (this._mapManager?.currentMapId !== mapId) return;
+          if (isStoryCutsceneOpen() || document.querySelector('#dialogue-overlay.visible')) return;
           playStoryChapter(ch.file, store, (rewards) => {
             const activeMapId = this._mapManager?.currentMapId || mapId;
             audioManager.playForLocation(activeMapId, getTimeOfDay(store.getState()?.clock || {}));
             this._mapManager?.syncNPCsForTime?.();
             saveGame(store.getState());
             if (Array.isArray(rewards) && rewards.length > 0) {
-              this.showPromptFeedback(`Perkenalan selesai! ${rewards.join(' · ')}`, 4200);
+              this.showPromptFeedback(`Bab selesai! ${rewards.join(' · ')}`, 4400);
             }
           });
         }, 350);
       }
     }
+  }
+
+  /**
+   * v10.0 Play any story / Heart Event chapter by ID cleanly (from Smartphone Kontak or triggers).
+   */
+  _playChapterById(chapterId, replayMode = false) {
+    const store = this.game.registry.get('store');
+    const ch = getChapterMeta(chapterId);
+    if (!store || !ch) return false;
+    closeSmartphoneMenu();
+    return playStoryChapter(ch.file, store, (rewards) => {
+      const activeMapId = this._mapManager?.currentMapId || store.getState()?.currentMap || 'home';
+      audioManager.playForLocation(activeMapId, getTimeOfDay(store.getState()?.clock || {}));
+      saveGame(store.getState());
+      if (Array.isArray(rewards) && rewards.length > 0) {
+        this.showPromptFeedback(`Cerita selesai! ${rewards.join(' · ')}`, 4400);
+      }
+    }, { replayMode });
+  }
+
+  /**
+   * v10.0 Stage 5 Affinity Milestone Handler — unlocks dedicated Heart Events OR awards universal milestone bonus!
+   */
+  _handleAffinityStage5(npcId) {
+    const store = this.game.registry.get('store');
+    if (!store) return;
+    const st = store.getState();
+    const npcName = NPC_REGISTRY[npcId]?.name || 'Teman';
+    const heartCh = getHeartEventChapterForNpc(npcId);
+
+    if (heartCh && !hasSeenChapter(st.story, heartCh.id)) {
+      this.showPromptFeedback(`Side-Story Tahap 5 "${heartCh.title}" TERBUKA! Cek aplikasi Kontak di HP untuk menontonnya!`, 5200);
+      audioManager.playSfx('success');
+      return;
+    }
+
+    // Universal Stage 5 milestone bonus for all other 10 NPCs
+    const flagKey = `heart5_bonus_${npcId}`;
+    if (!st.flags?.[flagKey]) {
+      const statRes = applyStatGain(st.stats, { komunikasi: 3, finansial: 2 }, null, 0);
+      store.setState({
+        stats: statRes.stats,
+        flags: { ...(st.flags || {}), [flagKey]: true }
+      });
+      emit(DOMAIN_EVENTS.STATS_CHANGED, statRes.stats);
+      saveGame(store.getState());
+      this.showPromptFeedback(`Keakraban Tahap 5 dengan ${npcName}! Bonus +3 Komunikasi & +2 Finansial!`, 4800);
+      audioManager.playSfx('success');
+    }
+  }
+
+  /**
+   * v10.0 Climax & 3 Life Endings Sequence:
+   * Plays Bab 5 -> evaluates Life Ending (I/II/III) -> plays Ending 16:9 Cutscene -> opens Citampi Epilogue Modal!
+   */
+  _triggerEndingSequence() {
+    const store = this.game.registry.get('store');
+    if (!store) return false;
+    closeSmartphoneMenu();
+    closeMonthlyReportModal();
+
+    const uiContainer = document.getElementById('ui-container') || document.body;
+    const runEndingAndModal = () => {
+      const curState = store.getState();
+      const evalRes = evaluateLifeEnding(curState);
+      const endingMeta = getChapterMeta(evalRes.ending.chapterId);
+      const showFinalCard = () => {
+        const activeMapId = this._mapManager?.currentMapId || 'kota_pusat';
+        audioManager.playForLocation(activeMapId, getTimeOfDay(store.getState()?.clock || {}));
+        saveGame(store.getState());
+        showEndingModal(uiContainer, store.getState(), {
+          onContinueEndless: () => {
+            this.showPromptFeedback('Mode Bebas aktif! Kamu tetap bisa mengeksplorasi Kota Harmoni, bekerja & membuka Ending lain.', 4800);
+          },
+          onOpenMonthlyReport: () => {
+            const latest = store.getState();
+            showMonthlyReportModal(uiContainer, latest, latest?.clock?.month || 1);
+          }
+        });
+      };
+
+      if (endingMeta) {
+        playStoryChapter(endingMeta.file, store, showFinalCard);
+      } else {
+        showFinalCard();
+      }
+    };
+
+    const ch5 = getChapterMeta('ch5_puncak_kemandirian');
+    if (ch5 && !hasSeenChapter(store.getState()?.story, 'ch5_puncak_kemandirian')) {
+      playStoryChapter(ch5.file, store, () => {
+        setTimeout(runEndingAndModal, 250);
+      });
+    } else {
+      runEndingAndModal();
+    }
+    return true;
   }
 
   /**
@@ -1932,6 +2078,7 @@ export class World extends Phaser.Scene {
     this._unsubscribers = [];
     closeDecisionModal();
     closeMonthlyReportModal();
+    closeEndingModal();
     closeBusStopModal();
     closeSmartphoneMenu();
     closeMasjidModal();
@@ -2074,6 +2221,7 @@ export class World extends Phaser.Scene {
       openMasjid: () => createMasjidModal(document.getElementById('ui-container') || document.body, this.game.registry.get('store'), (m) => this.showPromptFeedback(m, 3500)),
       triggerEvent: () => this._maybeTriggerFinancialEvent('debug', 1.0, true),
       openMonthlyReport: (monthNum) => showMonthlyReportModal(document.getElementById('ui-container') || document.body, this.game.registry.get('store')?.getState(), monthNum),
+      triggerEnding: () => this._triggerEndingSequence(),
       graduateNow: () => {
         const s = this.game.registry.get('store');
         if (!s) return null;

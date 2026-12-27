@@ -85,8 +85,8 @@ export function canAccessLocation(state, mapId) {
 
 /**
  * Check if player can take the SMA Graduation Exam / transition to Post-SMA.
- * Naturally unlocks automatically at Month 2 Day 1 (or manually at School once
- * player reaches Day 5+ OR average stat >= 22 so gameplay pacing feels rewarding!).
+ * Naturally unlocks at Month 2 Day 1, OR via Fast-Track Akselerasi once
+ * player reaches Day 10+ AND average stat >= 24 so Bab 1.5 & Bab 2.5 have space to breathe!
  */
 export function checkGraduationEligibility(state) {
   const ls = normalizeLifeStage(state?.lifeStage, state?.clock);
@@ -96,12 +96,13 @@ export function checkGraduationEligibility(state) {
 
   const clock = state?.clock || {};
   const totalDays = clock.totalDays ?? ((clock.day || 1) - 1);
+  const day = clock.day || 1;
   const month = clock.month || 1;
   const stats = state?.stats || {};
   const vals = Object.values(stats).filter(v => typeof v === 'number');
   const avgStat = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 15;
 
-  if (month >= 2 || totalDays >= 3 || avgStat >= 20) {
+  if (month >= 2 || (Math.max(day, totalDays + 1) >= 10 && avgStat >= 24)) {
     return {
       eligible: true,
       alreadyGraduated: false,
@@ -112,7 +113,7 @@ export function checkGraduationEligibility(state) {
   return {
     eligible: false,
     alreadyGraduated: false,
-    reason: 'Latih kemampuanmu dulu atau jalani minimal 3 hari masa SMA untuk mengikuti Ujian Kelulusan.'
+    reason: `Jalani masa SMA hingga Bulan 2 (atau Akselerasi: Hari 10+ & rata-rata stat ≥ 24, saat ini Hari ${day} · stat ${Math.round(avgStat)}).`
   };
 }
 

@@ -26,6 +26,8 @@ import { getHousingInfo, getPostSmaHousingOptions, normalizeHousing } from '../d
 import { COLLEGE_TIERS, FULL_TIME_JOBS, PART_TIME_JOBS, normalizeCareer, meetsRequirements, getBestCollegeTier, getJobById } from '../domain/career.js';
 import { WORLD_AREAS, resolveAreaForMap } from '../domain/worldAtlas.js';
 import { getOjekAreaContext, canOrderOjek, pickOjekDriver, OJEK_FLAT_FARE, OJEK_RIDE_MINUTES } from '../domain/ojekOnline.js';
+import { getHeartEventChapterForNpc, hasSeenChapter } from '../domain/story.js';
+import { checkEndingEligibility, evaluateLifeEnding } from '../domain/ending.js';
 import { ITEMS_MAP } from '../domain/itemsCatalog.js';
 import { emit, DOMAIN_EVENTS } from '../domain/events.js';
 import { saveGame, resetSave, exportSaveCode, importSaveCode } from '../state/persistence.js';
@@ -486,6 +488,36 @@ export function openSmartphoneMenu(container, store, options = {}) {
       locEl.appendChild(Object.assign(document.createElement('span'), { textContent: whereabouts }));
 
       right.append(top, track, favEl, locEl);
+
+      // v10.0 Stage 5 Heart Event trigger button / milestone badge!
+      const heartCh = getHeartEventChapterForNpc(npc.id);
+      if (heartCh) {
+        const seenHeart = hasSeenChapter(state.story, heartCh.id);
+        if (data.stage >= 5 && typeof options.onPlayStoryChapter === 'function') {
+          const hBtn = document.createElement('button');
+          hBtn.type = 'button';
+          hBtn.className = seenHeart ? 'ph-btn-sm secondary' : 'ph-btn-sm primary';
+          hBtn.style.marginTop = '5px';
+          hBtn.textContent = seenHeart
+            ? `Putar Ulang Side-Story: ${heartCh.title}`
+            : `Buka Side-Story Tahap 5: ${heartCh.title}!`;
+          hBtn.addEventListener('click', () => options.onPlayStoryChapter(heartCh.id, seenHeart));
+          right.appendChild(hBtn);
+        } else {
+          const lockNote = document.createElement('div');
+          lockNote.className = 'ph-sub-hint';
+          lockNote.style.color = '#7E5D3B';
+          lockNote.textContent = `Side-Story Tahap 5: ${heartCh.title}`;
+          right.appendChild(lockNote);
+        }
+      } else if (data.stage >= 5) {
+        const bPill = document.createElement('div');
+        bPill.className = 'ph-pill-ok';
+        bPill.style.marginTop = '4px';
+        bPill.textContent = 'Tahap 5 Tercapai · Bonus Stat Terbuka';
+        right.appendChild(bPill);
+      }
+
       card.append(av, right);
       list.appendChild(card);
     });
@@ -1274,6 +1306,44 @@ export function openSmartphoneMenu(container, store, options = {}) {
       jStack.appendChild(card);
     });
     bodyEl.appendChild(jStack);
+
+    // 4. v10.0 Bab 5 & Epilog Masa Depan (3 Life Endings Evaluator!)
+    const endTitle = document.createElement('div');
+    endTitle.className = 'ph-section-title';
+    endTitle.textContent = 'Bab 5 & Epilog Masa Depan';
+    bodyEl.appendChild(endTitle);
+
+    const endCheck = checkEndingEligibility(state);
+    const endPreview = evaluateLifeEnding(state);
+    const alreadyEnded = Boolean(state.story?.endingReached);
+
+    const endCard = document.createElement('div');
+    endCard.className = `ph-card ${endCheck.eligible ? 'ph-card-active' : ''}`;
+    endCard.appendChild(Object.assign(document.createElement('strong'), {
+      textContent: endCheck.eligible
+        ? `Prediksi Epilog: ${endPreview.ending.title}`
+        : 'Menuju Bab Puncak Kemandirian'
+    }));
+    endCard.appendChild(Object.assign(document.createElement('div'), {
+      className: 'ph-sub-hint',
+      textContent: endCheck.eligible
+        ? `Skor Kehidupan: ${endPreview.totalScore}/100 (Peringkat ${endPreview.rank}). Setelah Epilog, kamu tetap bebas lanjut bermain!`
+        : endCheck.reason
+    }));
+
+    const endBtn = document.createElement('button');
+    endBtn.type = 'button';
+    endBtn.className = endCheck.eligible ? 'ph-btn-primary' : 'ph-btn-sm locked';
+    endBtn.disabled = !endCheck.eligible || typeof options.onTriggerEnding !== 'function';
+    endBtn.style.marginTop = '6px';
+    endBtn.textContent = endCheck.eligible
+      ? (alreadyEnded ? 'Lihat Ulang Epilog & Rapor Akhir' : 'Buka Bab 5 & Epilog Masa Depan!')
+      : 'Belum Memenuhi Syarat Bab 5';
+    if (endCheck.eligible && typeof options.onTriggerEnding === 'function') {
+      endBtn.addEventListener('click', () => options.onTriggerEnding());
+    }
+    endCard.appendChild(endBtn);
+    bodyEl.appendChild(endCard);
   }
 
   // ── APP 7: PENGATURAN GAME ─────────────────────────────────────────────

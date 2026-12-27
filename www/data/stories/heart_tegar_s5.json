@@ -1,0 +1,60 @@
+{
+  "id": "heart_tegar_s5",
+  "number": "Side-Story · Coach Tegar ♥5",
+  "title": "Kisah Gym Pertama Coach Tegar",
+  "bgm": "story_warm",
+  "completionRewards": {
+    "stats": {
+      "kekuatan": 5,
+      "finansial": 3
+    },
+    "affinity": {
+      "npc_coach_tegar": 25
+    },
+    "maxEnergyBonus": 10,
+    "flag": {
+      "key": "tegar_heart5_done",
+      "value": true
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "image": "assets/stories/intro_gym_{gender}.webp",
+      "camera": "zoom_in_slow",
+      "speaker": "Coach Tegar",
+      "speakerType": "npc",
+      "text": "Kerja bagus hari ini, {player}! Duduk dulu, ambil minum. Melihat konsistensimu latihan dan ngatur hidup bikin Coach keingat masa muda dulu waktu pertama kali merintis Gym Harmoni ini."
+    },
+    {
+      "id": "b2",
+      "image": "assets/stories/intro_gym_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Wah, Gym Harmoni selengkap ini dulunya mulai dari nol ya, Coach? Gimana ceritanya?"
+    },
+    {
+      "id": "b3",
+      "image": "assets/stories/intro_gym_{gender}.webp",
+      "camera": "pan_right",
+      "speaker": "Coach Tegar",
+      "speakerType": "npc",
+      "text": "Haha, dulu Coach cuma punya dua pasang dumbbell bekas sama garasi sempit! Tiga tahun lamanya Coach sisihkan 40% gaji tiap bulan ke tabungan — nggak beli motor baru, nggak nongkrong boros — sampai akhirnya alat demi alat kebeli tunai!"
+    },
+    {
+      "id": "b4",
+      "image": "assets/stories/intro_gym_{gender}.webp",
+      "speaker": "Coach Tegar",
+      "speakerType": "npc",
+      "text": "Ingat ini baik-baik, {player}: melatih otot sama melatih tabungan itu ilmunya PERSIS SAMA — nggak ada yang instan dalam semalam, tapi kebiasaan kecil yang konsisten bakal bikin kamu tak terhentikan!"
+    },
+    {
+      "id": "b5",
+      "image": "assets/stories/intro_gym_{gender}.webp",
+      "camera": "zoom_out_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Coach Tegar membagikan program pernapasan & stamina rahasianya khusus untukmu! Kapasitas Maksimal Energimu meningkat +10 secara permanen!"
+    }
+  ]
+}
