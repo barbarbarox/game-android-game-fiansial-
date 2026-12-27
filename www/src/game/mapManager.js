@@ -312,6 +312,216 @@ export class MapManager {
     return fallback;
   }
 
+  _shadeCss(hex, deltaR, deltaG = deltaR, deltaB = deltaR) {
+    const r = Math.max(0, Math.min(255, ((hex >> 16) & 255) + deltaR));
+    const g = Math.max(0, Math.min(255, ((hex >> 8) & 255) + deltaG));
+    const b = Math.max(0, Math.min(255, (hex & 255) + deltaB));
+    return `rgb(${r},${g},${b})`;
+  }
+
+  /**
+   * Bake & cache a crisp 64x64 2px-pixel-art floor texture swatch for tileSprite rendering.
+   * Gives all 12 interiors tactile Stardew x Citampi grain at 1 WebGL quad per floor zone!
+   */
+  _ensureInteriorFloorTexture(floorType, theme) {
+    const texKey = `__lj_v12_floor_${floorType || 'default'}`;
+    if (this.scene.textures.exists(texKey)) return texKey;
+    if (typeof this.scene.textures.createCanvas !== 'function') return null;
+
+    const ctex = this.scene.textures.createCanvas(texKey, 64, 64);
+    if (!ctex) return null;
+    const ctx = ctex.getContext();
+    if (!ctx) return null;
+
+    // Deterministic LCG seeded by floorType so pattern never flickers
+    let seed = 2166136261;
+    for (let i = 0; i < String(floorType).length; i++) {
+      seed = Math.imul(seed ^ String(floorType).charCodeAt(i), 16777619) >>> 0;
+    }
+    const rand = () => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+
+    const base = theme.base ?? 0xD2A97B;
+    const alt = theme.alt ?? base;
+    const line = theme.line ?? 0x9A7852;
+
+    if (theme.plank) {
+      // Warm Stardew oak/teak floorboards (4 rows of 16px planks with grain, bevels & seams)
+      const plankH = 16;
+      for (let row = 0; row < 4; row++) {
+        const py = row * plankH;
+        const tint = (row % 2 === 0) ? 0 : -6;
+        ctx.fillStyle = this._shadeCss(base, tint, tint, tint);
+        ctx.fillRect(0, py, 64, plankH);
+
+        // Top 2px warm highlight bevel & bottom 2px recessed plank groove
+        ctx.fillStyle = this._shadeCss(base, tint + 12, tint + 10, tint + 6);
+        ctx.fillRect(0, py, 64, 2);
+        ctx.fillStyle = this._shadeCss(line, -10, -10, -8);
+        ctx.fillRect(0, py + plankH - 2, 64, 2);
+
+        // Subtle 2px pixel wood grain dashes
+        for (let g = 0; g < 6; g++) {
+          const gx = Math.floor(rand() * 28) * 2;
+          const gy = py + 4 + Math.floor(rand() * 4) * 2;
+          const gw = (2 + Math.floor(rand() * 4)) * 2;
+          const gd = rand() > 0.45 ? -9 : 7;
+          ctx.fillStyle = this._shadeCss(base, tint + gd, tint + gd, tint + gd);
+          ctx.fillRect(gx, gy, Math.min(gw, 64 - gx), 2);
+        }
+
+        // Staggered vertical plank joint seam + tiny brass nail dots
+        const seamX = (row % 2 === 0) ? 16 : 48;
+        ctx.fillStyle = this._shadeCss(line, -14, -14, -12);
+        ctx.fillRect(seamX, py, 2, plankH);
+        ctx.fillStyle = this._shadeCss(base, tint + 10, tint + 8, tint + 5);
+        ctx.fillRect(seamX + 2, py + 2, 2, plankH - 4);
+        ctx.fillStyle = this._shadeCss(line, -22, -20, -18);
+        ctx.fillRect(seamX - 4, py + 4, 2, 2);
+        ctx.fillRect(seamX - 4, py + plankH - 6, 2, 2);
+      }
+    } else if (theme.checker) {
+      // Crisp 32x32 checkered ceramic / terrazzo tiles with 2px bevel, grout & speckles
+      for (let ty = 0; ty < 2; ty++) {
+        for (let tx = 0; tx < 2; tx++) {
+          const x0 = tx * 32;
+          const y0 = ty * 32;
+          const tileHex = ((tx + ty) % 2 === 1) ? alt : base;
+
+          ctx.fillStyle = this._shadeCss(tileHex, 0);
+          ctx.fillRect(x0, y0, 32, 32);
+
+          // Top & left crisp 2px ceramic highlight
+          ctx.fillStyle = this._shadeCss(tileHex, 10, 10, 8);
+          ctx.fillRect(x0, y0, 30, 2);
+          ctx.fillRect(x0, y0, 2, 30);
+
+          // Bottom-right subtle inner bevel shade
+          ctx.fillStyle = this._shadeCss(tileHex, -8, -8, -6);
+          ctx.fillRect(x0 + 2, y0 + 28, 28, 2);
+          ctx.fillRect(x0 + 28, y0 + 2, 2, 28);
+
+          // 2px pixel tile grout lines along right & bottom edges
+          ctx.fillStyle = this._shadeCss(line, -4, -4, -2);
+          ctx.fillRect(x0, y0 + 30, 32, 2);
+          ctx.fillRect(x0 + 30, y0, 2, 32);
+
+          // Organic 2x2 ceramic/terrazzo micro-specks
+          for (let s = 0; s < 6; s++) {
+            const sx = x0 + 4 + Math.floor(rand() * 11) * 2;
+            const sy = y0 + 4 + Math.floor(rand() * 11) * 2;
+            const sd = rand() > 0.5 ? 6 : -7;
+            ctx.fillStyle = this._shadeCss(tileHex, sd, sd, sd);
+            ctx.fillRect(sx, sy, 2, 2);
+          }
+        }
+      }
+    } else if (floorType === 'lantai_masjid_karpet') {
+      // Woven emerald prayer carpet with subtle gold-jade pixel motif
+      ctx.fillStyle = this._shadeCss(base, 0);
+      ctx.fillRect(0, 0, 64, 64);
+      // Soft woven horizontal saf lines
+      ctx.fillStyle = this._shadeCss(line, -4, -2, -2);
+      ctx.fillRect(0, 0, 64, 2);
+      ctx.fillRect(0, 32, 64, 2);
+      ctx.fillStyle = this._shadeCss(base, 26, 22, 6);
+      ctx.fillRect(0, 2, 64, 2);
+      ctx.fillRect(0, 34, 64, 2);
+      // Subtle woven diamonds
+      for (let rx = 8; rx < 64; rx += 16) {
+        for (let ry = 14; ry < 64; ry += 32) {
+          ctx.fillStyle = this._shadeCss(base, 14, 14, 6);
+          ctx.fillRect(rx, ry, 2, 2);
+          ctx.fillRect(rx - 2, ry + 2, 2, 2);
+          ctx.fillRect(rx + 2, ry + 2, 2, 2);
+          ctx.fillRect(rx, ry + 4, 2, 2);
+        }
+      }
+    } else if (floorType === 'lantai_gym_turf') {
+      // Indoor sprint turf with crisp 2px pixel grass tufts & lane dashes
+      ctx.fillStyle = this._shadeCss(base, 0);
+      ctx.fillRect(0, 0, 64, 64);
+      for (let i = 0; i < 24; i++) {
+        const gx = Math.floor(rand() * 31) * 2;
+        const gy = Math.floor(rand() * 31) * 2;
+        ctx.fillStyle = rand() > 0.5 ? this._shadeCss(base, 12, 14, 6) : this._shadeCss(line, -4, -4, -2);
+        ctx.fillRect(gx, gy, 2, 2);
+      }
+    } else {
+      // Matte concrete / rubber / arcade tiles with 32x32 expansion joints & tactile grain
+      ctx.fillStyle = this._shadeCss(base, 0);
+      ctx.fillRect(0, 0, 64, 64);
+      ctx.fillStyle = this._shadeCss(line, 0);
+      ctx.fillRect(0, 30, 64, 2);
+      ctx.fillRect(0, 62, 64, 2);
+      ctx.fillRect(30, 0, 2, 64);
+      ctx.fillRect(62, 0, 2, 64);
+      // Light inner edge
+      ctx.fillStyle = this._shadeCss(base, 7, 7, 7);
+      ctx.fillRect(0, 0, 30, 2);
+      ctx.fillRect(32, 32, 30, 2);
+      for (let i = 0; i < 20; i++) {
+        const sx = Math.floor(rand() * 30) * 2;
+        const sy = Math.floor(rand() * 30) * 2;
+        const sd = rand() > 0.5 ? 6 : -7;
+        ctx.fillStyle = this._shadeCss(base, sd, sd, sd);
+        ctx.fillRect(sx, sy, 2, 2);
+      }
+    }
+
+    ctex.refresh();
+    try {
+      ctex.setFilter(Phaser.Textures.FilterMode.NEAREST);
+    } catch (_) { }
+    return texKey;
+  }
+
+  /**
+   * Bake & cache a subtle 64x64 2px-pixel plaster wall swatch so interior walls have warm tactile grain.
+   */
+  _ensureInteriorWallTexture(wallHex) {
+    const texKey = `__lj_v12_wall_${wallHex.toString(16)}`;
+    if (this.scene.textures.exists(texKey)) return texKey;
+    if (typeof this.scene.textures.createCanvas !== 'function') return null;
+
+    const ctex = this.scene.textures.createCanvas(texKey, 64, 64);
+    if (!ctex) return null;
+    const ctx = ctex.getContext();
+    if (!ctx) return null;
+
+    let seed = (wallHex ^ 0x9E3779B9) >>> 0;
+    const rand = () => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+
+    ctx.fillStyle = this._shadeCss(wallHex, 0);
+    ctx.fillRect(0, 0, 64, 64);
+
+    // Subtle warm horizontal plaster bands & 2x2 mineral specks
+    for (let y = 0; y < 64; y += 8) {
+      if ((y / 8) % 2 === 1) {
+        ctx.fillStyle = this._shadeCss(wallHex, -4, -4, -3);
+        ctx.fillRect(0, y, 64, 2);
+      }
+    }
+    for (let i = 0; i < 34; i++) {
+      const px = Math.floor(rand() * 32) * 2;
+      const py = Math.floor(rand() * 32) * 2;
+      const d = rand() > 0.5 ? 6 : -6;
+      ctx.fillStyle = this._shadeCss(wallHex, d, d, d);
+      ctx.fillRect(px, py, 2, 2);
+    }
+
+    ctex.refresh();
+    try {
+      ctex.setFilter(Phaser.Textures.FilterMode.NEAREST);
+    } catch (_) { }
+    return texKey;
+  }
+
   _renderInterior(layout) {
     const tileSize = layout.world?.tileSize || 32;
     const mapW = (layout.world?.widthTiles || 24) * tileSize;
@@ -327,10 +537,10 @@ export class MapManager {
     this._mapObjects.push(bg);
 
     const gfx = this.scene.add.graphics();
-    gfx.setDepth(-10);
+    gfx.setDepth(-8);
     this._mapObjects.push(gfx);
 
-    // Floor tiles (supports solid grid, cozy checkered ceramic, & warm oak wood planks!)
+    // 1. Textured Pixel-Art Floor Zones (cached 64x64 2px-grid tileSprites — fast & crisp!)
     for (const fl of layout.floors || []) {
       const theme = FLOOR_COLORS[fl.type] || { base: 0x8D6346, line: 0x6E4C33 };
       const fx = fl.x * tileSize;
@@ -338,130 +548,126 @@ export class MapManager {
       const fw = fl.w * tileSize;
       const fh = fl.h * tileSize;
 
-      gfx.fillStyle(theme.base, 1.0);
-      gfx.fillRect(fx, fy, fw, fh);
+      const patKey = this._ensureInteriorFloorTexture(fl.type, theme);
+      if (patKey && typeof this.scene.add.tileSprite === 'function') {
+        const tsprite = this.scene.add.tileSprite(fx, fy, fw, fh, patKey);
+        tsprite.setOrigin(0, 0).setDepth(-10);
+        this._mapObjects.push(tsprite);
 
-      if (theme.checker && theme.alt != null) {
-        gfx.fillStyle(theme.alt, 1.0);
-        const rows = Math.ceil(fl.h);
-        const cols = Math.ceil(fl.w);
-        for (let ty = 0; ty < rows; ty++) {
-          for (let tx = 0; tx < cols; tx++) {
-            if ((tx + ty) % 2 === 1) {
-              const cx = (fl.x + tx) * tileSize;
-              const cy = (fl.y + ty) * tileSize;
-              const cw = Math.min(tileSize, fx + fw - cx);
-              const ch = Math.min(tileSize, fy + fh - cy);
-              if (cw > 0 && ch > 0) gfx.fillRect(cx, cy, cw, ch);
-            }
-          }
-        }
-        gfx.lineStyle(1, theme.line, 0.35);
-        for (let x = fl.x; x <= fl.x + fl.w; x++) {
-          gfx.lineBetween(x * tileSize, fy, x * tileSize, fy + fh);
-        }
-        for (let y = fl.y; y <= fl.y + fl.h; y++) {
-          gfx.lineBetween(fx, y * tileSize, fx + fw, y * tileSize);
-        }
-      } else if (theme.plank) {
-        // Warm horizontal wood floorboards (Stardew x Citampi studio oak!)
-        const plankH = 16;
-        const rows = Math.ceil(fh / plankH);
-        for (let r = 0; r < rows; r++) {
-          const py = fy + r * plankH;
-          if (r % 2 === 1) {
-            gfx.fillStyle(theme.line, 0.14);
-            gfx.fillRect(fx, py, fw, Math.min(plankH, fy + fh - py));
-          }
-          gfx.lineStyle(1, theme.line, 0.42);
-          gfx.lineBetween(fx, py, fx + fw, py);
-          // Staggered vertical plank seams
-          const offset = (r % 2) * 32;
-          for (let px = fx + offset + 32; px < fx + fw; px += 64) {
-            gfx.lineBetween(px, py, px, Math.min(py + plankH, fy + fh));
-          }
-        }
+        // Subtle inner-perimeter floor shadow frame around each room zone for grounded Stardew depth
+        gfx.fillStyle(0x1C120A, 0.08);
+        gfx.fillRect(fx, fy, fw, 4);
+        gfx.fillRect(fx, fy, 4, fh);
+        gfx.fillRect(fx + fw - 4, fy, 4, fh);
       } else {
+        gfx.fillStyle(theme.base, 1.0);
+        gfx.fillRect(fx, fy, fw, fh);
         gfx.lineStyle(1, theme.line, 0.36);
-        for (let x = fl.x; x <= fl.x + fl.w; x++) {
-          gfx.lineBetween(x * tileSize, fy, x * tileSize, fy + fh);
-        }
-        for (let y = fl.y; y <= fl.y + fl.h; y++) {
-          gfx.lineBetween(fx, y * tileSize, fx + fw, y * tileSize);
-        }
+        for (let x = fl.x; x <= fl.x + fl.w; x++) gfx.lineBetween(x * tileSize, fy, x * tileSize, fy + fh);
+        for (let y = fl.y; y <= fl.y + fl.h; y++) gfx.lineBetween(fx, y * tileSize, fx + fw, y * tileSize);
       }
     }
 
-    // Walls (supports crisp 2-tone bright Stardew/Citampi architectural walls via interiorTheme!)
-    if (iTheme) {
-      const wallCrown = this._parseHexColor(iTheme.wallCrown, 0x7A4E2D);
-      const wallUpper = this._parseHexColor(iTheme.wallUpper, 0xF5EFE2);
-      const wallLower = this._parseHexColor(iTheme.wallLower, 0xD2A97B);
-      const wallBase = this._parseHexColor(iTheme.wallBase, 0x6B4326);
-      const wallSide = this._parseHexColor(iTheme.wallSide, 0x8F6844);
-      const wallStripe = iTheme.wallStripe ? this._parseHexColor(iTheme.wallStripe, 0x4AB266) : null;
-      const wallStripe2 = iTheme.wallStripe2 ? this._parseHexColor(iTheme.wallStripe2, 0x2C82C9) : null;
+    // 2. Textured Pixel Walls + Wainscoting Panels + Multi-Step Ambient Occlusion!
+    const wallCrown = this._parseHexColor(iTheme?.wallCrown, 0x7A4E2D);
+    const wallUpper = this._parseHexColor(iTheme?.wallUpper, 0xF5EFE2);
+    const wallLower = this._parseHexColor(iTheme?.wallLower, 0xD2A97B);
+    const wallBase = this._parseHexColor(iTheme?.wallBase, 0x6B4326);
+    const wallSide = this._parseHexColor(iTheme?.wallSide, 0x8F6844);
+    const wallStripe = iTheme?.wallStripe ? this._parseHexColor(iTheme.wallStripe, 0x4AB266) : null;
+    const wallStripe2 = iTheme?.wallStripe2 ? this._parseHexColor(iTheme.wallStripe2, 0x2C82C9) : null;
+    const wallTexKey = this._ensureInteriorWallTexture(wallUpper);
 
-      for (const w of layout.walls || []) {
-        const wx = w.x * tileSize;
-        const wy = w.y * tileSize;
-        const ww = w.w * tileSize;
-        const wh = w.h * tileSize;
-        const isBackWall = (w.role === 'back_wall') || (w.h >= 1.5 && w.w > w.h);
+    for (const w of layout.walls || []) {
+      const wx = w.x * tileSize;
+      const wy = w.y * tileSize;
+      const ww = w.w * tileSize;
+      const wh = w.h * tileSize;
+      const isBackWall = (w.role === 'back_wall') || (w.h >= 1.5 && w.w > w.h);
 
-        if (isBackWall) {
-          // 1. Bright upper plaster wall
+      if (isBackWall) {
+        // 1. Textured upper plaster wall (tileSprite)
+        if (wallTexKey && typeof this.scene.add.tileSprite === 'function') {
+          const wallPatch = this.scene.add.tileSprite(wx, wy, ww, wh, wallTexKey);
+          wallPatch.setOrigin(0, 0).setDepth(-9);
+          this._mapObjects.push(wallPatch);
+        } else {
           gfx.fillStyle(wallUpper, 1.0);
           gfx.fillRect(wx, wy, ww, wh);
-          // 2. Top architectural crown cap
-          gfx.fillStyle(wallCrown, 1.0);
-          gfx.fillRect(wx, wy, ww, 7);
-          gfx.fillStyle(0xFFFFFF, 0.16);
-          gfx.fillRect(wx, wy + 7, ww, 2);
-          // 3. Lower wainscoting / ceramic dado band (bottom ~36%)
-          const wainscotH = Math.max(16, Math.round(wh * 0.36));
-          const wainscotY = wy + wh - wainscotH;
-          gfx.fillStyle(wallLower, 1.0);
-          gfx.fillRect(wx, wainscotY, ww, wainscotH);
-          // Subtle vertical panel groove lines on wainscoting
-          gfx.lineStyle(1, wallBase, 0.22);
-          for (let px = wx + 24; px < wx + ww; px += 24) {
-            gfx.lineBetween(px, wainscotY + 3, px, wy + wh - 4);
-          }
-          // 4. Optional crisp brand/sport accent stripe(s) along chair rail
-          if (wallStripe !== null) {
-            gfx.fillStyle(wallStripe, 1.0);
-            gfx.fillRect(wx, wainscotY - 5, ww, 5);
-          }
-          if (wallStripe2 !== null) {
-            gfx.fillStyle(wallStripe2, 1.0);
-            gfx.fillRect(wx, wainscotY, ww, 4);
-          }
-          // 5. Baseboard trim & soft floor contact shadow
-          gfx.fillStyle(wallBase, 1.0);
-          gfx.fillRect(wx, wy + wh - 4, ww, 4);
-          gfx.fillStyle(0x000000, 0.12);
-          gfx.fillRect(wx, wy + wh, ww, 5);
-        } else {
-          // Crisp clean side/front perimeter walls matching room palette
-          gfx.fillStyle(wallSide, 1.0);
-          gfx.fillRect(wx, wy, ww, wh);
-          gfx.fillStyle(wallCrown, 1.0);
-          gfx.fillRect(wx, wy, ww, 5);
-          gfx.fillStyle(wallBase, 1.0);
-          gfx.fillRect(wx, wy + wh - 4, ww, 4);
-          gfx.lineStyle(1, wallBase, 0.35);
-          gfx.strokeRect(wx, wy, ww, wh);
         }
-      }
-    } else {
-      for (const w of layout.walls || []) {
-        gfx.fillStyle(0x34456B, 1.0);
-        gfx.fillRect(w.x * tileSize, w.y * tileSize, w.w * tileSize, w.h * tileSize);
-        gfx.fillStyle(0x1F2A44, 1.0);
-        gfx.fillRect(w.x * tileSize, w.y * tileSize, w.w * tileSize, 6);
-        gfx.fillStyle(0x121A2E, 1.0);
-        gfx.fillRect(w.x * tileSize, (w.y + w.h) * tileSize - 4, w.w * tileSize, 4);
+
+        // 2. Stepped pixel crown molding + highlight lip + underside shadow
+        gfx.fillStyle(wallCrown, 1.0);
+        gfx.fillRect(wx, wy, ww, 6);
+        gfx.fillStyle(0xFFFFFF, 0.20);
+        gfx.fillRect(wx, wy + 2, ww, 2);
+        gfx.fillStyle(0x1E120A, 0.22);
+        gfx.fillRect(wx, wy + 6, ww, 2);
+
+        // 3. Detailed wainscoting / ceramic dado panels (bottom ~38% of wall)
+        const wainscotH = Math.max(12, Math.round((wh * 0.38) / 2) * 2);
+        const wainscotY = wy + wh - wainscotH;
+        gfx.fillStyle(wallLower, 1.0);
+        gfx.fillRect(wx, wainscotY, ww, wainscotH);
+        // Chair rail top highlight & drop line
+        gfx.fillStyle(0xFFFFFF, 0.24);
+        gfx.fillRect(wx, wainscotY, ww, 2);
+        gfx.fillStyle(wallBase, 0.35);
+        gfx.fillRect(wx, wainscotY - 2, ww, 2);
+
+        // Framed 32px inset wall panels along wainscoting
+        if (wainscotH >= 14) {
+          for (let px = wx + 4; px + 24 <= wx + ww; px += 32) {
+            gfx.fillStyle(wallBase, 0.16);
+            gfx.fillRect(px, wainscotY + 4, 24, wainscotH - 10);
+            gfx.fillStyle(0xFFFFFF, 0.14);
+            gfx.fillRect(px + 2, wainscotY + 6, 20, 2);
+          }
+        }
+
+        // 4. Optional crisp brand/sport accent stripe(s) along chair rail
+        if (wallStripe !== null) {
+          gfx.fillStyle(wallStripe, 1.0);
+          gfx.fillRect(wx, wainscotY - 6, ww, 4);
+        }
+        if (wallStripe2 !== null) {
+          gfx.fillStyle(wallStripe2, 1.0);
+          gfx.fillRect(wx, wainscotY - 2, ww, 4);
+        }
+
+        // 5. Crisp pixel baseboard trim + multi-step Ambient Occlusion shadow onto floor!
+        gfx.fillStyle(wallBase, 1.0);
+        gfx.fillRect(wx, wy + wh - 4, ww, 4);
+        gfx.fillStyle(0xFFFFFF, 0.12);
+        gfx.fillRect(wx, wy + wh - 6, ww, 2);
+
+        // 3-step pixel AO gradient beneath wall meeting floor
+        gfx.fillStyle(0x1C120B, 0.20);
+        gfx.fillRect(wx, wy + wh, ww, 4);
+        gfx.fillStyle(0x1C120B, 0.10);
+        gfx.fillRect(wx, wy + wh + 4, ww, 4);
+        gfx.fillStyle(0x1C120B, 0.04);
+        gfx.fillRect(wx, wy + wh + 8, ww, 4);
+      } else {
+        // Side / partition perimeter walls with 2px pixel bevel & subtle floor contact AO
+        gfx.fillStyle(wallSide, 1.0);
+        gfx.fillRect(wx, wy, ww, wh);
+        // Subtle 2px vertical wood/stone trim highlight along top/inner edge
+        gfx.fillStyle(wallCrown, 1.0);
+        gfx.fillRect(wx, wy, ww, 6);
+        gfx.fillStyle(0xFFFFFF, 0.16);
+        gfx.fillRect(wx + 2, wy + 2, Math.max(0, ww - 4), 2);
+        gfx.fillStyle(wallBase, 1.0);
+        gfx.fillRect(wx, wy + wh - 4, ww, 4);
+        gfx.lineStyle(2, wallBase, 0.45);
+        gfx.strokeRect(wx + 1, wy + 1, Math.max(0, ww - 2), Math.max(0, wh - 2));
+
+        // Ambient occlusion drop shadow along bottom & sides of partition walls
+        gfx.fillStyle(0x1C120B, 0.16);
+        gfx.fillRect(wx, wy + wh, ww, 4);
+        gfx.fillStyle(0x1C120B, 0.08);
+        gfx.fillRect(wx + ww, wy, 4, wh);
+        gfx.fillRect(wx - 4, wy, 4, wh);
       }
     }
 
@@ -728,8 +934,8 @@ export class MapManager {
   }
 
   /**
-   * Render authentic Citampi-style overhead Indonesian utility power cables sagging
-   * slightly between utility poles above buildings and player (depth 2400).
+   * Render authentic Citampi-style stepped 2x2 pixel-art overhead utility cables
+   * strictly parallel to streets (zero blurry anti-aliased vector diagonals).
    */
   _renderPowerLines(powerLines, tileSize) {
     const gfx = this.scene.add.graphics();
@@ -743,26 +949,37 @@ export class MapManager {
       const y1 = y1t * tileSize;
       const x2 = x2t * tileSize;
       const y2 = y2t * tileSize;
-      const strands = line.strands ?? 2;
-      const baseSag = line.sag ?? 12;
+      const strands = Math.min(2, line.strands ?? 2);
+      const baseSag = Math.round((line.sag ?? 12) * 0.72);
+      const spanLen = Math.hypot(x2 - x1, y2 - y1);
+      const samples = Math.max(24, Math.ceil(spanLen / 2));
 
       for (let s = 0; s < strands; s++) {
-        const offsetY = (s - (strands - 1) / 2) * 5;
-        const sag = baseSag + s * 4;
-        const steps = 10;
+        const offsetY = s * 4;
+        const sag = baseSag + s * 3;
+        const wireAlpha = s === 0 ? 0.54 : 0.38;
+        gfx.fillStyle(0x252236, wireAlpha);
 
-        // Subtle crisp dark outline + core wire
-        gfx.lineStyle(s === 0 ? 2 : 1.5, 0x16141B, 0.88);
-        gfx.beginPath();
-        for (let i = 0; i <= steps; i++) {
-          const t = i / steps;
+        let lastBx = -9999;
+        let lastBy = -9999;
+        for (let i = 0; i <= samples; i++) {
+          const t = i / samples;
           const px = x1 + (x2 - x1) * t;
           const py = y1 + (y2 - y1) * t + offsetY + Math.sin(t * Math.PI) * sag;
-          if (i === 0) gfx.moveTo(px, py);
-          else gfx.lineTo(px, py);
+          const bx = Math.round(px / 2) * 2;
+          const by = Math.round(py / 2) * 2;
+          if (bx !== lastBx || by !== lastBy) {
+            gfx.fillRect(bx, by, 2, 2);
+            lastBx = bx;
+            lastBy = by;
+          }
         }
-        gfx.strokePath();
       }
+
+      // Tiny ceramic pole insulator highlight pixels at endpoints
+      gfx.fillStyle(0xD8D4CC, 0.75);
+      gfx.fillRect(Math.round(x1 / 2) * 2, Math.round(y1 / 2) * 2, 2, 2);
+      gfx.fillRect(Math.round(x2 / 2) * 2, Math.round(y2 / 2) * 2, 2, 2);
     }
   }
 

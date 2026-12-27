@@ -392,14 +392,33 @@ function toggleGiftDrawer() {
   drawer.classList.remove('hidden');
 }
 
-function typeDirectLine(speakerName, rawText) {
+function setActiveSpeakerVisual(side = 'npc') {
+  const playerWrap = document.getElementById('dlg-player-portrait');
+  const npcWrap = document.getElementById('dlg-npc-portrait');
+  if (!playerWrap || !npcWrap) return;
+  if (side === 'player') {
+    playerWrap.classList.add('speaker-active');
+    playerWrap.classList.remove('speaker-inactive');
+    npcWrap.classList.add('speaker-inactive');
+    npcWrap.classList.remove('speaker-active');
+  } else {
+    npcWrap.classList.add('speaker-active');
+    npcWrap.classList.remove('speaker-inactive');
+    playerWrap.classList.add('speaker-inactive');
+    playerWrap.classList.remove('speaker-active');
+  }
+}
+
+function typeDirectLine(speakerName, rawText, speakerSide = 'npc') {
   const textEl = document.getElementById('dlg-text');
   const nameplate = document.getElementById('dlg-nameplate');
   const promptHint = document.getElementById('dlg-prompt-hint');
   if (!textEl || !nameplate) return;
 
+  activeSpeaker = speakerSide;
   nameplate.textContent = speakerName;
-  nameplate.className = 'dialogue-nameplate side-npc';
+  nameplate.className = speakerSide === 'player' ? 'dialogue-nameplate side-player' : 'dialogue-nameplate side-npc';
+  setActiveSpeakerVisual(speakerSide);
 
   const fullText = substituteTokens(rawText);
   if (currentNode) currentNode._fullText = fullText;
@@ -524,23 +543,14 @@ function displayNode(nodeId) {
   const cid = resolveCanonicalNpcId(currentNpcId || currentDialogue.npcId || '');
   const npcName = NPC_REGISTRY[cid]?.name || currentDialogue.npcName || 'NPC';
 
-  const playerWrap = document.getElementById('dlg-player-portrait');
-  const npcWrap = document.getElementById('dlg-npc-portrait');
-
   if (activeSpeaker === 'player') {
     nameplate.textContent = playerName;
     nameplate.className = 'dialogue-nameplate side-player';
-    playerWrap.classList.add('speaker-active');
-    playerWrap.classList.remove('speaker-inactive');
-    npcWrap.classList.add('speaker-inactive');
-    npcWrap.classList.remove('speaker-active');
+    setActiveSpeakerVisual('player');
   } else {
     nameplate.textContent = npcName;
     nameplate.className = 'dialogue-nameplate side-npc';
-    npcWrap.classList.add('speaker-active');
-    npcWrap.classList.remove('speaker-inactive');
-    playerWrap.classList.add('speaker-inactive');
-    playerWrap.classList.remove('speaker-active');
+    setActiveSpeakerVisual('npc');
   }
 
   // v7.5 Update facial expressions per dialogue node!
@@ -588,16 +598,13 @@ function displayNode(nodeId) {
 function onTypingFinished() {
   const promptHint = document.getElementById('dlg-prompt-hint');
 
+  // Keep active speaker highlight strictly synced with the nameplate & text on screen!
+  // (Fixes the bug where NPC portrait dimmed while NPC's name & question remained in the box.)
+  setActiveSpeakerVisual(activeSpeaker === 'player' ? 'player' : 'npc');
+
   if (currentNode?.choices && currentNode.choices.length > 0) {
     renderChoices(currentNode.choices);
     promptHint.classList.add('hidden');
-
-    const playerWrap = document.getElementById('dlg-player-portrait');
-    const npcWrap = document.getElementById('dlg-npc-portrait');
-    playerWrap.classList.add('speaker-active');
-    playerWrap.classList.remove('speaker-inactive');
-    npcWrap.classList.add('speaker-inactive');
-    npcWrap.classList.remove('speaker-active');
   } else {
     promptHint.classList.remove('hidden');
   }

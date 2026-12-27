@@ -119,8 +119,9 @@ export class NPCManager {
     const x = def.x * ts + ts / 2;
     const y = def.y * ts + ts / 2;
 
-    // Grounded Stardew-style soft shadow with proper Y-depth sorting (always 1 layer under body)
-    const shadow = scene.add.ellipse(x, y + 3, 22, 9, 0x121A2E, 0.36);
+    // Grounded Stardew-style soft drop shadow (crisp grounding on both asphalt & bright interior tiles)
+    const shadow = scene.add.ellipse(x, y + 3, 24, 10, 0x160E0A, 0.44);
+    shadow.setStrokeStyle(1, 0x0B0705, 0.22);
     shadow.setDepth(y + 13);
 
     // NPC Sprite or Figure Container

@@ -1,7 +1,48 @@
 /**
  * tokens.css — Design token variables & UI component styles for Life Journey.
- * Sesuai panduan di docs/UI-DESIGN-RULES.md dan STYLE-BIBLE.md.
+ * Sesuai panduan di docs/UI-DESIGN-RULES.md, STYLE-BIBLE.md, dan v12.0 Art Direction.
  */
+
+/* === Self-Hosted Offline Pixel Fonts (OFL — 100% Web + Android Offline Safe) === */
+@font-face {
+  font-family: 'Pixelify Sans';
+  src: url('../../assets/fonts/PixelifySans-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pixelify Sans';
+  src: url('../../assets/fonts/PixelifySans-SemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Pixelify Sans';
+  src: url('../../assets/fonts/PixelifySans-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Silkscreen';
+  src: url('../../assets/fonts/Silkscreen-Regular.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Silkscreen';
+  src: url('../../assets/fonts/Silkscreen-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   /* === Primary palette tokens === */
@@ -65,8 +106,10 @@
   --space-xl: 32px;
 
   /* === Font === */
-  --font-ui: 'Nunito', system-ui, -apple-system, sans-serif;
-  --font-mono: 'Courier New', monospace;
+  --font-ui: 'Pixelify Sans', 'Nunito', system-ui, -apple-system, sans-serif;
+  --font-display: 'Silkscreen', 'Pixelify Sans', monospace;
+  --font-pixel-body: 'Pixelify Sans', 'Nunito', system-ui, sans-serif;
+  --font-mono: 'Silkscreen', 'Courier New', monospace;
 
   /* === Radius === */
   --radius-sm: 4px;
@@ -6105,4 +6148,468 @@ body.lj-story-active .tutorial-banner {
 
 .lj-gallery-sub {
   color: #7D5C3E !important;
+}
+
+/* ==========================================================================
+   v12.0 ART DIRECTION OVERHAUL — PIXEL-ART FRAMES, TYPOGRAPHY & DIALOGUE ANCHOR
+   Unifies HUD, Hotbar, & Dialogue with Stardew Valley x Citampi Stories
+   ========================================================================== */
+
+/* 1. Anchor Dialogue Portraits Strictly Above the 840px Dialogue Box (Zero Ultrawide Drift!) */
+.dialogue-stage {
+  position: absolute !important;
+  left: 50% !important;
+  right: auto !important;
+  top: auto !important;
+  bottom: 108px !important;
+  transform: translateX(-50%) !important;
+  width: min(840px, calc(100% - 24px)) !important;
+  height: auto !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: flex-end !important;
+  padding: 0 10px !important;
+  z-index: 4 !important;
+  pointer-events: none !important;
+}
+
+.dialogue-portrait-wrap {
+  width: min(204px, 24vw) !important;
+  height: min(272px, 52vh) !important;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), filter 180ms ease !important;
+}
+
+.dialogue-portrait-wrap .anime-portrait-box {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.dialogue-portrait-wrap.speaker-active {
+  z-index: 6 !important;
+  filter: brightness(1.04) saturate(1.06) !important;
+}
+
+.dialogue-portrait-wrap.speaker-active .anime-portrait-img {
+  transform: scale(1.04) translateY(-5px) !important;
+  filter: drop-shadow(0 0 12px rgba(255, 214, 102, 0.55)) drop-shadow(0 8px 16px rgba(24, 12, 4, 0.65)) !important;
+}
+
+.dialogue-portrait-wrap.speaker-inactive {
+  z-index: 3 !important;
+  filter: brightness(0.56) saturate(0.72) !important;
+}
+
+.dialogue-portrait-wrap.speaker-inactive .anime-portrait-img {
+  transform: scale(0.97) translateY(4px) !important;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5)) !important;
+}
+
+/* 2. Stepped Pixel-Art Wooden & Parchment Dialogue Box, Nameplate & Choices */
+.dialogue-box {
+  font-family: var(--font-pixel-body) !important;
+  background: linear-gradient(180deg, #FFFDF4 0%, #F5E6C8 100%) !important;
+  border: 3px solid #4A2811 !important;
+  border-radius: 2px !important;
+  box-shadow:
+    inset 0 0 0 2px #D9A760,
+    inset 0 0 0 4px #FFF8E6,
+    0 4px 0 #331A0A,
+    0 8px 0 rgba(20, 10, 4, 0.32) !important;
+  padding: 12px 16px !important;
+  min-height: 86px !important;
+}
+
+.dialogue-nameplate {
+  font-family: var(--font-display) !important;
+  font-size: 11px !important;
+  letter-spacing: 0.04em !important;
+  background: #5E3418 !important;
+  color: #FFF4C2 !important;
+  border: 2px solid #331A0A !important;
+  border-radius: 2px !important;
+  box-shadow: inset 0 2px 0 #8F582F, inset 0 -2px 0 #3E210E, 0 2px 0 rgba(0, 0, 0, 0.35) !important;
+  padding: 3px 12px !important;
+}
+
+.dialogue-nameplate.side-player {
+  background: #2B6288 !important;
+  color: #F4FBFF !important;
+  border-color: #16364D !important;
+  box-shadow: inset 0 2px 0 #5EA0CC, inset 0 -2px 0 #1C4461, 0 2px 0 rgba(0, 0, 0, 0.35) !important;
+}
+
+.dialogue-text {
+  font-family: var(--font-pixel-body) !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  line-height: 1.45 !important;
+  color: #361F0E !important;
+  letter-spacing: 0.1px !important;
+}
+
+.dialogue-prompt-hint {
+  font-family: var(--font-display) !important;
+  font-size: 9.5px !important;
+  color: #2F7D34 !important;
+}
+
+.dialogue-affinity-pill {
+  font-family: var(--font-pixel-body) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  background: #FFF6E2 !important;
+  color: #7D2D45 !important;
+  border: 2px solid #96495E !important;
+  border-radius: 2px !important;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 0 rgba(54, 24, 14, 0.22) !important;
+  padding: 2px 8px !important;
+}
+
+.dlg-quick-btn {
+  font-family: var(--font-pixel-body) !important;
+  font-size: 12px !important;
+  font-weight: 700 !important;
+  border-radius: 2px !important;
+  border: 2px solid #593317 !important;
+  background: #FFF8E6 !important;
+  color: #452611 !important;
+  box-shadow: inset 0 1px 0 #FFFFFF, 0 2px 0 #3B200D !important;
+  padding: 3px 9px !important;
+}
+
+.dlg-quick-btn:hover {
+  background: #FFEFA8 !important;
+  border-color: #3B200D !important;
+  transform: translateY(-1px);
+}
+
+.dlg-quick-btn.gift {
+  background: #FFEBF2 !important;
+  border-color: #9E3D62 !important;
+  color: #7A2346 !important;
+}
+
+.dlg-quick-btn.close {
+  background: #FDE5E2 !important;
+  border-color: #8F322A !important;
+  color: #7D221B !important;
+}
+
+.dialogue-choice-btn {
+  font-family: var(--font-pixel-body) !important;
+  font-size: 14px !important;
+  font-weight: 700 !important;
+  border-radius: 2px !important;
+  background: linear-gradient(180deg, #FFFDF5 0%, #F6E6C6 100%) !important;
+  border: 2.5px solid #4F2C13 !important;
+  color: #361E0D !important;
+  padding: 7px 12px !important;
+  box-shadow: inset 0 0 0 1.5px #DFB87A, 0 3px 0 #381E0C !important;
+}
+
+.dialogue-choice-btn:hover,
+.dialogue-choice-btn.selected {
+  background: linear-gradient(180deg, #FFF4BA 0%, #FCD86B 100%) !important;
+  border-color: #381E0C !important;
+  color: #2A1405 !important;
+  box-shadow: inset 0 0 0 1.5px #FFFCE0, 0 3px 0 #381E0C !important;
+  transform: translateX(-3px);
+}
+
+.choice-number {
+  font-family: var(--font-display) !important;
+  font-size: 11px !important;
+  color: #2D7D32 !important;
+}
+
+.dialogue-gift-drawer {
+  font-family: var(--font-pixel-body) !important;
+  background: #FFF9EA !important;
+  border: 3px solid #593317 !important;
+  border-radius: 2px !important;
+  box-shadow: inset 0 0 0 2px #DFB87A, 0 4px 0 #361C0A !important;
+  color: #381F0E !important;
+}
+
+.dlg-gift-header,
+.dlg-gift-empty {
+  color: #4A2811 !important;
+}
+
+/* 3. Citampi x Stardew Pixel-Art Frame for Top-Left HUD Status Widget */
+.hm-status-widget {
+  font-family: var(--font-pixel-body) !important;
+  background: #B96623 !important;
+  border: 3px solid #4A250C !important;
+  border-radius: 2px !important;
+  box-shadow:
+    inset 0 0 0 2px #E8A252,
+    0 4px 0 #361907,
+    0 6px 0 rgba(0, 0, 0, 0.25) !important;
+  padding: 7px 5px 5px 5px !important;
+}
+
+.hm-status-widget:hover {
+  opacity: 0.72 !important;
+}
+
+.hm-day-tab {
+  background: #FFF8E6 !important;
+  border: 2px solid #4A250C !important;
+  border-radius: 2px !important;
+  box-shadow: inset 0 -2px 0 #E6CFA0, 0 2px 0 #361907 !important;
+  padding: 1px 12px !important;
+}
+
+.hm-day-text {
+  font-family: var(--font-display) !important;
+  font-size: 9px !important;
+  color: #5C2C0C !important;
+  letter-spacing: 0.05em !important;
+}
+
+.hm-main-box {
+  background: #D98432 !important;
+  border: 2px solid #6E3711 !important;
+  border-radius: 2px !important;
+  box-shadow: inset 0 2px 0 #F2AF63 !important;
+}
+
+.hm-sky-box {
+  border: 2px solid #4A250C !important;
+  border-radius: 2px !important;
+}
+
+.hm-inset-box {
+  background: #FFFBF0 !important;
+  border: 2px solid #6E3711 !important;
+  border-radius: 2px !important;
+  box-shadow: inset 0 2px 0 #EFE1C2 !important;
+  height: 19px !important;
+}
+
+.hm-date-text,
+.hm-time-text,
+.hm-cash-text,
+.hm-savings-text {
+  font-family: var(--font-pixel-body) !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: #2B170B !important;
+}
+
+.hm-period-badge {
+  font-family: var(--font-display) !important;
+  font-size: 7.5px !important;
+  border-radius: 1px !important;
+  border: 1.5px solid #8A4A18 !important;
+  background: #FFE9A8 !important;
+  color: #5E2E0C !important;
+  padding: 1px 3px !important;
+}
+
+.hm-fuel-bar-container {
+  background: #FFFBF0 !important;
+  border: 2px solid #6E3711 !important;
+  border-radius: 2px !important;
+}
+
+.hm-fuel-track,
+.hm-energy-track {
+  border-radius: 1px !important;
+  border: 1.5px solid #5C2E10 !important;
+}
+
+.hm-fuel-text,
+.hm-energy-text {
+  font-family: var(--font-display) !important;
+  font-size: 7.5px !important;
+}
+
+.hm-v7-stage-badge,
+.hm-v7-buff-badge {
+  font-family: var(--font-pixel-body) !important;
+  font-size: 11px !important;
+  border-radius: 2px !important;
+  border: 2px solid #4A250C !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 2px 0 #331907 !important;
+}
+
+/* 4. Pixel-Art Area Banner, Mission Badge & Top-Right Action Buttons */
+.hud-area-banner {
+  background: linear-gradient(180deg, #FFFDF2 0%, #F2DBAA 100%) !important;
+  border: 3px solid #4A250C !important;
+  border-radius: 2px !important;
+  box-shadow:
+    inset 0 0 0 2px #DFB874,
+    0 3px 0 #331807,
+    0 5px 0 rgba(0, 0, 0, 0.22) !important;
+  padding: 3px 16px !important;
+}
+
+.hud-area-banner-text {
+  font-family: var(--font-display) !important;
+  font-size: 10px !important;
+  letter-spacing: 0.06em !important;
+  color: #3D1F0B !important;
+}
+
+.hud-mission-badge {
+  font-family: var(--font-pixel-body) !important;
+  background: linear-gradient(180deg, #FFFDF4 0%, #F4E3C2 100%) !important;
+  border: 2.5px solid #4A250C !important;
+  border-radius: 2px !important;
+  box-shadow: inset 0 0 0 1.5px #DFB874, 0 3px 0 #331807 !important;
+}
+
+.hud-tag.tag-mission {
+  font-family: var(--font-display) !important;
+  font-size: 8.5px !important;
+  border-radius: 1px !important;
+  border: 1.5px solid #1E5423 !important;
+}
+
+.hud-val-mission {
+  font-family: var(--font-pixel-body) !important;
+  font-size: 12.5px !important;
+  font-weight: 700 !important;
+}
+
+.hud-btn-vehicle,
+.hud-btn-phone {
+  font-family: var(--font-pixel-body) !important;
+  border-radius: 2px !important;
+  border: 2.5px solid #4A250C !important;
+  background: linear-gradient(180deg, #FFFDF4 0%, #F2E0BE 100%) !important;
+  color: #381E0C !important;
+  box-shadow: inset 0 0 0 1.5px #E6C487, 0 3px 0 #331807 !important;
+}
+
+.hud-btn-vehicle:hover,
+.hud-btn-phone:hover {
+  background: linear-gradient(180deg, #FFF6C9 0%, #FCE086 100%) !important;
+  box-shadow: inset 0 0 0 1.5px #FFFCE0, 0 4px 0 #331807 !important;
+  transform: translateY(-1px);
+}
+
+.hud-btn-vehicle.active {
+  background: linear-gradient(180deg, #5AC462 0%, #3E9C47 100%) !important;
+  border-color: #1F5424 !important;
+  box-shadow: inset 0 0 0 1.5px #8CE892, 0 3px 0 #18421C !important;
+  color: #FFFFFF !important;
+}
+
+.hud-phone-btn-text strong {
+  font-family: var(--font-display) !important;
+  font-size: 9.5px !important;
+  color: #3D1F0B !important;
+}
+
+.hud-phone-btn-text small {
+  font-family: var(--font-pixel-body) !important;
+  font-size: 10.5px !important;
+  font-weight: 700 !important;
+  color: #7A4B26 !important;
+}
+
+.hud-mini-phone-shell {
+  border-radius: 2px !important;
+  border: 2px solid #593317 !important;
+}
+
+.hud-mini-phone-scr {
+  border-radius: 1px !important;
+}
+
+/* 5. Pixel-Art Wooden Hotbar & Story Cutscene Frame */
+.hud-hotbar-container,
+.hotbar-container,
+.lj-hotbar {
+  background: linear-gradient(180deg, #8F5729 0%, #6B3D18 100%) !important;
+  border: 3px solid #3D1F0B !important;
+  border-radius: 2px !important;
+  box-shadow: inset 0 0 0 2px #C98B4B, 0 4px 0 #2B1406 !important;
+  backdrop-filter: none !important;
+}
+
+.hotbar-slot {
+  background: #FFF9EB !important;
+  border: 2px solid #542E14 !important;
+  border-radius: 2px !important;
+  box-shadow: inset 0 2px 0 #E8D5B0 !important;
+}
+
+.hotbar-slot:hover,
+.hotbar-slot:focus-visible {
+  border-color: #FFD15C !important;
+  background: #FFF4CA !important;
+  box-shadow: inset 0 0 0 1px #FFFDF0, 0 2px 0 #3D1F0B !important;
+}
+
+.hotbar-slot-key {
+  font-family: var(--font-display) !important;
+  font-size: 8px !important;
+  color: #6B3D18 !important;
+}
+
+.hotbar-slot-badge {
+  font-family: var(--font-display) !important;
+  font-size: 8px !important;
+  border-radius: 1px !important;
+  border: 1px solid #4A1C12 !important;
+}
+
+.hotbar-tooltip {
+  font-family: var(--font-pixel-body) !important;
+  background: #FFF8E6 !important;
+  color: #381E0C !important;
+  border: 2px solid #4A250C !important;
+  border-radius: 2px !important;
+  box-shadow: 0 3px 0 #331807 !important;
+}
+
+.lj-story-textbox {
+  font-family: var(--font-pixel-body) !important;
+  border: 3px solid #4A250C !important;
+  border-radius: 2px !important;
+  box-shadow: inset 0 0 0 2px #D9A760, 0 4px 0 #331807 !important;
+}
+
+.lj-story-nameplate {
+  font-family: var(--font-display) !important;
+  font-size: 11px !important;
+  border-radius: 2px !important;
+  border: 2px solid #331807 !important;
+}
+
+.lj-story-text {
+  font-family: var(--font-pixel-body) !important;
+  font-size: 16px !important;
+}
+
+.lj-story-choice-btn,
+.lj-story-chap-badge,
+.lj-story-progress,
+.lj-story-ctrl-btn {
+  font-family: var(--font-pixel-body) !important;
+  border-radius: 2px !important;
+  border: 2px solid #4A250C !important;
+  box-shadow: 0 2px 0 #331807 !important;
+}
+
+/* Mobile / Compact Landscape Dialogue Portrait Sizing */
+@media (max-width: 820px), (max-height: 460px) {
+  .dialogue-stage {
+    bottom: 96px !important;
+    padding: 0 6px !important;
+  }
+
+  .dialogue-portrait-wrap {
+    width: min(148px, 22vw) !important;
+    height: min(198px, 48vh) !important;
+  }
+
+  .dialogue-text {
+    font-size: 14px !important;
+  }
 }

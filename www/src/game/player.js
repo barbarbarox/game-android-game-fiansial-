@@ -20,8 +20,9 @@ export class PlayerController {
     const playerName = state?.character?.name || state?.playerName || 'Pemain';
     this.textureKey = gender === 'f' ? 'char_player_f_casual' : 'char_player_m_casual';
 
-    // Shadow at feet
-    this.shadow = scene.add.ellipse(x, y, 22, 10, 0x121A2E, 0.4);
+    // Grounded 2-tone drop shadow at feet (visible on both dark asphalt & bright interior tiles)
+    this.shadow = scene.add.ellipse(x, y, 24, 10, 0x160E0A, 0.46);
+    this.shadow.setStrokeStyle(1, 0x0B0705, 0.25);
     this.shadow.setOrigin(0.5, 0.5);
 
     // Sprite (using real spritesheet if loaded, otherwise fallback to other gender or rectangle)
