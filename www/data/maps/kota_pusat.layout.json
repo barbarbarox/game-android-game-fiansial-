@@ -541,6 +541,36 @@
       "assetId": "prop_tree_large",
       "x": 45.2,
       "y": 21.0
+    },
+    {
+      "assetId": "prop_tong_sampah_kaleng",
+      "x": 13.8,
+      "y": 11.2
+    },
+    {
+      "assetId": "prop_tong_sampah_kaleng",
+      "x": 29.8,
+      "y": 11.2
+    },
+    {
+      "assetId": "prop_tong_sampah_kaleng",
+      "x": 14.0,
+      "y": 26.8
+    },
+    {
+      "assetId": "prop_tong_sampah_kaleng",
+      "x": 33.4,
+      "y": 26.8
+    },
+    {
+      "assetId": "prop_pohon_kelapa",
+      "x": 1.6,
+      "y": 18.8
+    },
+    {
+      "assetId": "prop_pohon_kelapa",
+      "x": 45.8,
+      "y": 18.8
     }
   ],
   "interactables": [

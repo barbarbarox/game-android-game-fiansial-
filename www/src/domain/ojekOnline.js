@@ -23,18 +23,18 @@ export const OJEK_RIDE_MINUTES = 8;
  * each building's front door (using the same tile convention as MapManager spawns).
  */
 export const OJEK_DROPOFF_COORDS = {
-  // ── Kampung Halaman (town_hub, 60x40 Kabupaten) ───────────────────
+  // ── Kampung Halaman (town_hub, 60x40 Citampi Kabupaten v11) ───────
   home:          [6.4, 26.2],
-  school:        [7.8, 11.4],
-  masjid:        [14.6, 26.2],
-  alun_alun:     [29.0, 15.6],
-  minimarket:    [30.8, 11.4],
-  toko_kosmetik: [38.0, 11.4],
-  spbu:          [53.0, 24.0],
-  gym:           [45.6, 38.6],
-  game_center:   [54.4, 38.6],
-  kos_kampung:   [13.2, 33.4],
-  halte_awal:    [54.8, 13.8],
+  school:        [7.2, 11.4],
+  masjid:        [15.2, 26.2],
+  alun_alun:     [30.4, 14.2],
+  minimarket:    [31.8, 11.4],
+  toko_kosmetik: [38.5, 11.4],
+  spbu:          [53.2, 21.8],
+  gym:           [40.4, 37.6],
+  game_center:   [50.8, 37.6],
+  kos_kampung:   [16.8, 37.6],
+  halte_awal:    [54.4, 13.6],
 
   // ── Pusat Kota Harmoni (kota_pusat) ───────────────────────────────
   halte_kota:          [4.2, 13.5],

@@ -11,6 +11,7 @@
 
 import { getCash, getSavings } from '../domain/ledger.js';
 import { subscribe, DOMAIN_EVENTS } from '../domain/events.js';
+import { MAP_LABELS } from '../domain/npcSchedule.js';
 import { createSvgIcon } from './icons.js';
 
 function makeIcon(src, alt = '') {
@@ -173,7 +174,18 @@ export function createHUD(
 
   hudElement.appendChild(statusWidget);
 
-  // ================= 2. MISI AKTIF (TENGAH ATAS) =================
+  // ================= 2. AREA BANNER CITAMPI + MISI AKTIF (TENGAH ATAS) =================
+  const centerStack = document.createElement('div');
+  centerStack.className = 'hud-center-stack';
+
+  const areaBanner = document.createElement('div');
+  areaBanner.className = 'hud-area-banner';
+  const areaBannerText = document.createElement('span');
+  areaBannerText.className = 'hud-area-banner-text';
+  areaBannerText.textContent = 'KAMPUNG HALAMAN';
+  areaBanner.appendChild(areaBannerText);
+  centerStack.appendChild(areaBanner);
+
   const missionBadge = document.createElement('div');
   missionBadge.className = 'hud-mission-badge';
   const missionIcon = document.createElement('img');
@@ -189,7 +201,8 @@ export function createHUD(
   missionBadge.appendChild(missionIcon);
   missionBadge.appendChild(missionTag);
   missionBadge.appendChild(missionTitle);
-  hudElement.appendChild(missionBadge);
+  centerStack.appendChild(missionBadge);
+  hudElement.appendChild(centerStack);
 
   // ================= 3. TOMBOL KANAN ATAS RINGKAS (MOTOR + SMARTPHONE HUB) =================
   const navGroup = document.createElement('div');
@@ -255,8 +268,16 @@ export function createHUD(
   // Dirty-check cache so 1-second clock ticks NEVER trigger wasteful DOM/SVG rebuilds!
   const prevHud = {
     dayKey: '', timeStr: '', period: '', skyClass: '', iconName: '', arrowPx: NaN,
-    cash: NaN, savings: NaN, gas: NaN, energyPct: NaN, mission: '', stage: '', buff: '', mounted: null
+    cash: NaN, savings: NaN, gas: NaN, energyPct: NaN, mission: '', stage: '', buff: '', mounted: null,
+    mapId: ''
   };
+
+  function updateAreaBanner(mapId) {
+    if (!mapId || prevHud.mapId === mapId) return;
+    prevHud.mapId = mapId;
+    const label = MAP_LABELS[mapId] || mapId;
+    areaBannerText.textContent = label.toUpperCase();
+  }
 
   function applyClockToHUD(clock) {
     const day = clock.day || 1;
@@ -359,6 +380,7 @@ export function createHUD(
     }
 
     applyClockToHUD(state.clock || {});
+    if (state.currentMap) updateAreaBanner(state.currentMap);
 
     const activeM = state.missions?.find(m => !m.completed);
     const missionLabel = activeM ? activeM.title : 'Semua Selesai';
@@ -456,6 +478,10 @@ export function createHUD(
 
   unsubs.push(subscribe(DOMAIN_EVENTS.TIME_CHANGED, (payload) => {
     applyClockToHUD(payload.clock || payload || {});
+  }));
+
+  unsubs.push(subscribe(DOMAIN_EVENTS.MAP_CHANGED, (payload) => {
+    if (payload?.mapId) updateAreaBanner(payload.mapId);
   }));
 
   hudElement.destroy = () => {

@@ -137,6 +137,12 @@ export class LightingSystem {
       } else if (p.assetId === 'prop_gazebo_taman') {
         this._addLightSource(cx, by - 36, 92, 0xFFC252, 0.24, 'decor_lamp', null, { dotR: 4.5, twinkle: 1.6, cutout: true });
         this._addLightSource(cx, by - 10, 66, 0xE69938, 0.10, 'lamp_ground', null, { cutout: false });
+      } else if (p.assetId === 'prop_gerobak_martabak' || p.assetId === 'prop_pkl_angkringan' || p.assetId === 'prop_pkl_bakso') {
+        // Warm street-food stall neon/bulb glow at dusk & night!
+        this._addLightSource(cx, by - 42, 86, 0xFFD266, 0.28, 'decor_lamp', null, { dotR: 4.2, twinkle: 1.2, cutout: true });
+        this._addLightSource(cx, by - 10, 58, 0xFFAC44, 0.12, 'lamp_ground', null, { cutout: false });
+      } else if (p.assetId?.startsWith('prop_tenda_pkl_')) {
+        this._addLightSource(cx, by - 34, 68, 0xFFD980, 0.18, 'decor_lamp', null, { dotR: 3.0, twinkle: 1.4, cutout: false });
       }
     }
 

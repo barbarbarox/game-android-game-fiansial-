@@ -8,22 +8,22 @@ export const WORLD_AREAS = {
   town_hub: {
     id: 'town_hub',
     name: 'Kampung Halaman',
-    subtitle: 'Suasana Kabupaten · Rumah, SMA, Alun-Alun, Sungai & PKL',
+    subtitle: 'Suasana Kabupaten · Rumah, SMA, Ruko, Alun-Alun, Sungai & PKL',
     busInfo: 'Halte Bus di ujung Timur Kampung Halaman menuju Pusat Kota.',
     widthTiles: 60,
     heightTiles: 40,
     roads: [
-      { x: 0, y: 13, w: 60, h: 2 },
-      { x: 18, y: 0, w: 2, h: 27 },
-      { x: 38, y: 14, w: 2, h: 20 },
-      { x: 2, y: 32, w: 57, h: 2 },
-      { x: 45, y: 14, w: 2, h: 20 }
+      { x: 0, y: 12.3, w: 60, h: 2.6 },
+      { x: 20.4, y: 0, w: 2.0, h: 27.6 },
+      { x: 38.4, y: 14.4, w: 2.4, h: 13.0 },
+      { x: 44.8, y: 14.4, w: 2.0, h: 24.0 },
+      { x: 1.0, y: 36.8, w: 58.2, h: 2.4 }
     ],
     parks: [
-      { x: 21, y: 17, w: 17, h: 10 },
-      { x: 1, y: 17, w: 17, h: 10 },
-      { x: 42, y: 0, w: 2, h: 30 },
-      { x: 0, y: 29, w: 43, h: 2 }
+      { x: 22.6, y: 15.2, w: 15.6, h: 12.4 },
+      { x: 1.0, y: 15.2, w: 19.0, h: 10.6 },
+      { x: 41.8, y: 0, w: 2.0, h: 30.6 },
+      { x: 0, y: 28.7, w: 43.8, h: 1.9 }
     ],
     buildings: [
       {
@@ -32,7 +32,7 @@ export const WORLD_AREAS = {
         short: 'SMA',
         category: 'Pendidikan',
         color: '#3B82F6',
-        x: 7.8, y: 8.8,
+        x: 7.2, y: 8.8,
         hours: '07:00 – 17:00 (Sen–Jum)',
         access: 'Terbuka',
         desc: 'Sekolah tempat kamu menempuh kelas 12. Ikuti pelajaran kelas (+6 Kecerdasan, +3 Komunikasi, +3 Kerja Tim), baca buku di Perpustakaan (+5 Kecerdasan), jajan di Kantin Bu Sri, dan ikuti Ujian Kelulusan SMA.'
@@ -54,7 +54,7 @@ export const WORLD_AREAS = {
         short: 'Masjid',
         category: 'Ibadah & Boost',
         color: '#059669',
-        x: 14.6, y: 24.0,
+        x: 15.2, y: 24.0,
         hours: '04:00 – 22:00',
         access: 'Terbuka',
         desc: 'Masjid teduh Kampung Halaman bersama Ustadz Farhan. Pilih Doa Kelancaran Ilmu (boost 2x stat selama 3 aktivitas latihan), Doa Rezeki Keluarga (pemasukan tambahan saat pulang ke rumah), atau sedekah.'
@@ -66,10 +66,10 @@ export const WORLD_AREAS = {
         category: 'Taman & PKL',
         color: '#22C55E',
         decorative: true,
-        x: 29.0, y: 21.6,
+        x: 30.4, y: 21.6,
         hours: '24 Jam',
         access: 'Terbuka',
-        desc: 'Jantung Kampung Halaman! Dilengkapi lapangan sepak bola berumput hijau, taman bermain anak (perosotan & ayunan), serta deretan PKL (Gerobak Es Krim, Bakso & Angkringan Sore).'
+        desc: 'Jantung Kampung Halaman! Dilengkapi lapangan sepak bola berumput hijau, taman bermain anak (perosotan & ayunan), serta deretan tenda PKL (Gerobak Es Krim, Bakso, Martabak & Angkringan Sore).'
       },
       {
         id: 'minimarket',
@@ -77,7 +77,7 @@ export const WORLD_AREAS = {
         short: 'Mart',
         category: 'Belanja',
         color: '#0EA5E9',
-        x: 30.8, y: 8.8,
+        x: 31.8, y: 8.8,
         hours: '07:00 – 22:00',
         access: 'Terbuka',
         desc: 'Belanja camilan, minuman, alat tulis, atau fotokopi catatan bersama Rian. Makanan & minuman yang dibeli bisa dimakan untuk mengisi energi atau diberikan sebagai hadiah ke NPC.'
@@ -88,7 +88,7 @@ export const WORLD_AREAS = {
         short: 'Cantik',
         category: 'Perawatan',
         color: '#EC4899',
-        x: 38.0, y: 8.8,
+        x: 38.5, y: 8.8,
         hours: '09:00 – 20:00',
         access: 'Terbuka',
         desc: 'Butik perawatan diri milik Mbak Maya. Lakukan perawatan di meja cermin atau beli skincare ramah pelajar untuk meningkatkan stat Penampilan (+5).'
@@ -99,7 +99,7 @@ export const WORLD_AREAS = {
         short: 'SPBU',
         category: 'Transport',
         color: '#EF4444',
-        x: 53.0, y: 21.5,
+        x: 53.2, y: 19.6,
         hours: '06:00 – 23:00',
         access: 'Terbuka',
         desc: 'Isi bensin motormu bersama Bang Dodi di sisi timur jembatan sungai serta cek angin ban gratis agar perjalanan keliling kampung tetap lancar.'
@@ -110,7 +110,7 @@ export const WORLD_AREAS = {
         short: 'Gym',
         category: 'Latihan Fisik',
         color: '#F59E0B',
-        x: 45.6, y: 36.2,
+        x: 40.4, y: 35.0,
         hours: '06:00 – 21:00',
         access: 'Terbuka',
         desc: 'Pusat kebugaran bersama Coach Tegar di seberang selatan Sungai Kampung. Latihan beban & kardio untuk meningkatkan Kekuatan dan kapasitas Energi maksimum harian.'
@@ -121,7 +121,7 @@ export const WORLD_AREAS = {
         short: 'Arcade',
         category: 'Hiburan & Tim',
         color: '#8B5CF6',
-        x: 54.4, y: 36.2,
+        x: 50.8, y: 35.0,
         hours: '10:00 – 22:00',
         access: 'Terbuka',
         desc: 'Arena arcade & esports bersama Kak Riko. Bermain co-op secara terkendali meningkatkan Kerja Tim, Komunikasi, sekaligus Kecerdasan.'
@@ -133,10 +133,10 @@ export const WORLD_AREAS = {
         category: 'Permukiman',
         color: '#D97706',
         decorative: true,
-        x: 13.2, y: 36.2,
+        x: 16.8, y: 35.0,
         hours: 'Suasana Kampung',
         access: 'Landmark',
-        desc: 'Deretan rumah warga, kos-kosan kampung, warung kelontong, dan Pos Kamling di selatan Sungai Kampung yang terhubung lewat 4 jembatan kayu.'
+        desc: 'Deretan rumah warga, kos-kosan kampung, warung kelontong, klinik, laundry, bengkel motor, dan Pos Kamling yang terhubung lewat 4 jembatan kayu.'
       },
       {
         id: 'halte_awal',

@@ -149,21 +149,21 @@ export const NPC_SPAWN_META = {
 export const NPC_SCHEDULES = {
   npc_budi: [
     // Senin-Jumat: berangkat -> SEKOLAH -> nongkrong dekat Alun-Alun/PKL -> mabar di Game Center
-    { days: 'weekday', start: h(6, 0), end: h(7, 0), mapId: 'town_hub', x: 11.5, y: 13.0, activity: 'Berangkat menuju SMA Negeri 1' },
+    { days: 'weekday', start: h(6, 0), end: h(7, 0), mapId: 'town_hub', x: 11.5, y: 13.4, activity: 'Berangkat menuju SMA Negeri 1' },
     { days: 'weekday', start: h(7, 0), end: h(14, 30), mapId: 'school', x: 13.0, y: 5.5, activity: 'Mengikuti pelajaran di SMA' },
-    { days: 'weekday', start: h(14, 30), end: h(17, 0), mapId: 'town_hub', x: 25.5, y: 16.5, activity: 'Jajan es krim & santai di Alun-Alun Kampung' },
+    { days: 'weekday', start: h(14, 30), end: h(17, 0), mapId: 'town_hub', x: 25.4, y: 14.4, activity: 'Jajan es krim & santai di tenda PKL Alun-Alun' },
     { days: 'weekday', start: h(17, 0), end: h(21, 0), mapId: 'game_center', x: 10.5, y: 6.0, activity: 'Main arcade di Game Center' },
     // Sabtu-Minggu: olahraga pagi di Gym -> sore di Alun-Alun -> Game Center
     { days: 'weekend', start: h(8, 0), end: h(12, 0), mapId: 'gym', x: 11, y: 11, activity: 'Latihan kebugaran akhir pekan' },
-    { days: 'weekend', start: h(12, 0), end: h(14, 0), mapId: 'town_hub', x: 29.0, y: 21.5, activity: 'Main bola di Lapangan Kampung Halaman' },
+    { days: 'weekend', start: h(12, 0), end: h(14, 0), mapId: 'town_hub', x: 30.4, y: 21.5, activity: 'Main bola di Lapangan Kampung Halaman' },
     { days: 'weekend', start: h(14, 0), end: h(21, 0), mapId: 'game_center', x: 10.5, y: 6.0, activity: 'Mabar akhir pekan di Game Center' }
   ],
 
   npc_rani: [
     // Senin-Jumat: SEKOLAH -> jalan dekat Alun-Alun/Kosmetik -> mabar sore di Game Center
-    { days: 'weekday', start: h(6, 15), end: h(7, 0), mapId: 'town_hub', x: 14.5, y: 13.0, activity: 'Berangkat ke SMA Negeri 1' },
+    { days: 'weekday', start: h(6, 15), end: h(7, 0), mapId: 'town_hub', x: 15.0, y: 13.4, activity: 'Berangkat ke SMA Negeri 1' },
     { days: 'weekday', start: h(7, 0), end: h(14, 30), mapId: 'school', x: 14.5, y: 16.5, activity: 'Belajar & membaca di perpustakaan SMA' },
-    { days: 'weekday', start: h(14, 30), end: h(16, 30), mapId: 'town_hub', x: 35.8, y: 12.2, activity: 'Jalan sore dekat Toko Kosmetik' },
+    { days: 'weekday', start: h(14, 30), end: h(16, 30), mapId: 'town_hub', x: 37.8, y: 11.4, activity: 'Jalan sore dekat Toko Kosmetik' },
     { days: 'weekday', start: h(16, 30), end: h(20, 30), mapId: 'game_center', x: 8.5, y: 6.0, activity: 'Main rhythm & co-op di Game Center' },
     // Sabtu-Minggu: Toko Kosmetik pagi -> Pusat Kota siang -> Game Center sore
     { days: 'weekend', start: h(9, 0), end: h(13, 0), mapId: 'toko_kosmetik', x: 9.5, y: 6.5, activity: 'Melihat skincare di Toko Cantik' },
@@ -216,15 +216,15 @@ export const NPC_SCHEDULES = {
   ],
 
   npc_pak_anto: [
-    { days: 'all', start: h(6, 0), end: h(12, 0), mapId: 'town_hub', x: 11.2, y: 26.2, activity: 'Patroli pagi kawasan Rumah, Pos Kamling & Masjid' },
+    { days: 'all', start: h(6, 0), end: h(12, 0), mapId: 'town_hub', x: 11.6, y: 26.4, activity: 'Patroli pagi kawasan Rumah, Pos Kamling & Masjid' },
     { days: 'all', start: h(12, 0), end: h(13, 30), mapId: 'masjid', x: 6, y: 12.5, activity: 'Sholat Dzuhur & istirahat di Masjid Kampung' },
-    { days: 'all', start: h(13, 30), end: h(22, 0), mapId: 'town_hub', x: 28.8, y: 26.6, activity: 'Menjaga ketertiban Alun-Alun & Jembatan Kampung' },
-    { days: 'all', start: h(22, 0), end: h(24, 0), mapId: 'town_hub', x: 5.5, y: 19.6, activity: 'Ronda malam di Pos Kamling RT 01' },
-    { days: 'all', start: h(0, 0), end: h(6, 0), mapId: 'town_hub', x: 5.5, y: 19.6, activity: 'Ronda dini hari di Pos Kamling Kampung Halaman' }
+    { days: 'all', start: h(13, 30), end: h(22, 0), mapId: 'town_hub', x: 30.2, y: 27.0, activity: 'Menjaga ketertiban Alun-Alun & Jembatan Kampung' },
+    { days: 'all', start: h(22, 0), end: h(24, 0), mapId: 'town_hub', x: 3.4, y: 19.6, activity: 'Ronda malam di Pos Kamling RT 01' },
+    { days: 'all', start: h(0, 0), end: h(6, 0), mapId: 'town_hub', x: 3.4, y: 19.6, activity: 'Ronda dini hari di Pos Kamling Kampung Halaman' }
   ],
 
   npc_coach_tegar: [
-    { days: 'all', start: h(6, 0), end: h(7, 30), mapId: 'town_hub', x: 28.5, y: 19.5, activity: 'Jogging pagi mengelilingi Lapangan Kampung Halaman' },
+    { days: 'all', start: h(6, 0), end: h(7, 30), mapId: 'town_hub', x: 30.4, y: 19.8, activity: 'Jogging pagi mengelilingi Lapangan Kampung Halaman' },
     { days: 'all', start: h(7, 30), end: h(21, 0), mapId: 'gym', x: 11, y: 7.5, activity: 'Melatih kebugaran di Gym' }
   ],
 

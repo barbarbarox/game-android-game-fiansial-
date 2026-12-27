@@ -6018,6 +6018,41 @@ body.lj-story-active .tutorial-banner {
   border-color: #27682C !important;
 }
 
+/* HUD Area Banner (Citampi Wooden Parchment Pill) + Mission Badge Stack! */
+.hud-center-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  pointer-events: none;
+}
+
+.hud-center-stack > * {
+  pointer-events: auto;
+}
+
+.hud-area-banner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 158px;
+  padding: 3px 18px;
+  background: linear-gradient(180deg, #FFFDF3 0%, #F4DFB4 100%);
+  border: 2.5px solid #6F3F1B;
+  border-radius: 6px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), inset 0 -2px 0 #DFC089, 0 3px 0 #482710, 0 5px 10px rgba(0, 0, 0, 0.28);
+}
+
+.hud-area-banner-text {
+  font-family: var(--font-display, 'Nunito', sans-serif);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: #3E210D;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.8);
+  white-space: nowrap;
+}
+
 /* HUD Mission Badge, Motor Button & Hotbar -> Warm Citampi Wood & Cream! */
 .hud-mission-badge {
   background: linear-gradient(180deg, #FFFDF5 0%, #F6E9D2 100%) !important;

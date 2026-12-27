@@ -75,6 +75,7 @@ export class MapManager {
     // All Phaser game objects created for the current map are tracked here
     // so clearCurrentMap() can destroy them all cleanly.
     this._mapObjects = [];   // generic displayObjects
+    this._mapTweens = [];    // bobbing markers / animations owned by current map
     this._colliderBodies = []; // physics rectangles
     this._colliderRects = [];  // pixel rects for player translation collision
     this._activeNpcDefs = [];
@@ -228,6 +229,10 @@ export class MapManager {
     if (this.scene && this.scene._removeParkedMotor) {
       this.scene._removeParkedMotor();
     }
+    for (const tw of this._mapTweens || []) {
+      try { tw.stop(); tw.remove(); } catch (_) { }
+    }
+    this._mapTweens = [];
     for (const obj of this._mapObjects) {
       if (obj && !obj.destroyed) {
         try { obj.destroy(); } catch (_) { }
@@ -464,14 +469,6 @@ export class MapManager {
     for (const d of layout.doorways || []) {
       this._renderDoorway(d, tileSize);
     }
-
-    // Room label (fixed to camera)
-    const nameLabel = this.scene.add.text(
-      8, 8,
-      layout.displayName || layout.id || '',
-      { font: 'bold 11px monospace', fill: '#D9A441', stroke: '#121A2E', strokeThickness: 2 }
-    ).setScrollFactor(0).setDepth(3000);
-    this._mapObjects.push(nameLabel);
   }
 
   _renderFloorDetails(details, tileSize) {
@@ -715,6 +712,104 @@ export class MapManager {
 
     // Props
     for (const p of layout.props || []) this._renderProp(p, tileSize);
+
+    // v11.0 Signature Citampi Overhead Utility Power Lines (sagging dark cables above rooftops!)
+    if (Array.isArray(layout.powerLines) && layout.powerLines.length > 0) {
+      this._renderPowerLines(layout.powerLines, tileSize);
+    }
+
+    // v11.0 Signature Citampi Floating "IN ↓" Doorway Signifiers for Enterable Buildings!
+    this._renderDoorEntryMarkers(layout, tileSize);
+  }
+
+  /**
+   * Render authentic Citampi-style overhead Indonesian utility power cables sagging
+   * slightly between utility poles above buildings and player (depth 2400).
+   */
+  _renderPowerLines(powerLines, tileSize) {
+    const gfx = this.scene.add.graphics();
+    gfx.setDepth(2400);
+    this._mapObjects.push(gfx);
+
+    for (const line of powerLines) {
+      const [x1t, y1t] = line.from || [0, 0];
+      const [x2t, y2t] = line.to || [0, 0];
+      const x1 = x1t * tileSize;
+      const y1 = y1t * tileSize;
+      const x2 = x2t * tileSize;
+      const y2 = y2t * tileSize;
+      const strands = line.strands ?? 2;
+      const baseSag = line.sag ?? 12;
+
+      for (let s = 0; s < strands; s++) {
+        const offsetY = (s - (strands - 1) / 2) * 5;
+        const sag = baseSag + s * 4;
+        const steps = 10;
+
+        // Subtle crisp dark outline + core wire
+        gfx.lineStyle(s === 0 ? 2 : 1.5, 0x16141B, 0.88);
+        gfx.beginPath();
+        for (let i = 0; i <= steps; i++) {
+          const t = i / steps;
+          const px = x1 + (x2 - x1) * t;
+          const py = y1 + (y2 - y1) * t + offsetY + Math.sin(t * Math.PI) * sag;
+          if (i === 0) gfx.moveTo(px, py);
+          else gfx.lineTo(px, py);
+        }
+        gfx.strokePath();
+      }
+    }
+  }
+
+  /**
+   * Render Citampi Stories-style floating bobbing "IN ↓" doorway markers over
+   * enterable building doors & bus stops so interactive entrances stand out clearly
+   * amidst densely clustered neighborhood buildings.
+   */
+  _renderDoorEntryMarkers(layout, tileSize) {
+    const store = this.scene.game.registry.get('store');
+    const isPostSma = store?.getState()?.lifeStage?.stage === 'post_sma';
+
+    for (const inter of layout.interactables || []) {
+      if (inter.type !== 'door' && inter.type !== 'bus_stop') continue;
+      const cx = (inter.x + (inter.w || 2) / 2) * tileSize;
+      const baseY = inter.y * tileSize - 12;
+      const isLocked = Boolean(inter.postSmaOnly && !isPostSma);
+      const tag = inter.type === 'bus_stop' ? 'BUS' : (isLocked ? 'SMA+' : 'IN');
+
+      const wrap = this.scene.add.container(cx, baseY);
+      wrap.setDepth(2150);
+
+      const txt = this.scene.add.text(0, -10, tag, {
+        font: 'bold 10px monospace',
+        fill: isLocked ? '#FFE08A' : '#FFFFFF',
+        stroke: '#1C1412',
+        strokeThickness: 3,
+        align: 'center'
+      }).setOrigin(0.5, 0.5);
+
+      const arrow = this.scene.add.graphics();
+      // Downward white chevron with dark Citampi outline
+      arrow.fillStyle(0x1C1412, 1.0);
+      arrow.fillTriangle(-7, -2, 7, -2, 0, 8);
+      arrow.fillStyle(isLocked ? 0xF5C35A : 0xFFFFFF, 1.0);
+      arrow.fillTriangle(-5, -1, 5, -1, 0, 6);
+
+      wrap.add([txt, arrow]);
+      this._mapObjects.push(wrap);
+
+      if (this.scene.tweens) {
+        const tw = this.scene.tweens.add({
+          targets: wrap,
+          y: baseY - 4,
+          duration: 680,
+          yoyo: true,
+          repeat: -1,
+          ease: 'Sine.easeInOut'
+        });
+        this._mapTweens.push(tw);
+      }
+    }
   }
 
   _renderExteriorObject(obj, tileSize) {
@@ -926,11 +1021,11 @@ export class MapManager {
       this._addStaticBody(x, y - fh / 2, fw, fh);
     }
 
-    // Trees, parked cars & city bus get crisp solid colliders
+    // Trees, parked vehicles, PKL stalls, fences & utility poles get crisp solid colliders
     for (const p of layout.props || []) {
       const px = p.x * tileSize + tileSize / 2;
       const py = p.y * tileSize + tileSize;
-      if (p.assetId?.includes('tree')) {
+      if (p.assetId?.includes('tree') || p.assetId === 'prop_pohon_kelapa') {
         this._addStaticBody(px, py - 12, 24, 20);
       } else if (p.assetId?.includes('mobil')) {
         this._addStaticBody(px, py - 12, 54, 20);
@@ -938,10 +1033,16 @@ export class MapManager {
         this._addStaticBody(px, py - 16, 102, 26);
       } else if (p.assetId?.includes('motor_')) {
         this._addStaticBody(px, py - 8, 22, 14);
-      } else if (p.assetId?.includes('gerobak_') || p.assetId?.includes('pkl_')) {
-        this._addStaticBody(px, py - 18, 64, 30);
+      } else if (p.assetId?.includes('gerobak_') || p.assetId?.includes('pkl_') || p.assetId?.includes('tenda_pkl_')) {
+        this._addStaticBody(px, py - 18, 68, 30);
       } else if (p.assetId?.includes('perosotan_')) {
         this._addStaticBody(px, py - 20, 84, 34);
+      } else if (p.assetId === 'prop_tiang_listrik') {
+        this._addStaticBody(px, py - 8, 14, 12);
+      } else if (p.assetId === 'prop_pagar_kayu_panjang') {
+        this._addStaticBody(px, py - 9, 90, 14);
+      } else if (p.assetId === 'prop_tong_sampah_kaleng' || p.assetId === 'prop_ban_bekas' || p.assetId === 'prop_cone_jalan') {
+        this._addStaticBody(px, py - 8, 22, 14);
       }
     }
   }

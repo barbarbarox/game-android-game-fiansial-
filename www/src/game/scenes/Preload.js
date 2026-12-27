@@ -73,6 +73,23 @@ export class Preload extends Phaser.Scene {
     this.load.image('bld_kos_kampung', 'assets/buildings/bld_kos_kampung.png');
     this.load.image('bld_warung_kelontong', 'assets/buildings/bld_warung_kelontong.png');
     this.load.image('bld_pos_kamling', 'assets/buildings/bld_pos_kamling.png');
+    // v11.0 Citampi-Grade Neighborhood Buildings & Indonesian Street Micro-Details
+    this.load.image('bld_ruko_laundry', 'assets/buildings/bld_ruko_laundry.png');
+    this.load.image('bld_bengkel_motor', 'assets/buildings/bld_bengkel_motor.png');
+    this.load.image('bld_klinik_kampung', 'assets/buildings/bld_klinik_kampung.png');
+    this.load.image('bld_rumah_pagar_toren', 'assets/buildings/bld_rumah_pagar_toren.png');
+    this.load.image('prop_tiang_listrik', 'assets/props/prop_tiang_listrik.png');
+    this.load.image('prop_tong_sampah_kaleng', 'assets/props/prop_tong_sampah_kaleng.png');
+    this.load.image('prop_ban_bekas', 'assets/props/prop_ban_bekas.png');
+    this.load.image('prop_pohon_kelapa', 'assets/props/prop_pohon_kelapa.png');
+    this.load.image('prop_tenda_pkl_oranye', 'assets/props/prop_tenda_pkl_oranye.png');
+    this.load.image('prop_tenda_pkl_hijau', 'assets/props/prop_tenda_pkl_hijau.png');
+    this.load.image('prop_tenda_pkl_biru', 'assets/props/prop_tenda_pkl_biru.png');
+    this.load.image('prop_gerobak_martabak', 'assets/props/prop_gerobak_martabak.png');
+    this.load.image('prop_pagar_kayu_panjang', 'assets/props/prop_pagar_kayu_panjang.png');
+    this.load.image('prop_rumput_semak', 'assets/props/prop_rumput_semak.png');
+    this.load.image('prop_jamur_merah', 'assets/props/prop_jamur_merah.png');
+    this.load.image('prop_cone_jalan', 'assets/props/prop_cone_jalan.png');
     this.load.image('prop_gerobak_eskrim', 'assets/props/prop_gerobak_eskrim.png');
     this.load.image('prop_pkl_bakso', 'assets/props/prop_pkl_bakso.png');
     this.load.image('prop_pkl_angkringan', 'assets/props/prop_pkl_angkringan.png');
