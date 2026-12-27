@@ -606,8 +606,8 @@ export class PlayerController {
     if (!this._indicatorBg) return;
     const sx = this.sprite.x;
     const sy = this.sprite.y;
-    // Position label ~70px above feet, in world space
-    const labelY = sy - 70;
+    // Position label snugly above chibi anime head (~63px above feet)
+    const labelY = sy - (this.isMounted ? 66 : 63);
     this._indicatorBg.setPosition(sx, labelY);
     this._indicatorText.setPosition(sx, labelY - 1);
     this._indicatorArrow.setPosition(sx, labelY + 8);
@@ -673,8 +673,11 @@ export class PlayerController {
       this.idleTimer = 0;
       this._blinkUntil = 0;
       this._nextBlinkAt = 2400 + Math.random() * 2400;
-      this.sprite.setDisplayOrigin(24, 64);
-      if (this.shadow) this.shadow.setScale(1.15, 1.0);
+      this.sprite.setOrigin(0.5, 1.0);
+      if (this.shadow) {
+        const isSide = this.facing === 'left' || this.facing === 'right';
+        this.shadow.setScale(isSide ? 1.75 : 1.2, 1.05);
+      }
       if (this._bikeUnderlay) {
         this._bikeUnderlay.setPosition(this.sprite.x, this.sprite.y + 2);
         this._bikeUnderlay.setDepth(this.sprite.depth - 1);
@@ -686,7 +689,69 @@ export class PlayerController {
     const tex = this.scene.textures.get(this.textureKey);
     const totalFrames = tex ? Math.max(1, tex.frameTotal - 1) : 3;
 
-    // v8.6 Stardew x Citampi 5x3 Animated Sheet (15 frames, 48x64 each):
+    // v12.1 Anime Chibi Pixel 6x4 Animated Sheet (24 frames, 48x64 each):
+    //   Row 0 (Down):  0=Idle,  1=Breathe, 2=Blink, 3=WalkContactL, 4=WalkPassing, 5=WalkContactR
+    //   Row 1 (Up):    6=Idle,  7=Breathe, 8=Sway,  9=WalkContactL,10=WalkPassing,11=WalkContactR
+    //   Row 2 (Left): 12=Idle, 13=Breathe,14=Blink,15=WalkContactA,16=WalkPassing,17=WalkContactB
+    //   Row 3 (Right):18=Idle, 19=Breathe,20=Blink,21=WalkContactA,22=WalkPassing,23=WalkContactB
+    if (totalFrames >= 24) {
+      let rowBase = 0;
+      if (this.facing === 'down') rowBase = 0;
+      else if (this.facing === 'up') rowBase = 6;
+      else if (this.facing === 'left') rowBase = 12;
+      else if (this.facing === 'right') rowBase = 18;
+
+      this.sprite.setFlipX(false);
+      this.sprite.setOrigin(0.5, 1.0);
+
+      if (this.moving) {
+        // Silky 4-beat walk cycle: ContactA -> Passing -> ContactB -> Passing (~7.4 beats/sec)
+        this.walkTimer += safeDelta;
+        this.idleTimer = 0;
+        this._blinkUntil = 0;
+        this._nextBlinkAt = 2600 + Math.random() * 2400;
+        const cycleIdx = Math.floor(this.walkTimer / 135) % 4;
+        const walkOffsets = [3, 4, 5, 4];
+        this.sprite.setFrame(rowBase + walkOffsets[cycleIdx]);
+        if (this.shadow) {
+          const isContact = cycleIdx === 0 || cycleIdx === 2;
+          this.shadow.setScale(isContact ? 1.08 : 0.94, 1.0);
+        }
+      } else {
+        // Organic Idle Breathing + Natural Eye Blink (feet remain 100% planted!)
+        this.walkTimer = 0;
+        this.idleTimer += safeDelta;
+
+        const maxBlinkMs = this.facing === 'up' ? 280 : 145;
+        if (this._blinkUntil > this.idleTimer + maxBlinkMs) {
+          this._blinkUntil = 0;
+        }
+        if (this._nextBlinkAt < this.idleTimer - 500 || this._nextBlinkAt > this.idleTimer + 7000) {
+          this._nextBlinkAt = this.idleTimer + 2600 + Math.random() * 2400;
+        }
+
+        if (this.idleTimer >= this._nextBlinkAt) {
+          this._blinkUntil = this.idleTimer + maxBlinkMs;
+          this._nextBlinkAt = this.idleTimer + 3000 + Math.random() * 2600;
+        }
+
+        let idleOffset = 0;
+        if (this.idleTimer < this._blinkUntil) {
+          idleOffset = 2; // Cute closed-eyelash blink (or subtle breeze sway when facing up)
+        } else {
+          const breathPhase = (this.idleTimer % 1850) / 1850;
+          idleOffset = (breathPhase >= 0.48 && breathPhase < 0.92) ? 1 : 0;
+        }
+
+        this.sprite.setFrame(rowBase + idleOffset);
+        if (this.shadow) {
+          this.shadow.setScale(idleOffset === 1 ? 0.94 : 1.0, 1.0);
+        }
+      }
+      return;
+    }
+
+    // Legacy v8.6 5x3 Animated Sheet (15 frames) fallback
     //   Row 0 (Down):  0=Idle, 1=Inhale, 2=Blink,    3=WalkLeft, 4=WalkRight
     //   Row 1 (Up):    5=Idle, 6=Inhale, 7=HairSway, 8=WalkLeft, 9=WalkRight
     //   Row 2 (Left): 10=Idle,11=Inhale,12=Blink,   13=StrideA, 14=StrideB (flipX for Right)

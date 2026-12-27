@@ -370,11 +370,11 @@ export class Preload extends Phaser.Scene {
     this.load.image('item_mie_goreng', 'assets/items/item_mie_goreng.png');
     this.load.image('item_bakso', 'assets/items/item_bakso.png');
 
-    // Explicitly preload 5x3 player walk/idle spritesheets (48x64) & 3x2 rider sheets
+    // v12.1 Anime Chibi Pixel Player 6x4 (24-frame 48x64) & 3x2 Rider (64x64) spritesheets
     this.load.spritesheet('char_player_m_casual', 'assets/characters/char_player_m_casual.png', { frameWidth: 48, frameHeight: 64 });
     this.load.spritesheet('char_player_f_casual', 'assets/characters/char_player_f_casual.png', { frameWidth: 48, frameHeight: 64 });
-    this.load.spritesheet('char_rider_m', 'assets/characters/char_rider_m.png', { frameWidth: 48, frameHeight: 64 });
-    this.load.spritesheet('char_rider_f', 'assets/characters/char_rider_f.png', { frameWidth: 48, frameHeight: 64 });
+    this.load.spritesheet('char_rider_m', 'assets/characters/char_rider_m.png', { frameWidth: 64, frameHeight: 64 });
+    this.load.spritesheet('char_rider_f', 'assets/characters/char_rider_f.png', { frameWidth: 64, frameHeight: 64 });
     this.load.image('icon_motor', 'assets/icons/icon_motor.png');
     this.load.image('prop_motor_parkir', 'assets/furniture/props/prop_motor_parkir.png');
 
