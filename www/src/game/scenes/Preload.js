@@ -378,7 +378,7 @@ export class Preload extends Phaser.Scene {
     this.load.image('icon_motor', 'assets/icons/icon_motor.png');
     this.load.image('prop_motor_parkir', 'assets/furniture/props/prop_motor_parkir.png');
 
-    // v12.2 Upgraded Anime Chibi Pixel 6-Frame NPCs (288x64 -> 6 x 48x64: Idle/Breathe/Blink/Nod/HappyGreet/Glance)
+    // v12.2-v12.3 Upgraded Anime Chibi Pixel 6-Frame NPCs (288x64 -> 6 x 48x64: Idle/Breathe/Blink/Nod/HappyGreet/Glance)
     const npcChibiCfg = { frameWidth: 48, frameHeight: 64 };
     this.load.spritesheet('npc_ibu', 'assets/npcs/npc_ibu.png', npcChibiCfg);
     this.load.spritesheet('npc_ayah', 'assets/npcs/npc_ayah.png', npcChibiCfg);
@@ -386,16 +386,16 @@ export class Preload extends Phaser.Scene {
     this.load.spritesheet('npc_budi_v6', 'assets/npcs/npc_budi_v6.png', npcChibiCfg);
     this.load.spritesheet('npc_siti', 'assets/npcs/npc_siti.png', npcChibiCfg);
     this.load.spritesheet('npc_penjual_kantin', 'assets/npcs/npc_penjual_kantin.png', npcChibiCfg);
+    this.load.spritesheet('npc_kasir_minimarket', 'assets/npcs/npc_kasir_minimarket.png', npcChibiCfg);
+    this.load.spritesheet('npc_penjaga_kosmetik', 'assets/npcs/npc_penjaga_kosmetik.png', npcChibiCfg);
+    this.load.spritesheet('npc_petugas_spbu', 'assets/npcs/npc_petugas_spbu.png', npcChibiCfg);
+    this.load.spritesheet('npc_penjaga_game', 'assets/npcs/npc_penjaga_game.png', npcChibiCfg);
+    this.load.spritesheet('npc_pak_anto', 'assets/npcs/npc_pak_anto.png', npcChibiCfg);
 
-    // Remaining NPCs (4-frame 32x64 until Fases 3-5 Chibi upgrades)
+    // Remaining NPCs (4-frame 32x64 until Fases 4-5 Chibi upgrades)
     const npcSheetCfg = { frameWidth: 32, frameHeight: 64 };
-    this.load.spritesheet('npc_kasir_minimarket', 'assets/npcs/npc_kasir_minimarket.png', npcSheetCfg);
-    this.load.spritesheet('npc_penjaga_kosmetik', 'assets/npcs/npc_penjaga_kosmetik.png', npcSheetCfg);
-    this.load.spritesheet('npc_petugas_spbu', 'assets/npcs/npc_petugas_spbu.png', npcSheetCfg);
-    this.load.spritesheet('npc_penjaga_game', 'assets/npcs/npc_penjaga_game.png', npcSheetCfg);
     this.load.spritesheet('npc_coach_tegar', 'assets/npcs/npc_coach_tegar.png', npcSheetCfg);
     this.load.spritesheet('npc_ustadz_farhan', 'assets/npcs/npc_ustadz_farhan.png', npcSheetCfg);
-    this.load.spritesheet('npc_pak_anto', 'assets/npcs/npc_pak_anto.png', npcSheetCfg);
     // v9.5 Pusat Kota Post-SMA Canonical NPCs (4-frame Stardew x Citampi animated)
     this.load.spritesheet('npc_bu_ratna', 'assets/npcs/npc_bu_ratna.png', npcSheetCfg);
     this.load.spritesheet('npc_pak_hendra', 'assets/npcs/npc_pak_hendra.png', npcSheetCfg);
