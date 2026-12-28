@@ -137,6 +137,8 @@ export class Preload extends Phaser.Scene {
     this.load.spritesheet('ui_bubble_chat', 'assets/ui/ui_bubble_chat.png', { frameWidth: 28, frameHeight: 24 });
     this.load.spritesheet('ui_bubble_sleep', 'assets/ui/ui_bubble_sleep.png', { frameWidth: 28, frameHeight: 24 });
     this.load.image('furn_kasur_ortu_tidur', 'assets/furniture/home/furn_kasur_ortu_tidur.png');
+    // v13.1 Seamless Citampi x Stardew Minimarket Tile Floor
+    this.load.image('floor_minimarket_tile', 'assets/tiles/floor_minimarket_tile.png');
 
     // Load E4 furniture and portraits
     this.load.image('furn_kasur_single', 'assets/furniture/kamar_pemain/furn_kasur_single.png');
@@ -240,9 +242,12 @@ export class Preload extends Phaser.Scene {
       ['furn_vas_tanaman', 'assets/furniture/school/furn_vas_tanaman.png'],
       ['furn_poster_kosong', 'assets/furniture/school/furn_poster_kosong.png'],
 
-      // Minimarket
+      // Minimarket (v13.1 Citampi x Stardew Full Overhaul — 18 AI Pixel Assets!)
       ['furn_kasir_counter', 'assets/furniture/minimarket/furn_kasir_counter.png'],
       ['furn_rak_gondola', 'assets/furniture/minimarket/furn_rak_gondola.png'],
+      ['furn_rak_gondola_sembako', 'assets/furniture/minimarket/furn_rak_gondola_sembako.png'],
+      ['furn_freezer_eskrim', 'assets/furniture/minimarket/furn_freezer_eskrim.png'],
+      ['furn_mesin_kopi_mini', 'assets/furniture/minimarket/furn_mesin_kopi_mini.png'],
       ['furn_kulkas_minuman_besar', 'assets/furniture/minimarket/furn_kulkas_minuman_besar.png'],
       ['furn_rak_alat_tulis', 'assets/furniture/minimarket/furn_rak_alat_tulis.png'],
       ['furn_mesin_fotokopi', 'assets/furniture/minimarket/furn_mesin_fotokopi.png'],
@@ -252,6 +257,10 @@ export class Preload extends Phaser.Scene {
       ['furn_rak_dinding_snack', 'assets/furniture/minimarket/furn_rak_dinding_snack.png'],
       ['furn_etalase_makanan_siap_saji', 'assets/furniture/minimarket/furn_etalase_makanan_siap_saji.png'],
       ['furn_galon_tumpuk', 'assets/furniture/minimarket/furn_galon_tumpuk.png'],
+      ['furn_tempat_sampah_mini', 'assets/furniture/minimarket/furn_tempat_sampah_mini.png'],
+      ['furn_atm_mini', 'assets/furniture/minimarket/furn_atm_mini.png'],
+      ['furn_poster_promo_mini', 'assets/furniture/minimarket/furn_poster_promo_mini.png'],
+      ['furn_keset_minimarket', 'assets/furniture/minimarket/furn_keset_minimarket.png'],
 
       // Cosmetics (v9.2 Bright Pastel Boutique)
       ['furn_etalase_kaca', 'assets/furniture/kosmetik/furn_etalase_kaca.png'],

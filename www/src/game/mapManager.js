@@ -25,7 +25,7 @@ const FLOOR_COLORS = {
   lantai_koridor: { base: 0xE6DEC9, alt: 0xDDD3BA, line: 0xC6B99E, checker: true },
   lantai_kelas: { base: 0xD4B083, line: 0xB79062, plank: true },
   lantai_kantin: { base: 0xEFE3CC, alt: 0xE4D4B8, line: 0xCEBA99, checker: true },
-  keramik_minimarket: { base: 0xF5F7F2, alt: 0xEAF0E8, line: 0xD4DFD2, checker: true },
+  keramik_minimarket: { base: 0xF5EBD6, alt: 0xE8DEC6, line: 0xC4B395, checker: true, textureKey: 'floor_minimarket_tile' },
   keramik_kosmetik_pastel: { base: 0xF5E1E9, alt: 0xEED4DF, line: 0xDEC0CD, checker: true },
   // v9.1 Bright SPBU Harmoni Multi-Zone Flooring
   lantai_kios_spbu: { base: 0xD4DAE2, line: 0xBAC3CE },
@@ -543,7 +543,7 @@ export class MapManager {
     gfx.setDepth(-8);
     this._mapObjects.push(gfx);
 
-    // 1. Textured Pixel-Art Floor Zones (cached 64x64 2px-grid tileSprites — fast & crisp!)
+    // 1. Textured Pixel-Art Floor Zones (custom AI seamless tiles OR cached 64x64 2px-grid tileSprites)
     for (const fl of layout.floors || []) {
       const theme = FLOOR_COLORS[fl.type] || { base: 0x8D6346, line: 0x6E4C33 };
       const fx = fl.x * tileSize;
@@ -551,7 +551,10 @@ export class MapManager {
       const fw = fl.w * tileSize;
       const fh = fl.h * tileSize;
 
-      const patKey = this._ensureInteriorFloorTexture(fl.type, theme);
+      const customTexKey = fl.textureKey || theme.textureKey || null;
+      const patKey = (customTexKey && this.scene.textures.exists(customTexKey))
+        ? customTexKey
+        : this._ensureInteriorFloorTexture(fl.type, theme);
       if (patKey && typeof this.scene.add.tileSprite === 'function') {
         const tsprite = this.scene.add.tileSprite(fx, fy, fw, fh, patKey);
         tsprite.setOrigin(0, 0).setDepth(-10);
