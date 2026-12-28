@@ -129,6 +129,10 @@ export class Preload extends Phaser.Scene {
     this.load.image('prop_tiang_bendera', 'assets/props/prop_tiang_bendera.png');
     this.load.image('prop_papan_sekolah', 'assets/props/prop_papan_sekolah.png');
     this.load.image('prop_pagar_sekolah', 'assets/props/prop_pagar_sekolah.png');
+    // v12.9 Living World Ambient Critters (Kampung Cats & Multi-Color Butterflies)
+    this.load.spritesheet('critter_cat_oren', 'assets/props/critter_cat_oren.png', { frameWidth: 32, frameHeight: 32 });
+    this.load.spritesheet('critter_cat_calico', 'assets/props/critter_cat_calico.png', { frameWidth: 32, frameHeight: 32 });
+    this.load.spritesheet('critter_butterflies', 'assets/props/critter_butterflies.png', { frameWidth: 16, frameHeight: 16 });
 
     // Load E4 furniture and portraits
     this.load.image('furn_kasur_single', 'assets/furniture/kamar_pemain/furn_kasur_single.png');

@@ -57,17 +57,22 @@ export class LightingSystem {
     }
 
     if (!this.scene.textures.exists('lj_firefly_glow')) {
-      const size = 24;
+      const size = 32;
       const canvas = document.createElement('canvas');
       canvas.width = size;
       canvas.height = size;
       const ctx = canvas.getContext('2d');
-      const g = ctx.createRadialGradient(12, 12, 1, 12, 12, 11);
-      g.addColorStop(0.0, 'rgba(255,252,170,1.0)');
-      g.addColorStop(0.3, 'rgba(210,245,115,0.75)');
-      g.addColorStop(1.0, 'rgba(180,235,90,0.0)');
+      // Soft glowing bioluminescent outer halo + crisp bright warm-gold core!
+      const g = ctx.createRadialGradient(16, 16, 1, 16, 16, 15);
+      g.addColorStop(0.0, 'rgba(255,255,215,1.0)');
+      g.addColorStop(0.22, 'rgba(240,255,130,0.92)');
+      g.addColorStop(0.55, 'rgba(195,245,82,0.38)');
+      g.addColorStop(1.0, 'rgba(165,230,70,0.0)');
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, size, size);
+      // Crisp 2x2 pixel-art firefly core right at center
+      ctx.fillStyle = 'rgba(255,255,235,1.0)';
+      ctx.fillRect(15, 15, 2, 2);
       this.scene.textures.addCanvas('lj_firefly_glow', canvas);
     }
   }
@@ -223,30 +228,44 @@ export class LightingSystem {
     const mapW = (layout.world?.widthTiles || 40) * ts;
     const mapH = (layout.world?.heightTiles || 24) * ts;
 
+    // Anchor fireflies naturally around trees, riverbank bushes, meadows, Pos Kamling & parks
     const anchors = [];
     for (const p of layout.props || []) {
-      if (p.assetId?.includes('tree') || p.assetId?.includes('bush') ||
-          p.assetId?.includes('bunga') || p.assetId?.includes('semak') ||
+      if (p.assetId?.includes('tree') || p.assetId?.includes('kelapa') ||
+          p.assetId?.includes('bush') || p.assetId?.includes('bunga') ||
+          p.assetId?.includes('semak') || p.assetId?.includes('jamur') ||
           p.assetId?.includes('gazebo')) {
-        anchors.push({ x: p.x * ts + 16, y: p.y * ts });
+        anchors.push({ x: p.x * ts + 16, y: p.y * ts - 6 });
+      }
+    }
+    // Add cozy riverbank & Alun-Alun meadow hotspots on Kampung Halaman
+    if (layout.id === 'town_hub') {
+      for (const [rx, ry] of [
+        [8, 28.5], [16, 28.5], [24, 28.0], [31, 28.2], [38, 28.4],
+        [46, 29.5], [53, 30.0], [26, 21.5], [34, 21.5], [11, 17.5]
+      ]) {
+        anchors.push({ x: rx * ts, y: ry * ts });
       }
     }
 
-    const count = 18;
+    const tints = [0xF6FF92, 0xFFE97D, 0xD2FF85, 0xFFF3A8];
+    const count = layout.id === 'town_hub' ? 40 : 22;
     for (let i = 0; i < count; i++) {
       let bx, by;
-      if (anchors.length > 0 && i < anchors.length * 2) {
-        const a = anchors[i % anchors.length];
-        bx = a.x + (Math.random() - 0.5) * 90;
-        by = a.y + (Math.random() - 0.5) * 70;
+      if (anchors.length > 0) {
+        const a = anchors[(i * 5 + Math.floor(Math.random() * 3)) % anchors.length];
+        bx = Math.max(32, Math.min(mapW - 32, a.x + (Math.random() - 0.5) * 96));
+        by = Math.max(32, Math.min(mapH - 32, a.y + (Math.random() - 0.5) * 76));
       } else {
         bx = 48 + Math.random() * (mapW - 96);
         by = 48 + Math.random() * (mapH - 96);
       }
+      const baseScale = 0.65 + Math.random() * 0.55;
       const sp = this.scene.add.image(bx, by, 'lj_firefly_glow');
-      sp.setDepth(4520);
+      sp.setDepth(4525);
       sp.setBlendMode(Phaser.BlendModes.ADD);
-      sp.setScale(0.45 + Math.random() * 0.45);
+      sp.setTint(tints[i % tints.length]);
+      sp.setScale(baseScale);
       sp.setAlpha(0);
       sp.setVisible(false);
 
@@ -254,14 +273,15 @@ export class LightingSystem {
         sprite: sp,
         baseX: bx,
         baseY: by,
+        baseScale,
         phaseX: Math.random() * Math.PI * 2,
         phaseY: Math.random() * Math.PI * 2,
         phaseBlink: Math.random() * Math.PI * 2,
-        speedX: 0.4 + Math.random() * 0.6,
-        speedY: 0.35 + Math.random() * 0.55,
-        blinkSpeed: 1.1 + Math.random() * 1.4,
-        rangeX: 16 + Math.random() * 24,
-        rangeY: 12 + Math.random() * 18
+        speedX: 0.45 + Math.random() * 0.55,
+        speedY: 0.38 + Math.random() * 0.50,
+        blinkSpeed: 1.0 + Math.random() * 1.3,
+        rangeX: 20 + Math.random() * 28,
+        rangeY: 14 + Math.random() * 22
       });
     }
   }
@@ -311,11 +331,12 @@ export class LightingSystem {
     if (hours >= 15.75 && hours < 18) {
       const t = (hours - 15.75) / 2.25;
       const lamp = hours >= 17.15 ? Math.min(1, (hours - 17.15) / 0.85) : 0;
+      const firefly = hours >= 17.45 ? Math.min(0.45, ((hours - 17.45) / 0.55) * 0.45) : 0;
       return {
         color: t < 0.65 ? 0xB85624 : 0x262854,
         alpha: 0.05 + t * 0.34,
         lampPower: lamp,
-        fireflyPower: 0
+        fireflyPower: firefly
       };
     }
     if (hours >= 18 && hours < 19.5) {
@@ -324,7 +345,7 @@ export class LightingSystem {
         color: 0x0B1530,
         alpha: 0.38 + t * 0.24,
         lampPower: 1.0,
-        fireflyPower: Math.min(1, t * 1.1)
+        fireflyPower: Math.min(1, 0.45 + t * 0.55)
       };
     }
     if (hours >= 19.5 || hours < 4.75) {
@@ -475,8 +496,8 @@ export class LightingSystem {
       }
     }
 
-    // 3. Night Fireflies — smooth 24 Hz update + viewport culling!
-    if (this._fireflies.length > 0 && nowMs - this._lastFireflyUpdateMs >= 42) {
+    // 3. Night Fireflies — silky bioluminescent drifting & pulsing (~28 Hz + viewport culling!)
+    if (this._fireflies.length > 0 && nowMs - this._lastFireflyUpdateMs >= 35) {
       this._lastFireflyUpdateMs = nowMs;
       if (cycle.fireflyPower <= 0.02) {
         for (const f of this._fireflies) f.sprite.setVisible(false);
@@ -484,16 +505,20 @@ export class LightingSystem {
         for (const f of this._fireflies) {
           const sx = f.baseX - scrollX;
           const sy = f.baseY - scrollY;
-          if (sx < -60 || sx > camW + 60 || sy < -60 || sy > camH + 60) {
+          if (sx < -72 || sx > camW + 72 || sy < -72 || sy > camH + 72) {
             f.sprite.setVisible(false);
             continue;
           }
-          const nx = f.baseX + Math.sin(sec * f.speedX + f.phaseX) * f.rangeX;
-          const ny = f.baseY + Math.cos(sec * f.speedY + f.phaseY) * f.rangeY;
+          // Dual-harmonic lazy floating path (rises slightly as glow peaks!)
+          const wave = Math.sin(sec * f.blinkSpeed + f.phaseBlink);
+          const blink = Math.max(0, wave);
+          const flash = blink * blink;
+          const nx = f.baseX + Math.sin(sec * f.speedX + f.phaseX) * f.rangeX + Math.cos(sec * f.speedX * 0.5 + f.phaseY) * 6;
+          const ny = f.baseY + Math.cos(sec * f.speedY + f.phaseY) * f.rangeY - flash * 5;
           f.sprite.setVisible(true);
           f.sprite.setPosition(nx, ny);
-          const blink = Math.max(0, Math.sin(sec * f.blinkSpeed + f.phaseBlink));
-          f.sprite.setAlpha(cycle.fireflyPower * (0.12 + 0.88 * blink * blink));
+          f.sprite.setScale(f.baseScale * (0.72 + 0.52 * flash));
+          f.sprite.setAlpha(cycle.fireflyPower * (0.16 + 0.84 * flash));
         }
       }
     }

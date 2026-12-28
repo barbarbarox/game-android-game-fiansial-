@@ -20,6 +20,7 @@ import { showMonthlyReportModal, closeMonthlyReportModal } from '../../ui/monthl
 import { showEndingModal, closeEndingModal } from '../../ui/endingModal.js';
 import { playStoryChapter, isStoryCutsceneOpen } from '../../ui/storyCutscene.js';
 import { LightingSystem } from '../effects/lightingSystem.js';
+import { AmbientLifeSystem } from '../effects/ambientLifeSystem.js';
 import { audioManager } from '../audioManager.js';
 import { createProceduralTiles } from '../../assets-gen/groundTiles.js';
 import { saveGame } from '../../state/persistence.js';
@@ -132,6 +133,8 @@ export class World extends Phaser.Scene {
 
     // 5. v7 Dynamic Day-Sunset-Night Lighting, Streetlamp Illumination & Night Fireflies
     this._lightingSystem = new LightingSystem(this);
+    // 5b. v12.9 Living World Ambient Critters (strolling cats & fluttering butterflies)
+    this._ambientLife = new AmbientLifeSystem(this);
     const initialTime = store?.getState()?.clock?.timeOfDay ?? (8 * 60);
     this._updateAmbientLight(initialTime);
 
@@ -407,6 +410,9 @@ export class World extends Phaser.Scene {
     const timeOfDay = store?.getState()?.clock?.timeOfDay ?? 480;
     if (this._lightingSystem) {
       this._lightingSystem.update(timeOfDay, safeDelta, time);
+    }
+    if (this._ambientLife) {
+      this._ambientLife.update(timeOfDay, safeDelta, time);
     }
 
     // Cached/lightweight overlay check (avoids 240 DOM tree querySelector scans per second!)
@@ -2060,6 +2066,10 @@ export class World extends Phaser.Scene {
     if (this._lightingSystem) {
       this._lightingSystem.destroy();
       this._lightingSystem = null;
+    }
+    if (this._ambientLife) {
+      this._ambientLife.destroy();
+      this._ambientLife = null;
     }
     if (this._tutorialManager) {
       this._tutorialManager.destroy();

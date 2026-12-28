@@ -150,9 +150,12 @@ export class MapManager {
       this.scene._syncParkedMotor();
     }
 
-    // v7 Dynamic Lighting & BGM per location!
+    // v7 Dynamic Lighting, v12.9 Ambient Wildlife & BGM per location!
     if (this.scene._lightingSystem) {
       this.scene._lightingSystem.configureForMap(layout);
+    }
+    if (this.scene._ambientLife) {
+      this.scene._ambientLife.configureForMap(layout);
     }
     const clock = store?.getState()?.clock || {};
     audioManager.playForLocation(mapId, getTimeOfDay(clock));

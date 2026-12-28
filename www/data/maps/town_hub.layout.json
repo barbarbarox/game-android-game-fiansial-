@@ -503,14 +503,20 @@
       },
       "nightLights": [
         {
-          "dx": -40,
-          "dy": -50,
+          "dx": -42,
+          "dy": -48,
           "color": "0xB388FF"
         },
         {
-          "dx": 40,
-          "dy": -50,
+          "dx": 42,
+          "dy": -48,
           "color": "0x64F5E8"
+        },
+        {
+          "dx": 0,
+          "dy": -118,
+          "color": "0xFF6BE6",
+          "radius": 90
         }
       ]
     }
@@ -583,13 +589,13 @@
     },
     {
       "assetId": "prop_gawang_kiri",
-      "x": 23.12,
-      "y": 22.1
+      "x": 22.53,
+      "y": 21.72
     },
     {
       "assetId": "prop_gawang_kanan",
-      "x": 36.83,
-      "y": 22.1
+      "x": 37.28,
+      "y": 21.72
     },
     {
       "assetId": "prop_perosotan_ayunan",
