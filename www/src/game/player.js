@@ -90,8 +90,9 @@ export class PlayerController {
     this.moving = false;
     this.walkTimer = 0;
     this.idleTimer = 0;
-    this._nextBlinkAt = 2600 + Math.random() * 2400;
+    this._nextBlinkAt = 1600 + Math.random() * 1400;
     this._blinkUntil = 0;
+    this._doubleBlinkAt = 0;
     this._riderBounceTimer = 0;
     this.isMounted = false;
     this.isMounting = false;
@@ -669,10 +670,12 @@ export class PlayerController {
 
       this.sprite.setFrame(dirCol + bounceRow);
       this.sprite.setFlipX(flipX);
+      this.sprite.setScale(1, 1);
       this.walkTimer = 0;
       this.idleTimer = 0;
       this._blinkUntil = 0;
-      this._nextBlinkAt = 2400 + Math.random() * 2400;
+      this._doubleBlinkAt = 0;
+      this._nextBlinkAt = 1800 + Math.random() * 1600;
       this.sprite.setOrigin(0.5, 1.0);
       if (this.shadow) {
         const isSide = this.facing === 'left' || this.facing === 'right';
@@ -709,7 +712,9 @@ export class PlayerController {
         this.walkTimer += safeDelta;
         this.idleTimer = 0;
         this._blinkUntil = 0;
-        this._nextBlinkAt = 2600 + Math.random() * 2400;
+        this._doubleBlinkAt = 0;
+        this._nextBlinkAt = 1800 + Math.random() * 1600;
+        this.sprite.setScale(1, 1);
         const cycleIdx = Math.floor(this.walkTimer / 135) % 4;
         const walkOffsets = [3, 4, 5, 4];
         this.sprite.setFrame(rowBase + walkOffsets[cycleIdx]);
@@ -718,34 +723,48 @@ export class PlayerController {
           this.shadow.setScale(isContact ? 1.08 : 0.94, 1.0);
         }
       } else {
-        // Organic Idle Breathing + Natural Eye Blink (feet remain 100% planted!)
+        // v12.11 Clearly Visible Organic Breathing (2px Inhale Frame + Grounded Ribcage Stretch)
+        // + Natural Unmistakable Anime Blink & Occasional Cute Double-Blink!
         this.walkTimer = 0;
         this.idleTimer += safeDelta;
 
-        const maxBlinkMs = this.facing === 'up' ? 280 : 145;
+        const maxBlinkMs = this.facing === 'up' ? 320 : 245;
         if (this._blinkUntil > this.idleTimer + maxBlinkMs) {
           this._blinkUntil = 0;
         }
-        if (this._nextBlinkAt < this.idleTimer - 500 || this._nextBlinkAt > this.idleTimer + 7000) {
-          this._nextBlinkAt = this.idleTimer + 2600 + Math.random() * 2400;
+        if (this._nextBlinkAt < this.idleTimer - 500 || this._nextBlinkAt > this.idleTimer + 5500) {
+          this._nextBlinkAt = this.idleTimer + 1800 + Math.random() * 1800;
         }
 
-        if (this.idleTimer >= this._nextBlinkAt) {
-          this._blinkUntil = this.idleTimer + maxBlinkMs;
-          this._nextBlinkAt = this.idleTimer + 3000 + Math.random() * 2600;
+        // Trigger second blink of a double-blink smoothly (~130ms after first blink ends)
+        if (this._doubleBlinkAt > 0 && this.idleTimer >= this._doubleBlinkAt) {
+          this._blinkUntil = this.idleTimer + 210;
+          this._doubleBlinkAt = 0;
+        } else if (this.idleTimer >= this._nextBlinkAt) {
+          const isDouble = this.facing !== 'up' && Math.random() < 0.30;
+          const dur = isDouble ? 210 : maxBlinkMs;
+          this._blinkUntil = this.idleTimer + dur;
+          this._doubleBlinkAt = isDouble ? (this.idleTimer + dur + 135) : 0;
+          this._nextBlinkAt = this.idleTimer + 2200 + Math.random() * 1900;
         }
 
-        let idleOffset = 0;
+        // Smooth continuous breath wave (period ~1.45s, anchored at feet!)
+        const breathPhase = (this.idleTimer % 1450) / 1450;
+        const breathWave = 0.5 - 0.5 * Math.cos(breathPhase * Math.PI * 2); // 0..1 smooth rise & fall
+        const inhale = breathWave >= 0.48;
+
+        let idleOffset = inhale ? 1 : 0;
         if (this.idleTimer < this._blinkUntil) {
-          idleOffset = 2; // Cute closed-eyelash blink (or subtle breeze sway when facing up)
-        } else {
-          const breathPhase = (this.idleTimer % 1850) / 1850;
-          idleOffset = (breathPhase >= 0.48 && breathPhase < 0.92) ? 1 : 0;
+          idleOffset = 2; // Crisp closed-eyelash anime blink!
         }
 
         this.sprite.setFrame(rowBase + idleOffset);
+        // Subtle grounded squash-and-stretch ribcage breath (clearly readable even on phones!)
+        const sx = 1.012 - breathWave * 0.028;
+        const sy = 0.992 + breathWave * 0.044;
+        this.sprite.setScale(sx, sy);
         if (this.shadow) {
-          this.shadow.setScale(idleOffset === 1 ? 0.94 : 1.0, 1.0);
+          this.shadow.setScale(1.02 - breathWave * 0.09, 1.0);
         }
       }
       return;

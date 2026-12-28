@@ -155,11 +155,12 @@ export class NPCManager {
     const idleState = {
       hasIdleAnim,
       isChibi6,
-      breathPeriodMs: 1750 + Math.random() * 600,
-      breathOffsetMs: Math.random() * 2300,
-      nextBlinkAt: nowMs + 1600 + Math.random() * 3800,
+      breathPeriodMs: 1350 + Math.random() * 420,
+      breathOffsetMs: Math.random() * 1800,
+      nextBlinkAt: nowMs + 1200 + Math.random() * 2200,
       blinkUntil: 0,
-      nextGestureAt: nowMs + 4200 + Math.random() * 6200,
+      doubleBlinkAt: 0,
+      nextGestureAt: nowMs + 3200 + Math.random() * 4200,
       gestureUntil: 0,
       gestureFrame: 3,
       lastFrame: frame,
@@ -246,38 +247,53 @@ export class NPCManager {
     const st = npc.idleState;
     if (!st || !st.hasIdleAnim || !npc.body || typeof npc.body.setFrame !== 'function') return;
 
-    // Trigger natural blink every ~3.0 - 6.2s for 140ms
-    if (time >= st.nextBlinkAt) {
-      st.blinkUntil = time + 140;
-      st.nextBlinkAt = time + 3000 + Math.random() * 3200;
+    // Trigger natural, clearly visible anime blink (245ms) + occasional cute double-blink every ~2.1 - 4.1s
+    if (st.doubleBlinkAt > 0 && time >= st.doubleBlinkAt) {
+      st.blinkUntil = time + 210;
+      st.doubleBlinkAt = 0;
+    } else if (time >= st.nextBlinkAt) {
+      const isDouble = Math.random() < 0.30;
+      const dur = isDouble ? 210 : 245;
+      st.blinkUntil = time + dur;
+      st.doubleBlinkAt = isDouble ? (time + dur + 135) : 0;
+      st.nextBlinkAt = time + 2100 + Math.random() * 2000;
     }
 
-    // Trigger subtle life micro-gesture (nod [3] or glance [5] on 6-frame chibi sheets!) every ~5.5 - 11s
+    // Trigger lively idle micro-gesture (nod [3] or natural sideways glance [5]) every ~4.2 - 7.8s
     if (time >= st.nextGestureAt) {
-      st.gestureUntil = time + 720 + Math.random() * 420;
-      st.nextGestureAt = time + 5500 + Math.random() * 5800;
+      st.gestureUntil = time + 820 + Math.random() * 440;
+      st.nextGestureAt = time + 4200 + Math.random() * 3600;
       st.gestureFrame = (st.isChibi6 && Math.random() < 0.5) ? 5 : 3;
     }
+
+    // Smooth continuous grounded ribcage breathing curve (desynchronized per NPC!)
+    const phase = ((time + st.breathOffsetMs) % st.breathPeriodMs) / st.breathPeriodMs;
+    const breathWave = 0.5 - 0.5 * Math.cos(phase * Math.PI * 2); // 0..1 smooth rise & fall
 
     let nextFrame = 0;
     if (st.isChibi6 && npc.inRange && !npc.decorative) {
       // Warm happy smiling eyes (^ ^) when player walks up to greet this NPC!
       nextFrame = 4;
     } else if (time < st.blinkUntil) {
-      nextFrame = 2; // Soft eye blink
+      nextFrame = 2; // Crisp closed-eyelash anime blink
     } else if (time < st.gestureUntil) {
       nextFrame = st.gestureFrame || 3; // Warm nod or subtle sideways glance
     } else {
-      const phase = ((time + st.breathOffsetMs) % st.breathPeriodMs) / st.breathPeriodMs;
-      nextFrame = (phase >= 0.48 && phase < 0.92) ? 1 : 0; // Gentle inhale chest/head rise
+      nextFrame = breathWave >= 0.48 ? 1 : 0; // Crisp 2px pixel inhale chest/head lift!
     }
 
     if (nextFrame !== st.lastFrame) {
       st.lastFrame = nextFrame;
       npc.body.setFrame(nextFrame);
-      if (npc.shadow && typeof npc.shadow.setScale === 'function') {
-        npc.shadow.setScale((nextFrame === 1 || nextFrame === 4) ? 0.94 : 1.0, 1.0);
-      }
+    }
+
+    // Smooth grounded squash-and-stretch breathing (anchored at feet -> visibly alive on mobile & web!)
+    const boost = nextFrame === 4 ? 1.15 : 1.0;
+    const sx = 1.012 - breathWave * 0.026 * boost;
+    const sy = 0.992 + breathWave * 0.042 * boost;
+    npc.body.setScale(sx, sy);
+    if (npc.shadow && typeof npc.shadow.setScale === 'function') {
+      npc.shadow.setScale(1.02 - breathWave * 0.09, 1.0);
     }
   }
 

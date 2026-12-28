@@ -418,6 +418,15 @@ export class Preload extends Phaser.Scene {
     this.load.spritesheet('npc_warga_remaja_gamer', 'assets/npcs/npc_warga_remaja_gamer.png', npcChibiCfg);
     this.load.spritesheet('npc_warga_mahasiswi', 'assets/npcs/npc_warga_mahasiswi.png', npcChibiCfg);
     this.load.spritesheet('npc_warga_pekerja', 'assets/npcs/npc_warga_pekerja.png', npcChibiCfg);
+    // v12.11 8 New Diverse Non-Interactive Ambient Citizen NPCs (6-frame Anime Chibi Pixel)
+    this.load.spritesheet('npc_warga_pemuda_trendy', 'assets/npcs/npc_warga_pemuda_trendy.png', npcChibiCfg);
+    this.load.spritesheet('npc_warga_hijab_pastel', 'assets/npcs/npc_warga_hijab_pastel.png', npcChibiCfg);
+    this.load.spritesheet('npc_warga_anak_kampung', 'assets/npcs/npc_warga_anak_kampung.png', npcChibiCfg);
+    this.load.spritesheet('npc_warga_cewek_sporty', 'assets/npcs/npc_warga_cewek_sporty.png', npcChibiCfg);
+    this.load.spritesheet('npc_warga_nenek', 'assets/npcs/npc_warga_nenek.png', npcChibiCfg);
+    this.load.spritesheet('npc_warga_ojol', 'assets/npcs/npc_warga_ojol.png', npcChibiCfg);
+    this.load.spritesheet('npc_warga_musisi_indie', 'assets/npcs/npc_warga_musisi_indie.png', npcChibiCfg);
+    this.load.spritesheet('npc_warga_wanita_karier', 'assets/npcs/npc_warga_wanita_karier.png', npcChibiCfg);
 
     // v8 Dual-District Exterior Terrain Plates (loaded ONCE each -> saves ~12 MB VRAM!)
     this.load.image('terrain_plate_hub_v8', 'assets/terrain/terrain_plate_hub_v8.png');
