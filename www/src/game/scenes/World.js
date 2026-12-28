@@ -1106,25 +1106,19 @@ export class World extends Phaser.Scene {
       this._removeParkedMotor();
     }
 
-    // 2. Blackout overlay with text "Kamu kelelahan dan tertidur…"
+    // 2. Dreamy exhaustion sleep overlay with Player M/F sleeping sprite
+    const isFemale = state.character?.gender === 'f' || state.gender === 'f';
     const overlay = document.createElement('div');
     overlay.className = 'exhaustion-blackout-overlay';
-    overlay.style.position = 'fixed';
-    overlay.style.top = '0';
-    overlay.style.left = '0';
-    overlay.style.width = '100vw';
-    overlay.style.height = '100vh';
-    overlay.style.backgroundColor = '#000000';
-    overlay.style.zIndex = '99999';
-    overlay.style.display = 'flex';
-    overlay.style.alignItems = 'center';
-    overlay.style.justifyContent = 'center';
-    overlay.style.color = '#F7EEDA';
-    overlay.style.fontSize = '20px';
-    overlay.style.fontFamily = 'monospace';
-    overlay.style.opacity = '0';
-    overlay.style.transition = 'opacity 0.6s ease';
-    overlay.textContent = 'Kamu kelelahan dan tertidur…';
+    overlay.style.cssText = 'position:fixed;inset:0;background:radial-gradient(circle at 50% 40%,rgba(22,30,68,0.96),rgba(8,10,24,0.99));z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#F7EEDA;font-family:monospace;opacity:0;transition:opacity 0.55s ease;';
+    const sleepImg = document.createElement('img');
+    sleepImg.src = isFemale ? 'assets/animations/anim_sleep_f.png' : 'assets/animations/anim_sleep_m.png';
+    sleepImg.alt = 'Tertidur karena kelelahan';
+    sleepImg.className = 'ts-sleep-sprite ts-sleep-sprite-breathe';
+    const msgEl = document.createElement('div');
+    msgEl.style.cssText = 'font-size:18px;font-weight:bold;color:#FFE8A3;text-align:center;padding:0 20px;';
+    msgEl.textContent = 'Kamu kelelahan dan langsung tertidur pulas… Zzz…';
+    overlay.append(sleepImg, msgEl);
     document.body.appendChild(overlay);
 
     requestAnimationFrame(() => {
@@ -1182,7 +1176,7 @@ export class World extends Phaser.Scene {
         this._player.facing = 'down';
       }
 
-      // 6. Fade out blackout overlay & check Ibu monthly allowance reminder
+      // 6. Fade out exhaustion sleep overlay & check Ibu monthly allowance reminder
       setTimeout(() => {
         overlay.style.opacity = '0';
         setTimeout(() => {
@@ -1191,8 +1185,8 @@ export class World extends Phaser.Scene {
           this.showPromptFeedback('Kamu bangun kesiangan karena kelelahan.', 3500);
           setTimeout(() => this._maybeTriggerAllowanceWakeupReminder(), 900);
         }, 600);
-      }, 800);
-    }, 1200);
+      }, 1500);
+    }, 1600);
   }
 
   _updateEnergyDrain(minutes, reason) {
@@ -1434,6 +1428,9 @@ export class World extends Phaser.Scene {
     if (!best) return;
     if (best.entityType === 'npc') {
       const npc = best.target;
+      if (this._npcManager?.openDialogById?.(npc?.id)) {
+        return;
+      }
       if (npc?.dialogId) {
         startDialogue(npc.dialogId, npc.id);
       }
@@ -1517,7 +1514,7 @@ export class World extends Phaser.Scene {
       }
     }
 
-    // 2. Sleep in bed (v7 Housing-aware recovery: Kos Sederhana 85% vs Kos Eksklusif/Apartemen/Home 100% + Fresh Morning)
+    // 2. Sleep in bed (v13.0 Dedicated Player M/F Sleep Animation + Housing-aware recovery!)
     if (int.action === 'sleep' || int.activityId === 'tidur_malam' || int.activityId === 'tidur') {
       const st = store?.getState() || {};
       const clock = st.clock || {};
@@ -1525,9 +1522,13 @@ export class World extends Phaser.Scene {
       const maxE = getEffectiveMaxEnergy(st.stats, housing.id);
       const wakeE = Math.round(maxE * ((housing.sleepRecoveryPercent || 100) / 100));
       const diff = getTimeUntilWakeup(clock);
+      const playerGender = (st.character?.gender === 'f' || st.gender === 'f') ? 'f' : 'm';
       showTimeSkip({
         title: `Tidur di ${housing.name}`,
         minutes: diff,
+        mode: 'sleep',
+        gender: playerGender,
+        displayDurationMs: 3400,
         costText: `Energi Pulih ${housing.sleepRecoveryPercent || 100}%`,
         onComplete: () => {
           if (window.__LJ__) window.__LJ__.advanceTime(diff, 'sleep');
@@ -1721,6 +1722,15 @@ export class World extends Phaser.Scene {
 
     // 3. Other activities (study, watch tv, etc.)
     if (int.type === 'activity') {
+      // v13.0 Weekend school holiday guard for classroom study
+      if (int.activityId === 'pelajaran_sekolah' || int.activityId === 'ikut_pelajaran') {
+        const schoolStatus = isLocationOpen('school', store?.getState()?.clock || {});
+        if (!schoolStatus.open) {
+          this.showPromptFeedback(`[LIBUR] ${schoolStatus.reason}`, 3500);
+          return;
+        }
+      }
+
       // Look up duration from activities catalog
       const activitiesCatalog = this.cache.json.get('activitiesData')?.activities || [];
       const actEntry = activitiesCatalog.find(a => a.id === int.activityId);
@@ -1777,9 +1787,16 @@ export class World extends Phaser.Scene {
         }
       }
 
+      const isStudyActivity = [
+        'pelajaran_sekolah', 'ikut_pelajaran', 'belajar_mandiri',
+        'baca_buku', 'baca_perpus', 'baca_perpustakaan', 'kuliah_kelas', 'kuliah_sesi'
+      ].includes(int.activityId);
+
       showTimeSkip({
         title: int.prompt.replace(/^Tekan \[E\]\s*/, ''),
         minutes: actMinutes,
+        mode: isStudyActivity ? 'study' : 'default',
+        displayDurationMs: isStudyActivity ? 2800 : 1000,
         costText: actCost > 0 ? `-Rp${actCost.toLocaleString('id-ID')}` : undefined,
         onComplete: () => {
           if (typeof actCost === 'number' && actCost > 0 && store) {

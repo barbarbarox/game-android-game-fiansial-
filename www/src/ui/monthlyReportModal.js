@@ -7,6 +7,7 @@
 
 import { evaluateMonth } from '../domain/evaluation.js';
 import { getCash, getSavings } from '../domain/ledger.js';
+import { getMonthName } from '../domain/clock.js';
 import { createSvgIcon } from './icons.js';
 import { audioManager } from '../game/audioManager.js';
 
@@ -45,6 +46,8 @@ export function showMonthlyReportModal(container, state, targetMonth, opts = {})
   closeMonthlyReportModal();
 
   const monthNum = Math.max(1, Number(targetMonth) || state?.clock?.month || 1);
+  const yearNum = Math.max(1, Number(state?.clock?.year) || 1);
+  const monthLabel = `${getMonthName(monthNum)} Tahun ${yearNum}`;
   const summary = evaluateMonth(state?.ledger, monthNum, { categories: REPORT_CATEGORIES });
   const cash = getCash(state?.ledger);
   const savings = getSavings(state?.ledger);
@@ -79,7 +82,7 @@ export function showMonthlyReportModal(container, state, targetMonth, opts = {})
   backdrop.className = 'lj-modal-backdrop lj-report-backdrop';
   backdrop.setAttribute('role', 'dialog');
   backdrop.setAttribute('aria-modal', 'true');
-  backdrop.setAttribute('aria-label', `Rapor Keuangan Bulan ${monthNum}`);
+  backdrop.setAttribute('aria-label', `Rapor Keuangan ${monthLabel}`);
   activeReportBackdrop = backdrop;
 
   const closeAll = () => {
@@ -104,7 +107,7 @@ export function showMonthlyReportModal(container, state, targetMonth, opts = {})
   ic.appendChild(createSvgIcon('budget', 16));
   const title = document.createElement('strong');
   title.style.cssText = 'font-size:15px;color:#4D2D15;';
-  title.textContent = `Rapor Keuangan — Bulan ${monthNum}`;
+  title.textContent = `Rapor Keuangan — ${monthLabel}`;
   hLeft.append(ic, title);
 
   const closeBtn = document.createElement('button');
@@ -169,7 +172,7 @@ export function showMonthlyReportModal(container, state, targetMonth, opts = {})
   bdBox.style.cssText = 'padding:10px 12px;border-radius:12px;background:#FFFFFF;border:1.5px solid #D9C39E;display:flex;flex-direction:column;gap:6px;';
   bdBox.appendChild(Object.assign(document.createElement('strong'), {
     style: 'font-size:12px;color:#523217;',
-    textContent: `Rincian Pengeluaran Bulan ${monthNum}`
+    textContent: `Rincian Pengeluaran ${monthLabel}`
   }));
 
   if (nonZeroCats.length === 0) {

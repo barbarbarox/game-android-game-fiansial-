@@ -1,11 +1,88 @@
 /**
- * npc.js — NPC Manager for Life Journey.
- * Spawns NPCs at layout positions, handles proximity detection,
- * floating interaction prompts, and triggers the NPC interaction choices dialog.
+ * npc.js — NPC Manager for Life Journey (v13.0).
+ * Spawns NPCs at layout positions, renders animated pixel speech bubbles (`• • •`)
+ * over interactive NPCs (NO floating text nameplates!), renders sleeping parents
+ * tucked in their master bed with animated `Zzz` sleep bubbles (22:00-05:00),
+ * and triggers either regular NPC dialogues or warm solo Player monologues.
  */
 
 import { createNPCDialog, closeNPCDialog, isNPCDialogOpen } from '../ui/npcDialog.js';
-import { startDialogue, closeDialogue } from '../ui/dialogueBox.js';
+import { startDialogue, showPlayerMonologue } from '../ui/dialogueBox.js';
+
+const SLEEPING_PARENT_MONOLOGUES = {
+  npc_ibu: [
+    {
+      expression: 'thinking',
+      lines: [
+        'Ibu sudah tertidur pulas... Seharian ini Ibu capek banget ngurus rumah sama masak buat kita.',
+        'Aku nggak boleh ganggu dulu, biar Ibu istirahat dengan tenang.'
+      ]
+    },
+    {
+      expression: 'happy',
+      lines: [
+        'Ibu kelihatan nyenyak banget tidurnya. Lampu kamar nggak usah aku utak-atik deh.',
+        'Semoga mimpi indah ya, Bu... Besok pagi aku bantu beres-beres rumah.'
+      ]
+    },
+    {
+      expression: 'thinking',
+      lines: [
+        'Ssst... Ibu lagi tidur lelap. Suara napasnya tenang sekali.',
+        'Aku jalan pelan-pelan aja keluar kamar biar Ibu nggak kebangun.'
+      ]
+    },
+    {
+      expression: 'thinking',
+      lines: [
+        'Orang tuaku sedang tertidur pulas, aku tidak boleh mengganggunya.',
+        'Sudah malam juga, lebih baik aku segera istirahat di kamarku.'
+      ]
+    },
+    {
+      expression: 'happy',
+      lines: [
+        'Wajah Ibu kelihatan damai sekali waktu tidur. Terima kasih ya Bu sudah selalu menjaga keluarga ini.'
+      ]
+    }
+  ],
+  npc_ayah: [
+    {
+      expression: 'thinking',
+      lines: [
+        'Ayah kelihatan lelah sekali... Seharian tadi kerja keras di kantor demi keluarga.',
+        'Biar Ayah tidur nyenyak dulu, besok pagi baru ngobrol lagi.'
+      ]
+    },
+    {
+      expression: 'happy',
+      lines: [
+        'Ayah sudah tertidur pulas, sampai ngorok halus gitu... Pasti capek banget hari ini.',
+        'Aku nggak boleh ganggu, semoga besok badan Ayah segar lagi.'
+      ]
+    },
+    {
+      expression: 'thinking',
+      lines: [
+        'Orang tuaku sedang tertidur. Aku harus pelan-pelan biar nggak bikin mereka terbangun.',
+        'Suatu hari nanti aku juga pengin bikin Ayah dan Ibu bangga.'
+      ]
+    },
+    {
+      expression: 'thinking',
+      lines: [
+        'Ayah kelihatan capek banget sampai langsung pulas jam segini.',
+        'Aku tutup pintunya pelan-pelan aja biar kamar tetap tenang.'
+      ]
+    },
+    {
+      expression: 'proud',
+      lines: [
+        'Melihat Ayah tidur pulas gini bikin aku makin semangat belajar dan nabung supaya bisa mandiri nanti.'
+      ]
+    }
+  ]
+};
 
 export class NPCManager {
   /**
@@ -16,6 +93,8 @@ export class NPCManager {
     this.scene = scene;
     this.npcs = [];
     this.activeNpc = null;
+    this._sharedParentBedSprite = null;
+    this._monologueCursor = { npc_ibu: 0, npc_ayah: 0 };
 
     for (const def of (npcDefs || [])) {
       this._spawnNPC(def);
@@ -23,6 +102,11 @@ export class NPCManager {
   }
 
   setNPCs(npcDefs) {
+    if (this._sharedParentBedSprite && this._sharedParentBedSprite.destroy) {
+      this._sharedParentBedSprite.destroy();
+    }
+    this._sharedParentBedSprite = null;
+
     for (const npc of this.npcs) {
       if (npc.shadow && npc.shadow.destroy) npc.shadow.destroy();
       if (npc.body && npc.body.destroy) npc.body.destroy();
@@ -43,7 +127,7 @@ export class NPCManager {
     const id = def.id;
     const assetId = def.assetId;
 
-    // 1. Always prefer the individual 4-frame Stardew x Citampi animated spritesheet!
+    // 1. Always prefer the individual 6-frame Stardew x Citampi animated spritesheet!
     const idMap = {
       npc_ibu: 'npc_ibu',
       npc_ayah: 'npc_ayah',
@@ -78,7 +162,6 @@ export class NPCManager {
       npc_nadia: 'npc_kak_nadia',
     };
 
-    // Individual assetId (e.g. npc_siswa_1, npc_warga_bapak_peci, npc_budi) takes top priority
     const isLegacyMultiSheet = assetId === 'npc_sheet_family' || assetId === 'npc_sheet_friends' || assetId === 'npc_sheet_vendors';
     if (assetId && !isLegacyMultiSheet && scene.textures.exists(assetId)) {
       return { textureKey: assetId, frame: 0 };
@@ -93,7 +176,6 @@ export class NPCManager {
       return { textureKey: id, frame: 0 };
     }
 
-    // Legacy multi-NPC spritesheet fallback
     if (assetId && scene.textures.exists(assetId)) {
       let frame = def.frame ?? 0;
       if (assetId === 'npc_sheet_family') {
@@ -119,7 +201,60 @@ export class NPCManager {
     const x = def.x * ts + ts / 2;
     const y = def.y * ts + ts / 2;
 
-    // Grounded Stardew-style soft drop shadow (crisp grounding on both asphalt & bright interior tiles)
+    // ── SPECIAL CASE: Sleeping Parents (Ibu & Ayah tucked into master bed, 22:00–05:00) ──
+    if (def.sleeping) {
+      if (!this._sharedParentBedSprite && scene.textures.exists('furn_kasur_ortu_tidur')) {
+        // Exact 1:1 alignment over `fur_kasur_ortu` (x: 12.5, y: 2, w: 3, h: 3.5 -> center 14.0*32, bottom 5.5*32)
+        const bedSprite = scene.add.image(14.0 * ts, 5.5 * ts, 'furn_kasur_ortu_tidur');
+        bedSprite.setOrigin(0.5, 1.0);
+        bedSprite.setDepth(5.5 * ts + 1); // 177 -> cleanly above empty bed (176), behind player below bed!
+        this._sharedParentBedSprite = bedSprite;
+      }
+
+      // Animated pixel Zzz sleep bubble right above Ibu (left pillow) or Ayah (right pillow)
+      const bx = (def.bedSide === 'right' ? 14.85 : 13.15) * ts;
+      const by = 2.55 * ts;
+      let bubble = null;
+      if (scene.textures.exists('ui_bubble_sleep')) {
+        bubble = scene.add.sprite(bx, by, 'ui_bubble_sleep', 0);
+        bubble.setOrigin(0.5, 1.0);
+        bubble.setDepth(650);
+      }
+
+      // Subtle compact [E] indicator right above sleep bubble when standing near the bed
+      const promptBubble = scene.add.container(bx, by - 30);
+      promptBubble.setDepth(1500);
+      promptBubble.setVisible(false);
+      const pBg = scene.add.rectangle(0, 0, 26, 16, 0xFFF8E6, 0.96);
+      pBg.setStrokeStyle(1.5, 0x4A250C);
+      const pTxt = scene.add.text(0, 0, 'E', {
+        font: 'bold 9px "Pixelify Sans", monospace',
+        fill: '#4A250C',
+      }).setOrigin(0.5);
+      promptBubble.add([pBg, pTxt]);
+
+      this.npcs.push({
+        def,
+        body: null,
+        shadow: null,
+        label: null,
+        bubble,
+        bubbleType: 'sleep',
+        bubbleBaseY: by,
+        bubblePhaseMs: def.bedSide === 'right' ? 520 : 0,
+        promptBubble,
+        x,
+        y,
+        sleeping: true,
+        interactRadius: 74,
+        inRange: false,
+        autoOpened: false,
+        idleState: null,
+      });
+      return;
+    }
+
+    // Grounded Stardew-style soft drop shadow
     const shadow = scene.add.ellipse(x, y + 3, 24, 10, 0x160E0A, 0.44);
     shadow.setStrokeStyle(1, 0x0B0705, 0.22);
     shadow.setDepth(y + 13);
@@ -137,7 +272,6 @@ export class NPCManager {
       body = scene.add.sprite(x, isChibi6 ? y + 3 : y + 4, textureKey, frame);
       body.setOrigin(0.5, isChibi6 ? 1.0 : 0.95);
       body.setDepth(y + 14);
-      // 4-frame legacy OR 6-frame v12.2 Chibi Anime Pixel idle spritesheet
       hasIdleAnim = totalFrames >= 4 && !textureKey.startsWith('npc_sheet_');
     } else {
       body = scene.add.container(x, y);
@@ -149,7 +283,6 @@ export class NPCManager {
       body.add([torso, head, outline]);
     }
 
-    // Desynchronized per-NPC idle breathing, blink, nod/glance & happy-greet timers!
     const nowMs = scene.time?.now || 0;
     const isChibi6 = totalFrames >= 6 && Boolean(textureKey) && !textureKey.startsWith('npc_sheet_');
     const idleState = {
@@ -167,7 +300,7 @@ export class NPCManager {
     };
 
     if (def.decorative) {
-      // Ambient background pixel character (animated breathing + blinking, no nameplate, non-interactive)
+      // Ambient background pixel character (animated breathing + blinking, NO bubble, non-interactive)
       if (body && def.flipX && typeof body.setFlipX === 'function') {
         body.setFlipX(true);
       }
@@ -176,6 +309,7 @@ export class NPCManager {
         body,
         shadow,
         label: null,
+        bubble: null,
         promptBubble: null,
         x,
         y,
@@ -187,43 +321,33 @@ export class NPCManager {
       return;
     }
 
-    // Name label — Diletakkan di atas kepala karakter (Rule 73 §6: validasi bentrok nama pemain vs NPC)
-    const store = scene.game.registry.get('store');
-    const playerName = store?.getState()?.character?.name;
-    let displayName = def.name || def.id || 'NPC';
-    if (playerName && displayName.trim().toLowerCase() === playerName.trim().toLowerCase()) {
-      displayName = def.altName || `${displayName} (NPC)`;
+    // v13.0 Animated Pixel Speech Bubble (`• • •`) above interactive NPCs — NO text nameplate!
+    const bubbleBaseY = y - (isChibi6 ? 58 : 62);
+    let bubble = null;
+    if (scene.textures.exists('ui_bubble_chat')) {
+      bubble = scene.add.sprite(x + 2, bubbleBaseY, 'ui_bubble_chat', 0);
+      bubble.setOrigin(0.5, 1.0);
+      bubble.setDepth(650);
     }
 
-    const labelOffsetY = isChibi6 ? 59 : 64;
-    const promptOffsetY = isChibi6 ? 80 : 88;
-    const label = scene.add.text(x, y - labelOffsetY, displayName, {
-      font: 'bold 10px "Pixelify Sans", sans-serif',
-      fill: '#FBF6EA',
-      backgroundColor: '#3B200E',
-      padding: { x: 6, y: 2 },
-    });
-    label.setOrigin(0.5, 1);
-    label.setDepth(600);
-
-    // Floating interaction prompt bubble — Melayang di atas label nama
-    const promptBubble = scene.add.container(x, y - promptOffsetY);
+    // Compact pixel `[E]` key badge right above the speech bubble when player approaches
+    const promptOffsetY = bubbleBaseY - 30;
+    const promptBubble = scene.add.container(x + 2, promptOffsetY);
     promptBubble.setDepth(1500);
     promptBubble.setVisible(false);
 
-    const promptBg = scene.add.rectangle(0, 0, 96, 20, 0xFFF8E6, 0.96);
-    promptBg.setStrokeStyle(2, 0x5E3418);
-    const promptText = scene.add.text(0, 0, '[E] Bicara', {
-      font: 'bold 10px "Pixelify Sans", sans-serif',
+    const promptBg = scene.add.rectangle(0, 0, 26, 16, 0xFFF8E6, 0.96);
+    promptBg.setStrokeStyle(1.5, 0x4A250C);
+    const promptText = scene.add.text(0, 0, 'E', {
+      font: 'bold 9px "Pixelify Sans", monospace',
       fill: '#4A250C',
     }).setOrigin(0.5);
     promptBubble.add([promptBg, promptText]);
 
-    // Subtle floating tween for prompt
     scene.tweens.add({
       targets: promptBubble,
-      y: y - (promptOffsetY + 4),
-      duration: 600,
+      y: promptOffsetY - 3,
+      duration: 550,
       yoyo: true,
       repeat: -1,
       ease: 'Sine.easeInOut'
@@ -233,17 +357,46 @@ export class NPCManager {
       def,
       body,
       shadow,
-      label,
+      label: null,
+      bubble,
+      bubbleType: 'chat',
+      bubbleBaseY,
+      bubblePhaseMs: Math.floor(Math.random() * 1200),
       promptBubble,
       x,
       y,
+      sleeping: false,
+      interactRadius: 54,
       inRange: false,
       autoOpened: false,
       idleState,
     });
   }
 
+  _updateBubbleAnim(npc, time) {
+    if (!npc.bubble || !npc.bubble.active) return;
+    const isSleep = npc.bubbleType === 'sleep';
+    const stepMs = isSleep ? 420 : 320;
+    const t = time + (npc.bubblePhaseMs || 0);
+    const frameIdx = Math.floor(t / stepMs) % 4;
+    if (npc.bubble._lastBubbleFrame !== frameIdx) {
+      npc.bubble._lastBubbleFrame = frameIdx;
+      npc.bubble.setFrame(frameIdx);
+    }
+    // Gentle vertical hover bob (slower & dreamier for Zzz sleep bubbles)
+    const bobPeriod = isSleep ? 2100 : 1450;
+    const bobAmp = isSleep ? 2.6 : 1.8;
+    npc.bubble.y = npc.bubbleBaseY + Math.sin((t / bobPeriod) * Math.PI * 2) * bobAmp;
+    const targetScale = npc.inRange ? 1.16 : 1.0;
+    if (npc.bubble.scaleX !== targetScale) {
+      npc.bubble.setScale(targetScale);
+    }
+  }
+
   _updateNpcIdle(npc, time) {
+    // Animate speech (...) or sleep (Zzz) pixel bubble for all interactive & sleeping NPCs
+    this._updateBubbleAnim(npc, time);
+
     const st = npc.idleState;
     if (!st || !st.hasIdleAnim || !npc.body || typeof npc.body.setFrame !== 'function') return;
 
@@ -268,12 +421,11 @@ export class NPCManager {
 
     // Smooth continuous grounded ribcage breathing curve (desynchronized per NPC!)
     const phase = ((time + st.breathOffsetMs) % st.breathPeriodMs) / st.breathPeriodMs;
-    const breathWave = 0.5 - 0.5 * Math.cos(phase * Math.PI * 2); // 0..1 smooth rise & fall
+    const breathWave = 0.5 - 0.5 * Math.cos(phase * Math.PI * 2);
 
     let nextFrame = 0;
     if (st.isChibi6 && npc.inRange && !npc.decorative) {
-      // Warm happy smiling eyes (^ ^) when player walks up to greet this NPC!
-      nextFrame = 4;
+      nextFrame = 4; // Warm happy smiling eyes (^ ^) when player walks up!
     } else if (time < st.blinkUntil) {
       nextFrame = 2; // Crisp closed-eyelash anime blink
     } else if (time < st.gestureUntil) {
@@ -287,7 +439,7 @@ export class NPCManager {
       npc.body.setFrame(nextFrame);
     }
 
-    // Smooth grounded squash-and-stretch breathing (anchored at feet -> visibly alive on mobile & web!)
+    // Smooth grounded squash-and-stretch breathing (anchored at feet)
     const boost = nextFrame === 4 ? 1.15 : 1.0;
     const sx = 1.012 - breathWave * 0.026 * boost;
     const sy = 0.992 + breathWave * 0.042 * boost;
@@ -305,27 +457,31 @@ export class NPCManager {
   update(time, player) {
     if (!player) return;
 
+    // Gentle peaceful breathing rise-and-fall on the shared sleeping parents bed sprite!
+    if (this._sharedParentBedSprite && this._sharedParentBedSprite.active) {
+      const sleepWave = 0.5 - 0.5 * Math.cos((time / 2400) * Math.PI * 2);
+      this._sharedParentBedSprite.setScale(1.0, 1.0 + sleepWave * 0.018);
+    }
+
     const px = player.x;
     const py = player.y;
     const uiContainer = document.getElementById('ui-container') || document.body;
 
     for (const npc of this.npcs) {
-      // Animate idle breathing, blinking & micro-gestures for ALL NPCs (main + school + ambient citizens!)
       this._updateNpcIdle(npc, time);
 
       if (npc.decorative) continue;
       const dx = px - npc.x;
       const dy = py - npc.y;
       const dist = Math.sqrt(dx * dx + dy * dy);
-      const inRange = dist < 54;
+      const inRange = dist < (npc.interactRadius || 54);
 
       if (inRange) {
         if (!npc.inRange) {
           npc.inRange = true;
-          npc.promptBubble.setVisible(true);
+          if (npc.promptBubble) npc.promptBubble.setVisible(true);
         }
 
-        // Buka dialog HANYA jika pemain menekan tombol interaksi [E] atau [Space]
         const keyEDown = this.scene.keyE && Phaser.Input.Keyboard.JustDown(this.scene.keyE);
         const keySpaceDown = this.scene.keySpace && Phaser.Input.Keyboard.JustDown(this.scene.keySpace);
 
@@ -335,9 +491,8 @@ export class NPCManager {
       } else {
         if (npc.inRange) {
           npc.inRange = false;
-          npc.promptBubble.setVisible(false);
+          if (npc.promptBubble) npc.promptBubble.setVisible(false);
 
-          // Jika pemain menjauh (keluar dari jangkauan), tutup dialog otomatis bila aktif untuk NPC ini
           if (this.activeNpc === npc) {
             closeNPCDialog();
             this.activeNpc = null;
@@ -345,6 +500,18 @@ export class NPCManager {
         }
       }
     }
+  }
+
+  /**
+   * Look up an active NPC by ID and open its dialogue (or sleeping monologue).
+   * Used by World.js._triggerCurrentInteraction for both Keyboard & Android Touch!
+   */
+  openDialogById(npcId) {
+    const npc = this.npcs.find(n => !n.decorative && n.def?.id === npcId);
+    if (!npc) return false;
+    const uiContainer = document.getElementById('ui-container') || document.body;
+    this.openDialog(npc, uiContainer);
+    return true;
   }
 
   _resolveDialogId(npcDef) {
@@ -371,9 +538,23 @@ export class NPCManager {
   openDialog(npc, container) {
     this.activeNpc = npc;
 
+    // v13.0 Sleeping Parents -> warm solo Player monologue (does NOT wake parents!)
+    if (npc?.sleeping || npc?.def?.sleeping) {
+      const id = npc.def?.id || 'npc_ibu';
+      const pool = SLEEPING_PARENT_MONOLOGUES[id] || SLEEPING_PARENT_MONOLOGUES.npc_ibu;
+      const idx = this._monologueCursor[id] || 0;
+      const picked = pool[idx % pool.length];
+      this._monologueCursor[id] = idx + 1;
+      showPlayerMonologue(picked.lines, {
+        expression: picked.expression || 'thinking',
+        onClose: () => { this.activeNpc = null; }
+      });
+      return;
+    }
+
     // Charming Stardew-style friendly micro-hop when greeted
     if (npc?.body && this.scene?.tweens) {
-      const baseY = npc.y + 4;
+      const baseY = npc.y + (npc.idleState?.isChibi6 ? 3 : 4);
       this.scene.tweens.killTweensOf(npc.body);
       npc.body.y = baseY;
       this.scene.tweens.add({
@@ -386,7 +567,6 @@ export class NPCManager {
       });
     }
 
-    // Use Rule 71 Dialogue Box with Character Portraits for all NPCs
     const dialogId = this._resolveDialogId(npc.def);
     if (dialogId) {
       startDialogue(dialogId, npc.def.id, () => {
@@ -398,11 +578,8 @@ export class NPCManager {
     createNPCDialog(
       container,
       npc.def,
-      (choiceId) => {
-        // Choice selected
-      },
+      () => {},
       () => {
-        // Closed
         this.activeNpc = null;
       }
     );

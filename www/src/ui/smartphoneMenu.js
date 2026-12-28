@@ -20,6 +20,7 @@ import { getCash, getSavings, getTotalExpense, addEntry, createRentEntry, create
 import { STAT_DEFINITIONS, normalizeStats, getStatRank, getAverageStat, getEffectiveMaxEnergy } from '../domain/characterStats.js';
 import { NPC_REGISTRY, normalizeAffinity, getAffinityStageInfo, XP_PER_STAGE } from '../domain/affinity.js';
 import { formatNpcWhereabouts, getNPCsAtMap } from '../domain/npcSchedule.js';
+import { getDayOfWeek, getMonthName, formatCalendarDate } from '../domain/clock.js';
 import { normalizeBlessing } from '../domain/blessing.js';
 import { normalizeLifeStage, getLifeStageLabel } from '../domain/lifeStage.js';
 import { getHousingInfo, getPostSmaHousingOptions, normalizeHousing } from '../domain/housing.js';
@@ -184,14 +185,18 @@ export function openSmartphoneMenu(container, store, options = {}) {
     const state = store?.getState?.() || {};
     const clock = state.clock || {};
     const day = clock.day || 1;
+    const month = clock.month || 1;
+    const year = clock.year || 1;
     const totalMin = (clock.gameMinutes !== undefined) ? (clock.gameMinutes % 1440) : (clock.timeOfDay ?? 480);
     const hh = String(Math.floor(totalMin / 60) % 24).padStart(2, '0');
     const mm = String(Math.floor(totalMin % 60)).padStart(2, '0');
-    const dayCode = DAY_SHORT[(day - 1) % 7] || 'SEN';
+    const dow = getDayOfWeek({ day, month, year });
+    const dayCode = DAY_SHORT[dow - 1] || 'SEN';
+    const monShort = getMonthName(month).slice(0, 3);
     const energyPct = Math.max(0, Math.min(100, Math.round(((state.energy?.current ?? 100) / (state.energy?.max ?? 100)) * 100)));
 
     sbTime.textContent = `${hh}:${mm}`;
-    sbDay.textContent = `${dayCode} · H${day}`;
+    sbDay.textContent = `${dayCode} · ${day} ${monShort} Th${year}`;
     sbBat.textContent = `EN ${energyPct}%`;
   }
 
@@ -920,7 +925,7 @@ export function openSmartphoneMenu(container, store, options = {}) {
       const left = document.createElement('div');
       left.className = 'ph-tx-left';
       left.appendChild(Object.assign(document.createElement('strong'), { textContent: e.description || 'Transaksi' }));
-      left.appendChild(Object.assign(document.createElement('span'), { textContent: `Bln ${e.month || 1} · Hari ${e.day || 1}` }));
+      left.appendChild(Object.assign(document.createElement('span'), { textContent: formatCalendarDate(e.day || 1, e.month || 1, e.year || state?.clock?.year || 1) }));
 
       const amt = document.createElement('strong');
       amt.className = `ph-tx-amt ${info.type}`;

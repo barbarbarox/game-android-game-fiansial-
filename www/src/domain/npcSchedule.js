@@ -9,6 +9,7 @@
  */
 
 import { NPC_REGISTRY } from './affinity.js';
+import { getDayOfWeek } from './clock.js';
 
 export const MAP_LABELS = {
   home: 'Rumah',
@@ -175,23 +176,23 @@ export const NPC_SCHEDULES = {
     { days: 'all', start: h(5, 0), end: h(9, 30), mapId: 'home', x: 20, y: 13.5, activity: 'Menyiapkan sarapan di dapur' },
     { days: 'all', start: h(9, 30), end: h(11, 0), mapId: 'minimarket', x: 10, y: 8, activity: 'Belanja kebutuhan dapur di Mini Mart' },
     { days: 'all', start: h(11, 0), end: h(22, 0), mapId: 'home', x: 20, y: 13.5, activity: 'Mengurus rumah & memasak' },
-    { days: 'all', start: h(22, 0), end: h(24, 0), mapId: 'home', x: 15, y: 5, activity: 'Beristirahat di kamar' },
-    { days: 'all', start: h(0, 0), end: h(5, 0), mapId: 'home', x: 15, y: 5, activity: 'Beristirahat di kamar' }
+    { days: 'all', start: h(22, 0), end: h(24, 0), mapId: 'home', x: 12.9, y: 4.9, activity: 'Tertidur pulas di kamar', sleeping: true, bedSide: 'left' },
+    { days: 'all', start: h(0, 0), end: h(5, 0), mapId: 'home', x: 12.9, y: 4.9, activity: 'Tertidur pulas di kamar', sleeping: true, bedSide: 'left' }
   ],
 
   npc_ayah: [
-    // Senin-Jumat: pagi di rumah -> kerja di Gedung Perkantoran -> sore/malam di rumah
+    // Senin-Jumat: pagi di rumah -> kerja di Gedung Perkantoran -> sore/malam di rumah -> tidur 22:00
     { days: 'weekday', start: h(5, 0), end: h(7, 30), mapId: 'home', x: 12, y: 15.5, activity: 'Sarapan & minum kopi sebelum kerja' },
     { days: 'weekday', start: h(7, 30), end: h(16, 30), mapId: 'kantor', x: 11, y: 6.5, activity: 'Bekerja di Gedung Perkantoran' },
     { days: 'weekday', start: h(16, 30), end: h(22, 0), mapId: 'home', x: 12, y: 15.5, activity: 'Bersantai bersama keluarga di rumah' },
-    { days: 'weekday', start: h(22, 0), end: h(24, 0), mapId: 'home', x: 17, y: 5, activity: 'Beristirahat di kamar' },
-    { days: 'weekday', start: h(0, 0), end: h(5, 0), mapId: 'home', x: 17, y: 5, activity: 'Beristirahat di kamar' },
-    // Sabtu-Minggu: rumah -> masjid siang -> rumah
+    { days: 'weekday', start: h(22, 0), end: h(24, 0), mapId: 'home', x: 14.3, y: 4.9, activity: 'Tertidur pulas di kamar', sleeping: true, bedSide: 'right' },
+    { days: 'weekday', start: h(0, 0), end: h(5, 0), mapId: 'home', x: 14.3, y: 4.9, activity: 'Tertidur pulas di kamar', sleeping: true, bedSide: 'right' },
+    // Sabtu-Minggu: rumah -> masjid siang -> rumah -> tidur 22:00
     { days: 'weekend', start: h(5, 0), end: h(11, 30), mapId: 'home', x: 12, y: 15.5, activity: 'Santai akhir pekan di rumah' },
     { days: 'weekend', start: h(11, 30), end: h(13, 30), mapId: 'masjid', x: 6, y: 12.5, activity: 'Beribadah di Masjid Al-Harmoni' },
     { days: 'weekend', start: h(13, 30), end: h(22, 0), mapId: 'home', x: 12, y: 15.5, activity: 'Kumpul keluarga di rumah' },
-    { days: 'weekend', start: h(22, 0), end: h(24, 0), mapId: 'home', x: 17, y: 5, activity: 'Beristirahat di kamar' },
-    { days: 'weekend', start: h(0, 0), end: h(5, 0), mapId: 'home', x: 17, y: 5, activity: 'Beristirahat di kamar' }
+    { days: 'weekend', start: h(22, 0), end: h(24, 0), mapId: 'home', x: 14.3, y: 4.9, activity: 'Tertidur pulas di kamar', sleeping: true, bedSide: 'right' },
+    { days: 'weekend', start: h(0, 0), end: h(5, 0), mapId: 'home', x: 14.3, y: 4.9, activity: 'Tertidur pulas di kamar', sleeping: true, bedSide: 'right' }
   ],
 
   npc_sri: [
@@ -282,8 +283,7 @@ function matchesDayRule(ruleDays, dayOfWeek) {
  * @returns {{ npcId: string, mapId: string, x: number, y: number, activity: string, mapLabel: string }|null}
  */
 export function getNpcLocation(npcId, clock = {}, options = {}) {
-  const dayNum = clock.day ?? 1;
-  const dayOfWeek = ((dayNum - 1) % 7) + 1;
+  const dayOfWeek = getDayOfWeek(clock);
   const rawMin = clock.timeOfDay ?? (clock.gameMinutes ?? 360);
   const minuteOfDay = ((Math.floor(rawMin) % 1440) + 1440) % 1440;
 
@@ -327,6 +327,8 @@ export function getNpcLocation(npcId, clock = {}, options = {}) {
         x: slot.x,
         y: slot.y,
         activity: slot.activity,
+        sleeping: Boolean(slot.sleeping),
+        bedSide: slot.bedSide || null,
         mapLabel: MAP_LABELS[slot.mapId] || slot.mapId
       };
     }
@@ -354,6 +356,8 @@ export function getNPCsAtMap(mapId, clock = {}, options = {}) {
         ...meta,
         x: loc.x,
         y: loc.y,
+        sleeping: Boolean(loc.sleeping),
+        bedSide: loc.bedSide || null,
         currentActivity: loc.activity
       });
     }
@@ -382,5 +386,5 @@ export function formatNpcWhereabouts(npcId, clock = {}, options = {}) {
  */
 export function getMapNpcScheduleSignature(mapId, clock = {}, options = {}) {
   const list = getNPCsAtMap(mapId, clock, options);
-  return list.map(n => `${n.id}@${n.x},${n.y}`).join('|');
+  return list.map(n => `${n.id}@${n.x},${n.y}${n.sleeping ? ':Z' : ''}`).join('|');
 }

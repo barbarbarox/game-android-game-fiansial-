@@ -133,6 +133,10 @@ export class Preload extends Phaser.Scene {
     this.load.spritesheet('critter_cat_oren', 'assets/props/critter_cat_oren.png', { frameWidth: 32, frameHeight: 32 });
     this.load.spritesheet('critter_cat_calico', 'assets/props/critter_cat_calico.png', { frameWidth: 32, frameHeight: 32 });
     this.load.spritesheet('critter_butterflies', 'assets/props/critter_butterflies.png', { frameWidth: 16, frameHeight: 16 });
+    // v13.0 Animated Pixel Speech Bubble (...), Sleep Bubble (Zzz) & Sleeping Parents Master Bed
+    this.load.spritesheet('ui_bubble_chat', 'assets/ui/ui_bubble_chat.png', { frameWidth: 28, frameHeight: 24 });
+    this.load.spritesheet('ui_bubble_sleep', 'assets/ui/ui_bubble_sleep.png', { frameWidth: 28, frameHeight: 24 });
+    this.load.image('furn_kasur_ortu_tidur', 'assets/furniture/home/furn_kasur_ortu_tidur.png');
 
     // Load E4 furniture and portraits
     this.load.image('furn_kasur_single', 'assets/furniture/kamar_pemain/furn_kasur_single.png');

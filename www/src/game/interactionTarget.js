@@ -73,8 +73,9 @@ export function findBestInteractionTarget(player, interactables = [], npcs = [],
     const nx = (npc.x !== undefined ? npc.x * 32 + 16 : npc.pixelX ?? 0);
     const ny = (npc.y !== undefined ? npc.y * 32 + 24 : npc.pixelY ?? 0);
     const dist = Math.hypot(nx - px, ny - py);
+    const maxRange = npc.sleeping ? (range + 30) : (range + 10);
 
-    if (dist <= range + 10) {
+    if (dist <= maxRange) {
       const penalty = calculateFacingPenalty(facing, nx - px, ny - py, maxPenalty);
       const isObjective = objectiveTargetId && (npc.id === objectiveTargetId || npc.dialogId === objectiveTargetId);
       const bonus = (config.npcBonusPx ?? 20) + (isObjective ? (config.objectiveBonusPx ?? 40) : 0);
@@ -87,7 +88,7 @@ export function findBestInteractionTarget(player, interactables = [], npcs = [],
         id: npc.id,
         score,
         dist,
-        prompt: `E · Bicara dengan ${name}`,
+        prompt: npc.sleeping ? `E · Lihat ${name} (Sedang Tidur)` : `E · Bicara dengan ${name}`,
         x: nx,
         y: ny
       });

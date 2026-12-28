@@ -12,6 +12,7 @@
 import { getCash, getSavings } from '../domain/ledger.js';
 import { subscribe, DOMAIN_EVENTS } from '../domain/events.js';
 import { MAP_LABELS } from '../domain/npcSchedule.js';
+import { DAYS_OF_WEEK, getDayOfWeek, formatCalendarDate } from '../domain/clock.js';
 import { createSvgIcon } from './icons.js';
 
 function makeIcon(src, alt = '') {
@@ -77,7 +78,7 @@ export function createHUD(
   dateBox.className = 'hm-inset-box hm-date-box';
   const dateText = document.createElement('span');
   dateText.className = 'hm-date-text';
-  dateText.textContent = 'Hari 1 · Bln 1';
+  dateText.textContent = '1 Juli Tahun 1';
   dateBox.appendChild(dateText);
   infoCol.appendChild(dateBox);
 
@@ -282,6 +283,7 @@ export function createHUD(
   function applyClockToHUD(clock) {
     const day = clock.day || 1;
     const month = clock.month || 1;
+    const year = clock.year || 1;
     const totalMin = (clock.gameMinutes !== undefined) ? (clock.gameMinutes % 1440) : (clock.timeOfDay ?? (6 * 60));
 
     const hours = Math.floor(totalMin / 60) % 24;
@@ -289,12 +291,14 @@ export function createHUD(
     const hh = String(hours).padStart(2, '0');
     const mm = String(mins).padStart(2, '0');
 
-    const dayKey = `${day}:${month}`;
+    const dayKey = `${day}:${month}:${year}`;
     if (prevHud.dayKey !== dayKey) {
       prevHud.dayKey = dayKey;
-      const dayName = DAY_NAMES[(day - 1) % 7] || 'Senin';
+      const dow = getDayOfWeek({ day, month, year });
+      const dayName = DAYS_OF_WEEK[dow - 1] || 'Senin';
       dayPill.textContent = dayName.toUpperCase();
-      dateText.textContent = `Hari ${day} · Bln ${month}`;
+      dayTab.classList.toggle('weekend', dow === 6 || dow === 7);
+      dateText.textContent = formatCalendarDate(day, month, year);
     }
 
     const timeStr = `${hh}:${mm}`;

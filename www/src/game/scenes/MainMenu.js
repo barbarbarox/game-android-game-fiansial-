@@ -10,6 +10,7 @@
 import { hasValidSave, loadGame } from '../../state/persistence.js';
 import { createStore } from '../../state/store.js';
 import { STORY_CHAPTERS } from '../../domain/story.js';
+import { formatCalendarDate } from '../../domain/clock.js';
 import { playStoryChapter } from '../../ui/storyCutscene.js';
 import { createSvgIcon } from '../../ui/icons.js';
 import { audioManager } from '../audioManager.js';
@@ -52,7 +53,7 @@ export class MainMenu extends Phaser.Scene {
     const verBg = this.add.rectangle(width - 12, height - 10, 212, 20, 0x4E3018, 0.72)
       .setOrigin(1, 1).setStrokeStyle(1, 0xD8B074, 0.8).setDepth(19);
     verBg.setVisible(true);
-    this.add.text(width - 20, height - 14, 'v12.11 · Life Journey — Kampung Halaman', {
+    this.add.text(width - 20, height - 14, 'v13.0 · Life Journey — Kampung Halaman', {
       font: 'bold 10px "Silkscreen", monospace',
       fill: '#FFF5DC',
     }).setOrigin(1, 1).setDepth(20);
@@ -244,7 +245,7 @@ export class MainMenu extends Phaser.Scene {
         const age = savedState.lifeStage?.age || 17;
         const stg = savedState.lifeStage?.stage === 'post_sma' ? 'Pasca-SMA' : 'SMA';
         const clk = savedState.clock || {};
-        saveInfoText = `${nm} · ${age} Thn (${stg}) · Bln ${clk.month || 1} Hari ${clk.day || 1}`;
+        saveInfoText = `${nm} · ${age} Thn (${stg}) · ${formatCalendarDate(clk.day || 1, clk.month || 1, clk.year || 1)}`;
       }
     }
 

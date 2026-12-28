@@ -1,9 +1,12 @@
 /**
- * clock.js — Game clock & 24-Hour Time System for Life Journey (v7).
+ * clock.js — Game clock, 24-Hour Time & Real Indonesian Calendar System (Life Journey v13.0).
  *
  * 1 game minute = 1 real second (60 game min = 1 real min, 1440 game min = 24 real min).
- * 1 month = 28 days (4 weeks @ 7 days: Senin - Minggu).
- * New game starts: Day 1 (Senin), 06:00 (minute 360), Year 1.
+ * Calendar uses real Indonesian month lengths starting in Juli (tahun ajaran SMA):
+ *   Juli (31), Agustus (31), September (30), Oktober (31), November (30), Desember (31),
+ *   Januari (31), Februari (28), Maret (31), April (30), Mei (31), Juni (30) -> 365 hari/tahun.
+ * Weekdays (Senin - Minggu) run continuously across months & years without resetting!
+ * New game starts: Senin, 1 Juli Tahun 1, 06:00 (minute 360).
  */
 
 export const DAYS_OF_WEEK = [
@@ -16,7 +19,76 @@ export const DAYS_OF_WEEK = [
   'Minggu'
 ];
 
-export const DAYS_PER_MONTH = 28;
+export const MONTH_NAMES = [
+  'Juli',
+  'Agustus',
+  'September',
+  'Oktober',
+  'November',
+  'Desember',
+  'Januari',
+  'Februari',
+  'Maret',
+  'April',
+  'Mei',
+  'Juni'
+];
+
+export const MONTH_LENGTHS = [31, 31, 30, 31, 30, 31, 31, 28, 31, 30, 31, 30];
+
+export const DAYS_PER_MONTH = 30;
+
+export function getMonthName(month = 1) {
+  const idx = ((Math.max(1, Math.floor(month || 1)) - 1) % 12 + 12) % 12;
+  return MONTH_NAMES[idx] || 'Juli';
+}
+
+export function getDaysInMonth(month = 1) {
+  const idx = ((Math.max(1, Math.floor(month || 1)) - 1) % 12 + 12) % 12;
+  return MONTH_LENGTHS[idx] || 30;
+}
+
+/**
+ * Compute exact 0-based elapsed calendar days since 1 Juli Tahun 1 (Senin).
+ * Ensures continuous Senin..Minggu weekdays across 31/30/28-day months and years.
+ */
+export function getTotalDaysFromCalendar(day = 1, month = 1, year = 1) {
+  const safeYear = Math.max(1, Math.floor(year || 1));
+  const safeMonth = Math.max(1, Math.min(12, Math.floor(month || 1)));
+  const safeDay = Math.max(1, Math.floor(day || 1));
+  let elapsed = (safeYear - 1) * 365;
+  for (let m = 0; m < safeMonth - 1; m++) {
+    elapsed += MONTH_LENGTHS[m];
+  }
+  elapsed += (safeDay - 1);
+  return elapsed;
+}
+
+/**
+ * Returns ISO-style day of week: 1 = Senin ... 6 = Sabtu, 7 = Minggu.
+ * Continuous across month and year transitions!
+ */
+export function getDayOfWeek(clock = {}) {
+  const day = clock.day ?? (1 + Math.floor((clock.gameMinutes ?? 0) / 1440));
+  const month = clock.month ?? 1;
+  const year = clock.year ?? 1;
+  const elapsed = getTotalDaysFromCalendar(day, month, year);
+  return ((elapsed % 7) + 7) % 7 + 1;
+}
+
+export function isWeekend(clock = {}) {
+  const dow = getDayOfWeek(clock);
+  return dow === 6 || dow === 7;
+}
+
+/**
+ * Formats calendar date in exact Indonesian relative-year style, e.g. "21 Juli Tahun 1".
+ */
+export function formatCalendarDate(day = 1, month = 1, year = 1) {
+  const d = Math.max(1, Math.floor(day || 1));
+  const y = Math.max(1, Math.floor(year || 1));
+  return `${d} ${getMonthName(month)} Tahun ${y}`;
+}
 
 export const DEFAULT_OPENING_HOURS = {
   school: { openMinute: 6 * 60 + 30, closeMinute: 15 * 60 + 30, days: [1, 2, 3, 4, 5] },
@@ -72,15 +144,18 @@ export function isLocationOpen(locationId, clock, openingHours = DEFAULT_OPENING
     return { open: true, openMinute: 0, closeMinute: 1440 };
   }
 
-  const dayNumber = clock.day ?? (1 + Math.floor((clock.gameMinutes ?? 0) / 1440));
-  const dayOfWeek = ((dayNumber - 1) % 7) + 1;
-  const minuteOfDay = (clock.gameMinutes ?? (clock.timeOfDay ?? 360)) % 1440;
+  const dayOfWeek = getDayOfWeek(clock);
+  const minuteOfDay = ((clock.gameMinutes ?? (clock.timeOfDay ?? 360)) % 1440 + 1440) % 1440;
 
   if (rule.days && !rule.days.includes(dayOfWeek)) {
     const dayName = DAYS_OF_WEEK[dayOfWeek - 1] || 'Hari ini';
+    const isSchoolArea = locationId === 'school' || locationId === 'kantin';
+    const reason = isSchoolArea
+      ? `SMA Negeri 1 libur hari ${dayName}! Kembali masuk hari Senin pukul 06:30.`
+      : `Tutup pada hari ${dayName}.`;
     return {
       open: false,
-      reason: `Tutup pada hari ${dayName}.`,
+      reason,
       openMinute: rule.openMinute,
       closeMinute: rule.closeMinute
     };
@@ -112,7 +187,7 @@ export function getTimeUntilWakeup(clock, targetWakeMinute = 360) {
 
 export function formatClock(clock) {
   const totalMin = clock.gameMinutes ?? (clock.timeOfDay ?? 360);
-  const minuteOfDay = totalMin % 1440;
+  const minuteOfDay = ((totalMin % 1440) + 1440) % 1440;
   const hours = Math.floor(minuteOfDay / 60);
   const mins = minuteOfDay % 60;
   const hh = String(hours).padStart(2, '0');
@@ -121,19 +196,25 @@ export function formatClock(clock) {
   const day = clock.day ?? (1 + Math.floor(totalMin / 1440));
   const month = clock.month ?? 1;
   const year = clock.year ?? 1;
-  const dayIndex = (day - 1) % 7;
+  const dayOfWeek = getDayOfWeek({ day, month, year });
+  const dayIndex = dayOfWeek - 1;
   const dayName = DAYS_OF_WEEK[dayIndex] || 'Senin';
+  const monthName = getMonthName(month);
+  const calendarDate = formatCalendarDate(day, month, year);
   const phaseInfo = getTimeOfDayPhase(minuteOfDay);
 
   return {
     day,
     month,
+    monthName,
     year,
     dayIndex,
-    dayOfWeek: dayIndex + 1,
+    dayOfWeek,
     dayName,
+    isWeekend: dayOfWeek === 6 || dayOfWeek === 7,
     timeString: `${hh}:${mm}`,
-    dateString: `Hari ${day} · Bln ${month}`,
+    calendarDate,
+    dateString: calendarDate,
     minuteOfDay,
     phase: phaseInfo.phase,
     skyClass: phaseInfo.skyClass,
@@ -187,31 +268,40 @@ function advanceTimeSubstep(clock, stepMinutes, openingHours) {
       totalDays += 1;
       day += 1;
 
-      events.push({
-        type: 'dayChanged',
-        day,
-        month,
-        year,
-        dayOfWeek: ((day - 1) % 7) + 1,
-        totalDays
-      });
-
-      if (((day - 1) % 7) + 1 === 1) {
-        events.push({ type: 'allowance_due', day, month, year, reason: 'weekly_allowance' });
-      }
-
-      if (day > DAYS_PER_MONTH) {
-        const oldMonth = month;
+      const monthLen = getDaysInMonth(month);
+      let rolledMonth = false;
+      let oldMonth = month;
+      if (day > monthLen) {
+        oldMonth = month;
         month += 1;
         day = 1;
-        events.push({ type: 'monthChanged', oldMonth, newMonth: month, day: 1, year });
-
-        // Continuous year progression (v7: SMA -> Post-SMA -> ongoing life simulation!)
+        rolledMonth = true;
         if (month > 12) {
           month = 1;
           year += 1;
           events.push({ type: 'yearChanged', newYear: year });
         }
+      }
+
+      const dow = getDayOfWeek({ day, month, year });
+
+      events.push({
+        type: 'dayChanged',
+        day,
+        month,
+        monthName: getMonthName(month),
+        year,
+        dayOfWeek: dow,
+        dayName: DAYS_OF_WEEK[dow - 1] || 'Senin',
+        totalDays
+      });
+
+      if (dow === 1) {
+        events.push({ type: 'allowance_due', day, month, year, reason: 'weekly_allowance' });
+      }
+
+      if (rolledMonth) {
+        events.push({ type: 'monthChanged', oldMonth, newMonth: month, monthName: getMonthName(month), day: 1, year });
       }
     }
   }

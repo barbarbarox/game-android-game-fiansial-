@@ -20,7 +20,7 @@ import {
   addAffinityPoints, listGiftableItems, giveItemToNPC, XP_PER_STAGE
 } from '../domain/affinity.js';
 import { applyStatGain, ACTIVITY_STAT_GAINS } from '../domain/characterStats.js';
-import { getTimeOfDay } from '../domain/clock.js';
+import { getTimeOfDay, getDayOfWeek } from '../domain/clock.js';
 import { showTimeSkip } from './timeSkip.js';
 import { emit, DOMAIN_EVENTS } from '../domain/events.js';
 import { audioManager } from '../game/audioManager.js';
@@ -49,7 +49,7 @@ function getDialogueContext(state = {}) {
   const phase = getTimeOfDay(clock);
   const day = clock.day || 1;
   const month = clock.month || 1;
-  const dayOfWeek = ((day - 1) % 7) + 1;
+  const dayOfWeek = getDayOfWeek(clock);
   const isWeekend = dayOfWeek === 6 || dayOfWeek === 7;
   const allowanceClaimedThisMonth = Boolean(
     state.ledger?.entries?.some(e => (e.kind === 'allowance' || e.type === 'allowance') && (e.month || 1) === month)
@@ -832,10 +832,13 @@ function executeEffects(effects = []) {
           store.setState({ gasoline: res.newGasoline });
           emit(DOMAIN_EVENTS.REFUELED, { gasoline: res.newGasoline });
         }
+        const isStudyAct = ['pelajaran_sekolah', 'ikut_pelajaran', 'belajar_mandiri', 'baca_buku', 'baca_perpus', 'baca_perpustakaan', 'kuliah_kelas', 'kuliah_sesi'].includes(actId);
         const minutes = actId === 'pelajaran_sekolah' ? 120 : (actId === 'main_game' || actId?.startsWith('gym_') ? 60 : 30);
         showTimeSkip({
-          title: `Aktivitas: ${actId}`,
+          title: isStudyAct ? 'Sesi Belajar' : `Aktivitas: ${actId}`,
           minutes,
+          mode: isStudyAct ? 'study' : 'default',
+          displayDurationMs: isStudyAct ? 2800 : 1000,
           onComplete: () => {
             if (window.__LJ__) window.__LJ__.advanceTime(minutes, actId);
             emit(DOMAIN_EVENTS.ACTIVITY_COMPLETED, { activityId: actId });
@@ -958,6 +961,14 @@ export async function startDialogue(dialogueOrId, npcId = null, onClose = null, 
     if (playerPlaceholder) playerPlaceholder.classList.add('hidden');
   }
 
+  // Restore normal two-portrait & quick-action controls (in case previous was a solo player monologue)
+  const npcWrap = document.getElementById('dlg-npc-portrait');
+  if (npcWrap) npcWrap.classList.remove('hidden');
+  const chatBtn = document.getElementById('dlg-btn-chat');
+  const giftBtn = document.getElementById('dlg-btn-gift');
+  if (chatBtn) chatBtn.classList.remove('hidden');
+  if (giftBtn) giftBtn.classList.remove('hidden');
+
   // NPC Anime Portrait (always canonical v7 anime portrait + v7.5 expressions!)
   const npcImg = document.querySelector('#dlg-npc-portrait .portrait-img');
   const portraitSrc = meta?.portrait || dialogue.portrait;
@@ -993,6 +1004,13 @@ export function closeDialogue() {
   const drawer = document.getElementById('dlg-gift-drawer');
   if (drawer) drawer.classList.add('hidden');
 
+  const npcWrap = document.getElementById('dlg-npc-portrait');
+  if (npcWrap) npcWrap.classList.remove('hidden');
+  const chatBtn = document.getElementById('dlg-btn-chat');
+  const giftBtn = document.getElementById('dlg-btn-gift');
+  if (chatBtn) chatBtn.classList.remove('hidden');
+  if (giftBtn) giftBtn.classList.remove('hidden');
+
   if (dialogueContainer) {
     dialogueContainer.classList.remove('visible');
     dialogueContainer.classList.add('hidden');
@@ -1006,6 +1024,76 @@ export function closeDialogue() {
     onDialogueClose = null;
     cb();
   }
+}
+
+/**
+ * Show a solo internal Player monologue (e.g. when checking on sleeping parents at 22:00-05:00).
+ * Displays ONLY the player's anime portrait without waking or displaying an NPC portrait.
+ * @param {string|string[]} lines
+ * @param {{ expression?: string, onClose?: Function }} [options]
+ */
+export function showPlayerMonologue(lines, options = {}) {
+  ensureDialogueDOM();
+  const list = Array.isArray(lines) ? lines.filter(Boolean) : [String(lines || '')].filter(Boolean);
+  if (list.length === 0) return false;
+
+  const expr = options.expression || 'thinking';
+  const nodes = {};
+  list.forEach((line, i) => {
+    const id = i === 0 ? 'start' : `line_${i}`;
+    nodes[id] = {
+      id,
+      speaker: 'player',
+      text: line,
+      playerExpression: expr,
+      skipTimeGreeting: true,
+      next: i + 1 < list.length ? `line_${i + 1}` : null
+    };
+  });
+
+  currentDialogue = {
+    id: '__player_monologue__',
+    npcId: '',
+    npcName: '',
+    nodes
+  };
+  currentNpcId = '';
+  onDialogueClose = options.onClose || null;
+
+  const hotbar = document.getElementById('hud-hotbar');
+  if (hotbar) hotbar.style.display = 'none';
+
+  // Spotlight ONLY player portrait; hide NPC portrait, affinity pill, chat & gift controls
+  const npcWrap = document.getElementById('dlg-npc-portrait');
+  if (npcWrap) npcWrap.classList.add('hidden');
+  const pill = document.getElementById('dlg-affinity-pill');
+  if (pill) pill.classList.add('hidden');
+  const chatBtn = document.getElementById('dlg-btn-chat');
+  const giftBtn = document.getElementById('dlg-btn-gift');
+  if (chatBtn) chatBtn.classList.add('hidden');
+  if (giftBtn) giftBtn.classList.add('hidden');
+
+  const store = getStore();
+  const state = store?.getState?.() || {};
+  const isFemale = state.character?.gender === 'f' || state.character?.gender === 'female';
+  const playerPortraitSrc = isFemale ? 'assets/portraits/portrait_player_f.webp' : 'assets/portraits/portrait_player_m.webp';
+  basePlayerPortraitSrc = playerPortraitSrc;
+  baseNpcPortraitSrc = '';
+  currentPlayerExpression = 'neutral';
+
+  const playerImg = document.querySelector('#dlg-player-portrait .portrait-img');
+  const playerPlaceholder = document.querySelector('#dlg-player-portrait .portrait-img-placeholder');
+  if (playerImg) {
+    playerImg.src = resolveExpressionSrc(playerPortraitSrc, expr);
+    playerImg.classList.remove('hidden');
+    if (playerPlaceholder) playerPlaceholder.classList.add('hidden');
+  }
+
+  dialogueContainer.classList.remove('hidden');
+  dialogueContainer.classList.add('visible');
+
+  displayNode('start');
+  return true;
 }
 
 export function getDialogueState() {
