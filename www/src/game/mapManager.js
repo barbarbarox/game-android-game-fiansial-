@@ -1253,11 +1253,11 @@ export class MapManager {
       if (p.assetId?.includes('tree') || p.assetId === 'prop_pohon_kelapa') {
         this._addStaticBody(px, py - 12, 24, 20);
       } else if (p.assetId?.includes('mobil')) {
-        this._addStaticBody(px, py - 12, 54, 20);
+        this._addStaticBody(px, py - 14, 84, 24);
       } else if (p.assetId?.includes('bus_kota')) {
-        this._addStaticBody(px, py - 16, 102, 26);
+        this._addStaticBody(px, py - 18, 152, 32);
       } else if (p.assetId?.includes('motor_')) {
-        this._addStaticBody(px, py - 8, 22, 14);
+        this._addStaticBody(px, py - 9, 34, 16);
       } else if (p.assetId?.includes('gerobak_') || p.assetId?.includes('pkl_') || p.assetId?.includes('tenda_pkl_')) {
         this._addStaticBody(px, py - 18, 68, 30);
       } else if (p.assetId?.includes('perosotan_')) {

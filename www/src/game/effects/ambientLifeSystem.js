@@ -267,7 +267,7 @@ export class AmbientLifeSystem {
             c.stateTimer = c.state === 'nap'
               ? (4800 + Math.random() * 4200)
               : (2400 + Math.random() * 3200);
-            c.sprite.setFrame(c.state === 'nap' ? 3 : 2);
+            c.sprite.setFrame(c.state === 'nap' ? 5 : 4);
           }
           // Pick next waypoint (occasionally reverse direction along sidewalk)
           if (Math.random() < 0.18) c.dir *= -1;
@@ -281,11 +281,11 @@ export class AmbientLifeSystem {
             c.sprite.setFlipX(!c.facingRight);
           }
 
-          // Smooth 2-beat crisp pixel walk cycle (frames 0 <-> 1)
+          // Smooth 4-beat alternating quadruped walk cycle (0:ContactA -> 1:PassA -> 2:ContactB -> 3:PassB)
           c.animTimer += dt;
-          if (c.animTimer >= 230) {
+          if (c.animTimer >= 155) {
             c.animTimer = 0;
-            c.animStep = 1 - c.animStep;
+            c.animStep = (c.animStep + 1) % 4;
             c.sprite.setFrame(c.animStep);
           }
 
@@ -293,12 +293,12 @@ export class AmbientLifeSystem {
           if (c.stateTimer <= 0) {
             c.state = 'sit';
             c.stateTimer = 2200 + Math.random() * 2800;
-            c.sprite.setFrame(2);
+            c.sprite.setFrame(4);
           }
         }
       } else {
-        // Sitting or napping calmly
-        c.sprite.setFrame(c.state === 'nap' ? 3 : 2);
+        // Sitting (frame 4) or napping calmly (frame 5)
+        c.sprite.setFrame(c.state === 'nap' ? 5 : 4);
         if (c.stateTimer <= 0) {
           c.state = 'walk';
           c.stateTimer = 5000 + Math.random() * 5500;

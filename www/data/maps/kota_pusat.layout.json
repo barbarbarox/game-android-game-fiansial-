@@ -248,7 +248,7 @@
     },
     {
       "id": "obj_dekor_kafe",
-      "label": "Kopi Harmoni Café",
+      "label": "Kopi Harmoni Caf\u00e9",
       "assetId": "bld_dekor_kafe",
       "decorative": true,
       "x": 20.6,
@@ -334,27 +334,27 @@
   "props": [
     {
       "assetId": "prop_bus_kota",
-      "x": 4.0,
+      "x": 4.3,
       "y": 14.4
     },
     {
       "assetId": "prop_papan_parkir",
-      "x": 9.8,
+      "x": 7.9,
       "y": 10.2
     },
     {
       "assetId": "prop_mobil_putih",
-      "x": 11.2,
+      "x": 9.9,
       "y": 10.8
     },
     {
       "assetId": "prop_motor_merah",
-      "x": 13.0,
+      "x": 12.6,
       "y": 10.8
     },
     {
       "assetId": "prop_motor_biru",
-      "x": 13.8,
+      "x": 27.6,
       "y": 10.8
     },
     {
@@ -364,13 +364,13 @@
     },
     {
       "assetId": "prop_mobil_sedan_merah",
-      "x": 19.6,
-      "y": 10.8
+      "x": 19.5,
+      "y": 11.3
     },
     {
       "assetId": "prop_mobil_suv_biru",
-      "x": 22.4,
-      "y": 10.8
+      "x": 23.2,
+      "y": 11.3
     },
     {
       "assetId": "prop_papan_parkir",
@@ -379,32 +379,32 @@
     },
     {
       "assetId": "prop_mobil_putih",
-      "x": 34.8,
+      "x": 35.4,
       "y": 10.8
     },
     {
       "assetId": "prop_mobil_suv_biru",
-      "x": 37.2,
-      "y": 10.8
+      "x": 44.6,
+      "y": 11.4
     },
     {
       "assetId": "prop_papan_parkir",
-      "x": 9.6,
+      "x": 7.8,
       "y": 27.2
     },
     {
       "assetId": "prop_motor_hitam",
-      "x": 10.8,
+      "x": 9.2,
       "y": 27.8
     },
     {
       "assetId": "prop_motor_merah",
-      "x": 12.0,
+      "x": 11.2,
       "y": 27.8
     },
     {
       "assetId": "prop_motor_biru",
-      "x": 13.2,
+      "x": 13.1,
       "y": 27.8
     },
     {
@@ -415,12 +415,12 @@
     {
       "assetId": "prop_mobil_sedan_merah",
       "x": 35.0,
-      "y": 27.8
+      "y": 28.6
     },
     {
       "assetId": "prop_mobil_putih",
-      "x": 37.4,
-      "y": 27.8
+      "x": 38.8,
+      "y": 28.6
     },
     {
       "assetId": "prop_lampu_jalan_kota",
