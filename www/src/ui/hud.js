@@ -229,7 +229,7 @@ export function createHUD(
   vLabel.textContent = 'Motor [V]';
   vehicleBtn.appendChild(vLabel);
   if (onToggleVehicle) {
-    vehicleBtn.addEventListener('click', onToggleVehicle);
+    vehicleBtn.addEventListener('click', () => onToggleVehicle());
   }
 
   // Sleek Smartphone Launcher Button (Uiverse cream-pink aesthetic pill)
@@ -260,7 +260,7 @@ export function createHUD(
   phoneBtn.appendChild(miniPhoneIcon);
   phoneBtn.appendChild(phoneTextWrap);
   if (onOpenSmartphone) {
-    phoneBtn.addEventListener('click', onOpenSmartphone);
+    phoneBtn.addEventListener('click', () => onOpenSmartphone('home'));
   }
 
   navGroup.appendChild(vehicleBtn);

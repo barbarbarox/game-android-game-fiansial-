@@ -198,7 +198,7 @@ export class World extends Phaser.Scene {
       this._hudElement = createHUD(
         uiContainer,
         store,
-        (app) => this._openSmartphone(app || 'home'),
+        (app) => this._openSmartphone(typeof app === 'string' && app ? app : 'home'),
         () => this._toggleVehicle()
       );
 

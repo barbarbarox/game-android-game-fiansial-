@@ -66,6 +66,11 @@ export function closeSmartphoneMenu() {
 const DAY_SHORT = ['SEN', 'SEL', 'RAB', 'KAM', 'JUM', 'SAB', 'MIN'];
 const rp = (n) => `Rp${Math.round(n || 0).toLocaleString('id-ID')}`;
 
+const VALID_PHONE_APPS = new Set([
+  'home', 'profil', 'kontak', 'misi', 'panduan',
+  'peta', 'ojek', 'tabungan', 'anggaran', 'karier', 'setelan'
+]);
+
 /**
  * Open HarmoniOS Smartphone right on Home or directly inside any app!
  * @param {HTMLElement} container
@@ -73,7 +78,8 @@ const rp = (n) => `Rp${Math.round(n || 0).toLocaleString('id-ID')}`;
  * @param {object} [options] - { initialApp?: string, onExitToMainMenu?: fn, onSkipAllTutorial?: fn, onFeedback?: fn }
  */
 export function openSmartphoneMenu(container, store, options = {}) {
-  const initialApp = options.initialApp || 'home';
+  const rawInitial = typeof options.initialApp === 'string' ? options.initialApp : 'home';
+  const initialApp = VALID_PHONE_APPS.has(rawInitial) ? rawInitial : 'home';
   if (isSmartphoneOpen()) {
     closeSmartphoneMenu();
     if (initialApp === 'home') return;
@@ -225,35 +231,36 @@ export function openSmartphoneMenu(container, store, options = {}) {
   };
 
   function navigateTo(appId, playClick = false) {
+    const safeAppId = (typeof appId === 'string' && VALID_PHONE_APPS.has(appId)) ? appId : 'home';
     const curState = store?.getState?.() || {};
-    if (curState.flags?.charger_broken && (appId === 'peta' || appId === 'ojek')) {
+    if (curState.flags?.charger_broken && (safeAppId === 'peta' || safeAppId === 'ojek')) {
       showPhoneToast('Baterai kritis karena charger rusak! Servis charger (Rp30.000) di Beranda HP dulu.');
       return;
     }
     if (playClick) audioManager.playSfx('ui_click');
-    currentApp = appId;
+    currentApp = safeAppId;
     updateStatusBar();
     bodyEl.scrollTop = 0;
     bodyEl.replaceChildren();
 
-    if (appId === 'home') {
+    if (safeAppId === 'home') {
       appHeader.classList.add('hidden');
       homeHint.textContent = 'Tutup HP [M / Esc]';
       renderHome();
     } else {
       appHeader.classList.remove('hidden');
-      appTitleEl.textContent = APP_TITLES[appId] || 'Aplikasi';
+      appTitleEl.textContent = APP_TITLES[safeAppId] || 'Aplikasi';
       homeHint.textContent = 'Kembali ke Beranda';
-      if (appId === 'profil') renderProfil();
-      else if (appId === 'kontak') renderKontak();
-      else if (appId === 'misi') renderMisi();
-      else if (appId === 'panduan') renderPanduan();
-      else if (appId === 'peta') renderPeta();
-      else if (appId === 'ojek') renderOjek();
-      else if (appId === 'tabungan') renderTabungan();
-      else if (appId === 'anggaran') renderAnggaran();
-      else if (appId === 'karier') renderKarier();
-      else if (appId === 'setelan') renderSetelan();
+      if (safeAppId === 'profil') renderProfil();
+      else if (safeAppId === 'kontak') renderKontak();
+      else if (safeAppId === 'misi') renderMisi();
+      else if (safeAppId === 'panduan') renderPanduan();
+      else if (safeAppId === 'peta') renderPeta();
+      else if (safeAppId === 'ojek') renderOjek();
+      else if (safeAppId === 'tabungan') renderTabungan();
+      else if (safeAppId === 'anggaran') renderAnggaran();
+      else if (safeAppId === 'karier') renderKarier();
+      else if (safeAppId === 'setelan') renderSetelan();
     }
   }
 
