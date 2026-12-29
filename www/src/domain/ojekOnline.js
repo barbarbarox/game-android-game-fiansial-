@@ -36,17 +36,19 @@ export const OJEK_DROPOFF_COORDS = {
   kos_kampung:   [16.8, 37.6],
   halte_awal:    [51.8, 12.6],
 
-  // ── Pusat Kota Harmoni (kota_pusat) ───────────────────────────────
-  halte_kota:          [4.2, 13.5],
-  kampus:              [6.5, 10.5],
-  kantor:              [40.4, 10.3],
-  hunian_kos:          [6.6, 27.3],
-  apartemen:           [41.4, 27.1],
-  obj_dekor_mall:      [24.4, 10.4],
-  obj_dekor_taman_air: [23.8, 18.2],
-  obj_dekor_kafe:      [20.6, 29.5],
-  obj_dekor_bank:      [27.6, 29.5],
-  obj_dekor_menara:    [45.2, 10.8]
+  // ── Pusat Kota (kota_pusat, 72x54 Citampi Area 4 Metropolis v16) ──
+  halte_kota:          [4.2, 20.4],
+  kampus:              [8.2, 16.0],
+  kantor:              [54.8, 16.0],
+  hunian_kos:          [6.6, 52.3],
+  apartemen:           [56.4, 52.3],
+  obj_dekor_mall:      [32.0, 16.0],
+  obj_dekor_taman_air: [35.5, 34.0],
+  obj_dekor_kafe:      [27.1, 36.2],
+  obj_dekor_bank:      [28.4, 52.3],
+  obj_dekor_menara:    [64.6, 16.0],
+  obj_dekor_bioskop:   [44.2, 16.0],
+  obj_dekor_hotel:     [19.5, 16.0]
 };
 
 export const OJEK_DRIVERS = [

@@ -59,9 +59,14 @@ export class WeatherSystem {
     this._lastDrawMs = timeMs;
     this._activeWeatherId = wId;
 
-    const viewW = this.scene.cameras.main.width || 960;
-    const viewH = this.scene.cameras.main.height || 540;
+    const cam = this.scene.cameras.main;
+    const viewW = cam.width || 960;
+    const viewH = cam.height || 540;
+    const zoom = cam.zoom || 1;
 
+    // Keep full-screen weather overlay mapped 1:1 to screen pixels under any camera zoom!
+    this._gfx.setPosition(viewW / 2 - (viewW / 2) / zoom, viewH / 2 - (viewH / 2) / zoom);
+    this._gfx.setScale(1 / zoom);
     this._gfx.setVisible(true);
     this._gfx.clear();
 

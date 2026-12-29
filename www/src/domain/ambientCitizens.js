@@ -134,8 +134,8 @@ export const AMBIENT_CITIZEN_SCHEDULES = [
     id: 'warga_pemuda_trendy',
     assetId: 'npc_warga_pemuda_trendy',
     slots: [
-      { start: h(7, 0),   end: h(11, 0),  mapId: 'kota_pusat', x: 20.4, y: 29.5 },
-      { start: h(11, 30), end: h(15, 30), mapId: 'kota_pusat', x: 24.8, y: 11.0, flipX: true },
+      { start: h(7, 0),   end: h(11, 0),  mapId: 'kota_pusat', x: 26.4, y: 36.2 },
+      { start: h(11, 30), end: h(15, 30), mapId: 'kota_pusat', x: 31.2, y: 16.0, flipX: true },
       { start: h(16, 0),  end: h(20, 30), mapId: 'town_hub',   x: 29.8, y: 16.9 },
       { start: h(20, 30), end: h(22, 30), mapId: 'game_center', x: 14.5, y: 6.2 }
     ]
@@ -148,7 +148,7 @@ export const AMBIENT_CITIZEN_SCHEDULES = [
     slots: [
       { start: h(6, 30),  end: h(9, 30),  mapId: 'town_hub',   x: 25.6, y: 11.4 },
       { start: h(10, 0),  end: h(14, 30), mapId: 'kampus',     x: 8.5,  y: 8.5 },
-      { start: h(15, 0),  end: h(18, 30), mapId: 'kota_pusat', x: 21.4, y: 22.8 },
+      { start: h(15, 0),  end: h(18, 30), mapId: 'kota_pusat', x: 34.4, y: 34.0 },
       { start: h(19, 0),  end: h(21, 0),  mapId: 'town_hub',   x: 34.4, y: 16.9, flipX: true }
     ]
   },
@@ -172,7 +172,7 @@ export const AMBIENT_CITIZEN_SCHEDULES = [
     slots: [
       { start: h(5, 30),  end: h(8, 30),  mapId: 'town_hub',   x: 34.2, y: 22.0, flipX: true },
       { start: h(9, 0),   end: h(12, 0),  mapId: 'gym',        x: 7.5,  y: 11.2 },
-      { start: h(15, 30), end: h(18, 30), mapId: 'kota_pusat', x: 26.2, y: 18.6 },
+      { start: h(15, 30), end: h(18, 30), mapId: 'kota_pusat', x: 36.8, y: 28.4 },
       { start: h(19, 0),  end: h(21, 0),  mapId: 'town_hub',   x: 35.8, y: 26.2 }
     ]
   },
@@ -195,7 +195,7 @@ export const AMBIENT_CITIZEN_SCHEDULES = [
     assetId: 'npc_warga_ojol',
     slots: [
       { start: h(6, 0),   end: h(10, 0),  mapId: 'town_hub',   x: 49.4, y: 12.6 },
-      { start: h(10, 0),  end: h(14, 0),  mapId: 'kota_pusat', x: 6.2,  y: 12.8 },
+      { start: h(10, 0),  end: h(14, 0),  mapId: 'kota_pusat', x: 7.2,  y: 20.2 },
       { start: h(14, 0),  end: h(18, 0),  mapId: 'town_hub',   x: 22.8, y: 12.6, flipX: true },
       { start: h(18, 0),  end: h(22, 0),  mapId: 'town_hub',   x: 47.4, y: 36.8 }
     ]
@@ -206,7 +206,7 @@ export const AMBIENT_CITIZEN_SCHEDULES = [
     id: 'warga_musisi_indie',
     assetId: 'npc_warga_musisi_indie',
     slots: [
-      { start: h(9, 0),   end: h(13, 0),  mapId: 'kota_pusat',  x: 19.6, y: 29.4, flipX: true },
+      { start: h(9, 0),   end: h(13, 0),  mapId: 'kota_pusat',  x: 11.5, y: 36.2, flipX: true },
       { start: h(13, 30), end: h(17, 30), mapId: 'game_center', x: 12.5, y: 10.5 },
       { start: h(18, 0),  end: h(21, 30), mapId: 'town_hub',    x: 32.8, y: 26.2 },
       { start: h(21, 30), end: h(23, 0),  mapId: 'town_hub',    x: 52.8, y: 36.8 }
@@ -219,8 +219,8 @@ export const AMBIENT_CITIZEN_SCHEDULES = [
     assetId: 'npc_warga_wanita_karier',
     slots: [
       { start: h(7, 30),  end: h(12, 0),  mapId: 'kantor',        x: 6.5,  y: 9.2 },
-      { start: h(12, 0),  end: h(14, 0),  mapId: 'kota_pusat',    x: 27.2, y: 29.4 },
-      { start: h(14, 0),  end: h(17, 30), mapId: 'kota_pusat',    x: 43.2, y: 10.4, flipX: true },
+      { start: h(12, 0),  end: h(14, 0),  mapId: 'kota_pusat',    x: 29.4, y: 52.3 },
+      { start: h(14, 0),  end: h(17, 30), mapId: 'kota_pusat',    x: 56.8, y: 16.0, flipX: true },
       { start: h(18, 0),  end: h(20, 30), mapId: 'toko_kosmetik', x: 11.8, y: 11.4 },
       { start: h(20, 30), end: h(22, 30), mapId: 'apartemen',     x: 6.5,  y: 10.5 }
     ]

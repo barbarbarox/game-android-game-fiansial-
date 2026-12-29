@@ -1133,12 +1133,21 @@ export class World extends Phaser.Scene {
     });
   }
 
+  _positionPromptText() {
+    if (!this._promptText) return;
+    const cam = this.cameras.main;
+    const z = cam.zoom || 1;
+    const camW = cam.width || 960;
+    const camH = cam.height || 540;
+    const targetScreenY = camH - 86;
+    const localY = camH / 2 + (targetScreenY - camH / 2) / z;
+    this._promptText.setPosition(camW / 2, localY).setScale(1 / z);
+  }
+
   showPromptFeedback(text, durationMs = 2500) {
     if (this._promptText) {
       this._promptText.setText(text);
-      const camW = this.cameras.main.width || 960;
-      const camH = this.cameras.main.height || 540;
-      this._promptText.setPosition(camW / 2, camH - 86);
+      this._positionPromptText();
       this._promptText.setVisible(true);
       this._feedbackUntil = Date.now() + durationMs;
       setTimeout(() => {
@@ -1617,8 +1626,8 @@ export class World extends Phaser.Scene {
       this._currentInteractable = best.target;
       this._currentCandidateMeta = best;
 
-      // Position prompt at bottom-center of screen
-      this._promptText.setPosition(camW / 2, camH - 86);
+      // Position prompt cleanly at bottom-center of screen regardless of camera zoom
+      this._positionPromptText();
       this._promptText.setText(best.prompt || 'Tekan [E]');
       this._promptText.setVisible(true);
     } else {

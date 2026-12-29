@@ -82,8 +82,8 @@ export class LightingSystem {
     const viewH = this.scene.cameras.main.height || 540;
     const rtW = Math.round(viewW * this._rtScale);
     const rtH = Math.round(viewH * this._rtScale);
-    this._rt = this.scene.add.renderTexture(0, 0, rtW, rtH);
-    this._rt.setOrigin(0, 0).setScrollFactor(0).setDepth(4500);
+    this._rt = this.scene.add.renderTexture(viewW / 2, viewH / 2, rtW, rtH);
+    this._rt.setOrigin(0.5, 0.5).setScrollFactor(0).setDepth(4500);
     this._rt.setScale(1 / this._rtScale);
     this._rt.setVisible(false);
 
@@ -146,6 +146,10 @@ export class LightingSystem {
         // Warm street-food stall neon/bulb glow at dusk & night!
         this._addLightSource(cx, by - 42, 86, 0xFFD266, 0.28, 'decor_lamp', null, { dotR: 4.2, twinkle: 1.2, cutout: true });
         this._addLightSource(cx, by - 10, 58, 0xFFAC44, 0.12, 'lamp_ground', null, { cutout: false });
+      } else if (p.assetId === 'prop_lampu_lalu_lintas') {
+        this._addLightSource(cx, by - 92, 62, 0xFF7A66, 0.24, 'decor_lamp', null, { dotR: 3.2, twinkle: 0.9, cutout: false });
+      } else if (p.assetId === 'prop_vending_machine') {
+        this._addLightSource(cx, by - 40, 56, 0x9CEBFF, 0.22, 'decor_lamp', null, { dotR: 2.5, twinkle: 0.6, cutout: true });
       } else if (p.assetId?.startsWith('prop_tenda_pkl_')) {
         this._addLightSource(cx, by - 34, 68, 0xFFD980, 0.18, 'decor_lamp', null, { dotR: 3.0, twinkle: 1.4, cutout: false });
       }
@@ -394,21 +398,26 @@ export class LightingSystem {
     this._isDayClean = false;
 
     const cam = this.scene.cameras.main;
-    const scrollX = cam.scrollX || 0;
-    const scrollY = cam.scrollY || 0;
+    const zoom = cam.zoom || 1;
     const camW = cam.width || 960;
     const camH = cam.height || 540;
+    const viewX = cam.worldView?.x ?? (cam.scrollX || 0);
+    const viewY = cam.worldView?.y ?? (cam.scrollY || 0);
+    const viewW = cam.worldView?.width ?? (camW / zoom);
+    const viewH = cam.worldView?.height ?? (camH / zoom);
     const nowMs = elapsedMs || performance.now();
     const sec = nowMs / 1000;
     const pl = this.scene._player;
     const plX = pl?.sprite ? pl.sprite.x : 0;
     const plY = pl?.sprite ? pl.sprite.y : 0;
 
-    // 1. Half-Resolution Darkness RenderTexture — dirty-checked & capped at ~15 Hz when static!
+    // 1. Half-Resolution Darkness RenderTexture — camera-zoom-compensated & dirty-checked!
     if (this._rt) {
       if (cycle.alpha > 0.01) {
         this._rt.setVisible(true);
-        const movedCam = Math.abs(scrollX - this._lastRtScrollX) >= 1.5 || Math.abs(scrollY - this._lastRtScrollY) >= 1.5;
+        this._rt.setPosition(camW / 2, camH / 2);
+        this._rt.setScale((1 / this._rtScale) / zoom);
+        const movedCam = Math.abs(viewX - this._lastRtScrollX) >= 1.2 || Math.abs(viewY - this._lastRtScrollY) >= 1.2;
         const movedPl = Math.abs(plX - this._lastRtPlayerX) >= 2.0 || Math.abs(plY - this._lastRtPlayerY) >= 2.0;
         const alphaChanged = Math.abs(cycle.alpha - this._lastRtAlpha) >= 0.015;
         const dtRt = nowMs - this._lastRtUpdateMs;
@@ -416,8 +425,8 @@ export class LightingSystem {
 
         if (alphaChanged || timeDue || ((movedCam || movedPl) && dtRt >= 32)) {
           this._lastRtUpdateMs = nowMs;
-          this._lastRtScrollX = scrollX;
-          this._lastRtScrollY = scrollY;
+          this._lastRtScrollX = viewX;
+          this._lastRtScrollY = viewY;
           this._lastRtPlayerX = plX;
           this._lastRtPlayerY = plY;
           this._lastRtAlpha = cycle.alpha;
@@ -428,21 +437,22 @@ export class LightingSystem {
 
           if (cycle.lampPower > 0.02) {
             for (const ls of this._cutoutLights) {
-              const sx = ls.x - scrollX;
-              const sy = ls.y - scrollY;
-              if (sx < -ls.radius || sx > camW + ls.radius || sy < -ls.radius || sy > camH + ls.radius) {
+              const sx = (ls.x - viewX) * zoom;
+              const sy = (ls.y - viewY) * zoom;
+              const sr = ls.radius * zoom;
+              if (sx < -sr || sx > camW + sr || sy < -sr || sy > camH + sr) {
                 continue;
               }
-              const r = ls.radius * (0.68 + 0.32 * cycle.lampPower);
+              const r = sr * (0.68 + 0.32 * cycle.lampPower);
               this._brush.setDisplaySize(r * 2 * s, r * 2 * s);
               this._brush.setAlpha(Math.min(1, cycle.lampPower * 0.92));
               this._rt.erase(this._brush, sx * s, sy * s);
             }
 
             if (pl?.sprite) {
-              const px = (plX - scrollX) * s;
-              const py = (plY - 24 - scrollY) * s;
-              this._brush.setDisplaySize(130 * s, 130 * s);
+              const px = (plX - viewX) * zoom * s;
+              const py = (plY - 24 - viewY) * zoom * s;
+              this._brush.setDisplaySize(130 * zoom * s, 130 * zoom * s);
               this._brush.setAlpha(0.45 * cycle.lampPower);
               this._rt.erase(this._brush, px, py);
             }
@@ -461,10 +471,10 @@ export class LightingSystem {
         if (cycle.lampPower > 0.05) {
           this._windowGlowGfx.setVisible(true);
           for (const ls of this._lightSources) {
-            const sx = ls.x - scrollX;
-            const sy = ls.y - scrollY;
-            const onScreen = sx >= -ls.radius - 32 && sx <= camW + ls.radius + 32 &&
-                             sy >= -ls.radius - 32 && sy <= camH + ls.radius + 32;
+            const wx = ls.x - viewX;
+            const wy = ls.y - viewY;
+            const onScreen = wx >= -ls.radius - 32 && wx <= viewW + ls.radius + 32 &&
+                             wy >= -ls.radius - 32 && wy <= viewH + ls.radius + 32;
             if (!onScreen) {
               ls.glow.setVisible(false);
               continue;
@@ -503,9 +513,9 @@ export class LightingSystem {
         for (const f of this._fireflies) f.sprite.setVisible(false);
       } else {
         for (const f of this._fireflies) {
-          const sx = f.baseX - scrollX;
-          const sy = f.baseY - scrollY;
-          if (sx < -72 || sx > camW + 72 || sy < -72 || sy > camH + 72) {
+          const wx = f.baseX - viewX;
+          const wy = f.baseY - viewY;
+          if (wx < -72 || wx > viewW + 72 || wy < -72 || wy > viewH + 72) {
             f.sprite.setVisible(false);
             continue;
           }

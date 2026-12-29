@@ -125,12 +125,20 @@ export class MapManager {
     const mapW = (layout.world?.widthTiles || 40) * tileSize;
     const mapH = (layout.world?.heightTiles || 24) * tileSize;
 
+    // v16.0 Citampi Stories-inspired closer gameplay camera zoom so character animations & grand buildings shine!
+    const targetZoom = layout.type === 'interior' ? 1.24 : 1.42;
+    this.scene.cameras.main.setZoom(targetZoom);
+
     if (layout.type === 'interior') {
-      const padX = tileSize * 8; // 256px padding
-      const padY = tileSize * 5; // 160px padding
+      const padX = tileSize * 6;
+      const padY = tileSize * 4;
       this.scene.cameras.main.setBounds(-padX, -padY, mapW + padX * 2, mapH + padY * 2);
     } else {
       this.scene.cameras.main.setBounds(0, 0, mapW, mapH);
+    }
+
+    if (this.scene._positionPromptText) {
+      this.scene._positionPromptText();
     }
 
     if (this.scene._player) {
@@ -1003,16 +1011,16 @@ export class MapManager {
       const cx = (inter.x + (inter.w || 2) / 2) * tileSize;
       const baseY = inter.y * tileSize - 12;
       const isLocked = Boolean(inter.postSmaOnly && !isPostSma);
-      const tag = inter.type === 'bus_stop' ? 'BUS' : (isLocked ? 'SMA+' : 'IN');
+      const tag = inter.type === 'bus_stop' ? 'BUS' : 'IN';
 
       const wrap = this.scene.add.container(cx, baseY);
       wrap.setDepth(2150);
 
-      const txt = this.scene.add.text(0, -10, tag, {
-        font: 'bold 10px monospace',
+      const txt = this.scene.add.text(0, -11, tag, {
+        font: 'bold 11px monospace',
         fill: isLocked ? '#FFE08A' : '#FFFFFF',
         stroke: '#1C1412',
-        strokeThickness: 3,
+        strokeThickness: 3.5,
         align: 'center'
       }).setOrigin(0.5, 0.5);
 
@@ -1050,20 +1058,7 @@ export class MapManager {
       const img = this.scene.add.image(x, y, obj.assetId);
       img.setOrigin(0.5, 1.0).setDepth(y);
       this._mapObjects.push(img);
-
-      // v8 Clean floating building nameplate sign (no raw emoji)
-      if (obj.label) {
-        const store = this.scene.game.registry.get('store');
-        const isLocked = obj.postSmaOnly && (store?.getState()?.lifeStage?.stage !== 'post_sma');
-        const badgeText = isLocked ? `${obj.label} [Pasca-SMA]` : obj.label;
-        const lbl = this.scene.add.text(x, y - (img.height || h) - 6, badgeText, {
-          font: 'bold 10px sans-serif',
-          fill: isLocked ? '#F4C97A' : '#F7EEDA',
-          backgroundColor: isLocked ? '#2A1D2E' : '#121A2E',
-          padding: { x: 6, y: 2 }
-        }).setOrigin(0.5, 1.0).setDepth(y + 10);
-        this._mapObjects.push(lbl);
-      }
+      // v16.0 Clean Citampi architecture: rely on crisp architectural facade signage & floating "IN ↓" door markers (zero cluttered rooftop text boxes!)
     } else {
       const gfx = this.scene.add.graphics();
       gfx.fillStyle(0x2C3A54, 1);
@@ -1086,7 +1081,7 @@ export class MapManager {
     const y = p.y * tileSize + tileSize;
     if (this.scene.textures.exists(p.assetId)) {
       const img = this.scene.add.image(x, y, p.assetId);
-      img.setOrigin(0.5, 1.0).setDepth(y);
+      img.setOrigin(0.5, 1.0).setDepth(p.floorLayer ? -150 : y);
       this._mapObjects.push(img);
     }
   }
@@ -1249,12 +1244,15 @@ export class MapManager {
       this._addStaticBody(x, y - fh / 2, fw, fh);
     }
 
-    // Trees, parked vehicles, PKL stalls, fences & utility poles get crisp solid colliders
+    // Trees, parked vehicles, PKL stalls, urban plaza props, fences & utility poles get crisp solid colliders
     for (const p of layout.props || []) {
+      if (p.walkable) continue;
       const px = p.x * tileSize + tileSize / 2;
       const py = p.y * tileSize + tileSize;
       if (p.assetId?.includes('tree') || p.assetId === 'prop_pohon_kelapa') {
         this._addStaticBody(px, py - 12, 24, 20);
+      } else if (p.assetId === 'prop_pohon_kota') {
+        this._addStaticBody(px, py - 12, 28, 22);
       } else if (p.assetId?.includes('mobil')) {
         this._addStaticBody(px, py - 14, 84, 24);
       } else if (p.assetId?.includes('bus_kota')) {
@@ -1269,8 +1267,18 @@ export class MapManager {
         this._addStaticBody(px, py - 10, 62, 16);
       } else if (p.assetId === 'prop_kuda_per') {
         this._addStaticBody(px, py - 9, 24, 14);
-      } else if (p.assetId === 'prop_tiang_listrik') {
-        this._addStaticBody(px, py - 8, 14, 12);
+      } else if (p.assetId === 'prop_planter_kota') {
+        this._addStaticBody(px, py - 14, 104, 24);
+      } else if (p.assetId === 'prop_bangku_kota') {
+        this._addStaticBody(px, py - 11, 66, 20);
+      } else if (p.assetId === 'prop_vending_machine') {
+        this._addStaticBody(px, py - 10, 36, 20);
+      } else if (p.assetId === 'prop_papan_iklan_kota') {
+        this._addStaticBody(px, py - 9, 46, 16);
+      } else if (p.assetId === 'prop_bollard_kota') {
+        this._addStaticBody(px, py - 8, 46, 14);
+      } else if (p.assetId === 'prop_tiang_listrik' || p.assetId === 'prop_tiang_listrik_kota' || p.assetId === 'prop_lampu_lalu_lintas') {
+        this._addStaticBody(px, py - 8, 16, 14);
       } else if (p.assetId === 'prop_pagar_kayu_panjang') {
         this._addStaticBody(px, py - 9, 90, 14);
       } else if (p.assetId === 'prop_tong_sampah_kaleng' || p.assetId === 'prop_ban_bekas' || p.assetId === 'prop_cone_jalan') {

@@ -98,12 +98,37 @@ export class Preload extends Phaser.Scene {
     this.load.image('prop_kuda_per', 'assets/props/prop_kuda_per.png');
     this.load.image('prop_gawang_kiri', 'assets/props/prop_gawang_kiri.png');
     this.load.image('prop_gawang_kanan', 'assets/props/prop_gawang_kanan.png');
-    // v8 Decorative Metropolitan Downtown Landmarks
+    // v8 & v16.0 Metropolitan Downtown Landmarks, Skyscrapers, Connected Ruko Blocks & Urban Props
+    this.load.image('terrain_plate_kota_v16', 'assets/terrain/terrain_plate_kota_v16.png');
     this.load.image('bld_dekor_kafe', 'assets/buildings/bld_dekor_kafe.png');
     this.load.image('bld_dekor_bank', 'assets/buildings/bld_dekor_bank.png');
     this.load.image('bld_dekor_mall', 'assets/buildings/bld_dekor_mall.png');
     this.load.image('bld_dekor_menara', 'assets/buildings/bld_dekor_menara.png');
     this.load.image('bld_dekor_taman_air', 'assets/buildings/bld_dekor_taman_air.png');
+    this.load.image('bld_dekor_bioskop', 'assets/buildings/bld_dekor_bioskop.png');
+    this.load.image('bld_dekor_hotel', 'assets/buildings/bld_dekor_hotel.png');
+    this.load.image('bld_dekor_graha', 'assets/buildings/bld_dekor_graha.png');
+    this.load.image('bld_dekor_creative_hub', 'assets/buildings/bld_dekor_creative_hub.png');
+    this.load.image('bld_blok_ruko_kuliner', 'assets/buildings/bld_blok_ruko_kuliner.png');
+    this.load.image('bld_blok_ruko_niaga', 'assets/buildings/bld_blok_ruko_niaga.png');
+    this.load.image('bld_dekor_toko_buku', 'assets/buildings/bld_dekor_toko_buku.png');
+    this.load.image('bld_dekor_bakery', 'assets/buildings/bld_dekor_bakery.png');
+    this.load.image('bld_dekor_ramen', 'assets/buildings/bld_dekor_ramen.png');
+    this.load.image('bld_dekor_butik_kota', 'assets/buildings/bld_dekor_butik_kota.png');
+    this.load.image('bld_dekor_resto_kota', 'assets/buildings/bld_dekor_resto_kota.png');
+    this.load.image('bld_dekor_apotek', 'assets/buildings/bld_dekor_apotek.png');
+    this.load.image('bld_dekor_tech_mart', 'assets/buildings/bld_dekor_tech_mart.png');
+    this.load.image('bld_dekor_barber', 'assets/buildings/bld_dekor_barber.png');
+    this.load.image('prop_tangga_trotoar', 'assets/props/prop_tangga_trotoar.png');
+    this.load.image('prop_planter_kota', 'assets/props/prop_planter_kota.png');
+    this.load.image('prop_lampu_lalu_lintas', 'assets/props/prop_lampu_lalu_lintas.png');
+    this.load.image('prop_vending_machine', 'assets/props/prop_vending_machine.png');
+    this.load.image('prop_papan_iklan_kota', 'assets/props/prop_papan_iklan_kota.png');
+    this.load.image('prop_pohon_kota', 'assets/props/prop_pohon_kota.png');
+    this.load.image('prop_bangku_kota', 'assets/props/prop_bangku_kota.png');
+    this.load.image('prop_tiang_listrik_kota', 'assets/props/prop_tiang_listrik_kota.png');
+    this.load.image('prop_pagar_taman_kota', 'assets/props/prop_pagar_taman_kota.png');
+    this.load.image('prop_bollard_kota', 'assets/props/prop_bollard_kota.png');
     // v8 Vehicles, Bus Stop & Urban Street Props
     this.load.image('prop_mobil_sedan_merah', 'assets/props/prop_mobil_sedan_merah.png');
     this.load.image('prop_mobil_suv_biru', 'assets/props/prop_mobil_suv_biru.png');

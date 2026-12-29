@@ -49,22 +49,22 @@ const TOWN_HUB_CAT_ROUTES = [
 ];
 
 const KOTA_PUSAT_CAT_ROUTES = [
-  // Oren: Central Park Plaza around Taman Air Mancur, Kopi Harmoni & Bank Harmoni
+  // Oren: Central Park Plaza around Taman Air Mancur, Kopi Kota & Bakery
   {
     key: 'critter_cat_oren',
     speed: 28,
     points: [
-      [18.8, 18.2], [23.8, 17.8], [28.8, 18.2], [28.8, 24.5],
-      [23.8, 24.8], [18.8, 24.5]
+      [35.5, 25.0], [35.5, 27.8], [32.6, 29.5], [32.6, 33.8],
+      [38.4, 33.8], [38.4, 29.5], [35.5, 27.8]
     ]
   },
-  // Calico: North Boulevard Sidewalk (Halte Bus -> Harmoni Plaza -> Kantor)
+  // Calico: North Elevated Promenade Terrace (Universitas -> Hotel -> Grand Plaza -> Bioskop -> Kantor)
   {
     key: 'critter_cat_calico',
     speed: 30,
     points: [
-      [6.0, 13.2], [12.5, 13.3], [20.5, 13.2], [27.5, 13.2],
-      [36.5, 13.3], [24.0, 13.6], [11.0, 13.6]
+      [8.2, 16.0], [19.5, 16.0], [32.0, 16.0], [44.2, 16.0],
+      [54.8, 16.0], [42.0, 16.4], [18.0, 16.4]
     ]
   }
 ];
