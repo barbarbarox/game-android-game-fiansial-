@@ -58,10 +58,24 @@
           ]
         },
         {
+          "text": "Saya benar-benar ingin membuktikan pilihan saya untuk langsung meniti karier mandiri, Pak.",
+          "showIf": { "flagEquals": { "key": "post_sma_ambition", "value": "kerja" } },
+          "next": "ambition_kerja_reply",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_pak_hendra", "points": 6 }]
+        },
+        {
           "text": "Baik Pak, saya lanjut ke meja kerja dulu.",
           "next": "bye_hendra"
         }
       ]
+    },
+    "ambition_kerja_reply": {
+      "id": "ambition_kerja_reply",
+      "speaker": "npc",
+      "text": "Bagus. Di kantor ini omongan besar tidak ada artinya tanpa hadir tepat waktu dan tuntas mengerjakan shift. Buktikan terus di lapangan.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
     },
     "start_respected": {
       "id": "start_respected",

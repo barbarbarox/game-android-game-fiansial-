@@ -58,10 +58,24 @@
           ]
         },
         {
+          "text": "Sesuai niatku waktu pertama tiba di Pusat Kota, aku mau fokus kejar prestasi kuliah, Kak!",
+          "showIf": { "flagEquals": { "key": "post_sma_ambition", "value": "kuliah" } },
+          "next": "ambition_kuliah_reply",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_kak_nadia", "points": 6 }]
+        },
+        {
           "text": "Makasih Kak Nadia, aku lanjut ikut kelas dulu!",
           "next": "bye_nadia"
         }
       ]
+    },
+    "ambition_kuliah_reply": {
+      "id": "ambition_kuliah_reply",
+      "speaker": "npc",
+      "text": "Suka banget lihat orang yang konsisten sama pilihan awalnya! Kalau ada tugas atau materi yang bikin pusing, mampir aja diskusi bareng aku.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
     },
     "start_close": {
       "id": "start_close",

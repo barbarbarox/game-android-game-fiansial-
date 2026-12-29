@@ -397,7 +397,7 @@ export function openSmartphoneMenu(container, store, options = {}) {
     const stats = normalizeStats(state.stats);
     const housing = getHousingInfo(state.housing);
     const bless = normalizeBlessing(state.blessing);
-    const maxE = getEffectiveMaxEnergy(stats, housing.id);
+    const maxE = getEffectiveMaxEnergy(stats, state.housing?.rentOverdue ? 'rumah_ortu' : housing.id);
 
     // Hero Profile Card
     const card = document.createElement('div');
@@ -799,10 +799,10 @@ export function openSmartphoneMenu(container, store, options = {}) {
         {
           title: 'Sistem Gaji Hybrid & Hunian',
           bullets: [
-            'Kerja Penuh Waktu memberi Gaji Harian tiap selesai shift PLUS Gaji Pokok Bulanan (60%) otomatis setiap tanggal 1 jika kamu menyelesaikan ≥ 6 shift bulan itu (3–5 shift: pro-rata 30%).',
-            'Sewa Kos Melati (Rp650rb/bln) hemat biaya; Apartemen Studio (Rp1,5jt/bln) memberi bonus stat +12% & +1 Penampilan tiap pagi.',
-            'Jika sewa atau UKT menunggak, bonus hunian & akses kelas tertahan sementara hingga dilunasi di Karier & Kos.',
-            'Beasiswa Penuh (UKT Rp0) terbuka bila Kecerdasan ≥ 60. Di Pasca-SMA kamu bebas bergonta-ganti pekerjaan tanpa batas!'
+            'Kerja Penuh Waktu memberi Gaji Harian tiap selesai shift PLUS Gaji Pokok Bulanan (60%) otomatis setiap tanggal 1 jika kamu menyelesaikan ≥ 6 shift bulan itu (3–5 shift: pro-rata; < 3 shift: peringatan HR).',
+            'Pilihan Sewa: Kos Sederhana (Rp500rb/bln), Kos Eksklusif AC (Rp1,1jt/bln, +10% stat & +5 maks energi), dan Apartemen Studio (Rp2,3jt/bln, dapur gratis, +15% stat, +15 maks energi & +1 Penampilan pagi).',
+            'Jika sewa atau UKT menunggak, seluruh bonus hunian & akses kelas kuliah tertahan sementara hingga dilunasi di Karier & Kos.',
+            'Beasiswa Penuh (UKT Rp0) terbuka bila Kecerdasan ≥ 55 & Finansial ≥ 35 (Parsial 50% di Kecerdasan ≥ 35). Di Pasca-SMA kamu bebas bergonta-ganti pekerjaan kapan saja!'
           ]
         }
       ],

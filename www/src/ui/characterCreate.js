@@ -49,7 +49,7 @@ export function createCharacterModal(container, onComplete) {
 
   const parentNote = document.createElement('div');
   parentNote.className = 'cc-v7-parent-note';
-  parentNote.textContent = 'Keluarga: Ayah & Ibu · Kota Harmoni';
+  parentNote.textContent = 'Keluarga: Ayah & Ibu · Kampung Halaman';
 
   previewCol.appendChild(portraitFrame);
   previewCol.appendChild(ageBadge);

@@ -19,6 +19,7 @@ import { createDecisionModal, closeDecisionModal, isDecisionModalOpen } from '..
 import { showActivityMomentModal, closeActivityMomentModal, isActivityMomentOpen } from '../../ui/activityMomentModal.js';
 import { showMonthlyReportModal, closeMonthlyReportModal } from '../../ui/monthlyReportModal.js';
 import { showEndingModal, closeEndingModal } from '../../ui/endingModal.js';
+import { showGraduationSummaryModal, closeGraduationSummaryModal } from '../../ui/graduationSummaryModal.js';
 import { playStoryChapter, isStoryCutsceneOpen } from '../../ui/storyCutscene.js';
 import { LightingSystem } from '../effects/lightingSystem.js';
 import { AmbientLifeSystem } from '../effects/ambientLifeSystem.js';
@@ -1035,8 +1036,9 @@ export class World extends Phaser.Scene {
       updates.blessing = res.blessingState;
     }
 
-    // Update effective max energy if Kekuatan increased
-    const newMaxE = getEffectiveMaxEnergy(res.stats, housing.id);
+    // Update effective max energy if Kekuatan increased (freeze housing bonus while rentOverdue!)
+    const effectiveHousingId = st.housing?.rentOverdue ? 'rumah_ortu' : housing.id;
+    const newMaxE = getEffectiveMaxEnergy(res.stats, effectiveHousingId);
     if (st.energy && st.energy.max !== newMaxE) {
       updates.energy = { ...st.energy, max: newMaxE };
     }
@@ -1624,7 +1626,7 @@ export class World extends Phaser.Scene {
       const housing = getHousingInfo(st.housing);
       const isRentOverdue = Boolean(st.housing?.rentOverdue);
       const recoveryPct = isRentOverdue ? 85 : (housing.sleepRecoveryPercent || 100);
-      const maxE = getEffectiveMaxEnergy(st.stats, housing.id);
+      const maxE = getEffectiveMaxEnergy(st.stats, isRentOverdue ? 'rumah_ortu' : housing.id);
       const wakeE = Math.round(maxE * (recoveryPct / 100));
       const diff = getTimeUntilWakeup(clock);
       const playerGender = (st.character?.gender === 'f' || st.gender === 'f') ? 'f' : 'm';
@@ -1691,7 +1693,7 @@ export class World extends Phaser.Scene {
         return;
       }
       const clk = st.clock || { day: 1, month: 1, timeOfDay: 480 };
-      const entry = createExpenseEntry(clk.day, clk.month, 'lainLain', 10000, 'Sedekah di Masjid Al-Harmoni', clk.timeOfDay);
+      const entry = createExpenseEntry(clk.day, clk.month, 'lainLain', 10000, 'Sedekah di Masjid Kampung', clk.timeOfDay);
       const res = addEntry(st.ledger, entry);
       if (!res.error) {
         store.setState({ ledger: res.ledger });
@@ -1737,8 +1739,14 @@ export class World extends Phaser.Scene {
       const ch3 = getChapterMeta('ch3_kelulusan');
       if (ch3) {
         playStoryChapter(ch3.file, store, () => {
+          showGraduationSummaryModal(uiContainer, store.getState(), () => {
+            if (this._openSmartphone) this._openSmartphone('karier');
+            this.showPromptFeedback('Selamat Lulus SMA (1 Juli Tahun 2)! Naik Bus ke Pusat Kota — Universitas, Kantor, Kos & Apartemen kini TERBUKA!', 5200);
+          });
+        });
+      } else {
+        showGraduationSummaryModal(uiContainer, store.getState(), () => {
           if (this._openSmartphone) this._openSmartphone('karier');
-          this.showPromptFeedback('Selamat Lulus SMA (Tahun 2)! Naik Bus ke Pusat Kota — Universitas, Kantor, Kos & Apartemen kini TERBUKA!', 5200);
         });
       }
       return;
@@ -2425,6 +2433,7 @@ export class World extends Phaser.Scene {
     closeActivityMomentModal();
     closeMonthlyReportModal();
     closeEndingModal();
+    closeGraduationSummaryModal();
     closeBusStopModal();
     closeSmartphoneMenu();
     closeMasjidModal();

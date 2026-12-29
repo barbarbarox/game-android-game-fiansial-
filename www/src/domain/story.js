@@ -47,7 +47,7 @@ export const STORY_CHAPTERS = [
     category: 'main',
     number: 'Bab 2',
     title: 'Teduh di Senja Hari',
-    subtitle: 'Menemukan keseimbangan antara ikhtiar, rasa cukup (qanaah), dan doa di Masjid Al-Harmoni.',
+    subtitle: 'Menemukan keseimbangan antara ikhtiar, rasa cukup (qanaah), dan doa di Masjid Kampung.',
     file: 'data/stories/ch2_masjid.json',
     trigger: 'first_enter_masjid',
     thumbnail: 'assets/stories/ch2_scene1_mosque_dusk.webp'
@@ -67,7 +67,7 @@ export const STORY_CHAPTERS = [
     category: 'main',
     number: 'Bab 3',
     title: 'Gerbang Masa Depan',
-    subtitle: 'Hari kelulusan SMA dan langkah pertama menuju Pusat Kota Harmoni.',
+    subtitle: 'Hari kelulusan SMA dan langkah pertama menuju Pusat Kota.',
     file: 'data/stories/ch3_kelulusan.json',
     trigger: 'graduation',
     thumbnail: 'assets/stories/ch3_scene1_graduation_{gender}.webp'
@@ -77,7 +77,7 @@ export const STORY_CHAPTERS = [
     category: 'main',
     number: 'Bab 4',
     title: 'Kunci Kamar & Hari Pertama di Pusat Kota',
-    subtitle: 'Memulai hidup dewasa bersama Bu Ratna, Kak Nadia, dan Pak Hendra di Pusat Kota Harmoni.',
+    subtitle: 'Memulai hidup dewasa bersama Bu Ratna, Kak Nadia, dan Pak Hendra di Pusat Kota.',
     file: 'data/stories/ch4_langkah_mandiri.json',
     trigger: 'first_enter_post_sma',
     thumbnail: 'assets/stories/ch4_pusat_kota_{gender}.webp'
@@ -98,7 +98,7 @@ export const STORY_CHAPTERS = [
     id: 'ch_intro_minimarket',
     category: 'intro',
     number: 'Perkenalan · Mini Mart',
-    title: 'Sapaan Hangat di Mini Mart Harmoni',
+    title: 'Sapaan Hangat di Mini Mart Kampung',
     subtitle: 'Berkenalan dengan Rian dan belajar tips belanja cerdas sesuai anggaran.',
     file: 'data/stories/ch_intro_minimarket.json',
     trigger: 'first_enter_minimarket',
@@ -117,7 +117,7 @@ export const STORY_CHAPTERS = [
   {
     id: 'ch_intro_spbu',
     category: 'intro',
-    number: 'Perkenalan · SPBU Harmoni',
+    number: 'Perkenalan · SPBU Kampung',
     title: 'Obrolan Santai di SPBU Bareng Bang Dodi',
     subtitle: 'Berkenalan dengan Bang Dodi dan belajar trik hemat bensin & cek ban.',
     file: 'data/stories/ch_intro_spbu.json',
@@ -127,7 +127,7 @@ export const STORY_CHAPTERS = [
   {
     id: 'ch_intro_gym',
     category: 'intro',
-    number: 'Perkenalan · Gym Harmoni',
+    number: 'Perkenalan · Gym Kampung',
     title: 'Pemanasan Perdana Bareng Coach Tegar',
     subtitle: 'Mengenal Coach Tegar dan memulai langkah menjaga kebugaran tubuh.',
     file: 'data/stories/ch_intro_gym.json',
@@ -177,7 +177,7 @@ export const STORY_CHAPTERS = [
     requiredStage: 5,
     number: 'Side-Story · Coach Tegar ♥5',
     title: 'Kisah Gym Pertama Coach Tegar',
-    subtitle: 'Cerita perjuangan Coach Tegar merintis Gym Harmoni dari nol lewat disiplin menabung.',
+    subtitle: 'Cerita perjuangan Coach Tegar merintis Gym Kampung dari nol lewat disiplin menabung.',
     file: 'data/stories/heart_tegar_s5.json',
     trigger: 'affinity_stage_5',
     thumbnail: 'assets/stories/intro_gym_{gender}.webp'

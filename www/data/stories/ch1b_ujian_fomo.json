@@ -104,9 +104,9 @@
               "npc_budi": 25,
               "npc_rani": 5
             },
-            "flag": {
-              "key": "fomo_choice",
-              "value": "spend"
+            "flags": {
+              "fomo_choice": "spend",
+              "fomo_spend_note": true
             }
           },
           "reply": {
@@ -125,9 +125,9 @@
               "npc_rani": 15,
               "npc_budi": -5
             },
-            "flag": {
-              "key": "fomo_choice",
-              "value": "save"
+            "flags": {
+              "fomo_choice": "save",
+              "fomo_save_awkward": true
             }
           },
           "reply": {

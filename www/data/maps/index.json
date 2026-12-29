@@ -5,14 +5,14 @@
   "maps": [
     {
       "id": "town_hub",
-      "displayName": "Kawasan Awal · Kota Harmoni",
+      "displayName": "Kampung Halaman",
       "type": "exterior",
       "file": "data/maps/town_hub.layout.json",
       "openingHoursId": null
     },
     {
       "id": "kota_pusat",
-      "displayName": "Pusat Kota Harmoni",
+      "displayName": "Pusat Kota",
       "type": "exterior",
       "file": "data/maps/kota_pusat.layout.json",
       "openingHoursId": null
@@ -33,7 +33,7 @@
     },
     {
       "id": "minimarket",
-      "displayName": "Mini Mart Harmoni",
+      "displayName": "Mini Mart Kampung",
       "type": "interior",
       "file": "data/maps/minimarket.layout.json",
       "openingHoursId": "minimarket"
@@ -47,7 +47,7 @@
     },
     {
       "id": "spbu",
-      "displayName": "Kios SPBU Harmoni",
+      "displayName": "SPBU Kampung",
       "type": "interior",
       "file": "data/maps/spbu.layout.json",
       "openingHoursId": "spbu"
@@ -61,14 +61,14 @@
     },
     {
       "id": "gym",
-      "displayName": "Gym Harmoni",
+      "displayName": "Gym Kampung",
       "type": "interior",
       "file": "data/maps/gym.layout.json",
       "openingHoursId": "gym"
     },
     {
       "id": "masjid",
-      "displayName": "Masjid Al-Harmoni",
+      "displayName": "Masjid Kampung",
       "type": "interior",
       "file": "data/maps/masjid.layout.json",
       "openingHoursId": "masjid"

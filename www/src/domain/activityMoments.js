@@ -103,6 +103,30 @@ export const ACTIVITY_MOMENTS = {
           reaction: 'Agak pegal nulis tangan, tapi uang Rp5.000 aman dan kamu hafal letak tiap rumus di bukumu.'
         }
       ]
+    },
+    {
+      id: 'study_kasus_darurat',
+      title: 'Studi Kasus Akhir Bulan',
+      prompt: 'Di sesi diskusi kelas, guru bertanya: kalau punya sisa Rp500.000 di akhir bulan, langkah paling aman buat anak muda itu ditaruh di mana?',
+      choices: [
+        {
+          id: 'jawab_darurat',
+          label: 'Jawab: simpan terpisah sebagai dana darurat dulu',
+          badge: 'Finansial · Kecerdasan',
+          energyDelta: -2,
+          stats: { finansial: 2, kecerdasan: 2 },
+          affinity: { npcId: 'npc_rani', points: 5 },
+          reaction: 'Rani langsung mengangguk setuju dari bangku depan. Guru menambahkan bahwa rasa aman dari simpanan darurat bikin keputusan lain jauh lebih jernih.'
+        },
+        {
+          id: 'jawab_modal_kecil',
+          label: 'Jawab: sebagian ditabung, sisanya buat beli buku latihan',
+          badge: 'Komunikasi · Kecerdasan',
+          energyDelta: -2,
+          stats: { kecerdasan: 2, komunikasi: 2 },
+          reaction: 'Jawabanmu memancing diskusi seru sekelas tentang bedanya belanja konsumtif dan belanja yang menaikkan kemampuan diri.'
+        }
+      ]
     }
   ],
 
@@ -199,6 +223,32 @@ export const ACTIVITY_MOMENTS = {
           energyDelta: 0,
           stats: { komunikasi: 1, kerjaTim: 1 },
           reaction: 'Cepat tertolong dan antrean di belakangnya tetap bergerak lancar.'
+        }
+      ]
+    },
+    {
+      id: 'work_revisi_mepet',
+      title: 'Revisi Mendadak Sebelum Pulang',
+      prompt: 'Tiga puluh menit menjelang jam pulang, atasan meminta pengecekan ulang satu tabel angka yang besok pagi mau dipresentasikan.',
+      choices: [
+        {
+          id: 'lembur_singkat',
+          label: 'Tuntaskan lembur singkat sampai rapi',
+          badge: '-6 Energi · +Rp35.000',
+          energyDelta: -6,
+          cashDelta: 35000,
+          description: 'Insentif lembur revisi laporan',
+          stats: { finansial: 2, kerjaTim: 2 },
+          affinity: { npcId: 'npc_pak_hendra', points: 6 },
+          reaction: 'Agak menghela napas panjang, tapi begitu tabelnya beres, Pak Hendra mengangguk pelan dan langsung mencairkan insentif lembur.'
+        },
+        {
+          id: 'susun_prioritas',
+          label: 'Tandai bagian krusialnya untuk diselesaikan pagi besok',
+          badge: 'Jaga Energi · Finansial',
+          energyDelta: 0,
+          stats: { finansial: 2, komunikasi: 1 },
+          reaction: 'Kamu menjelaskan batas waktunya dengan sopan. Tenaga tersimpan dan catatan rapi siap lanjut esok hari.'
         }
       ]
     }
@@ -300,6 +350,30 @@ export const ACTIVITY_MOMENTS = {
           reaction: 'Langsung plong sampai tenggorokan! Tenaga terasa cepat kembali.'
         }
       ]
+    },
+    {
+      id: 'gym_tantangan_coach',
+      title: 'Tantangan Satu Set Ekstra',
+      prompt: 'Coach Tegar melirik dari sisi matras sambil tersenyum lebar—menantangmu menambah satu set terakhir dengan tempo lambat.',
+      choices: [
+        {
+          id: 'terima_tantangan',
+          label: 'Terima tantangan dengan napas terkontrol',
+          badge: '-5 Energi · Kekuatan',
+          energyDelta: -5,
+          stats: { kekuatan: 3, kerjaTim: 1 },
+          affinity: { npcId: 'npc_coach_tegar', points: 6 },
+          reaction: 'Lengan serasa kebakar, tapi tepukan mantap Coach Tegar di bahumu bikin senyum tak bisa disembunyikan.'
+        },
+        {
+          id: 'cukup_porsi',
+          label: 'Cukup sesuai porsi hari ini biar tidak cedera',
+          badge: 'Aman · Penampilan',
+          energyDelta: 2,
+          stats: { kekuatan: 1, penampilan: 1 },
+          reaction: 'Coach justru mengacungkan jempol—tahu batas badan sendiri itu bagian paling penting dari latihan jangka panjang.'
+        }
+      ]
     }
   ],
 
@@ -398,6 +472,30 @@ export const ACTIVITY_MOMENTS = {
           energyDelta: 0,
           stats: { finansial: 1 },
           reaction: 'Dompet tetap utuh sesuai rencana anggaran minggu ini.'
+        }
+      ]
+    },
+    {
+      id: 'arcade_strategi_tim',
+      title: 'Pola Bos Terakhir',
+      prompt: 'Di babak bos terakhir, timmu sempat kalah dua kali berturut-turut dan suasana mulai sedikit tegang.',
+      choices: [
+        {
+          id: 'atur_formasi',
+          label: 'Tenangkan tim & bagi peran serang-bertahan',
+          badge: '-3 Energi · Kerja Tim',
+          energyDelta: -3,
+          stats: { kerjaTim: 3, komunikasi: 2 },
+          affinity: { npcId: 'npc_rani', points: 5 },
+          reaction: 'Begitu ada yang ambil komando tenang, gerakan semua orang jadi rapi. Bos tumbang di percobaan ketiga!'
+        },
+        {
+          id: 'cari_celah_pola',
+          label: 'Amati jeda serangan bos & beri aba-aba',
+          badge: 'Kecerdasan',
+          energyDelta: -2,
+          stats: { kecerdasan: 2, kerjaTim: 1 },
+          reaction: 'Ternyata tiap tiga serangan ada jeda dua detik. Kemenangan terasa jauh lebih manis waktu menang pakai kepala dingin.'
         }
       ]
     }

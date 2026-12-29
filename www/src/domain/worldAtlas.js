@@ -179,7 +179,7 @@ export const WORLD_AREAS = {
         x: 4.2, y: 13.5,
         hours: '24 Jam',
         access: 'Transit',
-        desc: 'Halte utama Pusat Kota Harmoni. Naik Bus Trans-Harmoni dari sini untuk kembali ke Kawasan Awal (Rumah, SMA, Masjid & sekitarnya).'
+        desc: 'Halte utama Pusat Kota. Naik bus dari sini untuk kembali ke Kampung Halaman (Rumah, SMA, Masjid & sekitarnya).'
       },
       {
         id: 'kampus',
@@ -191,7 +191,7 @@ export const WORLD_AREAS = {
         x: 8.0, y: 7.5,
         hours: '07:00 – 20:00',
         access: 'Pasca-SMA',
-        desc: 'Kampus bergengsi Kota Harmoni. Setelah lulus SMA, daftar kuliah (tersedia jalur Beasiswa Penuh berbasis stat Kecerdasan!) sambil tetap bisa mengambil kerja sambilan.'
+        desc: 'Kampus bergengsi di Pusat Kota. Setelah lulus SMA, daftar kuliah (tersedia jalur Beasiswa Penuh berbasis kemampuan & keuangan!) sambil tetap bisa mengambil kerja sambilan.'
       },
       {
         id: 'kantor',
@@ -239,7 +239,7 @@ export const WORLD_AREAS = {
         x: 23.8, y: 7.5,
         hours: 'Pajangan Kota',
         access: 'Landmark',
-        desc: 'Pusat perbelanjaan modern ikonik di tengah boulevard Pusat Kota Harmoni yang menghidupkan suasana metropolitan.'
+        desc: 'Pusat perbelanjaan modern ikonik di tengah boulevard Pusat Kota yang menghidupkan suasana metropolitan.'
       },
       {
         id: 'obj_dekor_taman_air',
@@ -275,7 +275,7 @@ export const WORLD_AREAS = {
         x: 27.6, y: 27.5,
         hours: 'Pajangan Kota',
         access: 'Landmark',
-        desc: 'Gedung perbankan utama pusat distrik finansial Kota Harmoni.'
+        desc: 'Gedung perbankan utama pusat distrik finansial Pusat Kota.'
       },
       {
         id: 'obj_dekor_menara',
@@ -287,7 +287,7 @@ export const WORLD_AREAS = {
         x: 42.5, y: 11.2,
         hours: 'Pajangan Kota',
         access: 'Landmark',
-        desc: 'Menara perkantoran bertingkat kaca yang memperindah cakrawala timur Pusat Kota Harmoni.'
+        desc: 'Menara perkantoran bertingkat kaca yang memperindah cakrawala timur Pusat Kota.'
       }
     ]
   }

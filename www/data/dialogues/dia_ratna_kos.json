@@ -93,10 +93,24 @@
           "effects": [{ "type": "add_affinity", "npcId": "npc_bu_ratna", "points": 8 }]
         },
         {
+          "text": "Aku lagi berusaha menyeimbangkan jadwal kuliah, kerja sambilan, sama jaga hubungan baik di sini, Bu.",
+          "showIf": { "flagEquals": { "key": "post_sma_ambition", "value": "balance" } },
+          "next": "ambition_balance_reply",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_bu_ratna", "points": 6 }]
+        },
+        {
           "text": "Kamar aman semua Bu, saya masuk dulu ya.",
           "next": "bye_ratna"
         }
       ]
+    },
+    "ambition_balance_reply": {
+      "id": "ambition_balance_reply",
+      "speaker": "npc",
+      "text": "Hebat kamu, Nak—nggak gampang lho membagi tenaga antara dua hal sekaligus. Yang penting jangan lupa makan teratur biar nggak tumbang di tengah jalan.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
     },
     "start_apartemen": {
       "id": "start_apartemen",

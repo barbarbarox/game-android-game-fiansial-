@@ -61,6 +61,8 @@ function getDialogueContext(state = {}) {
   const aff = cid ? getNpcAffinity(state.affinity, cid) : { stage: 3, xp: 0 };
   const lastBekalAbsDay = state.flags?.lastBekalAbsDay ?? -999;
   const canClaimWeeklyBekal = lifeStage === 'post_sma' && (absDayKey - lastBekalAbsDay >= 7);
+  const lastFreeCoachAbsDay = state.flags?.lastFreeCoachAbsDay ?? -999;
+  const canFreeCoachSession = Boolean(state.flags?.tegar_heart5_done) && (absDayKey - lastFreeCoachAbsDay >= 7);
 
   return {
     mapId,
@@ -79,7 +81,8 @@ function getDialogueContext(state = {}) {
     rentOverdue: Boolean(state.housing?.rentOverdue),
     tuitionOverdue: Boolean(state.career?.tuitionOverdue),
     affinityStage: aff.stage || 3,
-    canClaimWeeklyBekal
+    canClaimWeeklyBekal,
+    canFreeCoachSession
   };
 }
 
@@ -94,11 +97,18 @@ function matchesConditionRule(rule, ctx, state) {
   if (rule.pathway && rule.pathway !== ctx.pathway) return false;
   if (rule.hasJob === true && !ctx.hasJob) return false;
   if (rule.hasJob === false && ctx.hasJob) return false;
-  if (rule.housing && rule.housing !== ctx.housingId) return false;
+  if (rule.housing) {
+    if (Array.isArray(rule.housing)) {
+      if (!rule.housing.includes(ctx.housingId)) return false;
+    } else if (rule.housing !== ctx.housingId) {
+      return false;
+    }
+  }
   if (rule.rentOverdue === true && !ctx.rentOverdue) return false;
   if (rule.rentOverdue === false && ctx.rentOverdue) return false;
   if (rule.tuitionOverdue === true && !ctx.tuitionOverdue) return false;
   if (rule.canClaimWeeklyBekal === true && !ctx.canClaimWeeklyBekal) return false;
+  if (rule.canFreeCoachSession === true && !ctx.canFreeCoachSession) return false;
   if (typeof rule.minAffinityStage === 'number' && ctx.affinityStage < rule.minAffinityStage) return false;
   if (typeof rule.maxAffinityStage === 'number' && ctx.affinityStage > rule.maxAffinityStage) return false;
   if (rule.allowanceDue === true && !ctx.allowanceDue) return false;
@@ -107,6 +117,7 @@ function matchesConditionRule(rule, ctx, state) {
   if (rule.weekend === false && ctx.isWeekend) return false;
   if (rule.flag && !state.flags?.[rule.flag]) return false;
   if (rule.flagNot && state.flags?.[rule.flagNot]) return false;
+  if (rule.flagEquals && state.flags?.[rule.flagEquals.key] !== rule.flagEquals.value) return false;
   return true;
 }
 
@@ -821,6 +832,13 @@ function executeEffects(effects = []) {
             }
           }
         }
+        break;
+      }
+
+      case 'claim_free_coach_session': {
+        const nextFlags = { ...(state.flags || {}), lastFreeCoachAbsDay: absDayKey };
+        state = { ...state, flags: nextFlags };
+        store.setState({ flags: nextFlags });
         break;
       }
 

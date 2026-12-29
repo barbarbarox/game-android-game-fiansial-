@@ -242,8 +242,8 @@ export function createSettingsModal(container, onClose, onOpenCredits, onExitToM
   const guides = [
     'Uang saku bulanan SMA sebesar Rp1.000.000 — ambil di Ibu dan susun anggaran!',
     'Tekan [C] untuk melihat Status, Umur & 6 Kemampuan; tekan [R] untuk Keakraban NPC.',
-    'Latih kemampuan di Sekolah/Perpustakaan, Gym Harmoni, Toko Kosmetik, dan Game Center.',
-    'Kunjungi Masjid Al-Harmoni untuk Doa Boost 2× Kemampuan (3× aktivitas) atau Berkah Rezeki.',
+    'Latih kemampuan di Sekolah/Perpustakaan, Gym Kampung, Toko Kosmetik, dan Pixel Arena.',
+    'Kunjungi Masjid Kampung untuk Doa Boost 2× Kemampuan (3× aktivitas) atau Doa Rezeki (1×/minggu).',
     'Saat berdialog dengan NPC, klik "🎁 Beri Item" untuk memberi hadiah dan menaikkan keakraban.',
     'Selesaikan SMA lalu ikuti Ujian Kelulusan di Sekolah untuk membuka Kuliah/Kerja & Sewa Kos/Apartemen!'
   ];

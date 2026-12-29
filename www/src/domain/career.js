@@ -117,7 +117,7 @@ export const PART_TIME_JOBS = [
     shiftMinutes: 150,
     requirements: { kekuatan: 30 },
     statGains: { kekuatan: 4, komunikasi: 1 },
-    description: 'Membantu Coach Tegar di Gym Harmoni sambil menjaga kebugaran.'
+    description: 'Membantu Coach Tegar di Gym Kampung sambil menjaga kebugaran.'
   }
 ];
 
@@ -164,19 +164,40 @@ export function normalizeCareer(raw) {
  */
 export function computeMonthlyBaseSalary(careerState) {
   const c = normalizeCareer(careerState);
-  if (!c.jobId) return { amount: 0, tier: 'none', shifts: c.shiftsThisMonth, required: REQUIRED_MONTHLY_SHIFTS, job: null };
+  if (!c.jobId) return { amount: 0, tier: 'none', shifts: c.shiftsThisMonth, required: REQUIRED_MONTHLY_SHIFTS, job: null, message: '' };
   const job = FULL_TIME_JOBS.find(j => j.id === c.jobId);
-  if (!job) return { amount: 0, tier: 'none', shifts: c.shiftsThisMonth, required: REQUIRED_MONTHLY_SHIFTS, job: null };
+  if (!job) return { amount: 0, tier: 'none', shifts: c.shiftsThisMonth, required: REQUIRED_MONTHLY_SHIFTS, job: null, message: '' };
 
   const fullBase = Math.round(job.monthlySalary * BASE_SALARY_RATIO);
   if (c.shiftsThisMonth >= REQUIRED_MONTHLY_SHIFTS) {
-    return { amount: fullBase, tier: 'full', shifts: c.shiftsThisMonth, required: REQUIRED_MONTHLY_SHIFTS, job };
+    return {
+      amount: fullBase,
+      tier: 'full',
+      shifts: c.shiftsThisMonth,
+      required: REQUIRED_MONTHLY_SHIFTS,
+      job,
+      message: `Gaji Pokok ${job.title} cair penuh (+Rp${fullBase.toLocaleString('id-ID')})`
+    };
   }
   if (c.shiftsThisMonth >= 3) {
     const prorated = Math.round((fullBase * c.shiftsThisMonth) / REQUIRED_MONTHLY_SHIFTS / 10000) * 10000;
-    return { amount: prorated, tier: 'prorata', shifts: c.shiftsThisMonth, required: REQUIRED_MONTHLY_SHIFTS, job };
+    return {
+      amount: prorated,
+      tier: 'prorata',
+      shifts: c.shiftsThisMonth,
+      required: REQUIRED_MONTHLY_SHIFTS,
+      job,
+      message: `Gaji Pokok ${job.title} pro-rata (${c.shiftsThisMonth}/${REQUIRED_MONTHLY_SHIFTS} shift: +Rp${prorated.toLocaleString('id-ID')})`
+    };
   }
-  return { amount: 0, tier: 'warning', shifts: c.shiftsThisMonth, required: REQUIRED_MONTHLY_SHIFTS, job };
+  return {
+    amount: 0,
+    tier: 'warning',
+    shifts: c.shiftsThisMonth,
+    required: REQUIRED_MONTHLY_SHIFTS,
+    job,
+    message: `Evaluasi HR Pak Hendra: kehadiran ${job.title} baru ${c.shiftsThisMonth}/${REQUIRED_MONTHLY_SHIFTS} shift — Gaji Pokok bulan ini tertahan.`
+  };
 }
 
 /** Check if player stats satisfy a requirement object like { kecerdasan: 45, finansial: 40 }. */

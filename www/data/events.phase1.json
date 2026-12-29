@@ -1,5 +1,5 @@
 {
-  "version": 1,
+  "version": 2,
   "events": [
     {
       "id": "E01",
@@ -8,10 +8,10 @@
       "triggerWindow": { "dayMin": 2, "dayMax": 28 },
       "conditions": { "minCash": 5000 },
       "weight": 3,
-      "text": "Teman kamu ngajak jajan bareng. Harganya Rp5.000. Ikut nggak?",
+      "text": "Sepulang aktivitas, temanmu melipir ke gerobak gorengan sambil nawarin patungan es teh dan tahu isi Rp5.000. Ikut nongkrong?",
       "choices": [
-        { "id": "ikut", "text": "Ikut", "effects": [{ "type": "ledger", "amount": -5000, "categoryId": "jajan", "description": "Jajan bersama teman" }], "feedback": "Senang bersama teman, tapi ingat ini bisa jadi kebiasaan!" },
-        { "id": "tolak", "text": "Tolak dengan sopan", "effects": [], "metrics": ["disiplin"], "feedback": "Disiplin! Pengeluaran kecil yang rutin bisa menumpuk." }
+        { "id": "ikut", "text": "Ikut jajan bareng (Rp5.000)", "effects": [{ "type": "ledger", "amount": -5000, "categoryId": "jajan", "description": "Jajan gorengan bersama teman" }], "feedback": "Tahu isinya masih hangat renyah. Seru ngobrol bareng, tinggal catat aja biar nggak kebablasan tiap sore." },
+        { "id": "tolak", "text": "Nemenin ngobrol aja, lagi nahan jajan", "effects": [], "metrics": ["disiplin"], "feedback": "Temanmu ketawa kecil sambil nyodorin satu potongan cabai rawit. Lima ribu tetap aman di saku." }
       ],
       "learningTag": "pengeluaran kecil berulang"
     },
@@ -22,10 +22,10 @@
       "triggerWindow": { "dayMin": 1, "dayMax": 30 },
       "conditions": { "gasolineMax": 20 },
       "weight": 5,
-      "text": "Bensin motormu hampir habis! Mau isi sekarang atau nanti?",
+      "text": "Jarum bensin motormu udah mentok di garis merah sambil bunyi cek-cek pelan. Belok ke SPBU sekarang atau nekat jalan dulu?",
       "choices": [
-        { "id": "isi", "text": "Isi bensin sekarang", "effects": [{ "type": "ledger", "amount": -20000, "categoryId": "transportasi", "description": "Isi bensin" }, { "type": "gasoline", "amount": 40 }], "feedback": "Tepat! Mencegah lebih baik daripada mengobati." },
-        { "id": "tunda", "text": "Tunda dulu", "effects": [{ "type": "ledger", "amount": -15000, "categoryId": "transportasi", "description": "Ojek karena motor mogok" }], "feedback": "Motor mogok! Terpaksa naik ojek, malah lebih mahal." }
+        { "id": "isi", "text": "Isi bensin sekarang (Rp20.000)", "effects": [{ "type": "ledger", "amount": -20000, "categoryId": "transportasi", "description": "Isi bensin" }, { "type": "gasoline", "amount": 40 }], "feedback": "Lega banget begitu tangki terisi lagi. Nggak jadi drama dorong motor di bawah matahari siang." },
+        { "id": "tunda", "text": "Coba jalan dulu, mungkin masih nyampe", "effects": [{ "type": "ledger", "amount": -15000, "categoryId": "transportasi", "description": "Ojek & bensin eceran karena mogok" }], "feedback": "Baru tiga ratus meter mesin langsung batuk lalu mati. Terpaksa merogoh kocek buat ojek dan bensin eceran." }
       ],
       "learningTag": "menunda kebutuhan bisa lebih mahal"
     },
@@ -36,11 +36,11 @@
       "triggerWindow": { "dayMin": 5, "dayMax": 20 },
       "conditions": {},
       "weight": 2,
-      "text": "Ada iuran kelas mendadak Rp25.000. Bayar sekarang?",
+      "text": "Bendahara kelas datang bawa buku catatan: ada iuran kas dadakan Rp25.000 buat fotokopi materi dan perlengkapan kelas. Mau bereskan sekarang?",
       "choices": [
-        { "id": "dari_kas", "text": "Bayar dari kas", "effects": [{ "type": "ledger", "amount": -25000, "categoryId": "sekolah", "description": "Iuran kelas" }], "feedback": "Tanggung jawab yang baik!" },
-        { "id": "dari_tabungan", "text": "Ambil dari tabungan", "effects": [{ "type": "savings_withdraw", "amount": 25000 }, { "type": "ledger", "amount": -25000, "categoryId": "sekolah", "description": "Iuran kelas (dari tabungan)" }], "feedback": "Tabungan untuk keperluan darurat — tapi ingat, isi lagi nanti." },
-        { "id": "tunda", "text": "Minta tunda 1 minggu", "effects": [{ "type": "flag", "key": "iuran_pending", "value": true, "dueDay": 7 }], "feedback": "Minta tunda boleh, tapi jangan lupa bayar!" }
+        { "id": "dari_kas", "text": "Bayar langsung dari kas (Rp25.000)", "effects": [{ "type": "ledger", "amount": -25000, "categoryId": "sekolah", "description": "Iuran kelas" }], "feedback": "Namamu langsung dicentang lunas di baris atas. Tenang, nggak ada utang pikiran." },
+        { "id": "dari_tabungan", "text": "Ambil dari tabungan (Rp25.000)", "effects": [{ "type": "savings_withdraw", "amount": 25000 }, { "type": "ledger", "amount": -25000, "categoryId": "sekolah", "description": "Iuran kelas (dari tabungan)" }], "feedback": "Untung ada cadangan di celengan saat kas lagi tipis. Tinggal nanti ganti lagi kalau ada sisa." },
+        { "id": "tunda", "text": "Minta kelonggaran bayar minggu depan", "effects": [{ "type": "flag", "key": "iuran_pending", "value": true, "dueDay": 7 }], "feedback": "Bendahara mencatat tanggal janjimu tujuh hari lagi—jangan sampai lupa waktu ditagih nanti!" }
       ],
       "learningTag": "dana darurat"
     },
@@ -51,11 +51,11 @@
       "triggerWindow": { "dayMin": 8, "dayMax": 25 },
       "conditions": {},
       "weight": 2,
-      "text": "Ada diskon 30% skincare! Rp75.000 jadi Rp52.500. Beli?",
+      "text": "Di kaca etalase terpasang stiker mencolok: promo kilat perawatan wajah 30%, dari Rp75.000 turun jadi Rp52.500 khusus hari ini.",
       "choices": [
-        { "id": "beli", "text": "Beli sekarang", "effects": [{ "type": "ledger", "amount": -52500, "categoryId": "perawatanDiri", "description": "Skincare (promo)" }], "feedback": "Diskon itu menggoda — tapi pastikan memang butuh." },
-        { "id": "lewati", "text": "Lewati", "effects": [], "feedback": "Bijak! Diskon bukan alasan untuk membeli yang tak dibutuhkan." },
-        { "id": "tunda", "text": "Tunda sampai akhir bulan", "effects": [{ "type": "flag", "key": "promo_expired", "value": true }], "feedback": "Promo sudah habis saat kamu kembali. Waktu memang terbatas!" }
+        { "id": "beli", "text": "Ambil promonya sekarang (Rp52.500)", "effects": [{ "type": "ledger", "amount": -52500, "categoryId": "perawatanDiri", "description": "Skincare (promo)" }], "feedback": "Botolnya wangi dan kemasannya cantik. Semoga beneran kepakai rutin, bukan cuma mejeng di rak." },
+        { "id": "lewati", "text": "Lewati dulu, stok di kamar masih cukup", "effects": [], "metrics": ["disiplin"], "feedback": "Kamu melangkah pergi tanpa menoleh dua kali. Rasa puasnya ternyata lebih awet daripada godaan stiker merah." },
+        { "id": "tunda", "text": "Tunggu akhir bulan kalau masih ada sisa", "effects": [{ "type": "flag", "key": "promo_expired", "value": true }], "feedback": "Niatnya mau balik nanti, tapi promo kilatnya memang cuma berlaku hari ini. Nggak masalah, dompet tetap utuh." }
       ],
       "learningTag": "diskon bukan kebutuhan"
     },
@@ -66,11 +66,11 @@
       "triggerWindow": { "dayMin": 7, "dayMax": 28 },
       "conditions": {},
       "weight": 2,
-      "text": "Teman ajak nonton. Tiketnya Rp40.000. Mau ikut?",
+      "text": "Grup obrolan mendadak ramai—teman-teman ngajak nonton film baru sore ini, tiketnya Rp40.000 belum termasuk minum.",
       "choices": [
-        { "id": "ikut", "text": "Ikut nonton", "effects": [{ "type": "ledger", "amount": -40000, "categoryId": "hiburan", "description": "Nonton film bersama teman" }], "feedback": "Seru! Tapi ingat sisa anggaran hiburanmu." },
-        { "id": "alternatif", "text": "Ajak nongkrong di taman (gratis)", "effects": [], "feedback": "Kreatif! Ada cara seru yang lebih hemat." },
-        { "id": "tolak", "text": "Tolak", "effects": [], "feedback": "Tidak apa-apa menolak. Prioritas keuanganmu yang utama." }
+        { "id": "ikut", "text": "Ikut nonton bareng (Rp40.000)", "effects": [{ "type": "ledger", "amount": -40000, "categoryId": "hiburan", "description": "Nonton film bersama teman" }], "feedback": "Filmnya seru sampai pada rebutan komentar pas keluar pintu. Tinggal rem dulu pos hiburan sampai minggu depan." },
+        { "id": "alternatif", "text": "Usul nongkrong santai di lapangan aja (Gratis)", "effects": [], "metrics": ["disiplin"], "feedback": "Ternyata dua teman lain diam-diam juga lagi tanggal tua! Kalian tetap ketawa-tawa tanpa keluar sepeser pun." },
+        { "id": "tolak", "text": "Izin nggak ikut dulu kali ini", "effects": [], "metrics": ["disiplin"], "feedback": "Agak sayang nggak ikut, tapi rasanya tenang karena jadwal dan anggaran bulan ini tetap aman." }
       ],
       "learningTag": "alternatif hemat"
     },
@@ -81,11 +81,11 @@
       "triggerWindow": { "dayMin": 10, "dayMax": 28 },
       "conditions": {},
       "weight": 3,
-      "text": "Kuota internetmu habis! Mau beli paket apa?",
+      "text": "Pesan masuk mendadak berputar terus—kuota internet HP-mu ternyata benar-benar habis di tengah minggu.",
       "choices": [
-        { "id": "hemat", "text": "Paket Hemat (Rp15.000)", "effects": [{ "type": "ledger", "amount": -15000, "categoryId": "komunikasi", "description": "Paket kuota hemat" }], "feedback": "Hemat! Cukup untuk kebutuhan sekolah." },
-        { "id": "besar", "text": "Paket Besar (Rp35.000)", "effects": [{ "type": "ledger", "amount": -35000, "categoryId": "komunikasi", "description": "Paket kuota besar" }], "feedback": "Lebih mahal, pertimbangkan apakah benar-benar butuh." },
-        { "id": "wifi", "text": "Pakai WiFi sekolah (gratis, terbatas)", "effects": [], "feedback": "Gratis! WiFi sekolah cukup untuk belajar." }
+        { "id": "hemat", "text": "Beli Paket Hemat secukupnya (Rp15.000)", "effects": [{ "type": "ledger", "amount": -15000, "categoryId": "komunikasi", "description": "Paket kuota hemat" }], "feedback": "Sinyal langsung jalan lagi. Cukup banget buat kirim pesan dan cari referensi tanpa kebanyakan nonton video." },
+        { "id": "besar", "text": "Beli Paket Besar biar puas (Rp35.000)", "effects": [{ "type": "ledger", "amount": -35000, "categoryId": "komunikasi", "description": "Paket kuota besar" }], "feedback": "Kenceng dan lega, meski saldo dompet lumayan terasa berkurang." },
+        { "id": "wifi", "text": "Andalkan WiFi gratis di tempat umum dulu", "effects": [], "metrics": ["disiplin"], "feedback": "Agak terbatas saat di jalan, tapi lumayan banget menghemat pengeluaran minggu ini." }
       ],
       "learningTag": "membandingkan opsi"
     },
@@ -96,11 +96,11 @@
       "triggerWindow": { "dayMin": 12, "dayMax": 25 },
       "conditions": {},
       "weight": 1,
-      "text": "Besok ulang tahun temanmu! Mau beri kado apa?",
+      "text": "Baru ingat di kalender HP: besok teman akrabmu ulang tahun! Kamu mau menyiapkan apa?",
       "choices": [
-        { "id": "kado_beli", "text": "Beli kado (Rp30.000)", "effects": [{ "type": "ledger", "amount": -30000, "categoryId": "lainLain", "description": "Kado ulang tahun teman" }], "feedback": "Senang memberi, tapi anggarkan pengeluaran sosialmu." },
-        { "id": "kado_buat", "text": "Buat kado sendiri (Rp10.000)", "effects": [{ "type": "ledger", "amount": -10000, "categoryId": "lainLain", "description": "Bahan kado buatan sendiri" }], "feedback": "Kreatif dan hemat! Teman pasti hargai." },
-        { "id": "tanpa_kado", "text": "Ucapkan langsung saja", "effects": [], "feedback": "Ucapan tulus juga bermakna. Kamu bijak menjaga anggaran." }
+        { "id": "kado_beli", "text": "Beli kado siap bungkus di toko (Rp30.000)", "effects": [{ "type": "ledger", "amount": -30000, "categoryId": "lainLain", "description": "Kado ulang tahun teman" }], "feedback": "Rapi dan langsung bikin wajahnya berbinar waktu buka bungkusnya." },
+        { "id": "kado_buat", "text": "Bikin kartu & kado kerajinan tangan (Rp10.000)", "effects": [{ "type": "ledger", "amount": -10000, "categoryId": "lainLain", "description": "Bahan kado buatan sendiri" }], "metrics": ["disiplin"], "feedback": "Temanmu malah terharu baca tulisan tanganmu—jauh lebih personal dan ramah di kantong." },
+        { "id": "tanpa_kado", "text": "Beri ucapan tulus & doa langsung", "effects": [], "metrics": ["disiplin"], "feedback": "Dia tersenyum hangat mendengarnya. Teman yang baik tahu perhatian tak melulu diukur dari harga." }
       ],
       "learningTag": "anggaran sosial"
     },
@@ -111,11 +111,11 @@
       "triggerWindow": { "dayMin": 15, "dayMax": 20 },
       "conditions": {},
       "weight": 1,
-      "text": "Nilai ujianmu bagus! Orang tua beri bonus Rp50.000. Mau diapakan?",
+      "text": "Hasil evaluasimu bulan ini memuaskan! Orang tua tersenyum bangga dan menyelipkan apresiasi Rp50.000 ke tanganmu.",
       "choices": [
-        { "id": "simpan_semua", "text": "Simpan semua ke tabungan", "effects": [{ "type": "income", "amount": 50000, "description": "Bonus nilai dari orang tua" }, { "type": "savings_deposit", "amount": 50000 }], "feedback": "Luar biasa! Uang tambahan langsung ditabung." },
-        { "id": "simpan_setengah", "text": "Simpan setengah, pakai setengah", "effects": [{ "type": "income", "amount": 50000, "description": "Bonus nilai dari orang tua" }, { "type": "savings_deposit", "amount": 25000 }, { "type": "ledger", "amount": -25000, "categoryId": "jajan", "description": "Jajan dari bonus" }], "feedback": "Seimbang! Nikmati sedikit, simpan sisanya." },
-        { "id": "pakai_semua", "text": "Pakai semuanya", "effects": [{ "type": "income", "amount": 50000, "description": "Bonus nilai dari orang tua" }, { "type": "ledger", "amount": -50000, "categoryId": "jajan", "description": "Jajan dari bonus" }], "feedback": "Menyenangkan, tapi uang tambahan adalah kesempatan menabung!" }
+        { "id": "simpan_semua", "text": "Langsung masukkan semua ke tabungan", "effects": [{ "type": "income", "amount": 50000, "description": "Bonus apresiasi dari orang tua" }, { "type": "savings_deposit", "amount": 50000 }], "metrics": ["disiplin"], "feedback": "Bunyi uang masuk celengan hari ini rasanya bikin hati tenang banget." },
+        { "id": "simpan_setengah", "text": "Tabung setengah, nikmati setengahnya", "effects": [{ "type": "income", "amount": 50000, "description": "Bonus apresiasi dari orang tua" }, { "type": "savings_deposit", "amount": 25000 }, { "type": "ledger", "amount": -25000, "categoryId": "jajan", "description": "Traktir diri dari bonus" }], "metrics": ["disiplin"], "feedback": "Pas banget—dapat hadiah kecil buat diri sendiri, saldo tabungan juga tetap naik." },
+        { "id": "pakai_semua", "text": "Pakai semua buat jajan merayakan", "effects": [{ "type": "income", "amount": 50000, "description": "Bonus apresiasi dari orang tua" }, { "type": "ledger", "amount": -50000, "categoryId": "jajan", "description": "Jajan merayakan bonus" }], "feedback": "Perut kenyang dan hati senang seharian, cuma begitu dicek lagi, bonusnya habis tak bersisa." }
       ],
       "learningTag": "perilaku saat uang tambahan"
     },
@@ -126,10 +126,10 @@
       "triggerWindow": { "dayMin": 10, "dayMax": 25 },
       "conditions": {},
       "weight": 1,
-      "text": "Ada turnamen game! Pendaftaran Rp15.000. Ikut?",
+      "text": "Di papan pengumuman Pixel Arena ada poster turnamen mini akhir pekan dengan biaya daftar Rp15.000. Mau turun tanding?",
       "choices": [
-        { "id": "ikut", "text": "Ikut turnamen", "effects": [{ "type": "ledger", "amount": -15000, "categoryId": "hiburan", "description": "Pendaftaran turnamen game" }], "feedback": "Semangat! Hiburan yang terkendali." },
-        { "id": "tonton", "text": "Tonton saja (gratis)", "effects": [], "feedback": "Asyik juga menonton! Hemat tapi tetap seru." }
+        { "id": "ikut", "text": "Daftar jadi peserta (Rp15.000)", "effects": [{ "type": "ledger", "amount": -15000, "categoryId": "hiburan", "description": "Pendaftaran turnamen mini" }], "feedback": "Tangan sempat berkeringat di babak semifinal, tapi sorak penonton bikin pengalaman hari ini susah dilupakan!" },
+        { "id": "tonton", "text": "Datang jadi penonton saja (Gratis)", "effects": [], "metrics": ["disiplin"], "feedback": "Duduk di barisan depan sambil ikut teriak dukung tim ternyata sama serunya—dan nol biaya." }
       ],
       "learningTag": "hiburan terkendali"
     },
@@ -140,11 +140,11 @@
       "triggerWindow": { "dayMin": 5, "dayMax": 25 },
       "conditions": { "minCash": 20000 },
       "weight": 2,
-      "text": "Temanmu minta pinjam Rp20.000, janji balik minggu depan. Mau?",
+      "text": "Seorang teman mendekat agak ragu—dompetnya ketinggalan dan dia minta pinjam Rp20.000, janji dikembalikan minggu depan.",
       "choices": [
-        { "id": "pinjamkan", "text": "Pinjamkan Rp20.000", "effects": [{ "type": "loan_out", "amount": 20000, "returnChance": 0.7, "returnDays": 7 }], "feedback": "Baik hati! Tapi ingat, tidak semua pinjaman kembali." },
-        { "id": "tolak", "text": "Tolak dengan sopan", "effects": [], "feedback": "Wajar menjaga keuanganmu sendiri." },
-        { "id": "beri_setengah", "text": "Beri Rp10.000 saja", "effects": [{ "type": "ledger", "amount": -10000, "categoryId": "lainLain", "description": "Bantu teman" }], "feedback": "Kompromi yang bijak!" }
+        { "id": "pinjamkan", "text": "Pinjamkan Rp20.000", "effects": [{ "type": "loan_out", "amount": 20000, "returnChance": 0.7, "returnDays": 7 }], "feedback": "Dia berterima kasih berkali-kali. Semoga minggu depan benar-benar ingat menepati janjinya." },
+        { "id": "tolak", "text": "Tolak halus, kas sendiri juga lagi pas", "effects": [], "metrics": ["disiplin"], "feedback": "Agak canggung dua detik, tapi dia mengerti. Menjaga arus kas sendiri tetap penting." },
+        { "id": "beri_setengah", "text": "Bantu Rp10.000 aja buat ongkos pulang", "effects": [{ "type": "ledger", "amount": -10000, "categoryId": "lainLain", "description": "Bantu ongkos pulang teman" }], "feedback": "Jalan tengah yang hangat—temanmu tetap terbantu pulang tanpa mengganggu pos pengeluaranmu." }
       ],
       "learningTag": "risiko meminjamkan uang"
     },
@@ -155,11 +155,11 @@
       "triggerWindow": { "dayMin": 8, "dayMax": 28 },
       "conditions": {},
       "weight": 2,
-      "text": "Charger HP-mu rusak! Mau bagaimana?",
+      "text": "Kabel charger HP-mu mendadak putus nyambung dan tidak mau mengisi daya! Kalau dibiarkan, baterai HP bisa kritis.",
       "choices": [
-        { "id": "perbaiki", "text": "Perbaiki di tukang servis (Rp30.000)", "effects": [{ "type": "ledger", "amount": -30000, "categoryId": "lainLain", "description": "Servis charger" }], "feedback": "Memperbaiki sering lebih hemat dari membeli baru!" },
-        { "id": "beli_baru", "text": "Beli charger baru (Rp60.000)", "effects": [{ "type": "ledger", "amount": -60000, "categoryId": "lainLain", "description": "Beli charger baru" }], "feedback": "Barang baru memang nyaman, tapi lebih mahal." },
-        { "id": "tunda", "text": "Tunda, pinjam teman dulu", "effects": [{ "type": "flag", "key": "charger_broken", "value": true }], "feedback": "Merepotkan teman terus juga kurang baik." }
+        { "id": "perbaiki", "text": "Bawa ke tukang servis elektronik (Rp30.000)", "effects": [{ "type": "ledger", "amount": -30000, "categoryId": "lainLain", "description": "Servis charger HP" }], "metrics": ["disiplin"], "feedback": "Kabel disolder rapi dan langsung ngecas lancar lagi—separuh harga dibanding beli baru!" },
+        { "id": "beli_baru", "text": "Beli charger baru sekalian (Rp60.000)", "effects": [{ "type": "ledger", "amount": -60000, "categoryId": "lainLain", "description": "Beli charger HP baru" }], "feedback": "Charger baru mengilap di colokan. Nyaman dipakai, meski lumayan memotong sisa kas minggu ini." },
+        { "id": "tunda", "text": "Tunda dulu, pakai sisa baterai seadanya", "effects": [{ "type": "flag", "key": "charger_broken", "value": true }], "feedback": "Indikator baterai HP mulai merah—aplikasi Peta & Ojek Online akan nonaktif sementara sampai kamu servis charger di HP!" }
       ],
       "learningTag": "pengeluaran tak terduga"
     }

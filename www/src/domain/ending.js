@@ -6,7 +6,7 @@
  * across 3 distinct canonical Life Endings + Special Achievement Titles:
  *   1. ending_sarjana     — Sarjana Mandiri Berprestasi (Academic & Scholarship Mastery)
  *   2. ending_profesional — Profesional Muda Merdeka Finansial (Career & Wealth Mastery)
- *   3. ending_pejuang     — Pejuang Mandiri & Sahabat Kota Harmoni (Resilience, Community & Balance)
+ *   3. ending_pejuang     — Pejuang Mandiri & Sahabat Kampung Halaman (Resilience, Community & Balance)
  */
 
 import { getCash, getSavings, getNetWorth } from './ledger.js';
@@ -145,7 +145,7 @@ export function evaluateLifeEnding(state) {
     titles.push('Penghuni Apartemen Studio Mandiri');
   }
   if (closeFriendsCount >= 3 || heartEventsCount >= 2) {
-    titles.push(`Sahabat Sejati Kota Harmoni (${closeFriendsCount} NPC Tahap 5+)`);
+    titles.push(`Sahabat Sejati Kampung & Kota (${closeFriendsCount} NPC Tahap 5+)`);
   }
   if ((state?.eventsResolved || 0) >= 3) {
     titles.push(`Bijak Hadapi Dilema (${state.eventsResolved} Keputusan Finansial)`);

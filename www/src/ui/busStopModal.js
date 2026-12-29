@@ -89,7 +89,7 @@ export function openBusStopModal(container, store, originArea, onTravelComplete,
     ? [
         {
           id: 'kota_pusat',
-          name: 'Pusat Kota Harmoni',
+          name: 'Pusat Kota',
           tag: 'Rute Aktif · 15 Menit',
           desc: 'Distrik metropolitan: Universitas Harmoni, Gedung Perkantoran, Rumah Kos, Apartemen Studio, Harmoni Plaza, Bank & Kopi Harmoni.',
           note: isPostSma

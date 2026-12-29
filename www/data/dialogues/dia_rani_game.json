@@ -4,6 +4,7 @@
   "npcName": "Rani",
   "portrait": "assets/portraits/portrait_teman_p.webp",
   "contextNodes": [
+    { "flag": "fomo_spend_note", "nodeId": "start_fomo_spend" },
     { "lifeStage": "post_sma", "maps": ["kampus"], "nodeId": "start_post_sma_kampus" },
     { "lifeStage": "post_sma", "maps": ["kota_pusat"], "nodeId": "start_post_sma_kota" },
     { "lifeStage": "post_sma", "nodeId": "start_post_sma_other" },
@@ -184,10 +185,67 @@
           "next": "future_dream"
         },
         {
+          "text": "Kamu kelihatan jauh lebih santai sekarang daripada awal semester, Ran.",
+          "showIf": { "flag": "rani_heart5_done" },
+          "next": "heart5_calm_followup",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_rani", "points": 7 }]
+        },
+        {
+          "text": "Aku masih pegang janji awal kelas 12 nih—kejar belajar & tabungan buat beasiswa!",
+          "showIf": { "flagEquals": { "key": "prolog_vision", "value": "scholar" } },
+          "next": "prolog_scholar_nod",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_rani", "points": 6 }]
+        },
+        {
           "text": "Oke Ran, semangat bacanya ya.",
           "next": "goodbye"
         }
       ]
+    },
+    "start_fomo_spend": {
+      "id": "start_fomo_spend",
+      "speaker": "npc",
+      "skipTimeGreeting": true,
+      "text": "Eh {player}… jaket tim kemarin emang keren sih, Budi juga senang banget. Tapi serius nanya: sisa uang bulananmu masih aman kan sampai akhir bulan? Jangan sampai gara-gara sekali ikut ramai terus akhir bulan cuma makan angin ya.",
+      "expression": "thinking",
+      "playerExpression": "surprised",
+      "effects": [{ "type": "set_flag", "flagKey": "fomo_spend_note", "value": false }],
+      "choices": [
+        {
+          "text": "Iya Ran, habis ini aku langsung rem jajan & banyakin makan di rumah!",
+          "next": "fomo_spend_reply",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_rani", "points": 8 }]
+        },
+        {
+          "text": "Aman kok, sekali-sekali aja biar seru bareng kalian.",
+          "next": "fomo_spend_reply",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_rani", "points": 5 }]
+        }
+      ]
+    },
+    "fomo_spend_reply": {
+      "id": "fomo_spend_reply",
+      "speaker": "npc",
+      "text": "Syukurlah kalau masih terkontrol. Aku cerewet sedikit bukan mau marah ya, cuma nggak mau kamu panik sendiri pas butuh dana mendadak nanti.",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    "heart5_calm_followup": {
+      "id": "heart5_calm_followup",
+      "speaker": "npc",
+      "text": "Haha, kerasa ya? Semenjak ngobrol jujur sama kamu waktu itu, aku mulai berani nutup buku jam sembilan malam tanpa merasa bersalah. Anehnya, bangun pagi malah lebih fokus dari sebelumnya.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "prolog_scholar_nod": {
+      "id": "prolog_scholar_nod",
+      "speaker": "npc",
+      "text": "Nah, enak banget punya teman seperjuangan yang visinya sama! Kalau ada bab yang bikin bingung, tukar catatan aja sama aku ya.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
     },
     "start_kosmetik": {
       "id": "start_kosmetik",

@@ -4,6 +4,7 @@
   "npcName": "Budi",
   "portrait": "assets/portraits/portrait_teman_l.webp",
   "contextNodes": [
+    { "flag": "fomo_save_awkward", "nodeId": "start_fomo_awkward" },
     { "lifeStage": "post_sma", "maps": ["kota_pusat"], "nodeId": "start_post_sma_kota" },
     { "lifeStage": "post_sma", "maps": ["game_center"], "nodeId": "start_post_sma_arcade" },
     { "lifeStage": "post_sma", "nodeId": "start_post_sma_hub" },
@@ -76,10 +77,67 @@
           "next": "after_school_plan"
         },
         {
+          "text": "Gimana celengan konsolmu sekarang, Bud? Nggak tergoda jajan lagi kan?",
+          "showIf": { "flag": "budi_heart5_done" },
+          "next": "heart5_console_followup",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_budi", "points": 7 }]
+        },
+        {
+          "text": "Gue masih pegang target awal kelas 12 nih—banyakin latihan fisik sama koneksi!",
+          "showIf": { "flagEquals": { "key": "prolog_vision", "value": "social" } },
+          "next": "prolog_social_nod",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_budi", "points": 6 }]
+        },
+        {
           "text": "Gue balik ke bangku dulu ya, Bud.",
           "next": "bye_casual"
         }
       ]
+    },
+    "start_fomo_awkward": {
+      "id": "start_fomo_awkward",
+      "speaker": "npc",
+      "skipTimeGreeting": true,
+      "text": "Eh… hai {player}. Soal kemarin pas lu nolak patungan jaket VIP… sorry ya gue sempat agak ketus. Aslinya gue cuma pengen kita rame-rame bareng. Pas pulang gue baru sadar uang lu juga nggak turun dari langit.",
+      "expression": "thinking",
+      "playerExpression": "happy",
+      "effects": [{ "type": "set_flag", "flagKey": "fomo_save_awkward", "value": false }],
+      "choices": [
+        {
+          "text": "Santai aja Bud, gue ngerti kok. Lain kali kita cari acara bareng yang lebih masuk akal biayanya!",
+          "next": "fomo_reconcile",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_budi", "points": 10 }]
+        },
+        {
+          "text": "Nggak usah dipikirin, Bud. Yang penting kita tetap kompak.",
+          "next": "fomo_reconcile",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_budi", "points": 7 }]
+        }
+      ]
+    },
+    "fomo_reconcile": {
+      "id": "fomo_reconcile",
+      "speaker": "npc",
+      "text": "Haha, lega banget dengernya! Lu emang paling susah diajak boros, tapi untungnya juga paling enak diajak jujur.",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    "heart5_console_followup": {
+      "id": "heart5_console_followup",
+      "speaker": "npc",
+      "text": "Wih, masih utuh dong di toples kaleng biskuit kamar! Kemarin hampir aja kebobolan buat beli gorengan sepuluh biji, tapi untung inget omongan kita waktu itu. Pelan-pelan mulai kelihatan isinya, {player}!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "prolog_social_nod": {
+      "id": "prolog_social_nod",
+      "speaker": "npc",
+      "text": "Nah, itu dia! Kelihatan banget sih lu makin luwes ngobrol sama warga kampung dari awal semester. Kalau mau adu lari atau mabar lagi, kabarin gue!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
     },
     "stage5_confession": {
       "id": "stage5_confession",

@@ -18,7 +18,7 @@ export const STAT_DEFINITIONS = [
     shortLabel: 'Kebugaran',
     icon: '💪',
     color: '#E06C53',
-    description: 'Stamina & kebugaran tubuh. Dilatih paling efektif di Gym Harmoni.'
+    description: 'Stamina & kebugaran tubuh. Dilatih paling efektif di Gym Kampung.'
   },
   {
     id: 'kecerdasan',

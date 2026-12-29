@@ -1,7 +1,7 @@
 {
   "version": 3,
   "id": "spbu",
-  "displayName": "SPBU Harmoni",
+  "displayName": "SPBU Kampung",
   "type": "interior",
   "interiorTheme": {
     "brightInterior": true,
@@ -369,7 +369,7 @@
     {
       "id": "slot_spbu_header_banner",
       "assetId": "furn_papan_spbu_header",
-      "label": "Papan Nama SPBU Harmoni",
+      "label": "Papan Nama SPBU Kampung",
       "class_": "wall_decor",
       "x": 6.5,
       "y": 0.4,

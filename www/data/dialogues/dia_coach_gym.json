@@ -88,6 +88,17 @@
           ]
         },
         {
+          "text": "Ambil sesi latihan privat gratis mingguan bareng Coach!",
+          "badge": "Gratis 1×/Minggu ♥5",
+          "showIf": { "maps": ["gym"], "canFreeCoachSession": true },
+          "next": "after_free_coach",
+          "effects": [
+            { "type": "claim_free_coach_session" },
+            { "type": "start_activity", "activityId": "gym_coach" },
+            { "type": "add_affinity", "npcId": "npc_coach_tegar", "points": 10 }
+          ]
+        },
+        {
           "text": "Coach dulu kenapa sih milih bangun gym di Kampung Halaman?",
           "showIf": { "minAffinityStage": 5 },
           "next": "stage5_story",
@@ -131,6 +142,17 @@
             { "type": "ledger_expense", "categoryId": "gym", "amount": 10000, "description": "Latihan kardio di Gym Kampung" },
             { "type": "start_activity", "activityId": "gym_kardio" },
             { "type": "add_affinity", "npcId": "npc_coach_tegar", "points": 7 }
+          ]
+        },
+        {
+          "text": "Ambil sesi latihan privat gratis mingguan bareng Coach!",
+          "badge": "Gratis 1×/Minggu ♥5",
+          "showIf": { "maps": ["gym"], "canFreeCoachSession": true },
+          "next": "after_free_coach",
+          "effects": [
+            { "type": "claim_free_coach_session" },
+            { "type": "start_activity", "activityId": "gym_coach" },
+            { "type": "add_affinity", "npcId": "npc_coach_tegar", "points": 10 }
           ]
         },
         {
@@ -209,6 +231,14 @@
       "next": null,
       "expression": "proud",
       "playerExpression": "proud"
+    },
+    "after_free_coach": {
+      "id": "after_free_coach",
+      "speaker": "npc",
+      "text": "Khusus buat murid setia kayak kamu, sesi minggu ini Coach yang traktir! Gerakanmu makin tenang dan terukur—lanjut terus ya, {player}!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
     },
     "bye": {
       "id": "bye",
