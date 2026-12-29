@@ -16,8 +16,17 @@
  */
 
 import { AccountId } from '../domain/accounts.js';
-import { getCash, getSavings, getTotalExpense, addEntry, createRentEntry, createTuitionEntry, createExpenseEntry } from '../domain/ledger.js';
-import { STAT_DEFINITIONS, normalizeStats, getStatRank, getAverageStat, getEffectiveMaxEnergy } from '../domain/characterStats.js';
+import {
+  getCash, getSavings, getInvestmentBalance, getNetWorth, getTotalExpense, addEntry,
+  createRentEntry, createTuitionEntry, createExpenseEntry,
+  createInvestmentBuyEntry, createInvestmentSellEntry
+} from '../domain/ledger.js';
+import {
+  INVESTMENT_INSTRUMENTS, normalizeInvestment, getTotalPortfolioValue,
+  getUnrealizedGain, buyInvestment, sellInvestment
+} from '../domain/investment.js';
+import { getWeatherForDate, getTomorrowForecast } from '../domain/weather.js';
+import { STAT_DEFINITIONS, normalizeStats, applyStatGain, getStatRank, getAverageStat, getEffectiveMaxEnergy } from '../domain/characterStats.js';
 import { NPC_REGISTRY, normalizeAffinity, getAffinityStageInfo, XP_PER_STAGE } from '../domain/affinity.js';
 import { formatNpcWhereabouts, getNPCsAtMap } from '../domain/npcSchedule.js';
 import { getDayOfWeek, getMonthName, formatCalendarDate, isLocationOpen } from '../domain/clock.js';
@@ -27,7 +36,7 @@ import { getHousingInfo, getPostSmaHousingOptions, normalizeHousing } from '../d
 import { COLLEGE_TIERS, FULL_TIME_JOBS, PART_TIME_JOBS, REQUIRED_MONTHLY_SHIFTS, normalizeCareer, meetsRequirements, getBestCollegeTier, getCollegeTierById, getJobById } from '../domain/career.js';
 import { WORLD_AREAS, resolveAreaForMap } from '../domain/worldAtlas.js';
 import { getOjekAreaContext, canOrderOjek, pickOjekDriver, OJEK_FLAT_FARE, OJEK_RIDE_MINUTES } from '../domain/ojekOnline.js';
-import { getHeartEventChapterForNpc, hasSeenChapter } from '../domain/story.js';
+import { STORY_CHAPTERS, getHeartEventChapterForNpc, hasSeenChapter } from '../domain/story.js';
 import { checkEndingEligibility, evaluateLifeEnding } from '../domain/ending.js';
 import { ITEMS_MAP } from '../domain/itemsCatalog.js';
 import { emit, DOMAIN_EVENTS } from '../domain/events.js';
@@ -288,6 +297,19 @@ export function openSmartphoneMenu(container, store, options = {}) {
     });
     widget.appendChild(wTop);
     widget.appendChild(wFin);
+
+    // v15.0 Live Weather & Tomorrow Forecast Strip inside Home Widget
+    const todayW = getWeatherForDate(state.clock || {}, state.seed || 77);
+    const tmrW = getTomorrowForecast(state.clock || {}, state.seed || 77);
+    const wRow = document.createElement('div');
+    wRow.className = `ph-weather-strip ${todayW.isRainy ? 'rainy' : ''}`;
+    wRow.append(
+      createSvgIcon(todayW.icon || 'sun', 13),
+      Object.assign(document.createElement('span'), {
+        textContent: `Cuaca: ${todayW.label} · Besok: ${tmrW.shortLabel}`
+      })
+    );
+    widget.appendChild(wRow);
     bodyEl.appendChild(widget);
 
     // E11 Charger Broken Consequence Banner (1-tap repair right inside phone!)
@@ -388,16 +410,86 @@ export function openSmartphoneMenu(container, store, options = {}) {
     }
   }
 
-  // ── APP 1: INFO KARAKTER & 6 KEMAMPUAN ─────────────────────────────────
-  function renderProfil() {
+  // ── APP 1: INFO KARAKTER, 6 KEMAMPUAN & GALERI KENANGAN (v15.0) ─────────
+  function renderProfil(activeSubTab = 'status') {
     const state = store?.getState?.() || {};
     const char = state.character || {};
     const isFemale = char.gender === 'f' || state.gender === 'f';
+    const gender = isFemale ? 'f' : 'm';
     const ls = normalizeLifeStage(state.lifeStage);
     const stats = normalizeStats(state.stats);
     const housing = getHousingInfo(state.housing);
     const bless = normalizeBlessing(state.blessing);
     const maxE = getEffectiveMaxEnergy(stats, state.housing?.rentOverdue ? 'rumah_ortu' : housing.id);
+
+    const seg = document.createElement('div');
+    seg.className = 'ph-seg-tabs';
+    [
+      ['status', 'Status & Stat'],
+      ['kenangan', 'Galeri Kenangan']
+    ].forEach(([tid, label]) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `ph-seg-btn ${activeSubTab === tid ? 'active' : ''}`;
+      btn.textContent = label;
+      btn.addEventListener('click', () => {
+        audioManager.playSfx('ui_click');
+        bodyEl.replaceChildren();
+        renderProfil(tid);
+      });
+      seg.appendChild(btn);
+    });
+    bodyEl.appendChild(seg);
+
+    if (activeSubTab === 'kenangan') {
+      const unlockedSet = new Set(state.story?.unlockedGallery || state.story?.seenChapters || []);
+      const intro = document.createElement('div');
+      intro.className = 'ph-info-banner';
+      intro.textContent = `Kenangan Terbuka: ${unlockedSet.size} / ${STORY_CHAPTERS.length} Bab Cerita 16:9. Ketuk "Putar Ulang" untuk menonton lagi kapan saja!`;
+      bodyEl.appendChild(intro);
+
+      const gList = document.createElement('div');
+      gList.className = 'ph-stack';
+      STORY_CHAPTERS.forEach(ch => {
+        const isUnlocked = unlockedSet.has(ch.id);
+        const card = document.createElement('div');
+        card.className = `ph-card ph-gallery-card ${isUnlocked ? '' : 'locked'}`;
+
+        const thumbWrap = document.createElement('div');
+        thumbWrap.className = 'ph-gallery-thumb';
+        if (isUnlocked && ch.thumbnail) {
+          const img = document.createElement('img');
+          img.src = ch.thumbnail.replace(/{gender}/g, gender);
+          img.alt = ch.title;
+          thumbWrap.appendChild(img);
+        } else {
+          thumbWrap.appendChild(createSvgIcon('lock', 18));
+        }
+
+        const meta = document.createElement('div');
+        meta.className = 'ph-gallery-meta';
+        meta.append(
+          Object.assign(document.createElement('span'), { className: 'ph-sub-hint', textContent: ch.number }),
+          Object.assign(document.createElement('strong'), { style: 'font-size:11px;', textContent: isUnlocked ? ch.title : 'Belum Terbuka' }),
+          Object.assign(document.createElement('span'), { className: 'ph-sub-hint', textContent: isUnlocked ? (ch.subtitle || '') : 'Lanjutkan cerita & keakraban untuk membuka.' })
+        );
+
+        if (isUnlocked && typeof options.onPlayStoryChapter === 'function') {
+          const playBtn = document.createElement('button');
+          playBtn.type = 'button';
+          playBtn.className = 'ph-btn-sm primary';
+          playBtn.style.marginTop = '4px';
+          playBtn.textContent = 'Putar Ulang Bab';
+          playBtn.addEventListener('click', () => options.onPlayStoryChapter(ch.id, true));
+          meta.appendChild(playBtn);
+        }
+
+        card.append(thumbWrap, meta);
+        gList.appendChild(card);
+      });
+      bodyEl.appendChild(gList);
+      return;
+    }
 
     // Hero Profile Card
     const card = document.createElement('div');
@@ -750,6 +842,14 @@ export function openSmartphoneMenu(container, store, options = {}) {
             'Hindari energi menyentuh 0% agar tidak pingsan kelelahan & bangun kesiangan pukul 10:00.',
             'Pukul 22:00–05:00 Ayah & Ibu beristirahat di kamar tidur.'
           ]
+        },
+        {
+          title: 'Cuaca Tropis Dinamis & Akhir Pekan',
+          bullets: [
+            'Cuaca berubah tiap hari (Cerah, Berawan, Gerimis, Hujan Deras) sesuai musim — cek prakiraan besok di Beranda HP.',
+            'Saat hujan, belajar di dalam ruangan atau berdoa di Masjid memberi +1 bonus ketenangan/fokus.',
+            'Sabtu & Minggu sekolah libur: manfaatkan untuk Kerja Bantu Akhir Pekan di Mini Mart, SPBU, Toko Cantik, atau bersama Pak Anto (maks 1×/hari)!'
+          ]
         }
       ],
       stat: [
@@ -788,6 +888,14 @@ export function openSmartphoneMenu(container, store, options = {}) {
             'Doa Rezeki di Masjid bisa dipanjatkan maksimal 1× per 7 hari: Masa SMA mendapat rezeki keluarga Rp30rb–Rp60rb saat pulang; Pasca-SMA mendapat +20% bonus insentif pada 2 shift kerja berikutnya.',
             'Ojek Online (HarJek) bertarif flat Rp7.000 ke bangunan mana pun dalam satu kawasan, bahkan dari dalam ruangan.',
             'Untuk pindah antara Kampung Halaman ↔ Pusat Kota, gunakan Bus di Halte Bus ujung jalan.'
+          ]
+        },
+        {
+          title: 'Investasi & Bunga Majemuk',
+          bullets: [
+            'Buka aplikasi Tabungan -> tab Investasi untuk menempatkan dana dingin ke Deposito (+0,6%/bln tetap), RDPU (+0,7–1,3%/bln), atau Saham Indeks (-4% s.d. +7%/bln).',
+            'Imbal hasil dihitung otomatis setiap tanggal 1 bulan baru dan tampil di Rapor Keuangan Bulanan.',
+            'Jangan taruh uang sewa atau makan di Saham Indeks karena nilainya bisa terkoreksi sementara!'
           ]
         }
       ],
@@ -1200,12 +1308,170 @@ export function openSmartphoneMenu(container, store, options = {}) {
     bodyEl.appendChild(list);
   }
 
-  // ── APP 4: TABUNGAN & BUKU KAS ─────────────────────────────────────────
-  function renderTabungan() {
+  // ── APP 4: TABUNGAN, BUKU KAS & INVESTASI (v15.0) ───────────────────────
+  function renderTabungan(activeSubTab = 'dompet') {
     const state = store?.getState?.() || {};
     const cash = getCash(state.ledger);
     const savings = getSavings(state.ledger);
+    const invState = normalizeInvestment(state.investment);
+    const invTotal = Math.max(getTotalPortfolioValue(invState), getInvestmentBalance(state.ledger));
     const entries = state.ledger?.entries || [];
+
+    const seg = document.createElement('div');
+    seg.className = 'ph-seg-tabs';
+    [
+      ['dompet', 'Dompet & Kas'],
+      ['investasi', 'Investasi']
+    ].forEach(([tid, label]) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = `ph-seg-btn ${activeSubTab === tid ? 'active' : ''}`;
+      btn.textContent = label;
+      btn.addEventListener('click', () => {
+        audioManager.playSfx('ui_click');
+        bodyEl.replaceChildren();
+        renderTabungan(tid);
+      });
+      seg.appendChild(btn);
+    });
+    bodyEl.appendChild(seg);
+
+    if (activeSubTab === 'investasi') {
+      const totalGain = getUnrealizedGain(invState);
+      const gainSign = totalGain >= 0 ? '+' : '-';
+
+      const invHero = document.createElement('div');
+      invHero.className = 'ph-card ph-wallet-hero';
+      invHero.appendChild(Object.assign(document.createElement('span'), { className: 'ph-wh-sub', textContent: 'Total Portofolio Investasi' }));
+      invHero.appendChild(Object.assign(document.createElement('strong'), { className: 'ph-wh-total', textContent: rp(getTotalPortfolioValue(invState)) }));
+
+      const iSplit = document.createElement('div');
+      iSplit.className = 'ph-wh-split';
+      [
+        ['Kas Tersedia', rp(cash)],
+        ['Untung / Rugi', `${gainSign}${rp(Math.abs(totalGain))}`],
+        ['Imbal Hasil Bln Lalu', `${invState.lastMonthReturn >= 0 ? '+' : '-'}${rp(Math.abs(invState.lastMonthReturn))}`],
+        ['Akumulasi Hasil', `${invState.totalEarned >= 0 ? '+' : '-'}${rp(Math.abs(invState.totalEarned))}`]
+      ].forEach(([l, v]) => {
+        const box = document.createElement('div');
+        box.className = 'ph-wh-cell';
+        box.appendChild(Object.assign(document.createElement('span'), { textContent: l }));
+        box.appendChild(Object.assign(document.createElement('strong'), { textContent: v }));
+        iSplit.appendChild(box);
+      });
+      invHero.appendChild(iSplit);
+      bodyEl.appendChild(invHero);
+
+      const news = document.createElement('div');
+      news.className = `ph-info-banner ${invState.lastMarketMood === 'koreksi' ? 'warn' : 'ok'}`;
+      news.textContent = invState.lastMarketHeadline;
+      bodyEl.appendChild(news);
+
+      const stack = document.createElement('div');
+      stack.className = 'ph-stack';
+
+      INVESTMENT_INSTRUMENTS.forEach(inst => {
+        const h = invState.holdings[inst.id] || { principal: 0, value: 0, monthsHeld: 0 };
+        const pnl = h.value - h.principal;
+        const card = document.createElement('div');
+        card.className = `ph-card ${h.value > 0 ? 'ph-card-active' : ''}`;
+
+        const top = document.createElement('div');
+        top.className = 'ph-row-between';
+        top.append(
+          Object.assign(document.createElement('strong'), { textContent: inst.name }),
+          Object.assign(document.createElement('span'), {
+            className: 'ph-status-pill',
+            style: `background:${inst.riskColor}1f;color:${inst.riskColor};`,
+            textContent: inst.riskLabel
+          })
+        );
+
+        const yLine = document.createElement('div');
+        yLine.className = 'ph-meta-line';
+        yLine.textContent = `Estimasi: ${inst.yieldLabel} · Saldo: ${rp(h.value)}${h.value > 0 ? ` (${pnl >= 0 ? '+' : '-'}${rp(Math.abs(pnl))})` : ''}`;
+
+        const desc = document.createElement('div');
+        desc.className = 'ph-sub-hint';
+        desc.textContent = inst.description;
+
+        const btnRow = document.createElement('div');
+        btnRow.style.cssText = 'display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:6px;';
+
+        const buyMinBtn = document.createElement('button');
+        buyMinBtn.type = 'button';
+        buyMinBtn.className = cash >= inst.minBuy ? 'ph-btn-sm primary' : 'ph-btn-sm locked';
+        buyMinBtn.disabled = cash < inst.minBuy;
+        buyMinBtn.textContent = `+ Beli ${rp(inst.minBuy)}`;
+        buyMinBtn.addEventListener('click', () => {
+          const cur = store.getState();
+          const clk = cur.clock || { day: 1, month: 1, year: 1, timeOfDay: 480 };
+          if (getCash(cur.ledger) < inst.minBuy) {
+            showPhoneToast(`Kas kurang! Butuh ${rp(inst.minBuy)}.`);
+            return;
+          }
+          const bRes = buyInvestment(cur.investment, inst.id, inst.minBuy, clk.month || 1, clk.year || 1);
+          if (!bRes.ok) { showPhoneToast(bRes.error); return; }
+          const lRes = addEntry(cur.ledger, createInvestmentBuyEntry(clk.day, clk.month, inst.minBuy, inst.name, clk.timeOfDay));
+          if (lRes.error) { showPhoneToast(lRes.error); return; }
+
+          const updates = { ledger: lRes.ledger, investment: bRes.investment };
+          if (!cur.flags?.first_invest_rewarded) {
+            const sRes = applyStatGain(cur.stats, { finansial: 2 }, null, 0);
+            updates.stats = sRes.stats;
+            updates.flags = { ...(cur.flags || {}), first_invest_rewarded: true };
+          }
+          store.setState(updates);
+          emit(DOMAIN_EVENTS.CASH_CHANGED, { cash: getCash(lRes.ledger) });
+          if (updates.stats) emit(DOMAIN_EVENTS.STATS_CHANGED, updates.stats);
+          saveGame(store.getState());
+          audioManager.playSfx('coin');
+          showPhoneToast(`Berhasil beli ${inst.shortName} ${rp(inst.minBuy)}!`);
+          bodyEl.replaceChildren();
+          renderTabungan('investasi');
+        });
+
+        const sellBtn = document.createElement('button');
+        sellBtn.type = 'button';
+        sellBtn.className = h.value > 0 ? 'ph-btn-sm amber' : 'ph-btn-sm locked';
+        sellBtn.disabled = h.value <= 0;
+        sellBtn.textContent = h.value > 0 ? 'Cairkan Semua' : 'Belum Ada Saldo';
+        sellBtn.addEventListener('click', () => {
+          const cur = store.getState();
+          const clk = cur.clock || { day: 1, month: 1, year: 1, timeOfDay: 480 };
+          const sRes = sellInvestment(cur.investment, inst.id, 'all', clk.month || 1, clk.year || 1);
+          if (!sRes.ok) { showPhoneToast(sRes.error); return; }
+          const availLedgerInv = getInvestmentBalance(cur.ledger);
+          const sellLedgerAmt = Math.min(availLedgerInv, sRes.grossRedeemed);
+          let nextLedger = cur.ledger;
+          if (sellLedgerAmt > 0) {
+            const lRes = addEntry(nextLedger, createInvestmentSellEntry(clk.day, clk.month, sellLedgerAmt, inst.name, clk.timeOfDay));
+            if (lRes.error) { showPhoneToast(lRes.error); return; }
+            nextLedger = lRes.ledger;
+          }
+          if (sRes.fee > 0 && getCash(nextLedger) >= sRes.fee) {
+            const fRes = addEntry(nextLedger, createExpenseEntry(clk.day, clk.month, 'lainLain', sRes.fee, `Biaya penalti cair awal ${inst.shortName}`, clk.timeOfDay));
+            if (!fRes.error) nextLedger = fRes.ledger;
+          }
+          store.setState({ ledger: nextLedger, investment: sRes.investment });
+          emit(DOMAIN_EVENTS.CASH_CHANGED, { cash: getCash(nextLedger) });
+          saveGame(store.getState());
+          audioManager.playSfx('coin');
+          showPhoneToast(sRes.fee > 0
+            ? `Cair ${rp(sRes.netPayout)} (termasuk biaya cair dini ${rp(sRes.fee)}).`
+            : `${inst.shortName} cair ${rp(sRes.netPayout)} ke Kas!`);
+          bodyEl.replaceChildren();
+          renderTabungan('investasi');
+        });
+
+        btnRow.append(buyMinBtn, sellBtn);
+        card.append(top, yLine, desc, btnRow);
+        stack.appendChild(card);
+      });
+
+      bodyEl.appendChild(stack);
+      return;
+    }
 
     let totalIn = 0;
     let totalOut = 0;
@@ -1216,7 +1482,13 @@ export function openSmartphoneMenu(container, store, options = {}) {
       const kasK = lines.filter(l => l.accountId === AccountId.KAS_PRIBADI && l.side === 'K').reduce((s, l) => s + l.amount, 0);
       const tabD = lines.filter(l => l.accountId === AccountId.TABUNGAN && l.side === 'D').reduce((s, l) => s + l.amount, 0);
       const tabK = lines.filter(l => l.accountId === AccountId.TABUNGAN && l.side === 'K').reduce((s, l) => s + l.amount, 0);
-      const amt = Math.max(kasD, kasK, tabD, tabK, lines[0]?.amount || 0);
+      const invD = lines.filter(l => l.accountId === AccountId.INVESTASI && l.side === 'D').reduce((s, l) => s + l.amount, 0);
+      const invK = lines.filter(l => l.accountId === AccountId.INVESTASI && l.side === 'K').reduce((s, l) => s + l.amount, 0);
+      const amt = Math.max(kasD, kasK, tabD, tabK, invD, invK, lines[0]?.amount || 0);
+      if (e.kind === 'invest_return') return { type: 'inc', sign: '+', amount: invD || amt };
+      if (e.kind === 'invest_loss') return { type: 'exp', sign: '-', amount: invK || amt };
+      if (invD > 0 && kasK > 0) return { type: 'sav', sign: '→ ', amount: invD };
+      if (kasD > 0 && invK > 0) return { type: 'sav', sign: '← ', amount: kasD };
       if (kasD > 0 && tabK === 0) return { type: 'inc', sign: '+', amount: kasD };
       if (tabD > 0 && kasK > 0) return { type: 'sav', sign: '→ ', amount: tabD };
       if (kasD > 0 && tabK > 0) return { type: 'sav', sign: '← ', amount: kasD };
@@ -1231,14 +1503,14 @@ export function openSmartphoneMenu(container, store, options = {}) {
 
     const hero = document.createElement('div');
     hero.className = 'ph-card ph-wallet-hero';
-    hero.appendChild(Object.assign(document.createElement('span'), { className: 'ph-wh-sub', textContent: 'Total Kekayaan (Kas + Tabungan)' }));
-    hero.appendChild(Object.assign(document.createElement('strong'), { className: 'ph-wh-total', textContent: rp(cash + savings) }));
+    hero.appendChild(Object.assign(document.createElement('span'), { className: 'ph-wh-sub', textContent: 'Total Kekayaan (Kas + Tabungan + Investasi)' }));
+    hero.appendChild(Object.assign(document.createElement('strong'), { className: 'ph-wh-total', textContent: rp(getNetWorth(state.ledger)) }));
     const split = document.createElement('div');
     split.className = 'ph-wh-split';
     [
       ['Uang Kas', rp(cash)],
       ['Celengan', rp(savings)],
-      ['Pemasukan', rp(totalIn)],
+      ['Investasi', rp(invTotal)],
       ['Pengeluaran', rp(totalOut)]
     ].forEach(([l, v]) => {
       const box = document.createElement('div');

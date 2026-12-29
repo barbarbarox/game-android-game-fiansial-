@@ -145,6 +145,19 @@ const ICON_PATHS = {
     { tag: 'path', attrs: { d: 'M12 3L2.5 20h19L12 3z' } },
     { tag: 'line', attrs: { x1: '12', y1: '9.5', x2: '12', y2: '14' } },
     { tag: 'circle', attrs: { cx: '12', cy: '17', r: '0.8', fill: 'currentColor', stroke: 'none' } }
+  ],
+  cloud: [
+    { tag: 'path', attrs: { d: 'M18 18H7a4.5 4.5 0 0 1-.5-8.97A6 6 0 0 1 18.2 10.5 3.75 3.75 0 0 1 18 18z' } }
+  ],
+  rain: [
+    { tag: 'path', attrs: { d: 'M18 14H7a4 4 0 0 1-.4-7.98A5.5 5.5 0 0 1 17.5 7.5 3.5 3.5 0 0 1 18 14z' } },
+    { tag: 'line', attrs: { x1: '8', y1: '17', x2: '7', y2: '20' } },
+    { tag: 'line', attrs: { x1: '12', y1: '17', x2: '11', y2: '20' } },
+    { tag: 'line', attrs: { x1: '16', y1: '17', x2: '15', y2: '20' } }
+  ],
+  trending: [
+    { tag: 'polyline', attrs: { points: '3,17 9,11 13,15 21,7' } },
+    { tag: 'polyline', attrs: { points: '15,7 21,7 21,13' } }
   ]
 };
 

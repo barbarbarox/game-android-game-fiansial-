@@ -13,6 +13,7 @@ import { getCash, getSavings } from '../domain/ledger.js';
 import { subscribe, DOMAIN_EVENTS } from '../domain/events.js';
 import { MAP_LABELS } from '../domain/npcSchedule.js';
 import { DAYS_OF_WEEK, getDayOfWeek, formatCalendarDate } from '../domain/clock.js';
+import { getWeatherForDate } from '../domain/weather.js';
 import { createSvgIcon } from './icons.js';
 
 function makeIcon(src, alt = '') {
@@ -163,6 +164,9 @@ export function createHUD(
   const stageBadge = document.createElement('span');
   stageBadge.className = 'hm-v7-stage-badge hud-val-stage';
   stageBadge.textContent = '17 Thn · SMA';
+  const weatherBadge = document.createElement('span');
+  weatherBadge.className = 'hm-v7-stage-badge hud-val-weather';
+  weatherBadge.textContent = 'Cerah';
   const buffBadge = document.createElement('span');
   buffBadge.className = 'hm-v7-buff-badge hud-val-buff hidden';
   const buffIcon = createSvgIcon('sparkle', 11);
@@ -170,6 +174,7 @@ export function createHUD(
   buffBadge.appendChild(buffIcon);
   buffBadge.appendChild(buffText);
   v7BadgesRow.appendChild(stageBadge);
+  v7BadgesRow.appendChild(weatherBadge);
   v7BadgesRow.appendChild(buffBadge);
   statusWidget.appendChild(v7BadgesRow);
 
@@ -275,7 +280,7 @@ export function createHUD(
   // Dirty-check cache so 1-second clock ticks NEVER trigger wasteful DOM/SVG rebuilds!
   const prevHud = {
     dayKey: '', timeStr: '', period: '', skyClass: '', iconName: '', arrowPx: NaN,
-    cash: NaN, savings: NaN, gas: NaN, energyPct: NaN, mission: '', stage: '', buff: '', mounted: null,
+    cash: NaN, savings: NaN, gas: NaN, energyPct: NaN, mission: '', stage: '', weather: '', buff: '', mounted: null,
     mapId: ''
   };
 
@@ -408,6 +413,14 @@ export function createHUD(
       prevHud.stage = stageStr;
       stageBadge.textContent = stageStr;
       stageBadge.classList.toggle('post-sma', ls.stage === 'post_sma');
+    }
+
+    const curW = getWeatherForDate(state.clock || {}, state.seed || 77);
+    if (prevHud.weather !== curW.shortLabel) {
+      prevHud.weather = curW.shortLabel;
+      weatherBadge.textContent = curW.shortLabel;
+      weatherBadge.title = curW.tip;
+      weatherBadge.style.background = curW.isRainy ? '#2B5B84' : '';
     }
 
     const bless = state.blessing || {};

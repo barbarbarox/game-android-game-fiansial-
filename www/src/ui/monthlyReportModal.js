@@ -7,6 +7,7 @@
 
 import { evaluateMonth } from '../domain/evaluation.js';
 import { getCash, getSavings } from '../domain/ledger.js';
+import { getTotalPortfolioValue, normalizeInvestment } from '../domain/investment.js';
 import { getMonthName } from '../domain/clock.js';
 import { createSvgIcon } from './icons.js';
 import { audioManager } from '../game/audioManager.js';
@@ -246,6 +247,29 @@ export function showMonthlyReportModal(container, state, targetMonth, opts = {})
       adhBox.appendChild(line);
     });
     body.appendChild(adhBox);
+  }
+
+  // v15.0 Monthly Investment Portfolio & Market Headline Card (when player owns investments)
+  const invState = normalizeInvestment(state?.investment);
+  const invVal = getTotalPortfolioValue(invState);
+  if (invVal > 0 || invState.lastMonthReturn !== 0) {
+    const invBox = document.createElement('div');
+    invBox.style.cssText = 'padding:10px 12px;border-radius:12px;background:#EFF6FF;border:1.5px solid #93C5FD;display:flex;flex-direction:column;gap:4px;color:#1E3A8A;';
+    const iTop = document.createElement('div');
+    iTop.style.cssText = 'display:flex;justify-content:space-between;align-items:center;font-size:12px;';
+    const deltaSign = invState.lastMonthReturn >= 0 ? '+' : '-';
+    iTop.append(
+      Object.assign(document.createElement('strong'), { textContent: `Portofolio Investasi: ${rp(invVal)}` }),
+      Object.assign(document.createElement('span'), {
+        style: `font-size:11px;font-weight:800;color:${invState.lastMonthReturn >= 0 ? '#15803D' : '#B91C1C'};`,
+        textContent: `Imbal Hasil: ${deltaSign}${rp(Math.abs(invState.lastMonthReturn))}`
+      })
+    );
+    const iSub = document.createElement('div');
+    iSub.style.cssText = 'font-size:11px;color:#3B5998;line-height:1.4;';
+    iSub.textContent = invState.lastMarketHeadline;
+    invBox.append(iTop, iSub);
+    body.appendChild(invBox);
   }
 
   // Optional Monthly Billing / Mission Notices

@@ -70,6 +70,24 @@
           "effects": [{ "type": "start_activity", "activityId": "tester_skincare" }]
         },
         {
+          "text": "Mbak Maya, aku lagi libur sekolah—boleh bantu rapihin etalase sama bungkus pesanan?",
+          "badge": "+Rp30.000 · 90 Mnt · Akhir Pekan",
+          "showIf": { "maps": ["toko_kosmetik"], "weekend": true, "canWeekendHelp": true },
+          "next": "weekend_help_done",
+          "effects": [
+            {
+              "type": "weekend_side_hustle",
+              "amount": 30000,
+              "minutes": 90,
+              "title": "Bantu Mbak Maya Rapikan Etalase Butik",
+              "description": "Kerja bantu akhir pekan di Toko Cantik",
+              "stats": { "penampilan": 2, "komunikasi": 1 },
+              "npcId": "npc_mbak_maya",
+              "affinityPoints": 6
+            }
+          ]
+        },
+        {
           "text": "Dulu Mbak Maya gimana ceritanya sampai bisa buka butik secantik ini di kampung?",
           "showIf": { "minAffinityStage": 5 },
           "next": "stage5_story",
@@ -145,6 +163,14 @@
       "text": "Coba oles tipis di punggung tangan ya. Langsung meresap nggak lengket kan? Rawat kulit itu yang penting cocok dulu, nggak harus buru-buru beli.",
       "next": null,
       "expression": "happy",
+      "playerExpression": "happy"
+    },
+    "weekend_help_done": {
+      "id": "weekend_help_done",
+      "speaker": "npc",
+      "text": "Ya ampun, telaten banget sih kamu, {player}! Botol-botol etalase kinclong semua, pita paket pelanggan juga rapi banget. Ini amplop kecil tanda terima kasih dari Mbak Maya, disimpan baik-baik ya!",
+      "next": null,
+      "expression": "proud",
       "playerExpression": "happy"
     },
     "just_browsing": {

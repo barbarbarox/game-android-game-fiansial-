@@ -7,6 +7,7 @@
 export const AccountId = {
   KAS_PRIBADI: 'KAS_PRIBADI',
   TABUNGAN: 'TABUNGAN',
+  INVESTASI: 'INVESTASI',
   KEKAYAAN_BERSIH: 'KEKAYAAN_BERSIH',
   // Revenue accounts (Kredit-normal)
   UANG_SAKU: 'UANG_SAKU',
@@ -14,6 +15,7 @@ export const AccountId = {
   PENDAPATAN_GAJI: 'PENDAPATAN_GAJI',
   PENDAPATAN_SAMBILAN: 'PENDAPATAN_SAMBILAN',
   PENDAPATAN_REZEKI: 'PENDAPATAN_REZEKI',
+  PENDAPATAN_INVESTASI: 'PENDAPATAN_INVESTASI',
   // Expense accounts (Debit-normal)
   BEBAN_JAJAN: 'BEBAN_JAJAN',
   BEBAN_TRANSPORTASI: 'BEBAN_TRANSPORTASI',
@@ -24,6 +26,7 @@ export const AccountId = {
   BEBAN_GYM: 'BEBAN_GYM',
   BEBAN_SEWA: 'BEBAN_SEWA',
   BEBAN_PENDIDIKAN: 'BEBAN_PENDIDIKAN',
+  BEBAN_INVESTASI: 'BEBAN_INVESTASI',
   BEBAN_LAIN: 'BEBAN_LAIN',
 };
 
@@ -66,12 +69,14 @@ export const CATEGORY_ACCOUNT_MAP = {
 export const ACCOUNTS = [
   { id: AccountId.KAS_PRIBADI,          name: 'Kas Pribadi',          type: 'asset',   normal: 'D' },
   { id: AccountId.TABUNGAN,             name: 'Tabungan',             type: 'asset',   normal: 'D' },
+  { id: AccountId.INVESTASI,            name: 'Portofolio Investasi', type: 'asset',   normal: 'D' },
   { id: AccountId.KEKAYAAN_BERSIH,      name: 'Kekayaan Bersih',      type: 'equity',  normal: 'K' },
   { id: AccountId.UANG_SAKU,            name: 'Uang Saku',            type: 'revenue', normal: 'K' },
   { id: AccountId.BONUS,                name: 'Bonus',                type: 'revenue', normal: 'K' },
   { id: AccountId.PENDAPATAN_GAJI,      name: 'Gaji Kerja',           type: 'revenue', normal: 'K' },
   { id: AccountId.PENDAPATAN_SAMBILAN,  name: 'Kerja Sambilan',       type: 'revenue', normal: 'K' },
   { id: AccountId.PENDAPATAN_REZEKI,    name: 'Rezeki Orang Tua',     type: 'revenue', normal: 'K' },
+  { id: AccountId.PENDAPATAN_INVESTASI, name: 'Imbal Hasil Investasi',type: 'revenue', normal: 'K' },
   { id: AccountId.BEBAN_JAJAN,          name: 'Beban Jajan',          type: 'expense', normal: 'D' },
   { id: AccountId.BEBAN_TRANSPORTASI,   name: 'Beban Transportasi',   type: 'expense', normal: 'D' },
   { id: AccountId.BEBAN_SEKOLAH,        name: 'Beban Sekolah',        type: 'expense', normal: 'D' },
@@ -81,6 +86,7 @@ export const ACCOUNTS = [
   { id: AccountId.BEBAN_GYM,            name: 'Beban Kebugaran/Gym',  type: 'expense', normal: 'D' },
   { id: AccountId.BEBAN_SEWA,           name: 'Beban Sewa Hunian',    type: 'expense', normal: 'D' },
   { id: AccountId.BEBAN_PENDIDIKAN,     name: 'Beban Kuliah/UKT',     type: 'expense', normal: 'D' },
+  { id: AccountId.BEBAN_INVESTASI,      name: 'Koreksi / Biaya Investasi', type: 'expense', normal: 'D' },
   { id: AccountId.BEBAN_LAIN,           name: 'Beban Lain-lain',      type: 'expense', normal: 'D' },
 ];
 

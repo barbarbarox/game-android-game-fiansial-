@@ -97,7 +97,7 @@ export function evaluateLifeEnding(state) {
   const avgStat = getAverageStat(stats);
   const cash = getCash(state?.ledger);
   const savings = getSavings(state?.ledger);
-  const netWorth = cash + savings;
+  const netWorth = getNetWorth(state?.ledger);
   const ls = normalizeLifeStage(state?.lifeStage, state?.clock);
   const housing = normalizeHousing(state?.housing);
   const housingInfo = getHousingInfo(housing);

@@ -66,6 +66,9 @@ export function addEntry(ledger, entry) {
   if (getBalance(tentativeLedger, AccountId.TABUNGAN) < 0) {
     return { ledger: safeLedger, ok: false, error: 'Saldo Tabungan tidak boleh negatif.' };
   }
+  if (getBalance(tentativeLedger, AccountId.INVESTASI) < 0) {
+    return { ledger: safeLedger, ok: false, error: 'Saldo Investasi tidak boleh negatif.' };
+  }
 
   return { ledger: tentativeLedger, ok: true, error: null };
 }
@@ -120,6 +123,11 @@ export function getSavings(ledger) {
   return getBalance(ledger, AccountId.TABUNGAN);
 }
 
+/** Current investment portfolio balance in ledger */
+export function getInvestmentBalance(ledger) {
+  return getBalance(ledger, AccountId.INVESTASI);
+}
+
 /**
  * Total income (revenue accounts) for a month (optional).
  */
@@ -131,6 +139,7 @@ export function getTotalIncome(ledger, month = null) {
     AccountId.PENDAPATAN_GAJI,
     AccountId.PENDAPATAN_SAMBILAN,
     AccountId.PENDAPATAN_REZEKI,
+    AccountId.PENDAPATAN_INVESTASI,
   ];
   let total = 0;
   for (const entry of ledger.entries) {
@@ -174,9 +183,9 @@ export function getTotalExpense(ledger, month = null, categoryId = null) {
   return total;
 }
 
-/** Net worth = Cash + Savings */
+/** Net worth = Cash + Savings + Investments */
 export function getNetWorth(ledger) {
-  return getCash(ledger) + getSavings(ledger);
+  return getCash(ledger) + getSavings(ledger) + getInvestmentBalance(ledger);
 }
 
 /** Create allowance entry: Rp1.000.000 uang saku per month */
@@ -311,6 +320,72 @@ export function createTuitionEntry(day, month, amount, tierName = 'SPP Kuliah', 
   return createExpenseEntry(day, month, 'pendidikan', amount, `Biaya Kuliah: ${tierName}`, minuteOfDay);
 }
 
+/** Move cash into investment instrument (Debit INVESTASI, Credit KAS_PRIBADI). */
+export function createInvestmentBuyEntry(day, month, amount, instrumentName = 'Investasi', minuteOfDay = 360) {
+  const safeAmt = Math.max(0, Math.round(amount));
+  return {
+    day,
+    month,
+    minuteOfDay,
+    kind: 'invest_buy',
+    description: `Beli ${instrumentName}`,
+    categoryId: null,
+    lines: [
+      { accountId: AccountId.INVESTASI,   side: 'D', amount: safeAmt },
+      { accountId: AccountId.KAS_PRIBADI, side: 'K', amount: safeAmt },
+    ],
+  };
+}
+
+/** Redeem investment instrument back to cash (Debit KAS_PRIBADI, Credit INVESTASI). */
+export function createInvestmentSellEntry(day, month, amount, instrumentName = 'Investasi', minuteOfDay = 360) {
+  const safeAmt = Math.max(0, Math.round(amount));
+  return {
+    day,
+    month,
+    minuteOfDay,
+    kind: 'invest_sell',
+    description: `Cairkan ${instrumentName}`,
+    categoryId: null,
+    lines: [
+      { accountId: AccountId.KAS_PRIBADI, side: 'D', amount: safeAmt },
+      { accountId: AccountId.INVESTASI,   side: 'K', amount: safeAmt },
+    ],
+  };
+}
+
+/** Record monthly investment yield gain (>0) or market correction loss (<0). */
+export function createInvestmentReturnEntry(day, month, deltaAmount, description = 'Imbal hasil bulanan investasi', minuteOfDay = 360) {
+  const rounded = Math.round(deltaAmount || 0);
+  if (rounded >= 0) {
+    return {
+      day,
+      month,
+      minuteOfDay,
+      kind: 'invest_return',
+      description,
+      categoryId: null,
+      lines: [
+        { accountId: AccountId.INVESTASI,            side: 'D', amount: rounded },
+        { accountId: AccountId.PENDAPATAN_INVESTASI, side: 'K', amount: rounded },
+      ],
+    };
+  }
+  const loss = Math.abs(rounded);
+  return {
+    day,
+    month,
+    minuteOfDay,
+    kind: 'invest_loss',
+    description,
+    categoryId: null,
+    lines: [
+      { accountId: AccountId.BEBAN_INVESTASI, side: 'D', amount: loss },
+      { accountId: AccountId.INVESTASI,       side: 'K', amount: loss },
+    ],
+  };
+}
+
 /**
  * Run accounting invariants against the ledger.
  * @param {object} ledger
@@ -333,6 +408,10 @@ export function runInvariants(ledger) {
 
   if (getSavings(ledger) < 0) {
     failures.push(`Tabungan negatif: ${getSavings(ledger)}`);
+  }
+
+  if (getInvestmentBalance(ledger) < 0) {
+    failures.push(`Portofolio Investasi negatif: ${getInvestmentBalance(ledger)}`);
   }
 
   let totalD = 0;

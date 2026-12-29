@@ -70,6 +70,24 @@
           "effects": [{ "type": "start_activity", "activityId": "pompa_angin_ban" }]
         },
         {
+          "text": "Libur sekolah nih Bang—butuh tenaga tambahan buat rapihin area SPBU?",
+          "badge": "+Rp35.000 · 90 Mnt · Akhir Pekan",
+          "showIf": { "maps": ["spbu"], "weekend": true, "canWeekendHelp": true },
+          "next": "weekend_help_done",
+          "effects": [
+            {
+              "type": "weekend_side_hustle",
+              "amount": 35000,
+              "minutes": 90,
+              "title": "Bantu Bang Dodi Rapikan Area SPBU",
+              "description": "Kerja bantu akhir pekan di SPBU",
+              "stats": { "kekuatan": 2, "finansial": 1 },
+              "npcId": "npc_bang_dodi",
+              "affinityPoints": 6
+            }
+          ]
+        },
+        {
           "text": "Bang Dodi selalu semangat banget tiap pagi—rahasianya apa sih?",
           "showIf": { "minAffinityStage": 5 },
           "next": "stage5_story",
@@ -136,6 +154,14 @@
       "id": "pump_air",
       "speaker": "npc",
       "text": "Udah pas depan belakang! Ban yang anginnya nggak kempes itu bikin tarikan enteng dan bensin jauh lebih awet.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "weekend_help_done": {
+      "id": "weekend_help_done",
+      "speaker": "npc",
+      "text": "Mantap bener tenaganya, bos muda! Jeriken oli tersusun rapi, lantai bersih, antrean motor pagi ini juga jadi lancar banget. Nih uang lelahnya buat kamu—kalau libur lagi dan lagi senggang, mampir aja ke sini!",
       "next": null,
       "expression": "proud",
       "playerExpression": "happy"

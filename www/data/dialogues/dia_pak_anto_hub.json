@@ -50,6 +50,24 @@
       "playerExpression": "neutral",
       "choices": [
         {
+          "text": "Mumpung libur akhir pekan, ada kerja bakti atau area yang bisa kubantu, Pak Anto?",
+          "badge": "+Rp25.000 · 90 Mnt · Akhir Pekan",
+          "showIf": { "maps": ["town_hub"], "weekend": true, "canWeekendHelp": true },
+          "next": "weekend_help_done",
+          "effects": [
+            {
+              "type": "weekend_side_hustle",
+              "amount": 25000,
+              "minutes": 90,
+              "title": "Bantu Pak Anto Kerja Bakti & Atur Parkir Kampung",
+              "description": "Kerja bantu akhir pekan bersama Pak Anto",
+              "stats": { "komunikasi": 2, "kerjaTim": 2 },
+              "npcId": "npc_pak_anto",
+              "affinityPoints": 8
+            }
+          ]
+        },
+        {
           "text": "Pak Anto, patokan tempat-tempat penting di Kampung Halaman di mana aja ya?",
           "next": "town_tips"
         },
@@ -173,6 +191,14 @@
       "text": "Nah bagus, hati-hati jalan pulangnya ya {player}.",
       "next": null,
       "expression": "happy",
+      "playerExpression": "happy"
+    },
+    "weekend_help_done": {
+      "id": "weekend_help_done",
+      "speaker": "npc",
+      "text": "Alhamdulillah, jembatan sama pinggir lapangan jadi bersih lagi, parkiran akhir pekan juga tertib. Terima kasih banyak ya, {player}. Ini ada uang kas warga sedikit buat ganti capekmu—jarang anak muda sekarang mau turun langsung kayak gini.",
+      "next": null,
+      "expression": "proud",
       "playerExpression": "happy"
     },
     "farewell": {

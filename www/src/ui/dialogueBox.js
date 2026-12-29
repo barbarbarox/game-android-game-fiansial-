@@ -11,7 +11,8 @@
  *  - Anti-XSS: textContent only on dynamic data; fixed "Ayah" and "Ibu".
  */
 
-import { getCash, addEntry, createExpenseEntry, createAllowanceEntry } from '../domain/ledger.js';
+import { getCash, addEntry, createExpenseEntry, createAllowanceEntry, createSalaryEntry } from '../domain/ledger.js';
+import { saveGame } from '../state/persistence.js';
 import { refuelPercent, refuelAmount } from '../domain/vehicle.js';
 import { addItem } from '../domain/inventory.js';
 import { ITEMS_MAP } from '../domain/itemsCatalog.js';
@@ -63,6 +64,7 @@ function getDialogueContext(state = {}) {
   const canClaimWeeklyBekal = lifeStage === 'post_sma' && (absDayKey - lastBekalAbsDay >= 7);
   const lastFreeCoachAbsDay = state.flags?.lastFreeCoachAbsDay ?? -999;
   const canFreeCoachSession = Boolean(state.flags?.tegar_heart5_done) && (absDayKey - lastFreeCoachAbsDay >= 7);
+  const canWeekendHelp = isWeekend && (state.flags?.lastWeekendHelpAbsDay !== absDayKey);
 
   return {
     mapId,
@@ -82,7 +84,8 @@ function getDialogueContext(state = {}) {
     tuitionOverdue: Boolean(state.career?.tuitionOverdue),
     affinityStage: aff.stage || 3,
     canClaimWeeklyBekal,
-    canFreeCoachSession
+    canFreeCoachSession,
+    canWeekendHelp
   };
 }
 
@@ -109,6 +112,7 @@ function matchesConditionRule(rule, ctx, state) {
   if (rule.tuitionOverdue === true && !ctx.tuitionOverdue) return false;
   if (rule.canClaimWeeklyBekal === true && !ctx.canClaimWeeklyBekal) return false;
   if (rule.canFreeCoachSession === true && !ctx.canFreeCoachSession) return false;
+  if (rule.canWeekendHelp === true && !ctx.canWeekendHelp) return false;
   if (typeof rule.minAffinityStage === 'number' && ctx.affinityStage < rule.minAffinityStage) return false;
   if (typeof rule.maxAffinityStage === 'number' && ctx.affinityStage > rule.maxAffinityStage) return false;
   if (rule.allowanceDue === true && !ctx.allowanceDue) return false;
@@ -668,6 +672,9 @@ function renderChoices(choices) {
     if (Array.isArray(choice.effects) && choice.effects.some(e => e?.type === 'refuel') && (state.gasoline ?? 100) >= 100) {
       disabled = true;
       reason = '(Tangki bensin sudah penuh 100%)';
+    } else if (Array.isArray(choice.effects) && choice.effects.some(e => e?.type === 'weekend_side_hustle') && !canPerformActivity(state.energy, 'kerja_sambilan', 90).canPerform) {
+      disabled = true;
+      reason = '(Energi habis — makan atau istirahat dulu)';
     } else if (choice.requires?.minCash && cash < choice.requires.minCash) {
       disabled = true;
       reason = choice.disabledReason || `(Kurang Rp${(choice.requires.minCash - cash).toLocaleString('id-ID')})`;
@@ -984,6 +991,74 @@ function executeEffects(effects = []) {
       case 'open_karier': {
         closeDialogue();
         document.dispatchEvent(new CustomEvent('lj:openPanel', { detail: { panel: 'karier' } }));
+        break;
+      }
+
+      case 'weekend_side_hustle': {
+        const pay = Math.max(0, Math.round(Number(eff.amount) || 25000));
+        const minutes = Math.max(30, Math.round(Number(eff.minutes) || 90));
+        if (state.flags?.lastWeekendHelpAbsDay === absDayKey) {
+          window.__LJ__?.scene?.showPromptFeedback?.('Kamu sudah ikut kerja bantu akhir pekan hari ini. Istirahat dulu ya!', 3400);
+          break;
+        }
+        const eCheck = canPerformActivity(state.energy, 'kerja_sambilan', minutes);
+        if (!eCheck.canPerform) {
+          window.__LJ__?.scene?.showPromptFeedback?.(eCheck.reason || 'Energi terlalu rendah untuk kerja bantu akhir pekan.', 3400);
+          break;
+        }
+        const nextFlags = { ...(state.flags || {}), lastWeekendHelpAbsDay: absDayKey };
+        state = { ...state, flags: nextFlags };
+        store.setState({ flags: nextFlags });
+
+        const targetNpcId = resolveCanonicalNpcId(eff.npcId || currentNpcId || currentDialogue?.npcId || '');
+        const statGains = eff.stats || { kerjaTim: 2, finansial: 1 };
+        const affPts = Math.max(0, Number(eff.affinityPoints) || 6);
+        const desc = eff.description || eff.title || 'Kerja bantu akhir pekan';
+
+        showTimeSkip({
+          title: eff.title || 'Kerja Bantu Akhir Pekan',
+          minutes,
+          costText: `+Rp${pay.toLocaleString('id-ID')}`,
+          displayDurationMs: 1400,
+          onComplete: () => {
+            if (window.__LJ__?.advanceTime) {
+              window.__LJ__.advanceTime(minutes, 'kerja_sambilan');
+            }
+            const fresh = store.getState();
+            const clk = fresh.clock || {};
+            let nextLedger = fresh.ledger;
+            if (nextLedger && pay > 0) {
+              const entry = createSalaryEntry(clk.day || 1, clk.month || 1, pay, desc, clk.timeOfDay || 480, true);
+              const lRes = addEntry(nextLedger, entry);
+              if (!lRes.error) nextLedger = lRes.ledger;
+            }
+            const statRes = applyStatGain(fresh.stats, statGains, fresh.blessing, 0);
+            let nextAff = fresh.affinity;
+            if (targetNpcId && NPC_REGISTRY[targetNpcId] && affPts > 0) {
+              const aRes = addAffinityPoints(fresh.affinity, targetNpcId, affPts, clk, 'activity');
+              if (!aRes.capped) {
+                nextAff = aRes.affinity;
+                emit(DOMAIN_EVENTS.AFFINITY_CHANGED, { npcId: targetNpcId, ...aRes });
+              }
+            }
+            store.setState({
+              ledger: nextLedger,
+              stats: statRes.stats,
+              blessing: statRes.blessingState,
+              affinity: nextAff
+            });
+            if (nextLedger) emit(DOMAIN_EVENTS.CASH_CHANGED, { cash: getCash(nextLedger) });
+            emit(DOMAIN_EVENTS.STATS_CHANGED, statRes.stats);
+            emit(DOMAIN_EVENTS.ACTIVITY_COMPLETED, { activityId: 'kerja_bantu_akhir_pekan' });
+            updateAffinityBadge();
+            saveGame(store.getState());
+            const gainTags = Object.entries(statRes.appliedGains || {}).map(([k, v]) => `+${v} ${k}`).join(' · ');
+            window.__LJ__?.scene?.showPromptFeedback?.(
+              `Kerja bantu selesai! +Rp${pay.toLocaleString('id-ID')}${gainTags ? ' · ' + gainTags : ''}`,
+              4200
+            );
+          }
+        });
         break;
       }
 

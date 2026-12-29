@@ -95,6 +95,24 @@
           ]
         },
         {
+          "text": "Hari libur nih, Rian—ada stok dus baru yang butuh dibantu susun nggak?",
+          "badge": "+Rp35.000 · 90 Mnt · Akhir Pekan",
+          "showIf": { "maps": ["minimarket"], "weekend": true, "canWeekendHelp": true },
+          "next": "weekend_help_done",
+          "effects": [
+            {
+              "type": "weekend_side_hustle",
+              "amount": 35000,
+              "minutes": 90,
+              "title": "Bantu Rian Susun Stok Mini Mart",
+              "description": "Kerja bantu akhir pekan di Mini Mart",
+              "stats": { "kerjaTim": 2, "finansial": 1 },
+              "npcId": "npc_kasir_mini",
+              "affinityPoints": 6
+            }
+          ]
+        },
+        {
           "text": "Capek nggak sih jaga kasir terus, Rian? Lu ada rencana lain nggak?",
           "showIf": { "minAffinityStage": 5 },
           "next": "stage5_dream",
@@ -203,6 +221,14 @@
       "id": "photocopy",
       "speaker": "npc",
       "text": "Sip, hasil cetaknya bersih nggak miring. Semoga ulangannya mulus!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "weekend_help_done": {
+      "id": "weekend_help_done",
+      "speaker": "npc",
+      "text": "Wah, beres jauh lebih cepat daripada kalau gue angkut sendiri! Rak depan sampai kulkas belakang rapi semua. Nih pegang buat uang jajan tambahan, {player}—makasih banyak ya udah mau kotor-kotoran bongkar kardus hari libur gini.",
       "next": null,
       "expression": "proud",
       "playerExpression": "happy"

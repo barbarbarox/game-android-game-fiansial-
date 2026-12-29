@@ -22,6 +22,7 @@ import { showEndingModal, closeEndingModal } from '../../ui/endingModal.js';
 import { showGraduationSummaryModal, closeGraduationSummaryModal } from '../../ui/graduationSummaryModal.js';
 import { playStoryChapter, isStoryCutsceneOpen } from '../../ui/storyCutscene.js';
 import { LightingSystem } from '../effects/lightingSystem.js';
+import { WeatherSystem } from '../effects/weatherSystem.js';
 import { AmbientLifeSystem } from '../effects/ambientLifeSystem.js';
 import { audioManager } from '../audioManager.js';
 import { createProceduralTiles } from '../../assets-gen/groundTiles.js';
@@ -29,8 +30,10 @@ import { saveGame } from '../../state/persistence.js';
 import {
   addEntry, createAllowanceEntry, createSavingsDepositEntry, createSavingsWithdrawEntry,
   createExpenseEntry, createIncomeEntry, createRezekiEntry, createSalaryEntry, createRentEntry, createTuitionEntry,
-  getCash, getSavings
+  createInvestmentReturnEntry, getCash, getSavings, getInvestmentBalance
 } from '../../domain/ledger.js';
+import { settleMonthlyInvestments, getTotalPortfolioValue } from '../../domain/investment.js';
+import { getWeatherForDate, getWeatherActivityBonus } from '../../domain/weather.js';
 import { createEventEngine, pickEvent, consumeEvent, serializeEngine, deserializeEngine } from '../../domain/eventEngine.js';
 import { advanceTime, isLocationOpen, formatClock, getTimeUntilWakeup, getTimeOfDay, getAbsoluteDayKey, DEFAULT_OPENING_HOURS } from '../../domain/clock.js';
 import { ACTIVITY_STAT_GAINS, applyStatGain, formatStatGainTokens, getEffectiveMaxEnergy } from '../../domain/characterStats.js';
@@ -137,6 +140,8 @@ export class World extends Phaser.Scene {
 
     // 5. v7 Dynamic Day-Sunset-Night Lighting, Streetlamp Illumination & Night Fireflies
     this._lightingSystem = new LightingSystem(this);
+    // 5a. v15.0 Dynamic Tropical Weather System (Overcast, Rain Streaks & Puddle Ripples)
+    this._weatherSystem = new WeatherSystem(this);
     // 5b. v12.9 Living World Ambient Critters (strolling cats & fluttering butterflies)
     this._ambientLife = new AmbientLifeSystem(this);
     const initialTime = store?.getState()?.clock?.timeOfDay ?? (8 * 60);
@@ -184,7 +189,7 @@ export class World extends Phaser.Scene {
             }
           },
           onOrderOjek: (dest, driver) => this._handleOjekOrder(dest, driver),
-          onPlayStoryChapter: (chapterId) => this._playChapterById(chapterId),
+          onPlayStoryChapter: (chapterId, replayMode = false) => this._playChapterById(chapterId, replayMode),
           onTriggerEnding: () => this._triggerEndingSequence(),
           onFeedback: (m, d) => this.showPromptFeedback(m, d || 3200)
         });
@@ -435,9 +440,17 @@ export class World extends Phaser.Scene {
 
     // Update dynamic night lighting, streetlamps & fireflies (daytime fast-path = 0 GPU cost!)
     const store = this.game.registry.get('store');
-    const timeOfDay = store?.getState()?.clock?.timeOfDay ?? 480;
+    const stNow = store?.getState?.();
+    const timeOfDay = stNow?.clock?.timeOfDay ?? 480;
     if (this._lightingSystem) {
       this._lightingSystem.update(timeOfDay, safeDelta, time);
+    }
+    if (this._weatherSystem) {
+      const isExt = this._mapManager?.currentLayout?.type === 'exterior'
+        || this._mapManager?.currentMapId === 'town_hub'
+        || this._mapManager?.currentMapId === 'kota_pusat';
+      const curWeather = getWeatherForDate(stNow?.clock || {}, stNow?.seed || 77);
+      this._weatherSystem.update(curWeather, isExt, safeDelta, time);
     }
     if (this._ambientLife) {
       this._ambientLife.update(timeOfDay, safeDelta, time);
@@ -682,6 +695,30 @@ export class World extends Phaser.Scene {
         };
 
         const ls = normalizeLifeStage(cur.lifeStage, clk);
+        // 1a. v15.0 Monthly Investment Compounding & Market Settlement (runs for both SMA & Post-SMA!)
+        if (getTotalPortfolioValue(cur.investment) > 0) {
+          const invRes = settleMonthlyInvestments(cur.investment, ev.newMonth, clk.year || 1, cur.seed || 42);
+          if (invRes.settled) {
+            updates.investment = invRes.investment;
+            if (invRes.totalDelta !== 0) {
+              const curInvBal = getInvestmentBalance(ledger);
+              const safeDelta = invRes.totalDelta < 0
+                ? -Math.min(curInvBal, Math.abs(invRes.totalDelta))
+                : invRes.totalDelta;
+              if (safeDelta !== 0) {
+                const desc = safeDelta > 0
+                  ? `Imbal hasil bulanan investasi (${invRes.marketMood})`
+                  : `Koreksi pasar investasi (${invRes.marketMood})`;
+                const retEntry = createInvestmentReturnEntry(clk.day, ev.newMonth, safeDelta, desc, 360);
+                const rAdd = addEntry(ledger, retEntry);
+                if (!rAdd.error) ledger = rAdd.ledger;
+              }
+              const sign = invRes.totalDelta >= 0 ? '+' : '-';
+              notices.push(`Investasi ${sign}Rp${Math.abs(invRes.totalDelta).toLocaleString('id-ID')} (${invRes.marketMood})`);
+            }
+          }
+        }
+
         if (ls.stage === 'post_sma') {
           // 1b. Hybrid Monthly Base Salary for Full-Time Job (v14.0)
           let cState = normalizeCareer(cur.career);
@@ -1027,9 +1064,18 @@ export class World extends Phaser.Scene {
     const st = store.getState();
     const housing = getHousingInfo(st.housing);
     const effectiveHousingStatBonus = st.housing?.rentOverdue ? 0 : (housing.statBonusRate || 0);
+    // v15.0 Rainy-day cozy indoor study/prayer bonus (+1)
+    const curWeather = getWeatherForDate(st.clock || {}, st.seed || 77);
+    const weatherBonus = getWeatherActivityBonus(curWeather.id, activityId);
+    const mergedGains = { ...baseGains };
+    if (weatherBonus.extraGains) {
+      for (const [k, v] of Object.entries(weatherBonus.extraGains)) {
+        mergedGains[k] = (mergedGains[k] || 0) + v;
+      }
+    }
     // Only skill-training activities consume Masjid 2x boost charges
     const useMasjidCharge = !['setor_tabungan', 'susun_anggaran', 'mandi', 'ganti_baju'].includes(activityId);
-    const res = applyStatGain(st.stats, baseGains, useMasjidCharge ? st.blessing : null, effectiveHousingStatBonus);
+    const res = applyStatGain(st.stats, mergedGains, useMasjidCharge ? st.blessing : null, effectiveHousingStatBonus);
 
     const updates = { stats: res.stats };
     if (useMasjidCharge && res.blessingState) {
@@ -2406,6 +2452,10 @@ export class World extends Phaser.Scene {
     if (this._lightingSystem) {
       this._lightingSystem.destroy();
       this._lightingSystem = null;
+    }
+    if (this._weatherSystem) {
+      this._weatherSystem.destroy();
+      this._weatherSystem = null;
     }
     if (this._ambientLife) {
       this._ambientLife.destroy();
