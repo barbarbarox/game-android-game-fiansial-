@@ -19,7 +19,7 @@
       "camera": "zoom_in_slow",
       "speaker": "Narator",
       "speakerType": "narrator",
-      "text": "Langit senja memeluk kubah Masjid Al-Harmoni. Angin sore berembus pelan, membuat hiruk-pikuk kota mendadak terasa tenang."
+      "text": "Langit senja memeluk kubah Masjid Kampung. Angin sore berembus pelan, membuat suara jalanan mendadak terasa jauh dan tenang."
     },
     {
       "id": "b2",
@@ -48,7 +48,7 @@
       "image": "assets/stories/ch2_scene2_ustadz_{gender}.webp",
       "speaker": "Ustadz Farhan",
       "speakerType": "npc",
-      "text": "Kapan pun kamu mampir ke Masjid Al-Harmoni, silakan berdoa dengan tenang. Mau mohon kelancaran ilmu biar 3 latihanmu berlipat ganda, atau mohon kelapangan rezeki keluarga, pintunya selalu terbuka."
+      "text": "Kapan pun kamu mampir ke Masjid Kampung, silakan duduk dan berdoa dengan tenang. Entah sedang memohon kejernihan pikiran untuk belajar atau kelapangan rezeki keluarga, pintu serambi ini selalu terbuka."
     },
     {
       "id": "b6",

@@ -1,7 +1,7 @@
 {
   "id": "ch_intro_minimarket",
   "number": "Perkenalan · Mini Mart",
-  "title": "Sapaan Hangat di Mini Mart Harmoni",
+  "title": "Sapaan Hangat di Mini Mart Kampung",
   "bgm": "story_warm",
   "completionRewards": {
     "stats": {
@@ -19,7 +19,7 @@
       "camera": "zoom_in_slow",
       "speaker": "Rian",
       "speakerType": "npc",
-      "text": "Ting-tong! Selamat datang di Mini Mart Harmoni! Eh, {player} ya? Siswa kelas 12 SMA Negeri 1 yang tinggal deket Masjid itu kan?"
+      "text": "Ting-tong! Selamat datang di Mini Mart Kampung! Eh, {player} ya? Siswa kelas 12 SMA Negeri 1 yang rumahnya dekat Masjid itu kan?"
     },
     {
       "id": "b2",
@@ -80,7 +80,7 @@
       "image": "assets/stories/intro_minimarket_{gender}.webp",
       "speaker": "Narator",
       "speakerType": "narrator",
-      "text": "Obrolan ringan bareng Rian bikin belanja di Mini Mart terasa jauh lebih seru dan terencana. Kemampuan Finansial & Komunikasimu meningkat!"
+      "text": "Obrolan santai di depan rak dingin itu membuat belanja di Mini Mart Kampung terasa jauh lebih akrab."
     }
   ]
 }

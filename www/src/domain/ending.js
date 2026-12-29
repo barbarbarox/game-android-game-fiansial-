@@ -53,10 +53,11 @@ export const LIFE_ENDINGS = {
 };
 
 /**
- * Check whether the player is eligible to trigger Bab 5 & the Ending Evaluation.
- * Triggers naturally once Post-SMA AND:
- *  - Month >= 3, OR
- *  - Completed >= 4 Post-SMA activities (shifts + classes) AND living in Kos/Apartemen (or Net Worth >= Rp2.000.000)
+ * Check whether the player is eligible to trigger Bab 5 & the Ending Evaluation (v14.0 Realistic Pacing).
+ * Requires Post-SMA independence AND real lived experience:
+ *  - Independent housing (Kos / Apartemen, not rumah_ortu)
+ *  - At least 6 shifts/classes completed (OR Month >= 3 in Post-SMA)
+ *  - Has passed at least 1 monthly billing cycle (month >= 2 or lastRentPaidMonth > 0) without rent overdue
  */
 export function checkEndingEligibility(state) {
   const ls = normalizeLifeStage(state?.lifeStage, state?.clock);
@@ -69,21 +70,21 @@ export function checkEndingEligibility(state) {
   const month = state?.clock?.month || 1;
   const career = normalizeCareer(state?.career);
   const housing = normalizeHousing(state?.housing);
-  const netWorth = getNetWorth(state?.ledger);
-  const shifts = career.shiftsCompleted || 0;
+  const totalWorkStudy = (career.shiftsCompleted || 0) + (career.classesAttended || 0);
   const hasPath = Boolean(career.collegeTierId || career.jobId || career.partTimeJobId);
   const hasIndependentHousing = housing.currentHousingId !== 'rumah_ortu';
+  const passedBillingCycle = month >= 2 || (housing.lastRentPaidMonth || 0) > 0;
 
-  if (month >= 3 || (hasPath && (shifts >= 3 || hasIndependentHousing || netWorth >= 2000000))) {
+  if (month >= 3 || (hasPath && hasIndependentHousing && passedBillingCycle && totalWorkStudy >= 6 && !housing.rentOverdue)) {
     return {
       eligible: true,
-      reason: 'Perjalananmu di Pusat Kota sudah matang untuk membuka Bab 5 & Epilog Masa Depan!'
+      reason: 'Perjalananmu di Pusat Kota sudah matang untuk membuka Bab 5 & Tonggak Masa Depan!'
     };
   }
 
   return {
     eligible: false,
-    reason: 'Pilih jalur Kuliah/Kerja di Pusat Kota dan sewa Kos/Apartemen atau capai Bulan 3 untuk membuka Bab 5 & Epilog!'
+    reason: `Jalani dulu hidup mandiri: pilih Kuliah/Kerja, sewa Kos/Apartemen, capai ≥ 6 shift/kelas (saat ini ${totalWorkStudy}/6), dan lewati minimal 1 bulan tagihan lunas!`
   };
 }
 
@@ -149,8 +150,15 @@ export function evaluateLifeEnding(state) {
   if ((state?.eventsResolved || 0) >= 3) {
     titles.push(`Bijak Hadapi Dilema (${state.eventsResolved} Keputusan Finansial)`);
   }
+  if (flags.post_sma_ambition === 'kuliah' && college) {
+    titles.push('Konsisten Menepati Visi Akademik');
+  } else if (flags.post_sma_ambition === 'kerja' && career.jobId) {
+    titles.push('Konsisten Meniti Karier Mandiri');
+  } else if (flags.post_sma_ambition === 'balance' && college && career.partTimeJobId) {
+    titles.push('Master Keseimbangan Kuliah & Kerja');
+  }
   if (titles.length === 0) {
-    titles.push('Lulusan Tangguh Kota Harmoni');
+    titles.push('Lulusan Tangguh Kampung Halaman');
   }
 
   // Overall Literacy & Life Score (0..100)

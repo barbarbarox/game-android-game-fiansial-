@@ -12,6 +12,7 @@
 
 import { normalizeInventory, autoRefill, getBackpackCount } from './inventory.js';
 import { emit, DOMAIN_EVENTS } from './events.js';
+import { getAbsoluteDayKey } from './clock.js';
 
 export const AFFINITY_STAGES = [
   { stage: 1,  label: 'Asing',              color: '#7A869A' },
@@ -60,7 +61,7 @@ export const NPC_REGISTRY = {
     id: 'npc_budi',
     name: 'Budi',
     role: 'Sahabat Sekelas',
-    location: 'SMA Negeri 1 & Kota',
+    location: 'SMA Negeri 1 & Kampung Halaman',
     portrait: 'assets/portraits/portrait_teman_l.webp',
     favorites: ['coklat_batang', 'gorengan', 'es_teh', 'bakso', 'keripik'],
     favReply: 'Serius nih buat gue?! {item} favorit gue banget! Makasih banyak bro, lu emang paling ngerti!',
@@ -70,7 +71,7 @@ export const NPC_REGISTRY = {
     id: 'npc_rani',
     name: 'Rani',
     role: 'Teman Sekelas',
-    location: 'SMA Negeri 1 & Game Center',
+    location: 'SMA Negeri 1 & Pixel Arena',
     portrait: 'assets/portraits/portrait_teman_p.webp',
     favorites: ['coklat_batang', 'jus_kotak', 'susu_kotak', 'roti_isi'],
     favReply: 'Ih, kok kamu tahu sih aku lagi pengen {item}?! Makasih banyak ya, baik banget deh!',
@@ -90,7 +91,7 @@ export const NPC_REGISTRY = {
     id: 'npc_kasir_mini',
     name: 'Rian',
     role: 'Kasir Minimarket',
-    location: 'Mini Mart Harmoni',
+    location: 'Mini Mart Kampung',
     portrait: 'assets/portraits/portrait_kasir_minimarket.webp',
     favorites: ['es_teh', 'gorengan', 'nasi_kuning', 'bakso'],
     favReply: 'Wah mantap banget dikasih {item}! Jaga kasir jadi makin semangat nih, makasih banyak ya!',
@@ -110,7 +111,7 @@ export const NPC_REGISTRY = {
     id: 'npc_bang_dodi',
     name: 'Bang Dodi',
     role: 'Petugas SPBU',
-    location: 'SPBU Harmoni',
+    location: 'SPBU Kampung',
     portrait: 'assets/portraits/portrait_petugas_spbu.webp',
     favorites: ['isotonik', 'air_mineral', 'es_teh', 'nasi_goreng'],
     favReply: 'Wah pas banget nih lagi panas-panas dikasih {item}! Makasih banyak bos muda!',
@@ -120,7 +121,7 @@ export const NPC_REGISTRY = {
     id: 'npc_operator_game',
     name: 'Kak Riko',
     role: 'Operator Game Center',
-    location: 'Pixel Arena Game Center',
+    location: 'Pixel Arena',
     portrait: 'assets/portraits/portrait_penjaga_game.webp',
     favorites: ['mie_cup', 'keripik', 'isotonik', 'coklat_batang'],
     favReply: 'Wih, {item}! Camilan legendaris buat jaga arena nih! Thanks berat ya!',
@@ -130,7 +131,7 @@ export const NPC_REGISTRY = {
     id: 'npc_pak_anto',
     name: 'Pak Anto',
     role: 'Penjaga Lingkungan',
-    location: 'Kota Harmoni',
+    location: 'Kampung Halaman',
     portrait: 'assets/portraits/portrait_pak_anto.webp',
     favorites: ['teh_kemasan', 'gorengan', 'es_teh', 'pisang'],
     favReply: 'Alhamdulillah, pas sekali buat teman keliling ronda! Terima kasih banyak ya nak atas {item}-nya.',
@@ -140,7 +141,7 @@ export const NPC_REGISTRY = {
     id: 'npc_coach_tegar',
     name: 'Coach Tegar',
     role: 'Pelatih Kebugaran',
-    location: 'Gym Harmoni',
+    location: 'Gym Kampung',
     portrait: 'assets/portraits/portrait_coach_tegar.webp',
     favorites: ['isotonik', 'pisang', 'susu_kotak', 'air_mineral'],
     favReply: 'Mantap! {item} ini sumber energi & nutrisi top buat latihan! Semangat terus ya!',
@@ -150,7 +151,7 @@ export const NPC_REGISTRY = {
     id: 'npc_ustadz_farhan',
     name: 'Ustadz Farhan',
     role: 'Pengurus Masjid',
-    location: 'Masjid Al-Harmoni',
+    location: 'Masjid Kampung',
     portrait: 'assets/portraits/portrait_ustadz_farhan.webp',
     favorites: ['air_mineral', 'pisang', 'roti_isi', 'teh_kemasan'],
     favReply: 'MasyaAllah, terima kasih banyak nak atas {item}-nya. Semoga sedekah dan kebaikanmu dibalas berlipat ganda.',
@@ -170,7 +171,7 @@ export const NPC_REGISTRY = {
     id: 'npc_pak_hendra',
     name: 'Pak Hendra',
     role: 'Manajer HR Perkantoran',
-    location: 'Gedung Perkantoran Harmoni',
+    location: 'Gedung Perkantoran · Pusat Kota',
     portrait: 'assets/portraits/portrait_pak_hendra.webp',
     favorites: ['es_teh', 'nasi_goreng', 'air_mineral', 'roti_isi'],
     favReply: 'Wah pas sekali! {item} ini bikin fokus meeting siang makin tajam. Inisiatif yang bagus, terima kasih banyak!',
@@ -180,7 +181,7 @@ export const NPC_REGISTRY = {
     id: 'npc_kak_nadia',
     name: 'Kak Nadia',
     role: 'Asisten Dosen & Senior',
-    location: 'Universitas Harmoni',
+    location: 'Universitas · Pusat Kota',
     portrait: 'assets/portraits/portrait_kak_nadia.webp',
     favorites: ['coklat_batang', 'jus_kotak', 'susu_kotak', 'mie_cup'],
     favReply: 'Yeay! {item} penyelamat lembur riset kampus nih! Makasih banyak ya, kamu peka banget deh!',
@@ -218,6 +219,9 @@ export function createInitialAffinity() {
       stage: DEFAULT_INITIAL_STAGE,
       xp: DEFAULT_INITIAL_XP,
       lastTalkDay: -1,
+      lastGreetDay: -1,
+      lastChatDay: -1,
+      lastChoiceDay: -1,
       lastGiftDay: -1,
       giftsGiven: 0,
       talksCount: 0,
@@ -239,6 +243,9 @@ export function normalizeAffinity(raw) {
       stage: Math.max(1, Math.min(10, Math.round(v.stage ?? DEFAULT_INITIAL_STAGE))),
       xp: Math.max(0, Math.min(XP_PER_STAGE - 1, Math.round(v.xp ?? DEFAULT_INITIAL_XP))),
       lastTalkDay: v.lastTalkDay ?? -1,
+      lastGreetDay: v.lastGreetDay ?? -1,
+      lastChatDay: v.lastChatDay ?? -1,
+      lastChoiceDay: v.lastChoiceDay ?? -1,
       lastGiftDay: v.lastGiftDay ?? -1,
       giftsGiven: v.giftsGiven ?? 0,
       talksCount: v.talksCount ?? 0,
@@ -268,15 +275,15 @@ export function getNpcAffinity(affinityState, npcId) {
 }
 
 /**
- * Add affinity XP to an NPC.
+ * Add (or subtract) affinity XP to an NPC using absolute dayKey (prevents cross-month collisions!).
  * @param {object} affinityState
  * @param {string} npcId
- * @param {number} points
- * @param {number} currentDay
- * @param {'talk'|'choice'|'activity'|'gift'} [source='talk']
+ * @param {number} points - positive or negative (for narrative friction!)
+ * @param {number|object} currentDayOrClock - integer dayKey or clock object
+ * @param {'talk'|'greet'|'chat'|'choice'|'activity'|'gift'|'story'|'story_intro'|'event_penalty'} [source='talk']
  * @returns {{ affinity: object, gained: number, stageUp: boolean, newStage: number, milestoneUnlocked: number|null, capped: boolean }}
  */
-export function addAffinityPoints(affinityState, npcId, points, currentDay = 1, source = 'talk') {
+export function addAffinityPoints(affinityState, npcId, points, currentDayOrClock = 1, source = 'talk') {
   const cid = resolveCanonicalNpcId(npcId);
   const norm = normalizeAffinity(affinityState);
   const cur = norm[cid];
@@ -284,13 +291,25 @@ export function addAffinityPoints(affinityState, npcId, points, currentDay = 1, 
     return { affinity: norm, gained: 0, stageUp: false, newStage: DEFAULT_INITIAL_STAGE, milestoneUnlocked: null, capped: false };
   }
 
-  // Daily talk bonus cap (1x per day per NPC)
-  if (source === 'talk' && cur.lastTalkDay === currentDay) {
+  const dayKey = getAbsoluteDayKey(currentDayOrClock);
+
+  // Strict per-NPC per-day caps (prevents infinite dialog/chat spam while keeping Greet + Ngobrol separate!)
+  if (source === 'talk' && cur.lastTalkDay === dayKey) {
+    return { affinity: norm, gained: 0, stageUp: false, newStage: cur.stage, milestoneUnlocked: null, capped: true };
+  }
+  if (source === 'greet' && cur.lastGreetDay === dayKey) {
+    return { affinity: norm, gained: 0, stageUp: false, newStage: cur.stage, milestoneUnlocked: null, capped: true };
+  }
+  if (source === 'chat' && cur.lastChatDay === dayKey) {
+    return { affinity: norm, gained: 0, stageUp: false, newStage: cur.stage, milestoneUnlocked: null, capped: true };
+  }
+  if (source === 'choice' && points > 0 && cur.lastChoiceDay === dayKey) {
     return { affinity: norm, gained: 0, stageUp: false, newStage: cur.stage, milestoneUnlocked: null, capped: true };
   }
 
+  const delta = Math.round(Number(points) || 0);
   let stage = cur.stage;
-  let xp = cur.xp + Math.max(0, Math.round(points));
+  let xp = cur.xp + delta;
   let stageUp = false;
   let milestoneUnlocked = null;
   const milestonesReached = [...cur.milestonesReached];
@@ -304,6 +323,14 @@ export function addAffinityPoints(affinityState, npcId, points, currentDay = 1, 
       milestoneUnlocked = stage;
     }
   }
+  while (xp < 0 && stage > 1) {
+    stage -= 1;
+    xp += XP_PER_STAGE;
+  }
+  if (stage <= 1) {
+    stage = 1;
+    xp = Math.max(0, xp);
+  }
   if (stage >= 10) {
     stage = 10;
     xp = Math.min(xp, XP_PER_STAGE);
@@ -313,9 +340,12 @@ export function addAffinityPoints(affinityState, npcId, points, currentDay = 1, 
     ...cur,
     stage,
     xp,
-    lastTalkDay: source === 'talk' ? currentDay : cur.lastTalkDay,
-    lastGiftDay: source === 'gift' ? currentDay : cur.lastGiftDay,
-    talksCount: source === 'talk' ? cur.talksCount + 1 : cur.talksCount,
+    lastTalkDay: source === 'talk' ? dayKey : cur.lastTalkDay,
+    lastGreetDay: source === 'greet' ? dayKey : cur.lastGreetDay,
+    lastChatDay: source === 'chat' ? dayKey : cur.lastChatDay,
+    lastChoiceDay: (source === 'choice' && delta > 0) ? dayKey : cur.lastChoiceDay,
+    lastGiftDay: source === 'gift' ? dayKey : cur.lastGiftDay,
+    talksCount: (source === 'talk' || source === 'chat' || source === 'greet') ? cur.talksCount + 1 : cur.talksCount,
     giftsGiven: source === 'gift' ? cur.giftsGiven + 1 : cur.giftsGiven,
     milestonesReached
   };
@@ -323,7 +353,7 @@ export function addAffinityPoints(affinityState, npcId, points, currentDay = 1, 
   const nextAffinity = { ...norm, [cid]: updatedEntry };
   return {
     affinity: nextAffinity,
-    gained: Math.max(0, Math.round(points)),
+    gained: delta,
     stageUp,
     newStage: stage,
     milestoneUnlocked,
@@ -401,7 +431,7 @@ function consumeOneItem(inventory, itemId) {
  * Give 1 item from player inventory to an NPC to increase affinity.
  * Favorite item: +30 XP; Regular item: +15 XP. Limit 1 gift per NPC per day.
  */
-export function giveItemToNPC(affinityState, inventory, npcId, itemId, currentDay = 1, itemCatalog = {}) {
+export function giveItemToNPC(affinityState, inventory, npcId, itemId, currentDayOrClock = 1, itemCatalog = {}) {
   const cid = resolveCanonicalNpcId(npcId);
   const meta = NPC_REGISTRY[cid];
   const normAff = normalizeAffinity(affinityState);
@@ -409,8 +439,9 @@ export function giveItemToNPC(affinityState, inventory, npcId, itemId, currentDa
     return { ok: false, reason: 'Karakter tidak ditemukan.', affinity: normAff, inventory };
   }
 
+  const dayKey = getAbsoluteDayKey(currentDayOrClock);
   const cur = normAff[cid];
-  if (cur && cur.lastGiftDay === currentDay) {
+  if (cur && cur.lastGiftDay === dayKey) {
     return {
       ok: false,
       reason: `Kamu sudah memberi hadiah ke ${meta.name} hari ini. Coba lagi besok ya!`,
@@ -429,7 +460,7 @@ export function giveItemToNPC(affinityState, inventory, npcId, itemId, currentDa
   const isFavorite = Array.isArray(meta.favorites) && meta.favorites.includes(itemId);
   const xpGained = isFavorite ? 30 : 15;
 
-  const affRes = addAffinityPoints(normAff, cid, xpGained, currentDay, 'gift');
+  const affRes = addAffinityPoints(normAff, cid, xpGained, dayKey, 'gift');
   const template = isFavorite ? meta.favReply : meta.normalReply;
   const reaction = template.replace(/{item}/g, itemLabel);
 

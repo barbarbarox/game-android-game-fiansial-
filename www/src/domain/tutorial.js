@@ -168,11 +168,11 @@ export function buildSkipTutorialPatch(state) {
   };
   const gasoline = Math.max(85, Number(state?.gasoline ?? 60));
 
-  // 7. Complete tutorial state & unpause clock
+  // 7. Complete tutorial state (7 streamlined steps in v14.0) & unpause clock
   const tutorial = {
     active: false,
-    stepIndex: 20,
-    completedSteps: Array.from({ length: 20 }, (_, i) => `T${String(i + 1).padStart(2, '0')}`),
+    stepIndex: 7,
+    completedSteps: ['T01', 'T02', 'T03', 'T04', 'T05', 'T06', 'T07'],
     completed: true,
     pausedClock: false,
     stepStartTime: Date.now(),
@@ -270,7 +270,8 @@ export class TutorialManager {
   }
 
   /**
-   * Check if player can enter target building (Rule 82 §4.6 Soft-Lock).
+   * Check if player can enter target building (v14.0 light guidance: only prevents
+   * leaving home before getting starter allowance + saving, never locks town buildings!).
    * @param {string} currentMap
    * @param {string} targetMap
    * @returns {{ allowed: boolean, reason?: string }}
@@ -279,27 +280,19 @@ export class TutorialManager {
     const step = this.getCurrentStep();
     if (!step) return { allowed: true };
 
-    // Always allow returning to town_hub or home
-    if (targetMap === 'town_hub') return { allowed: true };
-
-    const act = step.act;
-    const targetMapRequired = step.target?.map || (step.complete?.map);
-
-    // If step explicitly targets this map or current act matches
-    if (targetMapRequired === targetMap) {
+    if (targetMap === 'town_hub' || targetMap === 'home') {
+      // Gently keep player indoors only during T01-T04 before they get allowance & savings
+      if (step.act === 'rumah' && targetMap === 'town_hub') {
+        return {
+          allowed: false,
+          reason: `Selesaikan langkah di rumah dulu: "${step.title}"!`
+        };
+      }
       return { allowed: true };
     }
 
-    if (act === 'rumah' && targetMap === 'home') return { allowed: true };
-    if (act === 'sekolah' && targetMap === 'school') return { allowed: true };
-    if (act === 'kota') {
-      // In town act, allow target building
-      if (step.id === 'T14' && targetMap === 'minimarket') return { allowed: true };
-      if (step.id === 'T15' && targetMap === 'toko_kosmetik') return { allowed: true };
-      if (step.id === 'T17' && targetMap === 'spbu') return { allowed: true };
-      if (step.id === 'T18' && targetMap === 'game_center') return { allowed: true };
-    }
-    if (act === 'penutup' && targetMap === 'home') return { allowed: true };
+    // Once outside in Kampung Halaman (T05+), allow entering any SMA-accessible building freely!
+    if (step.act !== 'rumah') return { allowed: true };
 
     return {
       allowed: false,
@@ -468,18 +461,13 @@ export class TutorialManager {
     }
   }
 
-  _onDialogueOpened(payload) {
-    const step = this.getCurrentStep();
-    if (!step || step.id !== 'T02') return;
-
-    if (payload?.npcId === 'npc_ibu' || payload?.dialogueId?.includes('ibu')) {
-      this.advanceStep();
-    }
+  _onDialogueOpened() {
+    // T02 completes directly on ALLOWANCE_GRANTED in v14.0 7-step flow
   }
 
-  _onAllowanceGranted(payload) {
+  _onAllowanceGranted() {
     const step = this.getCurrentStep();
-    if (!step || step.id !== 'T03') return;
+    if (!step || step.id !== 'T02') return;
     this.advanceStep();
   }
 
@@ -489,30 +477,20 @@ export class TutorialManager {
 
     const actId = payload?.activityId;
 
-    if (step.id === 'T04' && (actId === 'makan_rumah' || actId === 'sarapan_rumah' || actId === 'makan')) {
-      this.advanceStep();
-    } else if (step.id === 'T09' && (actId === 'pelajaran_sekolah' || actId === 'ikut_pelajaran_sesi1')) {
-      this.advanceStep();
-    } else if (step.id === 'T12' && (actId === 'pelajaran_sekolah' || actId === 'ikut_pelajaran_sesi2')) {
-      this.advanceStep();
-    } else if (step.id === 'T13' && (actId === 'baca_perpustakaan' || actId === 'baca_buku' || actId === 'baca_perpus')) {
-      this.advanceStep();
-    } else if (step.id === 'T18' && (actId === 'main_game' || actId === 'game_arcade')) {
-      this.advanceStep();
-    } else if (step.id === 'T20' && (actId === 'tidur' || actId === 'sleep')) {
+    if (step.id === 'T06' && (actId === 'pelajaran_sekolah' || actId === 'ikut_pelajaran' || actId === 'ikut_pelajaran_sesi1')) {
       this.advanceStep();
     }
   }
 
-  _onBudgetSet(payload) {
+  _onBudgetSet() {
     const step = this.getCurrentStep();
-    if (!step || step.id !== 'T05') return;
+    if (!step || step.id !== 'T03') return;
     this.advanceStep();
   }
 
   _onSavingsDeposited(payload) {
     const step = this.getCurrentStep();
-    if (!step || step.id !== 'T06') return;
+    if (!step || step.id !== 'T04') return;
     const min = step.complete?.minAmount || 100000;
     if ((payload?.amount || 100000) >= min) {
       this.advanceStep();
@@ -524,9 +502,9 @@ export class TutorialManager {
     if (!step) return;
 
     const map = payload?.mapId;
-    if (step.id === 'T07' && map === 'town_hub') {
+    if (step.id === 'T05' && map === 'school') {
       this.advanceStep();
-    } else if (step.id === 'T08' && map === 'school') {
+    } else if (step.id === 'T07' && map === 'town_hub') {
       this.advanceStep();
     }
   }
@@ -628,7 +606,7 @@ export class TutorialManager {
 
     const p2 = document.createElement('p');
     p2.style.cssText = 'font-size:12px;color:#7A5638;margin-bottom:16px;';
-    p2.textContent = 'Semua lokasi di Kawasan Awal maupun Bus Trans-Harmoni ke Pusat Kota kini bebas kamu jelajahi!';
+    p2.textContent = 'Semua lokasi di Kampung Halaman terbuka untukmu! Cek aplikasi Panduan & Misi di Menu HP [M] kapan saja.';
 
     const btn = document.createElement('button');
     btn.type = 'button';

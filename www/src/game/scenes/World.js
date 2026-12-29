@@ -16,6 +16,7 @@ import { openSmartphoneMenu, closeSmartphoneMenu, isSmartphoneOpen } from '../..
 import { openBusStopModal, closeBusStopModal } from '../../ui/busStopModal.js';
 import { createMasjidModal, closeMasjidModal } from '../../ui/masjidPanel.js';
 import { createDecisionModal, closeDecisionModal, isDecisionModalOpen } from '../../ui/decisionDialog.js';
+import { showActivityMomentModal, closeActivityMomentModal, isActivityMomentOpen } from '../../ui/activityMomentModal.js';
 import { showMonthlyReportModal, closeMonthlyReportModal } from '../../ui/monthlyReportModal.js';
 import { showEndingModal, closeEndingModal } from '../../ui/endingModal.js';
 import { playStoryChapter, isStoryCutsceneOpen } from '../../ui/storyCutscene.js';
@@ -30,15 +31,17 @@ import {
   getCash, getSavings
 } from '../../domain/ledger.js';
 import { createEventEngine, pickEvent, consumeEvent, serializeEngine, deserializeEngine } from '../../domain/eventEngine.js';
-import { advanceTime, isLocationOpen, formatClock, getTimeUntilWakeup, getTimeOfDay, DEFAULT_OPENING_HOURS } from '../../domain/clock.js';
+import { advanceTime, isLocationOpen, formatClock, getTimeUntilWakeup, getTimeOfDay, getAbsoluteDayKey, DEFAULT_OPENING_HOURS } from '../../domain/clock.js';
 import { ACTIVITY_STAT_GAINS, applyStatGain, formatStatGainTokens, getEffectiveMaxEnergy } from '../../domain/characterStats.js';
-import { claimPendingRezeki } from '../../domain/blessing.js';
-import { checkGraduationEligibility, graduateToPostSMA, normalizeLifeStage } from '../../domain/lifeStage.js';
+import { claimPendingRezeki, consumeWorkBonus } from '../../domain/blessing.js';
+import { checkGraduationEligibility, graduateToPostSMA, buildGraduationClock, normalizeLifeStage } from '../../domain/lifeStage.js';
 import { getHousingInfo, normalizeHousing } from '../../domain/housing.js';
-import { getJobById, getCollegeTierById, normalizeCareer } from '../../domain/career.js';
+import { getJobById, getCollegeTierById, normalizeCareer, computeMonthlyBaseSalary } from '../../domain/career.js';
 import { hasSeenChapter, getChapterMeta, getHeartEventChapterForNpc } from '../../domain/story.js';
 import { checkEndingEligibility, evaluateLifeEnding } from '../../domain/ending.js';
-import { NPC_REGISTRY } from '../../domain/affinity.js';
+import { evaluateBudgetAdherence } from '../../domain/evaluation.js';
+import { pickActivityMoment } from '../../domain/activityMoments.js';
+import { NPC_REGISTRY, addAffinityPoints } from '../../domain/affinity.js';
 import { MapManager } from '../mapManager.js';
 import { showTimeSkip } from '../../ui/timeSkip.js';
 import { startDialogue, chooseOption, getDialogueState, closeDialogue } from '../../ui/dialogueBox.js';
@@ -189,7 +192,7 @@ export class World extends Phaser.Scene {
       this._hudElement = createHUD(
         uiContainer,
         store,
-        () => this._openSmartphone('home'),
+        (app) => this._openSmartphone(app || 'home'),
         () => this._toggleVehicle()
       );
 
@@ -208,6 +211,10 @@ export class World extends Phaser.Scene {
           this._openSmartphone('karier');
         } else if (p === 'peta') {
           this._openSmartphone('peta');
+        } else if (p === 'misi') {
+          this._openSmartphone('misi');
+        } else if (p === 'panduan') {
+          this._openSmartphone('panduan');
         }
       };
       document.addEventListener('lj:openPanel', this._onOpenPanelEvent);
@@ -227,7 +234,12 @@ export class World extends Phaser.Scene {
           if (payload?.activityId) {
             this._grantActivityStats(payload.activityId);
             if (payload.activityId !== 'tidur' && payload.activityId !== 'makan_rumah') {
-              setTimeout(() => this._maybeTriggerFinancialEvent('activity', 0.35), 700);
+              setTimeout(() => {
+                const openedMoment = this._maybeShowActivityMoment(payload.activityId);
+                if (!openedMoment) {
+                  this._maybeTriggerFinancialEvent('activity', 0.28);
+                }
+              }, 680);
             }
           }
         }),
@@ -235,10 +247,19 @@ export class World extends Phaser.Scene {
           this._grantActivityStats('setor_tabungan');
           audioManager.playSfx('coin');
           const cur = store.getState();
-          if (cur && getSavings(cur.ledger) >= 100000) {
-            const m4 = (cur.missions || []).find(m => m.id === 'M4');
-            if (m4 && !m4.completed) {
-              const missions = cur.missions.map(m => m.id === 'M4' ? { ...m, completed: true } : m);
+          if (cur) {
+            const curSav = getSavings(cur.ledger);
+            let missions = cur.missions || [];
+            let mChanged = false;
+            if (curSav >= 100000 && missions.some(m => m.id === 'M4' && !m.completed)) {
+              missions = missions.map(m => m.id === 'M4' ? { ...m, completed: true } : m);
+              mChanged = true;
+            }
+            if (curSav >= 2000000 && missions.some(m => m.id === 'M12' && !m.completed)) {
+              missions = missions.map(m => m.id === 'M12' ? { ...m, completed: true } : m);
+              mChanged = true;
+            }
+            if (mChanged) {
               store.setState({ missions });
               emit(DOMAIN_EVENTS.MISSION_CHANGED, { missions });
             }
@@ -267,7 +288,13 @@ export class World extends Phaser.Scene {
           }
         }),
         subscribe(DOMAIN_EVENTS.BUDGET_SET, () => {
-          this._grantActivityStats('susun_anggaran');
+          const cur = store.getState();
+          const clk = cur?.clock || { year: 1, month: 1 };
+          const monthKey = `${clk.year || 1}-${clk.month || 1}`;
+          if (cur && cur.flags?.lastBudgetRewardMonth !== monthKey) {
+            store.setState({ flags: { ...(cur.flags || {}), lastBudgetRewardMonth: monthKey } });
+            this._grantActivityStats('susun_anggaran');
+          }
           audioManager.playSfx('success');
         }),
         subscribe(DOMAIN_EVENTS.CASH_CHANGED, () => {
@@ -562,6 +589,40 @@ export class World extends Phaser.Scene {
             }
           }
 
+          // Resolve pending delayed class fee (E03 iuran_pending) when due!
+          const absNow = getAbsoluteDayKey(clk);
+          if (flags.iuran_pending && absNow >= (flags.iuranPendingDueDay || 0)) {
+            flags.iuran_pending = false;
+            delete flags.iuranPendingDueDay;
+            changed = true;
+            setTimeout(() => {
+              const uiC = document.getElementById('ui-container') || document.body;
+              if (isStoryCutsceneOpen() || isDecisionModalOpen() || isActivityMomentOpen()) return;
+              const dueEvent = {
+                id: 'E03_DUE',
+                name: 'tagihan_iuran_kelas',
+                learningTag: 'komitmen pembayaran',
+                text: 'Sudah seminggu sejak kamu minta tunda iuran kelas Rp25.000. Bendahara kelas menagih dengan sopan hari ini.',
+                choices: [
+                  {
+                    id: 'bayar_lunas',
+                    text: 'Bayar lunas Rp25.000 sekarang',
+                    effects: [{ type: 'ledger', amount: -25000, categoryId: 'sekolah', description: 'Pelunasan iuran kelas tertunda' }],
+                    metrics: ['disiplin'],
+                    feedback: 'Lega! Janji terbayar lunas dan teman-teman tetap percaya padamu.'
+                  },
+                  {
+                    id: 'mangkir',
+                    text: 'Beralasan lagi & tidak bayar',
+                    effects: [{ type: 'penalty_reputation', amount: -10 }],
+                    feedback: 'Bendahara hanya mengangguk pelan. Budi & Rani terlihat kecewa karena kamu mengingkari janji.'
+                  }
+                ]
+              };
+              createDecisionModal(uiC, dueEvent, store.getState(), (ch) => this._resolveFinancialEventChoice(dueEvent, ch));
+            }, 900);
+          }
+
           if (changed) {
             store.setState({ ledger, flags });
             if (ledger !== cur.ledger) {
@@ -621,6 +682,20 @@ export class World extends Phaser.Scene {
 
         const ls = normalizeLifeStage(cur.lifeStage, clk);
         if (ls.stage === 'post_sma') {
+          // 1b. Hybrid Monthly Base Salary for Full-Time Job (v14.0)
+          let cState = normalizeCareer(cur.career);
+          const salRes = computeMonthlyBaseSalary(cState);
+          if (salRes.amount > 0) {
+            const salEntry = createSalaryEntry(clk.day, ev.newMonth, salRes.amount, salRes.message, 360, false);
+            const sRes = addEntry(ledger, salEntry);
+            if (!sRes.error) {
+              ledger = sRes.ledger;
+              notices.push(salRes.message);
+            }
+          } else if (salRes.tier === 'warning' && salRes.message) {
+            notices.push(salRes.message);
+          }
+
           // 2. Post-SMA Monthly Housing Rent
           const hState = normalizeHousing(cur.housing);
           const hInfo = getHousingInfo(hState);
@@ -635,10 +710,17 @@ export class World extends Phaser.Scene {
               lastRentPaidMonth: res.paid ? ev.newMonth : hState.lastRentPaidMonth,
               rentOverdue: !res.paid
             };
+            if (res.paid) {
+              const baseMissions = updates.missions || cur.missions || [];
+              if (baseMissions.some(m => m.id === 'M11' && !m.completed)) {
+                updates.missions = baseMissions.map(m => m.id === 'M11' ? { ...m, completed: true } : m);
+              }
+            }
           }
 
-          // 3. Post-SMA Monthly College Tuition (UKT/SPP)
-          const cState = normalizeCareer(cur.career);
+          // 3. Post-SMA Monthly College Tuition (UKT/SPP) + reset monthly attendance counters
+          let tuitionOverdue = cState.tuitionOverdue;
+          let lastTuitionPaidMonth = cState.lastTuitionPaidMonth;
           if (cState.collegeTierId && cState.lastTuitionPaidMonth !== ev.newMonth) {
             const tier = getCollegeTierById(cState.collegeTierId);
             if (tier && tier.monthlyTuition > 0) {
@@ -647,13 +729,17 @@ export class World extends Phaser.Scene {
                 () => createTuitionEntry(clk.day, ev.newMonth, tier.monthlyTuition, tier.name, clk.timeOfDay || 360),
                 `UKT ${tier.name}`
               );
-              updates.career = {
-                ...cState,
-                lastTuitionPaidMonth: res.paid ? ev.newMonth : cState.lastTuitionPaidMonth,
-                tuitionOverdue: !res.paid
-              };
+              lastTuitionPaidMonth = res.paid ? ev.newMonth : cState.lastTuitionPaidMonth;
+              tuitionOverdue = !res.paid;
             }
           }
+          updates.career = {
+            ...cState,
+            lastTuitionPaidMonth,
+            tuitionOverdue,
+            shiftsThisMonth: 0,
+            classesThisMonth: 0
+          };
         }
 
         if (ledger !== cur.ledger) {
@@ -750,6 +836,16 @@ export class World extends Phaser.Scene {
           this.showPromptFeedback(`🤲 ${claim.message}`, 5000);
           this._spawnFloatingBadge(`+Rp${claim.amount.toLocaleString('id-ID')} Rezeki!`, '#FFD700');
         }
+      }
+    }
+
+    // 1b. Complete Post-SMA Mission M8 upon arriving at Pusat Kota!
+    if (mapId === 'kota_pusat' && st.lifeStage?.stage === 'post_sma') {
+      const m8 = (st.missions || []).find(m => m.id === 'M8');
+      if (m8 && !m8.completed) {
+        const nextMissions = st.missions.map(m => m.id === 'M8' ? { ...m, completed: true } : m);
+        store.setState({ missions: nextMissions });
+        emit(DOMAIN_EVENTS.MISSION_CHANGED, { missions: nextMissions });
       }
     }
 
@@ -882,6 +978,12 @@ export class World extends Phaser.Scene {
       const showFinalCard = () => {
         const activeMapId = this._mapManager?.currentMapId || 'kota_pusat';
         audioManager.playForLocation(activeMapId, getTimeOfDay(store.getState()?.clock || {}));
+        const latestSt = store.getState();
+        if (latestSt?.missions?.some(m => m.id === 'M13' && !m.completed)) {
+          const nextM = latestSt.missions.map(m => m.id === 'M13' ? { ...m, completed: true } : m);
+          store.setState({ missions: nextM });
+          emit(DOMAIN_EVENTS.MISSION_CHANGED, { missions: nextM });
+        }
         saveGame(store.getState());
         showEndingModal(uiContainer, store.getState(), {
           onContinueEndless: () => {
@@ -923,9 +1025,10 @@ export class World extends Phaser.Scene {
     if (!store) return;
     const st = store.getState();
     const housing = getHousingInfo(st.housing);
+    const effectiveHousingStatBonus = st.housing?.rentOverdue ? 0 : (housing.statBonusRate || 0);
     // Only skill-training activities consume Masjid 2x boost charges
     const useMasjidCharge = !['setor_tabungan', 'susun_anggaran', 'mandi', 'ganti_baju'].includes(activityId);
-    const res = applyStatGain(st.stats, baseGains, useMasjidCharge ? st.blessing : null, housing.statBonusRate || 0);
+    const res = applyStatGain(st.stats, baseGains, useMasjidCharge ? st.blessing : null, effectiveHousingStatBonus);
 
     const updates = { stats: res.stats };
     if (useMasjidCharge && res.blessingState) {
@@ -1514,13 +1617,15 @@ export class World extends Phaser.Scene {
       }
     }
 
-    // 2. Sleep in bed (v13.0 Dedicated Player M/F Sleep Animation + Housing-aware recovery!)
+    // 2. Sleep in bed (v14.0 Overdue rent reduces sleep recovery to 85% & pauses Apartemen morning bonus!)
     if (int.action === 'sleep' || int.activityId === 'tidur_malam' || int.activityId === 'tidur') {
       const st = store?.getState() || {};
       const clock = st.clock || {};
       const housing = getHousingInfo(st.housing);
+      const isRentOverdue = Boolean(st.housing?.rentOverdue);
+      const recoveryPct = isRentOverdue ? 85 : (housing.sleepRecoveryPercent || 100);
       const maxE = getEffectiveMaxEnergy(st.stats, housing.id);
-      const wakeE = Math.round(maxE * ((housing.sleepRecoveryPercent || 100) / 100));
+      const wakeE = Math.round(maxE * (recoveryPct / 100));
       const diff = getTimeUntilWakeup(clock);
       const playerGender = (st.character?.gender === 'f' || st.gender === 'f') ? 'f' : 'm';
       showTimeSkip({
@@ -1529,7 +1634,7 @@ export class World extends Phaser.Scene {
         mode: 'sleep',
         gender: playerGender,
         displayDurationMs: 3400,
-        costText: `Energi Pulih ${housing.sleepRecoveryPercent || 100}%`,
+        costText: isRentOverdue ? 'Tunggakan Sewa · Energi 85%' : `Energi Pulih ${recoveryPct}%`,
         onComplete: () => {
           if (window.__LJ__) window.__LJ__.advanceTime(diff, 'sleep');
           if (store) {
@@ -1537,8 +1642,7 @@ export class World extends Phaser.Scene {
             const updates = {
               energy: { current: wakeE, max: maxE, exhaustionCount: cur?.energy?.exhaustionCount || 0, warn50Triggered: false, warn25Triggered: false }
             };
-            // Apartemen Studio Fresh Morning bonus (+1 Penampilan!)
-            if (housing.morningAppearanceBonus > 0) {
+            if (!isRentOverdue && housing.morningAppearanceBonus > 0) {
               const sRes = applyStatGain(cur.stats, { penampilan: housing.morningAppearanceBonus }, null, 0);
               updates.stats = sRes.stats;
             }
@@ -1546,8 +1650,9 @@ export class World extends Phaser.Scene {
             emit(DOMAIN_EVENTS.ENERGY_CHANGED, updates.energy);
           }
           emit(DOMAIN_EVENTS.ACTIVITY_COMPLETED, { activityId: 'tidur', action: 'sleep' });
-          // If the player hasn't claimed this month's allowance yet (and is waking up at Home),
-          // Ibu gently reminds them right after waking up!
+          if (isRentOverdue) {
+            this.showPromptFeedback('Tidur kurang nyenyak karena tunggakan sewa. Lunasi di Menu HP -> Karier & Kos!', 4500);
+          }
           setTimeout(() => this._maybeTriggerAllowanceWakeupReminder(), 420);
         }
       });
@@ -1609,16 +1714,31 @@ export class World extends Phaser.Scene {
         this.showPromptFeedback(check.reason, 4000);
         return;
       }
-      const nextLS = graduateToPostSMA(st.lifeStage, st.stats, st.clock);
-      const nextMissions = (st.missions || []).map(m => m.id === 'M7' ? { ...m, completed: true } : m);
-      store.setState({ lifeStage: nextLS, missions: nextMissions });
+      const nextClock = buildGraduationClock(st.clock);
+      const nextLS = graduateToPostSMA(st.lifeStage, st.stats, nextClock);
+      const baseMissions = (st.missions || []).map(m => m.id === 'M7' ? { ...m, completed: true } : m);
+      const existingIds = new Set(baseMissions.map(m => m.id));
+      const postSmaMissions = [
+        { id: 'M8', title: 'Naik Bus ke Pusat Kota & Kunjungi Kawasan Baru', completed: false },
+        { id: 'M9', title: 'Pilih Jalur Kuliah/Kerja & Sewa Hunian Mandiri', completed: false },
+        { id: 'M10', title: 'Selesaikan 6 Shift Kerja atau 6 Sesi Kuliah', completed: false },
+        { id: 'M11', title: 'Lunasi Tagihan Bulan Pertama Tanpa Tunggakan', completed: false },
+        { id: 'M12', title: 'Bangun Dana Darurat Minimal Rp2.000.000', completed: getSavings(st.ledger) >= 2000000 },
+        { id: 'M13', title: 'Buka Bab 5 & Tonggak Kemandirian Masa Depan', completed: false }
+      ].filter(m => !existingIds.has(m.id));
+      const nextMissions = [...baseMissions, ...postSmaMissions];
+
+      store.setState({ lifeStage: nextLS, clock: nextClock, missions: nextMissions });
       emit(DOMAIN_EVENTS.LIFE_STAGE_CHANGED, nextLS);
+      emit(DOMAIN_EVENTS.TIME_CHANGED, { clock: nextClock });
+      emit(DOMAIN_EVENTS.MISSION_CHANGED, { missions: nextMissions });
+      this._mapManager?.syncNPCsForTime?.();
 
       const ch3 = getChapterMeta('ch3_kelulusan');
       if (ch3) {
         playStoryChapter(ch3.file, store, () => {
           if (this._openSmartphone) this._openSmartphone('karier');
-          this.showPromptFeedback('Selamat Lulus SMA! Naik Bus ke Pusat Kota — Universitas, Kantor, Kos & Apartemen kini TERBUKA!', 5000);
+          this.showPromptFeedback('Selamat Lulus SMA (Tahun 2)! Naik Bus ke Pusat Kota — Universitas, Kantor, Kos & Apartemen kini TERBUKA!', 5200);
         });
       }
       return;
@@ -1631,7 +1751,7 @@ export class World extends Phaser.Scene {
       return;
     }
 
-    // 2h. Post-SMA Work Shift (Full-Time or Part-Time -> real salary + ongoing stat growth!)
+    // 2h. Post-SMA Work Shift (Full-Time or Part-Time -> hybrid shift pay + Post-SMA Masjid +20% bonus + monthly shift tracker!)
     if (int.type === 'work_shift' || int.action === 'run_work_shift') {
       const st = store?.getState();
       const jobId = st?.career?.jobId || st?.career?.partTimeJobId;
@@ -1656,34 +1776,79 @@ export class World extends Phaser.Scene {
           if (window.__LJ__) window.__LJ__.advanceTime(job.shiftMinutes, actType);
           const cur = store.getState();
           const clk = cur.clock || { day: 1, month: 1, timeOfDay: 720 };
-          const salEntry = createSalaryEntry(clk.day, clk.month, job.shiftPay, `Gaji Shift: ${job.title}`, clk.timeOfDay, isPartTime);
+          const bonusRes = consumeWorkBonus(cur.blessing, job.shiftPay);
+          const totalPay = job.shiftPay + (bonusRes.bonusAmount || 0);
+          const payDesc = bonusRes.applied
+            ? `Gaji Shift: ${job.title} (+20% Berkah Kerja)`
+            : `Gaji Shift: ${job.title}`;
+          const salEntry = createSalaryEntry(clk.day, clk.month, totalPay, payDesc, clk.timeOfDay, isPartTime);
           const lRes = addEntry(cur.ledger, salEntry);
           if (!lRes.error) {
+            const nextShifts = (cur.career?.shiftsCompleted || 0) + 1;
+            const nextShiftsMonth = (cur.career?.shiftsThisMonth || 0) + 1;
+            const nextCareer = { ...cur.career, shiftsCompleted: nextShifts, shiftsThisMonth: nextShiftsMonth };
+            const totalUnits = nextShifts + (cur.career?.classesAttended || 0);
+            let nextMissions = cur.missions;
+            if (totalUnits >= 6 && cur.missions?.some(m => m.id === 'M10' && !m.completed)) {
+              nextMissions = cur.missions.map(m => m.id === 'M10' ? { ...m, completed: true } : m);
+            }
             store.setState({
               ledger: lRes.ledger,
-              career: { ...cur.career, shiftsCompleted: (cur.career?.shiftsCompleted || 0) + 1 }
+              career: nextCareer,
+              blessing: bonusRes.blessing,
+              missions: nextMissions
             });
             emit(DOMAIN_EVENTS.CASH_CHANGED, { cash: getCash(lRes.ledger) });
-            this._spawnFloatingBadge(`+Rp${job.shiftPay.toLocaleString('id-ID')} Gaji!`, '#FFD700');
+            if (nextMissions !== cur.missions) emit(DOMAIN_EVENTS.MISSION_CHANGED, { missions: nextMissions });
+            this._spawnFloatingBadge(`+Rp${totalPay.toLocaleString('id-ID')} Gaji!`, '#FFD700');
           }
           this._grantActivityStats(job.id, job.statGains);
+          setTimeout(() => this._maybeShowActivityMoment(actType), 650);
         }
       });
       return;
     }
 
-    // 2b. Makan di rumah / Masak di Apartemen (+40 Energi, 20 menit, gratis)
+    // 2b. Makan di rumah / Masak di Apartemen (v14.0: 3 realistic meal windows, max 1x per slot/day!)
     if (int.activityId === 'makan_rumah' || int.action === 'eat_home') {
+      const st = store?.getState() || {};
+      const clk = st.clock || { day: 1, month: 1, year: 1, timeOfDay: 420 };
+      const min = (clk.timeOfDay ?? 420) % 1440;
+      let mealSlot = null;
+      let mealName = '';
+      if (min >= 330 && min <= 570) { mealSlot = 'sarapan'; mealName = 'Sarapan'; }
+      else if (min >= 690 && min <= 870) { mealSlot = 'siang'; mealName = 'Makan Siang'; }
+      else if (min >= 1050 && min <= 1260) { mealSlot = 'malam'; mealName = 'Makan Malam'; }
+
+      if (!mealSlot) {
+        this.showPromptFeedback('Dapur siap di jam makan: Sarapan (05:30–09:30), Siang (11:30–14:30), Malam (17:30–21:00).', 3800);
+        return;
+      }
+      const absKey = getAbsoluteDayKey(clk);
+      const prevMeals = st.flags?.mealsTaken?.dayKey === absKey ? (st.flags.mealsTaken.slots || []) : [];
+      if (prevMeals.includes(mealSlot)) {
+        this.showPromptFeedback(`Kamu sudah ${mealName.toLowerCase()} hari ini — perut masih kenyang!`, 3200);
+        return;
+      }
+
       const inApt = this._mapManager?.currentMapId === 'apartemen';
       showTimeSkip({
-        title: inApt ? 'Masak di Dapur Apartemen' : 'Makan di Dapur Ibu',
+        title: inApt ? `${mealName} di Dapur Apartemen` : `${mealName} di Dapur Ibu`,
         minutes: 20,
         costText: '+40 Energi (Gratis)',
         onComplete: () => {
+          const latest = store?.getState() || {};
+          const curSlots = latest.flags?.mealsTaken?.dayKey === absKey ? (latest.flags.mealsTaken.slots || []) : [];
+          store?.setState({
+            flags: {
+              ...(latest.flags || {}),
+              mealsTaken: { dayKey: absKey, slots: [...new Set([...curSlots, mealSlot])] }
+            }
+          });
           if (window.__LJ__) window.__LJ__.advanceTime(20, 'makan_rumah');
           this.showPromptFeedback(inApt
-            ? 'Masak sendiri di dapur apartemen yang nyaman (+40 Energi)'
-            : 'Makan masakan Ibu yang lezat (+40 Energi)');
+            ? `${mealName} di dapur apartemen yang nyaman (+40 Energi)`
+            : `${mealName} masakan Ibu yang hangat (+40 Energi)`);
           emit(DOMAIN_EVENTS.ACTIVITY_COMPLETED, { activityId: 'makan_rumah', action: 'eat_home' });
         }
       });
@@ -1727,6 +1892,15 @@ export class World extends Phaser.Scene {
         const schoolStatus = isLocationOpen('school', store?.getState()?.clock || {});
         if (!schoolStatus.open) {
           this.showPromptFeedback(`[LIBUR] ${schoolStatus.reason}`, 3500);
+          return;
+        }
+      }
+
+      // v14.0 Overdue UKT tuition guard for college classes
+      if (int.activityId === 'kuliah_kelas' || int.activityId === 'kuliah_sesi') {
+        const curSt = store?.getState();
+        if (curSt?.career?.tuitionOverdue) {
+          this.showPromptFeedback('UKT kuliahmu masih menunggak! Lunasi dulu di aplikasi Karier & Kos di Menu HP [M].', 4200);
           return;
         }
       }
@@ -1815,7 +1989,7 @@ export class World extends Phaser.Scene {
               emit(DOMAIN_EVENTS.CASH_CHANGED, { cash: getCash(lRes.ledger) });
             }
           }
-          // Record school attendance & fun Claw Machine prize roll
+          // Record school / college attendance & fun Claw Machine prize roll
           if (store && (int.activityId === 'pelajaran_sekolah' || int.activityId === 'ikut_pelajaran')) {
             const cur = store.getState();
             store.setState({
@@ -1824,6 +1998,21 @@ export class World extends Phaser.Scene {
                 attendanceCount: (cur.school?.attendanceCount || 0) + 1
               }
             });
+          }
+          if (store && (int.activityId === 'kuliah_kelas' || int.activityId === 'kuliah_sesi')) {
+            const cur = store.getState();
+            const nextCls = (cur.career?.classesAttended || 0) + 1;
+            const nextClsMonth = (cur.career?.classesThisMonth || 0) + 1;
+            const totalUnits = nextCls + (cur.career?.shiftsCompleted || 0);
+            let nextMissions = cur.missions;
+            if (totalUnits >= 6 && cur.missions?.some(m => m.id === 'M10' && !m.completed)) {
+              nextMissions = cur.missions.map(m => m.id === 'M10' ? { ...m, completed: true } : m);
+            }
+            store.setState({
+              career: { ...(cur.career || {}), classesAttended: nextCls, classesThisMonth: nextClsMonth },
+              missions: nextMissions
+            });
+            if (nextMissions !== cur.missions) emit(DOMAIN_EVENTS.MISSION_CHANGED, { missions: nextMissions });
           }
           if (store && int.activityId === 'claw_machine') {
             if (Math.random() < 0.45) {
@@ -1889,6 +2078,8 @@ export class World extends Phaser.Scene {
     if (!store) return;
     const st = store.getState();
     if (!st || !st.ledger) return;
+    // Never remind Post-SMA players about SMA monthly allowance!
+    if (st.lifeStage?.stage === 'post_sma') return;
     // Only remind at Home (where Ibu lives and monthly allowance can be claimed)
     const activeMap = this._mapManager?.currentMapId || st.currentMap || 'home';
     if (activeMap !== 'home') return;
@@ -2006,6 +2197,19 @@ export class World extends Phaser.Scene {
         summaryParts.push(`Bensin ${gasoline}%`);
       } else if (eff.type === 'flag' && eff.key) {
         flags[eff.key] = eff.value ?? true;
+        if (eff.key === 'iuran_pending' && eff.value) {
+          flags.iuranPendingDueDay = getAbsoluteDayKey(clk) + (eff.dueDay || 7);
+        }
+      } else if (eff.type === 'penalty_reputation') {
+        const drop = eff.amount ?? -10;
+        let aff = st.affinity;
+        const rBudi = addAffinityPoints(aff, 'npc_budi', drop, clk, 'story');
+        aff = rBudi.affinity;
+        const rRani = addAffinityPoints(aff, 'npc_rani', drop, clk, 'story');
+        aff = rRani.affinity;
+        const sDrop = applyStatGain(st.stats, { finansial: -2 }, null, 0);
+        store.setState({ affinity: aff, stats: sDrop.stats });
+        summaryParts.push(`${drop} Keakraban Teman · -2 Finansial`);
       } else if (eff.type === 'loan_out' && eff.amount > 0) {
         const res = addEntry(ledger, createExpenseEntry(clk.day, clk.month, 'lainLain', eff.amount, 'Meminjamkan uang ke teman', clk.timeOfDay));
         if (!res.error) {
@@ -2049,6 +2253,117 @@ export class World extends Phaser.Scene {
     emit(DOMAIN_EVENTS.STATS_CHANGED, statRes.stats);
     saveGame(store.getState());
     return { summary: summaryParts.join(' · ') };
+  }
+
+  /**
+   * v14.0 Alert player gently when spending exceeds a planned monthly budget category.
+   */
+  _checkBudgetOverrunAlert(categoryId) {
+    const store = this.game.registry.get('store');
+    if (!store) return;
+    const st = store.getState();
+    if (!st?.budget || !st?.ledger) return;
+    const clk = st.clock || { month: 1, year: 1 };
+    const adh = evaluateBudgetAdherence(st.ledger, clk.month || 1, st.budget);
+    if (!adh.hasBudget || adh.overBudgetCategories.length === 0) return;
+
+    const warned = st.flags?.budgetOverrunWarned || {};
+    const mKey = `${clk.year || 1}-${clk.month || 1}`;
+    for (const overKey of adh.overBudgetCategories) {
+      const k = `${mKey}:${overKey}`;
+      if (!warned[k]) {
+        store.setState({
+          flags: { ...(st.flags || {}), budgetOverrunWarned: { ...warned, [k]: true } }
+        });
+        this.showPromptFeedback(`Perhatian: Pos anggaran "${overKey}" bulan ini sudah melewati batas rencanamu!`, 4200);
+        break;
+      }
+    }
+  }
+
+  /**
+   * v14.0 Trigger a quick 2-choice interactive Activity Micro-Moment after study/work/gym/arcade.
+   * Respects tutorial lock, open modals, and max 2 micro-moments per in-game day!
+   */
+  _maybeShowActivityMoment(activityId, chance = 0.45) {
+    const store = this.game.registry.get('store');
+    if (!store) return false;
+    const st = store.getState();
+    if (!st || (st.tutorial?.active && !st.tutorial?.completed)) return false;
+    if (isStoryCutsceneOpen() || isSmartphoneOpen() || isDecisionModalOpen() || isActivityMomentOpen()) return false;
+    if (document.querySelector('#dialogue-overlay.visible') || document.querySelector('.lj-modal-backdrop')) return false;
+
+    const absDay = getAbsoluteDayKey(st.clock || {});
+    const dayMeta = st.flags?.activityMomentsToday?.dayKey === absDay
+      ? st.flags.activityMomentsToday
+      : { dayKey: absDay, count: 0 };
+    if (dayMeta.count >= 2) return false;
+    if (Math.random() > chance) return false;
+
+    const seenIds = Array.isArray(st.flags?.seenActivityMoments) ? st.flags.seenActivityMoments : [];
+    const moment = pickActivityMoment(activityId, seenIds);
+    if (!moment) return false;
+
+    const nextSeen = [...seenIds.slice(-11), moment.id];
+    store.setState({
+      flags: {
+        ...(st.flags || {}),
+        activityMomentsToday: { dayKey: absDay, count: dayMeta.count + 1 },
+        seenActivityMoments: nextSeen
+      }
+    });
+
+    const uiContainer = document.getElementById('ui-container') || document.body;
+    showActivityMomentModal(uiContainer, moment, store.getState(), (choice) => {
+      const cur = store.getState();
+      const clk = cur.clock || { day: 1, month: 1, timeOfDay: 480 };
+      const updates = {};
+      const parts = [];
+
+      if (choice.cashDelta && choice.cashDelta < 0) {
+        const amt = Math.abs(choice.cashDelta);
+        const lRes = addEntry(cur.ledger, createExpenseEntry(clk.day, clk.month, choice.categoryId || 'lainLain', amt, choice.description || moment.title, clk.timeOfDay));
+        if (!lRes.error) {
+          updates.ledger = lRes.ledger;
+          parts.push(`-Rp${amt.toLocaleString('id-ID')}`);
+        }
+      } else if (choice.cashDelta && choice.cashDelta > 0) {
+        const lRes = addEntry(cur.ledger, createIncomeEntry(clk.day, clk.month, choice.cashDelta, choice.description || moment.title, clk.timeOfDay));
+        if (!lRes.error) {
+          updates.ledger = lRes.ledger;
+          parts.push(`+Rp${choice.cashDelta.toLocaleString('id-ID')}`);
+        }
+      }
+
+      if (choice.energyDelta) {
+        const eRes = changeEnergy(cur.energy || { current: 100, max: 100 }, choice.energyDelta);
+        updates.energy = eRes.state;
+        parts.push(`${choice.energyDelta > 0 ? '+' : ''}${choice.energyDelta} Energi`);
+      }
+
+      if (choice.stats) {
+        const sRes = applyStatGain(cur.stats, choice.stats, null, 0);
+        updates.stats = sRes.stats;
+        const toks = formatStatGainTokens(sRes.appliedGains);
+        if (toks.length) parts.push(...toks);
+      }
+
+      if (choice.affinity?.npcId && choice.affinity?.points) {
+        const aRes = addAffinityPoints(cur.affinity, choice.affinity.npcId, choice.affinity.points, clk, 'activity');
+        updates.affinity = aRes.affinity;
+        parts.push(`+${choice.affinity.points} Keakraban`);
+      }
+
+      if (Object.keys(updates).length > 0) {
+        store.setState(updates);
+        if (updates.ledger) emit(DOMAIN_EVENTS.CASH_CHANGED, { cash: getCash(updates.ledger) });
+        if (updates.energy) emit(DOMAIN_EVENTS.ENERGY_CHANGED, updates.energy);
+        if (updates.stats) emit(DOMAIN_EVENTS.STATS_CHANGED, updates.stats);
+        saveGame(store.getState());
+      }
+      return { summary: parts.join(' · ') };
+    });
+    return true;
   }
 
   _exitToMainMenu() {
@@ -2107,6 +2422,7 @@ export class World extends Phaser.Scene {
     }
     this._unsubscribers = [];
     closeDecisionModal();
+    closeActivityMomentModal();
     closeMonthlyReportModal();
     closeEndingModal();
     closeBusStopModal();

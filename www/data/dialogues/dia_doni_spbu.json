@@ -3,76 +3,131 @@
   "npcId": "npc_bang_dodi",
   "npcName": "Bang Dodi",
   "portrait": "assets/portraits/portrait_petugas_spbu.webp",
+  "contextNodes": [
+    { "lifeStage": "post_sma", "nodeId": "start_post_sma" },
+    { "maps": ["spbu"], "nodeId": "start" }
+  ],
   "timeGreetings": {
-    "pagi": "Pagi bosku! Gaspol tapi tetep santai ya!",
-    "siang": "Siang panas-panas gini tetep semangat bos {player}!",
-    "sore": "Sore bos muda! Tangki bensin masih aman?",
-    "malam": "Malam bos! Hati-hati di jalan, lampu motor nyalain ya!"
+    "pagi": "Pagi bosku! Gas tipis-tipis tapi hati-hati di jalan!",
+    "siang": "Siang panas begini masih keliling aja, bos {player}!",
+    "sore": "Sore bos muda! Tangki masih aman?",
+    "malam": "Malam bos! Lampu depan dicek dulu sebelum jalan ya!"
   },
   "variedChats": [
     {
-      "text": "Saran dari Abang nih: jangan tunggu indikator bensin kedip merah baru mampir. Dorong motor tuh bikin betis keras tapi malu dilihat gebetan, wkwk!",
+      "text": "Tadi pagi ada pengendara udah kelar isi bensin, udah dadah-dadah gagah, eh tutup tangkinya masih kebuka lebar! Abang sampe teriak kayak wasit bola, haha!",
       "expression": "happy",
       "playerExpression": "happy"
     },
     {
-      "text": "SPBU kita sekarang makin terang, bersih, dan ada pojok kopi sama nitrogen segala! Nyaman kan mampir ke sini?",
+      "text": "Kadang kalau antrean pagi lagi rame banget, Abang suka ketuker nama pelanggan. Maaf ya kalau sekali-kali Abang manggil kamu 'bos' doang, bukan lupa tapi biar aman, wkwk.",
+      "expression": "surprised",
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Motor bebek tua Abang di belakang itu udah nemenin sepuluh tahun. Kuncinya cuma satu: rutin ganti oli sama jangan biarin tangki kering kerontang baru diisi.",
       "expression": "proud",
       "playerExpression": "happy"
-    },
-    {
-      "text": "Abang suka lihat anak-anak habis nge-gym di sebelah langsung nenggak minuman isotonik dingin. Seger bener kayaknya!",
-      "expression": "happy",
-      "playerExpression": "thinking"
     }
   ],
   "nodes": {
     "start": {
       "id": "start",
       "speaker": "npc",
-      "text": "Mulai dari nol ya~ Mau isi bensin full tank atau sekalian cek angin nitrogen ban motor?",
+      "text": "Dimulai dari nol ya~ Mau isi bensin berapa hari ini, {player}? Atau mau sekalian cek angin ban gratis?",
       "textVariants": [
-        "Mulai dari nol ya~ Mau isi bensin full tank atau sekalian cek angin nitrogen ban motor?",
-        "Mantap mampir di hari ke-{day}, {player}! Pompa Pertalite sama Pertamax lancar jaya, mau isi berapa?",
-        "Wih rajin ngecek motor nih! Tangki aman dan ban pas 30 psi tuh kunci bensin super irit, bosku!"
+        "Dimulai dari nol ya~ Mau isi full tank atau secukupnya buat muter kampung?",
+        "Pompa sebelah baru aja Abang lap sampai kinclong! Mau isi bensin atau tambah angin nitrogen, bosku?"
       ],
       "expression": "happy",
       "playerExpression": "neutral",
       "choices": [
         {
-          "text": "Isi Bensin (Pilih Nominal / Full Tank)",
+          "text": "Pilih nominal isi bensin / layanan SPBU.",
+          "badge": "Menu SPBU",
           "showIf": { "maps": ["spbu"] },
           "next": null,
           "effects": [{ "type": "open_shop", "shopId": "spbu" }]
         },
         {
-          "text": "Isi Pertalite 2 Liter aja Bang (Rp20.000)",
+          "text": "Isi bensin cepat 2 liter aja, Bang!",
+          "badge": "Rp20.000",
           "showIf": { "maps": ["spbu"] },
           "requires": { "minCash": 20000 },
-          "disabledReason": "Kas belum cukup (butuh Rp20.000)",
+          "disabledReason": "Kas belum cukup (Rp20.000)",
           "next": "fill_gas",
           "effects": [
-            { "type": "ledger_expense", "categoryId": "BEBAN_TRANSPORTASI", "amount": 20000, "description": "Isi bensin motor 2 liter di SPBU" },
+            { "type": "ledger_expense", "categoryId": "transportasi", "amount": 20000, "description": "Isi bensin motor 2 liter di SPBU" },
             { "type": "refuel", "percent": 40, "amount": 20000 },
             { "type": "start_activity", "activityId": "isi_bensin_motor" }
           ]
         },
         {
-          "text": "Cek tekanan & tambah angin nitrogen dong Bang (Gratis)",
+          "text": "Cek tekanan & tambah angin ban dong, Bang.",
+          "badge": "Gratis",
           "showIf": { "maps": ["spbu"] },
           "next": "pump_air",
           "effects": [{ "type": "start_activity", "activityId": "pompa_angin_ban" }]
         },
         {
-          "text": "Bensin masih aman Bang Dodi, numpang sapa doang!",
+          "text": "Bang Dodi selalu semangat banget tiap pagi—rahasianya apa sih?",
+          "showIf": { "minAffinityStage": 5 },
+          "next": "stage5_story",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_bang_dodi", "points": 8 }]
+        },
+        {
+          "text": "Tangki masih aman Bang, cuma lewat nyapa!",
           "next": "just_passing"
         }
       ]
     },
+    "start_post_sma": {
+      "id": "start_post_sma",
+      "speaker": "npc",
+      "skipTimeGreeting": true,
+      "text": "Wih bos muda {player}! Sekarang udah bolak-balik Pusat Kota ya? Salut Abang lihat anak Kampung Halaman mulai meniti jalan sendiri!",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Pilih nominal isi bensin / layanan SPBU.",
+          "badge": "Menu SPBU",
+          "showIf": { "maps": ["spbu"] },
+          "next": null,
+          "effects": [{ "type": "open_shop", "shopId": "spbu" }]
+        },
+        {
+          "text": "Doain lancar terus ya Bang, bolak-balik kota lumayan berasa juga capeknya.",
+          "next": "post_sma_cheer",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_bang_dodi", "points": 7 }]
+        },
+        {
+          "text": "Anak Bang Dodi kabarnya gimana sekarang?",
+          "showIf": { "minAffinityStage": 5 },
+          "next": "stage5_story"
+        }
+      ]
+    },
+    "post_sma_cheer": {
+      "id": "post_sma_cheer",
+      "speaker": "npc",
+      "text": "Namanya juga merintis, bos! Capeknya hari ini nanti jadi cerita seru pas udah mapan. Kalau butuh bensin atau kopi hangat sambil istirahat, mampir sini aja!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "stage5_story": {
+      "id": "stage5_story",
+      "speaker": "npc",
+      "text": "Hehe, rahasianya di rumah, {player}. Anak Abang tahun depan mau masuk SMP—tiap hari Abang nyisihin uang receh kembalian di toples khusus buat daftar sekolahnya. Makanya walau hujan deras atau panas terik, Abang tetep senyum di depan pompa.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
     "fill_gas": {
       "id": "fill_gas",
       "speaker": "npc",
-      "text": "Sip, beres bosku! Bensin udah ngisi mantap. Jangan lupa klik helm, jangan ngebut kayak mau balapan MotoGP ya!",
+      "text": "Sip, beres bosku! Tutup tangki udah klik rapat, jangan ngebut kayak mau ikut balapan ya!",
       "next": null,
       "expression": "happy",
       "playerExpression": "happy"
@@ -80,7 +135,7 @@
     "pump_air": {
       "id": "pump_air",
       "speaker": "npc",
-      "text": "Udah pas 30 psi depan-belakang! Ban yang anginnya pas bikin tarikan enteng dan bensin makin irit lho.",
+      "text": "Udah pas depan belakang! Ban yang anginnya nggak kempes itu bikin tarikan enteng dan bensin jauh lebih awet.",
       "next": null,
       "expression": "proud",
       "playerExpression": "happy"
@@ -88,7 +143,7 @@
     "just_passing": {
       "id": "just_passing",
       "speaker": "npc",
-      "text": "Siap bosku! Hati-hati di jalan, kalau bensin udah tipis langsung belok ke sini ya!",
+      "text": "Siap bosku! Hati-hati di jalan, kalau jarum udah mepet kiri langsung belok ke sini ya!",
       "next": null,
       "expression": "happy",
       "playerExpression": "neutral"

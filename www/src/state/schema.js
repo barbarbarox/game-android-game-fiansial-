@@ -13,7 +13,7 @@ import { normalizeCareer } from '../domain/career.js';
 import { normalizeStoryState } from '../domain/story.js';
 import { normalizeInventory } from '../domain/inventory.js';
 
-export const SCHEMA_VERSION = 4;
+export const SCHEMA_VERSION = 5;
 
 /** Whitelist of allowed top-level keys and their types. */
 export const SAVE_SCHEMA = {
@@ -217,7 +217,7 @@ export function migrateSave(data) {
     };
   }
 
-  // v7 / Schema v4 domain defaults & normalization
+  // v7..v14 / Schema v5 domain defaults & normalization
   clean.stats = normalizeStats(clean.stats);
   clean.affinity = normalizeAffinity(clean.affinity);
   clean.blessing = normalizeBlessing(clean.blessing);
@@ -225,6 +225,22 @@ export function migrateSave(data) {
   clean.housing = normalizeHousing(clean.housing);
   clean.career = normalizeCareer(clean.career);
   clean.story = normalizeStoryState(clean.story);
+
+  // v14.0 Ensure Post-SMA saves automatically have missions M8-M13 available
+  if (clean.lifeStage.stage === 'post_sma' && Array.isArray(clean.missions)) {
+    const ids = new Set(clean.missions.map(m => m.id));
+    const postSmaDefaults = [
+      { id: 'M8', title: 'Naik Bus ke Pusat Kota & Kunjungi Kawasan Baru', completed: false },
+      { id: 'M9', title: 'Pilih Jalur Kuliah/Kerja & Sewa Hunian Mandiri', completed: Boolean(clean.housing?.currentHousingId !== 'rumah_ortu' && (clean.career?.jobId || clean.career?.collegeTierId)) },
+      { id: 'M10', title: 'Selesaikan 6 Shift Kerja atau 6 Sesi Kuliah', completed: ((clean.career?.shiftsCompleted || 0) + (clean.career?.classesAttended || 0)) >= 6 },
+      { id: 'M11', title: 'Lunasi Tagihan Bulan Pertama Tanpa Tunggakan', completed: Boolean((clean.housing?.lastRentPaidMonth || 0) > 0 && !clean.housing?.rentOverdue) },
+      { id: 'M12', title: 'Bangun Dana Darurat Minimal Rp2.000.000', completed: false },
+      { id: 'M13', title: 'Buka Bab 5 & Tonggak Kemandirian Masa Depan', completed: Boolean(clean.story?.endingReached) }
+    ];
+    for (const pm of postSmaDefaults) {
+      if (!ids.has(pm.id)) clean.missions.push(pm);
+    }
+  }
 
   return clean;
 }

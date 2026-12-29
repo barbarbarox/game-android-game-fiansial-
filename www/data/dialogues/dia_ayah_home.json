@@ -6,34 +6,35 @@
   "contextNodes": [
     { "maps": ["kantor"], "nodeId": "start_kantor" },
     { "maps": ["masjid"], "nodeId": "start_masjid" },
+    { "maps": ["home"], "lifeStage": "post_sma", "nodeId": "start_post_sma" },
     { "maps": ["home"], "times": ["sore", "malam"], "nodeId": "start_home_sore" },
     { "maps": ["home"], "nodeId": "start" }
   ],
   "timeGreetings": {
-    "pagi": "Pagi, {player}!",
-    "siang": "Eh siang, Nak!",
-    "sore": "Sore, {player}!",
-    "malam": "Malam, Nak!"
+    "pagi": "Pagi, {player}.",
+    "siang": "Siang, Nak.",
+    "sore": "Sore, {player}.",
+    "malam": "Malam, Nak."
   },
   "variedChats": [
     {
-      "text": "Ayah lihat kamu rajin banget ngembangin diri — belajar iya, olahraga iya. Nah itu baru modal keren buat masa depan!",
-      "expression": "proud",
+      "text": "Kipas angin di ruang tamu tadi bunyinya 'krek-krek' lagi. Udah Ayah kasih minyak sedikit, sekarang bunyinya ganti jadi 'srek-srek'. Lumayan lah, ada kemajuan.",
+      "expression": "happy",
       "playerExpression": "happy"
     },
     {
-      "text": "Nanti habis lulus SMA, mau kuliah pakai beasiswa atau langsung kerja dua-duanya oke banget. Kuncinya cuma satu: konsisten!",
-      "expression": "happy",
-      "playerExpression": "thinking"
+      "text": "Tadi pagi di perempatan lampu merah ada bapak-bapak sein kiri belok kanan. Ayah sampai ikut istighfar bareng dua pengendara sebelah.",
+      "expression": "surprised",
+      "playerExpression": "happy"
     },
     {
-      "text": "Coba deh sering-sering intip aplikasi Dompet di HP-mu. Orang yang jago ngatur duit itu selalu tahu uangnya lari ke mana.",
-      "expression": "thinking",
-      "playerExpression": "thinking"
-    },
-    {
-      "text": "Kalau nanti kamu udah mulai sewa tempat tinggal sendiri, bandingin dulu harga Kos sama Apartemen sama pemasukanmu ya. Jangan sampai besar pasak daripada tiang!",
+      "text": "Zaman Ayah SMA dulu, kalau tim bola kampung tanding di lapangan sebelah, penontonnya sampai naik ke pagar rumah warga.",
       "expression": "proud",
+      "playerExpression": "thinking"
+    },
+    {
+      "text": "Kopi hitam tanpa gula itu pahit, tapi kalau udah terbiasa malah bikin melek. Sama kayak nyatet pengeluaran harian — awalnya males, lama-lama malah lega sendiri.",
+      "expression": "thinking",
       "playerExpression": "happy"
     }
   ],
@@ -41,25 +42,27 @@
     "start": {
       "id": "start",
       "speaker": "npc",
-      "text": "Kopi Ayah udah siap, kamu udah siap berangkat belum? Jangan lupa cek bensin motor sama isi dompet ya!",
+      "text": "Kopi Ayah belum habis, kamu udah siap jalan? Cek dulu bensin motormu sebelum berangkat — dorong motor siang-siang itu olahraga yang nggak dianjurkan.",
       "textVariants": [
-        "Kopi Ayah udah siap, kamu udah siap berangkat belum? Anak SMA keren itu yang siap sebelum jalan!",
-        "Wah cerah banget pagi ini, {player}! Hari ke-{day} — semangat sekolah dan jaga keuanganmu ya!",
-        "Eh {player}, kalau bensin motor udah mulai tipis, sekalian mampir ke SPBU Bang Dodi di jalan ya!"
+        "Kopi Ayah belum habis, kamu udah siap jalan? Cek dulu spion sama bensin motor ya.",
+        "Cerah amat pagi ini. Jangan lupa sarapan dulu, nanti di sekolah mikir rumus sambil kelaparan malah salah jumlah.",
+        "Eh {player}, hari ke-{day} nih. Kelihatan makin rapi aja, habis ini mau langsung ke sekolah?"
       ],
       "expression": "happy",
       "playerExpression": "happy",
       "choices": [
         {
-          "text": "Yah, bagi tips dong biar uang saku nggak cepat habis!",
-          "next": "financial_tip"
-        },
-        {
-          "text": "Bensin motorku kira-kira masih aman nggak ya Yah?",
+          "text": "Yah, motor Ayah dulu pernah mogok kehabisan bensin nggak?",
           "next": "motor_tip"
         },
         {
-          "text": "Aku berangkat dulu ya Yah, doain lancar!",
+          "text": "Yah, sebenarnya Ayah capek nggak sih kerja bolak-balik tiap hari?",
+          "showIf": { "minAffinityStage": 5 },
+          "next": "stage5_talk",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_ayah", "points": 8 }]
+        },
+        {
+          "text": "Aku berangkat dulu ya Yah.",
           "next": "goodbye"
         }
       ]
@@ -68,48 +71,97 @@
       "id": "start_home_sore",
       "speaker": "npc",
       "prependTimeGreeting": true,
-      "text": "Gimana hari ini di sekolah dan di kota, {player}? Yuk santai sebentar sambil evaluasi pengeluaran hari ini.",
+      "text": "Ayah baru ganti baju kantor nih. Gimana harimu di kampung tadi, ada kejadian seru?",
       "textVariants": [
-        "Ayah baru aja pulang kantor nih! Gimana kegiatanmu hari ini, {player}? Seru?",
-        "Sore-malam gini paling enak ngobrol santai bareng keluarga. Gimana progres tabunganmu bulan ini, Nak?",
-        "Wah kelihatannya hari ini kamu aktif banget nih! Jangan lupa istirahat cukup biar besok segar lagi ya."
+        "Ayah baru pulang, macet dikit di tikungan jembatan. Kamu gimana hari ini, lancar?",
+        "Sore gini paling enak duduk di teras sambil minum teh. Gimana sekolah sama latihanmu hari ini, {player}?"
       ],
       "expression": "happy",
       "playerExpression": "happy",
       "choices": [
         {
-          "text": "Tadi aku latihan & belajar buat persiapan lulus SMA, Yah!",
+          "text": "Lumayan sibuk Yah, tapi rasanya makin terbiasa ngatur waktu.",
           "next": "proud_reply",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_ayah", "points": 10 }]
+          "effects": [{ "type": "add_affinity", "npcId": "npc_ayah", "points": 7 }]
         },
         {
-          "text": "Menurut Ayah, habis SMA enakan kuliah atau kerja dulu?",
+          "text": "Menurut Ayah, habis SMA nanti enaknya kuliah atau langsung kerja?",
           "next": "career_tip"
         },
         {
-          "text": "Siap Yah, aku mau istirahat dulu ya!",
+          "text": "Yah, Ayah pernah punya cita-cita lain waktu seumuran aku nggak?",
+          "showIf": { "minAffinityStage": 5 },
+          "next": "stage5_talk",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_ayah", "points": 8 }]
+        },
+        {
+          "text": "Aku mau istirahat dulu ya Yah.",
           "next": "goodbye_home"
         }
       ]
+    },
+    "start_post_sma": {
+      "id": "start_post_sma",
+      "speaker": "npc",
+      "skipTimeGreeting": true,
+      "text": "Wah, orang kota akhirnya pulang ke Kampung Halaman! Gimana kabar kerjaan sama bos atau dosen di sana, {player}? Bikin pusing nggak?",
+      "textVariants": [
+        "Eh {player}! Mampir pulang juga. Sini duduk bareng Ayah, kita ngopi kayak sesama orang dewasa sekarang.",
+        "Wah anak Ayah udah kelihatan beda pembawaannya sejak tinggal mandiri. Lancar urusan sewa sama kerjaan di Pusat Kota?"
+      ],
+      "expression": "proud",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Capek sih Yah, tapi ternyata seru juga pegang penghasilan sendiri!",
+          "next": "post_sma_adult_talk",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_ayah", "points": 8 }]
+        },
+        {
+          "text": "Dulu waktu Ayah pertama kali cari nafkah sendiri gimana rasanya?",
+          "showIf": { "minAffinityStage": 5 },
+          "next": "stage5_talk"
+        },
+        {
+          "text": "Lancar Yah, aku mampir nengok Ayah sama Ibu sebentar.",
+          "next": "goodbye_home"
+        }
+      ]
+    },
+    "post_sma_adult_talk": {
+      "id": "post_sma_adult_talk",
+      "speaker": "npc",
+      "text": "Haha, nah itu baru kerasa kan kenapa dulu Ayah cerewet soal matiin lampu sama jangan boros? Tapi serius, Ayah bangga sama kamu, {player}. Kalau suatu saat lagi berat, pintu rumah ini nggak pernah dikunci buatmu.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "stage5_talk": {
+      "id": "stage5_talk",
+      "speaker": "npc",
+      "text": "Jujur ya… kadang capek banget, Nak. Pernah Ayah pulang kerja duduk lima menit dulu di atas motor sebelum masuk pagar, cuma buat tarik napas biar nggak bawa muka kusut ke depan Ibu sama kamu. Tapi lihat kamu tumbuh kuat kayak sekarang, rasanya semua lelah itu kebayar lunas.",
+      "next": null,
+      "expression": "thinking",
+      "playerExpression": "happy"
     },
     "start_kantor": {
       "id": "start_kantor",
       "speaker": "npc",
       "skipTimeGreeting": true,
-      "text": "Wah, {player} mampir ke Gedung Perkantoran tempat Ayah kerja! Gimana, seru kan lihat suasana kerja profesional?",
+      "text": "Lho, {player}? Mampir ke gedung kantor tempat Ayah kerja juga? Lihat tuh meja-mejanya, kalau udah jam empat sore mukanya pada serius semua.",
       "expression": "surprised",
       "playerExpression": "happy",
       "choices": [
         {
-          "text": "Keren banget Yah! Skill apa aja sih yang paling dicari di kantor?",
+          "text": "Seru juga lihat suasana kantor langsung, Yah!",
           "next": "career_tip",
           "effects": [
-            { "type": "add_affinity", "npcId": "npc_ayah", "points": 10 },
+            { "type": "add_affinity", "npcId": "npc_ayah", "points": 7 },
             { "type": "add_stats", "gains": { "finansial": 1 } }
           ]
         },
         {
-          "text": "Semangat kerjanya ya Yah, aku nggak ganggu lama-lama!",
+          "text": "Semangat kerjanya ya Yah, aku nggak ganggu lama-lama.",
           "next": "goodbye_kantor"
         }
       ]
@@ -118,41 +170,33 @@
       "id": "start_masjid",
       "speaker": "npc",
       "skipTimeGreeting": true,
-      "text": "Assalamu'alaikum, Nak! Alhamdulillah akhir pekan bisa ketemu bareng di Masjid Al-Harmoni. Adem banget ya hati kalau habis sholat.",
+      "text": "Assalamu'alaikum, {player}. Enak ya suasana Masjid Kampung kalau pagi-sore gini, anginnya masuk terus dari serambi.",
       "expression": "happy",
       "playerExpression": "happy",
       "choices": [
         {
-          "text": "Wa'alaikumussalam Yah! Iya adem banget, doain aku lancar lulus SMA ya Yah!",
+          "text": "Wa'alaikumussalam Yah! Doain langkahku ke depan lancar ya.",
           "next": "masjid_blessing_reply",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_ayah", "points": 12 }]
+          "effects": [{ "type": "add_affinity", "npcId": "npc_ayah", "points": 8 }]
         },
         {
-          "text": "Nanti pulang bareng ke rumah ya Yah!",
+          "text": "Nanti pulang bareng ya Yah.",
           "next": "goodbye_home"
         }
       ]
     },
-    "financial_tip": {
-      "id": "financial_tip",
-      "speaker": "npc",
-      "text": "Gampang sebenarnya: setiap keluar uang, langsung cek catatan di Dompet HP. Begitu kelihatan angka jajanmu, biasanya kamu langsung otomatis ngerem sendiri, haha!",
-      "next": null,
-      "expression": "proud",
-      "playerExpression": "happy"
-    },
     "motor_tip": {
       "id": "motor_tip",
       "speaker": "npc",
-      "text": "Patokannya simpel: kalau bensin udah di bawah 30%, langsung belok ke SPBU Bang Dodi. Percaya deh, dorong motor siang bolong itu nggak aesthetic sama sekali!",
+      "text": "Pernah sekali pas masih muda, dorong dua kilometer gara-gara sok kuat nunggu gajian. Sejak itu begitu jarum bensin nyentuh sepertiga, Ayah langsung belok ke tempat Bang Dodi. Nggak usah sok jagoan, haha.",
       "next": null,
-      "expression": "surprised",
+      "expression": "happy",
       "playerExpression": "happy"
     },
     "proud_reply": {
       "id": "proud_reply",
       "speaker": "npc",
-      "text": "Mantap, Ayah bangga banget sama usahamu! Terus pertahankan ya, hasil nggak pernah mengkhianati proses.",
+      "text": "Bagus. Nggak perlu kelihatan hebat sehari terus besoknya tumbang. Yang pelan tapi ajeg itu biasanya yang sampai paling jauh.",
       "next": null,
       "expression": "proud",
       "playerExpression": "happy"
@@ -160,15 +204,15 @@
     "career_tip": {
       "id": "career_tip",
       "speaker": "npc",
-      "text": "Di dunia kerja maupun kuliah, kombinasi Kecerdasan, Komunikasi, Kerja Tim, sama disiplin Finansial itu paket komplet! Mau kerja full-time atau kuliah sambil part-time, yang penting kamu siap dari sekarang.",
+      "text": "Kuliah bagus, kerja langsung juga bagus. Bedanya cuma di jalan mana yang bikin kamu tahan bangun pagi tiap hari. Yang penting jangan lupa tetap jaga badan sama punya simpanan darurat.",
       "next": null,
-      "expression": "proud",
+      "expression": "thinking",
       "playerExpression": "thinking"
     },
     "masjid_blessing_reply": {
       "id": "masjid_blessing_reply",
       "speaker": "npc",
-      "text": "Pasti, Nak. Doa Ayah dan Ibu nggak pernah putus buat masa depanmu. Jangan lupa rajin bersyukur dan bersedekah semampunya ya.",
+      "text": "Nggak diminta juga Ayah sama Ibu udah doain tiap hari, Nak. Kamu tinggal jaga niat baikmu aja.",
       "next": null,
       "expression": "proud",
       "playerExpression": "happy"
@@ -176,7 +220,7 @@
     "goodbye": {
       "id": "goodbye",
       "speaker": "npc",
-      "text": "Hati-hati di jalan ya Nak! Fokus belajar, tapi jangan lupa nikmati masa SMA-mu juga.",
+      "text": "Hati-hati di jalan, {player}. Helmnya diklik, jangan cuma ditaruh di kepala.",
       "next": null,
       "expression": "proud",
       "playerExpression": "happy"
@@ -184,7 +228,7 @@
     "goodbye_home": {
       "id": "goodbye_home",
       "speaker": "npc",
-      "text": "Oke Nak, santai aja di rumah ya!",
+      "text": "Sip, santai aja di rumah.",
       "next": null,
       "expression": "happy",
       "playerExpression": "happy"
@@ -192,7 +236,7 @@
     "goodbye_kantor": {
       "id": "goodbye_kantor",
       "speaker": "npc",
-      "text": "Siap {player}! Makasih udah mampir, sampai ketemu di rumah nanti sore ya!",
+      "text": "Sip, nanti sore ketemu di rumah ya, {player}.",
       "next": null,
       "expression": "happy",
       "playerExpression": "happy"

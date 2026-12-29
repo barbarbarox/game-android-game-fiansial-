@@ -10,7 +10,7 @@
       "camera": "zoom_in_slow",
       "speaker": "Narator",
       "speakerType": "narrator",
-      "text": "Hari yang ditunggu akhirnya datang juga! Pengumuman kelulusan SMA Negeri 1 berkumandang di bawah langit cerah Kota Harmoni — kamu resmi LULUS dan kini berusia 18 tahun!"
+      "text": "Pagi 1 Juli Tahun 2 datang lebih cepat dari dugaan. Di halaman SMA Negeri 1 Kampung Halaman, pengumuman kelulusan akhirnya dibacakan—kamu resmi LULUS di usia 18 tahun!"
     },
     {
       "id": "b2",
@@ -28,11 +28,27 @@
       "text": "Apalagi Ayah nggak akan pernah lupa malam waktu kamu relain tabunganmu buat bantu servis motor Ayah. Dari situ Ayah yakin seratus persen kamu sudah siap hidup mandiri, Nak!"
     },
     {
+      "id": "b2_vis_scholar",
+      "image": "assets/stories/ch3_scene1_graduation_{gender}.webp",
+      "ifFlagEquals": { "key": "prolog_vision", "value": "scholar" },
+      "speaker": "Ibu",
+      "speakerType": "npc",
+      "text": "Ibu masih ingat janjimu di meja makan hari pertama kelas 12 dulu, mau serius belajar dan nabung. Lihat sekarang—usahamu nggak pernah sia-sia, Nak."
+    },
+    {
+      "id": "b2_vis_social",
+      "image": "assets/stories/ch3_scene1_graduation_{gender}.webp",
+      "ifFlagEquals": { "key": "prolog_vision", "value": "social" },
+      "speaker": "Ibu",
+      "speakerType": "npc",
+      "text": "Ibu masih ingat omonganmu pagi pertama kelas 12 dulu, mau jadi anak yang sehat, supel, dan banyak teman. Sekarang semua warga kampung ikut mendoakanmu."
+    },
+    {
       "id": "b3",
       "image": "assets/stories/ch3_scene1_graduation_{gender}.webp",
       "speaker": "Ayah",
       "speakerType": "npc",
-      "text": "Mulai hari ini, Pusat Kota Harmoni terbuka lebar buatmu! Naik Bus Trans-Harmoni ke sana — semua kemampuan yang kamu bangun selama SMA sekarang siap jadi tiket beasiswa kuliah atau karier impianmu."
+      "text": "Mulai hari ini, Pusat Kota terbuka lebar buatmu. Naik bus dari halte ujung jalan—bekal ilmu dan kebiasaan yang kamu bangun selama SMA sekarang siap diuji di sana."
     },
     {
       "id": "b4",
@@ -54,7 +70,7 @@
       "image": "assets/stories/ch3_scene2_newchapter_{gender}.webp",
       "speaker": "Narator",
       "speakerType": "narrator",
-      "text": "Buka aplikasi Karier & Hunian di HP-mu kapan saja untuk menentukan jalur Pasca-SMA dan tempat tinggalmu. Petualangan hidup sesungguhnya baru saja dimulai!"
+      "text": "Ijazah tergenggam di tangan, dan angin pagi membawa suara klakson bus dari ujung jalan. Babak baru di Pusat Kota sudah menunggu."
     }
   ]
 }

@@ -3,75 +3,139 @@
   "npcId": "npc_operator_game",
   "npcName": "Kak Riko",
   "portrait": "assets/portraits/portrait_penjaga_game.webp",
+  "contextNodes": [
+    { "lifeStage": "post_sma", "nodeId": "start_post_sma" },
+    { "maps": ["game_center"], "nodeId": "start" }
+  ],
   "timeGreetings": {
-    "pagi": "Yo pagi player! Baru buka udah login aja nih?",
-    "siang": "Siang {player}! Arena sejuk, koneksi anti-lag, siap push rank?",
-    "sore": "Sore {player}! Pixel Arena lagi rame nih, waktunya clutch!",
-    "malam": "Malam {player}! Vibes kafe & arcade malam ini paling gokil kan?"
+    "pagi": "Yo pagi, {player}! Baru buka rolling door udah mampir aja?",
+    "siang": "Siang, {player}! Di dalam adem, mesin semua udah nyala.",
+    "sore": "Sore, {player}! Jam segini Pixel Arena mulai rame nih.",
+    "malam": "Malam, {player}! Lampu neon malam gini paling enak buat santai bentar."
   },
   "variedChats": [
     {
-      "text": "Banyak yang ngira main game cuma buang waktu, padahal main co-op terukur di sini langsung ngasah Kerja Tim (+5), Komunikasi (+4), plus strategi Kecerdasan (+2)!",
-      "expression": "proud",
-      "playerExpression": "surprised"
-    },
-    {
-      "text": "Tapi tetep pegang aturan pro-player ya: main sesuai pos anggaran Hiburan. Jangan sampai kalah sama FOMO top-up terus akhir bulan makan angin!",
-      "expression": "thinking",
+      "text": "Tadi siang ada bocah mencet tombol mesin fighting keras banget kayak lagi ngulek sambal. Untung gue punya stok saklar cadangan di laci belakang.",
+      "expression": "surprised",
       "playerExpression": "happy"
     },
     {
-      "text": "Eh bocoran nih: kalau udah lulus SMA nanti, kamu bisa daftar jadi Kru Event & Turnamen part-time sambil kuliah lho. Gajinya lumayan!",
+      "text": "Kemarin gara-gara keasyikan solder joystick konsol retro, gue sampai lupa makan siang. Baru sadar jam empat sore pas perut bunyi lebih keras dari speaker arcade.",
       "expression": "happy",
-      "playerExpression": "surprised"
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Main game bareng teman tuh seru banget buat lepas penat dan latihan kompak, asal nggak kalap sampai uang makan sebulan ludes buat beli koin doang.",
+      "expression": "thinking",
+      "playerExpression": "happy"
     }
   ],
   "nodes": {
     "start": {
       "id": "start",
       "speaker": "npc",
-      "text": "Welcome to Pixel Arena! Mesin arcade, dance pad, sampai kafe boba udah ready — mau solo arcade, nonton scrim esports, atau jajan kafe dulu?",
+      "text": "Selamat datang di Pixel Arena, {player}. Mesin arcade, layar nonton bareng, sama kafe minuman udah siap—mau main satu ronde atau nongkrong dulu?",
       "textVariants": [
-        "Welcome to Pixel Arena! Mesin arcade, dance pad, sampai kafe boba udah ready — mau main atau jajan kafe dulu?",
-        "Gimana desain baru Pixel Arena hari ke-{day} ini, {player}? Makin terang, estetik, sama nggak bikin mata capek kan?!",
-        "Koneksi hijau, frame rate mulus! Kalau mau asah Kerja Tim & Komunikasi, coba mabar di zona arcade sebelah!"
+        "Selamat datang di Pixel Arena, {player}. Semua mesin udah gue cek pagi ini—mau main atau jajan kafe dulu?",
+        "Halo {player}, suasana lagi enak nih. Mau sewa mesin arcade, nonton anak-anak tanding, atau pesan minuman?"
       ],
       "expression": "happy",
       "playerExpression": "happy",
       "choices": [
         {
-          "text": "Buka menu boba, snack & minuman kafe dong Kak!",
+          "text": "Lihat menu minuman & camilan kafe dong, Kak.",
+          "badge": "Kafe",
           "showIf": { "maps": ["game_center"] },
           "next": null,
           "effects": [{ "type": "open_shop", "shopId": "game_center_kafe" }]
         },
         {
-          "text": "Sewa mesin arcade & PC co-op 1 jam Kak! (Rp15.000)",
+          "text": "Main arcade & co-op 1 jam dong, Kak!",
+          "badge": "Rp15.000 · 1 Jam",
           "showIf": { "maps": ["game_center"] },
           "requires": { "minCash": 15000 },
-          "disabledReason": "Kas belum cukup (butuh Rp15.000)",
+          "disabledReason": "Kas belum cukup (Rp15.000)",
           "next": "play_game",
           "effects": [
-            { "type": "ledger_expense", "categoryId": "BEBAN_HIBURAN", "amount": 15000, "description": "Main game arcade 1 jam" },
+            { "type": "ledger_expense", "categoryId": "hiburan", "amount": 15000, "description": "Main game arcade 1 jam" },
             { "type": "start_activity", "activityId": "main_game" }
           ]
         },
         {
-          "text": "Nonton tim sekolah tanding esports (Gratis / 30 Mnt)",
+          "text": "Nonton anak-anak sekolah tanding di layar besar.",
+          "badge": "Gratis · 30 Mnt",
           "showIf": { "maps": ["game_center"] },
           "next": "watch_tournament",
           "effects": [{ "type": "start_activity", "activityId": "nonton_turnamen" }]
         },
         {
-          "text": "Cuma mampir liat-liat dulu ya Kak Riko.",
+          "text": "Ngurus tempat arcade kayak gini ribet nggak sih, Kak?",
+          "showIf": { "minAffinityStage": 5 },
+          "next": "stage5_story",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_operator_game", "points": 8 }]
+        },
+        {
+          "text": "Cuma mampir lihat-lihat dulu ya, Kak Riko.",
           "next": "just_looking"
         }
       ]
     },
+    "start_post_sma": {
+      "id": "start_post_sma",
+      "speaker": "npc",
+      "skipTimeGreeting": true,
+      "text": "Eh {player}! Udah lulus SMA masih sempet mampir ke Pixel Arena juga. Kangen suara koin jatuh ya? Kalau lagi butuh kerja sambilan ngurus acara turnamen akhir pekan, info lowongannya ada di HP lho.",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Main satu jam lepas penat dong, Kak!",
+          "badge": "Rp15.000 · 1 Jam",
+          "showIf": { "maps": ["game_center"] },
+          "requires": { "minCash": 15000 },
+          "disabledReason": "Kas belum cukup (Rp15.000)",
+          "next": "play_game",
+          "effects": [
+            { "type": "ledger_expense", "categoryId": "hiburan", "amount": 15000, "description": "Main game arcade 1 jam" },
+            { "type": "start_activity", "activityId": "main_game" }
+          ]
+        },
+        {
+          "text": "Seru juga ya jadi kru event turnamen, aku cek nanti di HP!",
+          "next": "post_sma_event_chat",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_operator_game", "points": 7 }]
+        },
+        {
+          "text": "Biaya perawatan mesin di sini masih aman kan, Kak?",
+          "showIf": { "minAffinityStage": 5 },
+          "next": "stage5_story"
+        },
+        {
+          "text": "Mampir nyapa sebentar aja, Kak Riko.",
+          "next": "just_looking"
+        }
+      ]
+    },
+    "post_sma_event_chat": {
+      "id": "post_sma_event_chat",
+      "speaker": "npc",
+      "text": "Asik kok, jadwalnya fleksibel buat yang kuliah atau lagi cari tambahan. Yang penting bisa tenang pas peserta protes tombolnya kurang empuk, hehe.",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    "stage5_story": {
+      "id": "stage5_story",
+      "speaker": "npc",
+      "text": "Jujur ya, di luar kelihatannya santai kayak cuma main game tiap hari, padahal tiap akhir bulan gue lumayan deg-degan buka tagihan listrik sama ongkos suku cadang mesin. Tapi tiap lihat anak-anak kampung ketawa bareng lepas stres di sini, rasanya sayang banget kalau tempat ini sampai tutup.",
+      "next": null,
+      "expression": "thinking",
+      "playerExpression": "happy"
+    },
     "play_game": {
       "id": "play_game",
       "speaker": "npc",
-      "text": "Nih koinnya! GLHF (Good Luck Have Fun) ya! Inget waktu, jangan sampai PR keteteran gara-gara ngejar high score!",
+      "text": "Ini koinnya, selamat main! Kalau stiknya agak seret bilang gue, jangan langsung digetok ya.",
       "next": null,
       "expression": "happy",
       "playerExpression": "happy"
@@ -79,7 +143,7 @@
     "watch_tournament": {
       "id": "watch_tournament",
       "speaker": "npc",
-      "text": "Gokil kan comeback-nya barusan?! Nonton gratis gini lumayan banget buat belajar komunikasi tim dan baca strategi!",
+      "text": "Seru kan comeback-nya barusan? Kadang nonton orang main rapi tuh malah ngasih ide baru buat koordinasi tim sendiri.",
       "next": null,
       "expression": "proud",
       "playerExpression": "happy"
@@ -87,7 +151,7 @@
     "just_looking": {
       "id": "just_looking",
       "speaker": "npc",
-      "text": "Siap santai aja! Kapan pun mau mabar atau butuh temen sparring, langsung colek Kak Riko di meja operator!",
+      "text": "Santai aja, duduk-duduk dulu juga boleh. Kalau butuh apa-apa panggil gue di meja operator.",
       "next": null,
       "expression": "happy",
       "playerExpression": "neutral"

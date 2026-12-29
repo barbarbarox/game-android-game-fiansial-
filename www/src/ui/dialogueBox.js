@@ -20,7 +20,8 @@ import {
   addAffinityPoints, listGiftableItems, giveItemToNPC, XP_PER_STAGE
 } from '../domain/affinity.js';
 import { applyStatGain, ACTIVITY_STAT_GAINS } from '../domain/characterStats.js';
-import { getTimeOfDay, getDayOfWeek } from '../domain/clock.js';
+import { getTimeOfDay, getDayOfWeek, getAbsoluteDayKey } from '../domain/clock.js';
+import { canPerformActivity } from '../domain/energy.js';
 import { showTimeSkip } from './timeSkip.js';
 import { emit, DOMAIN_EVENTS } from '../domain/events.js';
 import { audioManager } from '../game/audioManager.js';
@@ -51,9 +52,16 @@ function getDialogueContext(state = {}) {
   const month = clock.month || 1;
   const dayOfWeek = getDayOfWeek(clock);
   const isWeekend = dayOfWeek === 6 || dayOfWeek === 7;
+  const absDayKey = getAbsoluteDayKey(clock);
+  const lifeStage = state.lifeStage?.stage || 'sma';
   const allowanceClaimedThisMonth = Boolean(
     state.ledger?.entries?.some(e => (e.kind === 'allowance' || e.type === 'allowance') && (e.month || 1) === month)
   );
+  const cid = resolveCanonicalNpcId(currentNpcId || currentDialogue?.npcId || '');
+  const aff = cid ? getNpcAffinity(state.affinity, cid) : { stage: 3, xp: 0 };
+  const lastBekalAbsDay = state.flags?.lastBekalAbsDay ?? -999;
+  const canClaimWeeklyBekal = lifeStage === 'post_sma' && (absDayKey - lastBekalAbsDay >= 7);
+
   return {
     mapId,
     phase,
@@ -61,9 +69,17 @@ function getDialogueContext(state = {}) {
     month,
     dayOfWeek,
     isWeekend,
+    absDayKey,
     allowanceClaimedThisMonth,
-    allowanceDue: !allowanceClaimedThisMonth,
-    lifeStage: state.lifeStage?.stage || 'sma'
+    allowanceDue: !allowanceClaimedThisMonth && lifeStage !== 'post_sma',
+    lifeStage,
+    pathway: state.lifeStage?.pathway || null,
+    hasJob: Boolean(state.career?.jobId || state.career?.partTimeJobId),
+    housingId: state.housing?.currentHousingId || state.housing?.currentId || 'rumah_ortu',
+    rentOverdue: Boolean(state.housing?.rentOverdue),
+    tuitionOverdue: Boolean(state.career?.tuitionOverdue),
+    affinityStage: aff.stage || 3,
+    canClaimWeeklyBekal
   };
 }
 
@@ -73,6 +89,18 @@ function matchesConditionRule(rule, ctx, state) {
   if (Array.isArray(rule.excludeMaps) && rule.excludeMaps.includes(ctx.mapId)) return false;
   if (Array.isArray(rule.times) && !rule.times.includes(ctx.phase)) return false;
   if (Array.isArray(rule.excludeTimes) && rule.excludeTimes.includes(ctx.phase)) return false;
+  if (rule.lifeStage && rule.lifeStage !== ctx.lifeStage) return false;
+  if (Array.isArray(rule.lifeStages) && !rule.lifeStages.includes(ctx.lifeStage)) return false;
+  if (rule.pathway && rule.pathway !== ctx.pathway) return false;
+  if (rule.hasJob === true && !ctx.hasJob) return false;
+  if (rule.hasJob === false && ctx.hasJob) return false;
+  if (rule.housing && rule.housing !== ctx.housingId) return false;
+  if (rule.rentOverdue === true && !ctx.rentOverdue) return false;
+  if (rule.rentOverdue === false && ctx.rentOverdue) return false;
+  if (rule.tuitionOverdue === true && !ctx.tuitionOverdue) return false;
+  if (rule.canClaimWeeklyBekal === true && !ctx.canClaimWeeklyBekal) return false;
+  if (typeof rule.minAffinityStage === 'number' && ctx.affinityStage < rule.minAffinityStage) return false;
+  if (typeof rule.maxAffinityStage === 'number' && ctx.affinityStage > rule.maxAffinityStage) return false;
   if (rule.allowanceDue === true && !ctx.allowanceDue) return false;
   if (rule.allowanceDue === false && ctx.allowanceDue) return false;
   if (rule.weekend === true && !ctx.isWeekend) return false;
@@ -270,29 +298,28 @@ function triggerVariedChat() {
   }
   if (pool.length === 0) {
     pool.push(
-      { text: 'Senang sekali bisa mengobrol santai denganmu hari ini, {player}!', expression: 'happy', playerExpression: 'happy' },
-      { text: 'Jangan lupa jaga kesehatan, latih kemampuanmu, dan sisihkan sebagian uang untuk tabungan masa depan ya!', expression: 'thinking', playerExpression: 'neutral' },
-      { text: 'Kalau kamu sudah lulus SMA nanti, naik Bus ke Pusat Kota Harmoni — banyak peluang kuliah & karier keren di sana!', expression: 'proud', playerExpression: 'happy' }
+      { text: 'Enak juga ya ngobrol sebentar kayak gini, {player}.', expression: 'happy', playerExpression: 'happy' },
+      { text: 'Hari ini lumayan ramai juga di kampung. Kamu habis dari mana tadi?', expression: 'thinking', playerExpression: 'neutral' },
+      { text: 'Kalau lagi penat, jangan dipaksa terus. Istirahat sebentar juga penting.', expression: 'proud', playerExpression: 'happy' }
     );
   }
 
   const picked = pool[variedChatCursor % pool.length];
   variedChatCursor++;
 
-  // Award daily talk affinity (+10 XP) + Komunikasi (+2) once per NPC per day
+  // Award daily casual chat affinity (+7 XP) + Komunikasi (+1) once per NPC per day (distinct from greet!)
   let bonusSuffix = '';
   if (store && cid && NPC_REGISTRY[cid]) {
     const cur = store.getState();
-    const day = cur.clock?.day || 1;
-    const affRes = addAffinityPoints(cur.affinity, cid, 10, day, 'talk');
+    const affRes = addAffinityPoints(cur.affinity, cid, 7, cur.clock, 'chat');
     if (!affRes.capped && affRes.gained > 0) {
-      const statRes = applyStatGain(cur.stats, ACTIVITY_STAT_GAINS.ngobrol_npc, null, 0);
+      const statRes = applyStatGain(cur.stats, { komunikasi: 1 }, null, 0);
       store.setState({ affinity: affRes.affinity, stats: statRes.stats });
       emit(DOMAIN_EVENTS.AFFINITY_CHANGED, { npcId: cid, ...affRes });
       emit(DOMAIN_EVENTS.STATS_CHANGED, statRes.stats);
       bonusSuffix = affRes.stageUp
-        ? `  [♥ Keakraban NAIK ke Tahap ${affRes.newStage}! · +2 🗣️ Komunikasi]`
-        : `  [+10 ♥ Keakraban · +2 🗣️ Komunikasi]`;
+        ? `  [Keakraban NAIK ke Tahap ${affRes.newStage}! · +1 Komunikasi]`
+        : `  [+7 Keakraban · +1 Komunikasi]`;
       updateAffinityBadge();
     }
   }
@@ -364,8 +391,7 @@ function toggleGiftDrawer() {
         e.stopPropagation();
         if (!store || !cid) return;
         const cur = store.getState();
-        const day = cur.clock?.day || 1;
-        const res = giveItemToNPC(cur.affinity, cur.inventory, cid, item.itemId, day, ITEMS_MAP);
+        const res = giveItemToNPC(cur.affinity, cur.inventory, cid, item.itemId, cur.clock, ITEMS_MAP);
         drawer.classList.add('hidden');
         if (!res.ok) {
           setPortraitExpression('npc', 'thinking');
@@ -661,6 +687,14 @@ function renderChoices(choices) {
     btn.appendChild(numBadge);
     btn.appendChild(labelSpan);
 
+    if (choice.badge && !disabled) {
+      const badgeSpan = document.createElement('span');
+      badgeSpan.className = 'choice-cost-badge';
+      badgeSpan.style.cssText = 'margin-left:auto;padding:2px 7px;border-radius:999px;font-size:10px;font-weight:800;background:#F3E2BF;color:#6E4417;border:1px solid #CFA86A;white-space:nowrap;';
+      badgeSpan.textContent = choice.badge;
+      btn.appendChild(badgeSpan);
+    }
+
     if (disabled && reason) {
       const reasonSpan = document.createElement('span');
       reasonSpan.className = 'choice-disabled-reason';
@@ -715,6 +749,24 @@ function executeEffects(effects = []) {
   if (!store) return;
   let state = store.getState();
   const hasExplicitRefuel = effects.some(e => e && e.type === 'refuel');
+  const isPaidOrActivityChoice = effects.some(e => e && (e.type === 'ledger_expense' || e.type === 'start_activity'));
+  const absDayKey = getAbsoluteDayKey(state.clock || {});
+
+  // Energy & daily tester guard BEFORE charging expenses on activity choices!
+  const actEff = effects.find(e => e && e.type === 'start_activity');
+  if (actEff?.activityId) {
+    const actId = actEff.activityId;
+    const minutes = actId === 'pelajaran_sekolah' ? 120 : (actId === 'main_game' || actId?.startsWith('gym_') ? 60 : 30);
+    const eCheck = canPerformActivity(state.energy, actId, minutes);
+    if (!eCheck.canPerform) {
+      window.__LJ__?.scene?.showPromptFeedback?.(eCheck.reason || 'Energi terlalu rendah untuk aktivitas ini.', 3400);
+      return;
+    }
+    if (actId === 'tester_skincare' && state.flags?.lastTesterAbsDay === absDayKey) {
+      window.__LJ__?.scene?.showPromptFeedback?.('Kamu sudah coba tester skincare hari ini. Besok boleh coba lagi!', 3200);
+      return;
+    }
+  }
 
   for (const eff of effects) {
     if (!eff || typeof eff !== 'object') continue;
@@ -726,7 +778,7 @@ function executeEffects(effects = []) {
           const entry = createExpenseEntry(
             clock.day || 1,
             clock.month || 1,
-            eff.categoryId || 'BEBAN_LAIN',
+            eff.categoryId || 'lainLain',
             eff.amount || 0,
             eff.description || 'Pengeluaran',
             clock.timeOfDay || 360
@@ -735,28 +787,55 @@ function executeEffects(effects = []) {
           if (!res.error) {
             state = { ...state, ledger: res.ledger };
             store.setState({ ledger: res.ledger });
+            emit(DOMAIN_EVENTS.CASH_CHANGED, { cash: getCash(res.ledger) });
+            window.__LJ__?.scene?._checkBudgetOverrunAlert?.(eff.categoryId || 'lainLain');
           }
         }
         break;
       }
 
       case 'grant_allowance': {
-        if (state.ledger) {
+        if (state.ledger && state.lifeStage?.stage !== 'post_sma') {
           const clock = state.clock || {};
           const currentMonth = clock.month || 1;
           const alreadyGranted = state.ledger.entries?.some(e => (e.kind === 'allowance' || e.type === 'allowance') && e.month === currentMonth);
           if (!alreadyGranted) {
-            const entry = createAllowanceEntry(clock.day || 1, currentMonth, clock.timeOfDay || 360);
+            const reduced = Boolean(state.flags?.family_crisis_reduced_allowance);
+            const amt = reduced ? 850000 : 1000000;
+            const entry = createAllowanceEntry(clock.day || 1, currentMonth, clock.timeOfDay || 360, amt);
             const res = addEntry(state.ledger, entry);
             if (!res.error) {
               const updatedMissions = (state.missions || []).map(m =>
                 m.id === 'M1' ? { ...m, completed: true } : m
               );
-              state = { ...state, ledger: res.ledger, missions: updatedMissions };
-              store.setState({ ledger: res.ledger, missions: updatedMissions });
-              emit(DOMAIN_EVENTS.ALLOWANCE_GRANTED, { amount: 1000000 });
+              const nextFlags = reduced
+                ? { ...(state.flags || {}), family_crisis_reduced_allowance: false }
+                : state.flags;
+              state = { ...state, ledger: res.ledger, missions: updatedMissions, flags: nextFlags };
+              store.setState({ ledger: res.ledger, missions: updatedMissions, flags: nextFlags });
+              emit(DOMAIN_EVENTS.ALLOWANCE_GRANTED, { amount: amt });
+              emit(DOMAIN_EVENTS.CASH_CHANGED, { cash: getCash(res.ledger) });
+              if (reduced) {
+                window.__LJ__?.scene?.showPromptFeedback?.('Uang saku bulan ini Rp850.000 — keluarga masih memulihkan tabungan perbaikan rumah.', 4500);
+              }
             }
           }
+        }
+        break;
+      }
+
+      case 'claim_weekly_bekal': {
+        const lastBekal = state.flags?.lastBekalAbsDay ?? -999;
+        if (state.lifeStage?.stage === 'post_sma' && (absDayKey - lastBekal >= 7)) {
+          let inv = state.inventory;
+          const r1 = addItem(inv, 'nasi_kuning', 2);
+          if (r1.ok) inv = r1.inventory;
+          const r2 = addItem(inv, 'pisang', 1);
+          if (r2.ok) inv = r2.inventory;
+          const nextFlags = { ...(state.flags || {}), lastBekalAbsDay: absDayKey };
+          state = { ...state, inventory: inv, flags: nextFlags };
+          store.setState({ inventory: inv, flags: nextFlags });
+          window.__LJ__?.scene?.showPromptFeedback?.('Ibu membekali 2 Nasi Kuning & 1 Pisang masuk ke tasmu!', 3800);
         }
         break;
       }
@@ -804,21 +883,31 @@ function executeEffects(effects = []) {
       case 'add_affinity': {
         const cid = resolveCanonicalNpcId(eff.npcId || currentNpcId || currentDialogue?.npcId || '');
         if (cid && NPC_REGISTRY[cid]) {
-          const day = state.clock?.day || 1;
-          const res = addAffinityPoints(state.affinity, cid, eff.points || 10, day, 'choice');
-          state = { ...state, affinity: res.affinity };
-          store.setState({ affinity: res.affinity });
-          emit(DOMAIN_EVENTS.AFFINITY_CHANGED, { npcId: cid, ...res });
-          updateAffinityBadge();
+          const source = isPaidOrActivityChoice ? 'activity' : 'choice';
+          const res = addAffinityPoints(state.affinity, cid, eff.points ?? 6, state.clock, source);
+          if (!res.capped && res.gained !== 0) {
+            state = { ...state, affinity: res.affinity };
+            store.setState({ affinity: res.affinity });
+            emit(DOMAIN_EVENTS.AFFINITY_CHANGED, { npcId: cid, ...res });
+            updateAffinityBadge();
+          }
         }
         break;
       }
 
       case 'add_stats': {
         if (eff.gains) {
-          const res = applyStatGain(state.stats, eff.gains, state.blessing, 0);
-          state = { ...state, stats: res.stats, blessing: res.blessingState };
-          store.setState({ stats: res.stats, blessing: res.blessingState });
+          const cid = resolveCanonicalNpcId(currentNpcId || currentDialogue?.npcId || 'npc');
+          const capMap = { ...(state.flags?.freeChoiceStatDays || {}) };
+          if (!isPaidOrActivityChoice && capMap[cid] === absDayKey) {
+            break; // Anti-exploit: free dialogue stat gain capped at 1x per NPC per day
+          }
+          const res = applyStatGain(state.stats, eff.gains, isPaidOrActivityChoice ? state.blessing : null, 0);
+          const nextFlags = !isPaidOrActivityChoice
+            ? { ...(state.flags || {}), freeChoiceStatDays: { ...capMap, [cid]: absDayKey } }
+            : state.flags;
+          state = { ...state, stats: res.stats, blessing: res.blessingState, flags: nextFlags };
+          store.setState({ stats: res.stats, blessing: res.blessingState, flags: nextFlags });
           emit(DOMAIN_EVENTS.STATS_CHANGED, res.stats);
         }
         break;
@@ -826,6 +915,11 @@ function executeEffects(effects = []) {
 
       case 'start_activity': {
         const actId = eff.activityId;
+        if (actId === 'tester_skincare') {
+          const nextFlags = { ...(state.flags || {}), lastTesterAbsDay: absDayKey };
+          state = { ...state, flags: nextFlags };
+          store.setState({ flags: nextFlags });
+        }
         if (actId === 'isi_bensin_motor' && !hasExplicitRefuel) {
           const res = refuelPercent(state, 40, state.config?.spbu?.pricePerPercent || 500);
           state = { ...state, gasoline: res.newGasoline };
@@ -921,12 +1015,11 @@ export async function startDialogue(dialogueOrId, npcId = null, onClose = null, 
   onDialogueClose = onClose;
   dialogueTalkCounter++;
 
-  // Award small daily talk XP when starting conversation with a canonical NPC (once per day)
+  // Award small daily greet XP (+3) when starting conversation (distinct from 'chat' Ngobrol button!)
   const store = getStore();
   if (store && currentNpcId && NPC_REGISTRY[currentNpcId]) {
     const cur = store.getState();
-    const day = cur.clock?.day || 1;
-    const affRes = addAffinityPoints(cur.affinity, currentNpcId, 8, day, 'talk');
+    const affRes = addAffinityPoints(cur.affinity, currentNpcId, 3, cur.clock, 'greet');
     if (!affRes.capped && affRes.gained > 0) {
       store.setState({ affinity: affRes.affinity });
       emit(DOMAIN_EVENTS.AFFINITY_CHANGED, { npcId: currentNpcId, ...affRes });

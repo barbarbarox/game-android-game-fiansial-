@@ -65,6 +65,24 @@ export function getTotalDaysFromCalendar(day = 1, month = 1, year = 1) {
 }
 
 /**
+ * Return a unique, monotonically increasing absolute day integer (0, 1, 2, ...)
+ * from a clock object OR numeric day key. Prevents cross-month collisions
+ * (e.g. 1 Juli vs 1 Agustus) in daily cooldowns for affinity, gifts, meals & blessings!
+ */
+export function getAbsoluteDayKey(clockOrDay = 1) {
+  if (typeof clockOrDay === 'number' && Number.isFinite(clockOrDay)) {
+    return Math.floor(clockOrDay);
+  }
+  if (clockOrDay && typeof clockOrDay === 'object') {
+    const day = clockOrDay.day ?? 1;
+    const month = clockOrDay.month ?? 1;
+    const year = clockOrDay.year ?? 1;
+    return getTotalDaysFromCalendar(day, month, year);
+  }
+  return 0;
+}
+
+/**
  * Returns ISO-style day of week: 1 = Senin ... 6 = Sabtu, 7 = Minggu.
  * Continuous across month and year transitions!
  */

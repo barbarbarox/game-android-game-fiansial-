@@ -4,106 +4,155 @@
   "npcName": "Ibu Sri",
   "portrait": "assets/portraits/portrait_penjual_kantin.webp",
   "contextNodes": [
+    { "lifeStage": "post_sma", "nodeId": "start_post_sma" },
     { "maps": ["minimarket"], "nodeId": "start_minimarket" },
     { "maps": ["school"], "nodeId": "start" }
   ],
   "timeGreetings": {
-    "pagi": "Eh pagi {player}!",
-    "siang": "Siang sayang!",
-    "sore": "Sore {player}!",
-    "malam": "Halo {player}!"
+    "pagi": "Pagi, {player}!",
+    "siang": "Siang, Nak!",
+    "sore": "Sore, {player}!",
+    "malam": "Eh halo, {player}!"
   },
   "variedChats": [
     {
-      "text": "Nasi kuning sama bakso buatan Ibu Sri tuh rahasia anak-anak biar nggak ngantuk pas pelajaran jam terakhir, lho!",
+      "text": "Harga tempe di pasar naik dikit minggu ini, tapi ukuran gorengan Ibu Sri nggak bakal Ibu kecilin. Kasihan anak-anak kalau makannya nggak kenyang.",
       "expression": "happy",
       "playerExpression": "happy"
     },
     {
-      "text": "Jajan boleh banget, tapi inget dompet juga ya Nak! Beli yang bikin kenyang beneran, bukan cuma lapar mata.",
-      "expression": "thinking",
-      "playerExpression": "thinking"
+      "text": "Tadi ada anak kelas sebelah makan bakso lupa bayar kerupuk dua biji. Ibu inget semua muka yang suka lupa, cuma Ibu senyumin aja biar sadar besoknya, haha.",
+      "expression": "surprised",
+      "playerExpression": "happy"
     },
     {
-      "text": "Ibu lihat angkatanmu tahun ini kompak-kompak banget. Ibu doain semua lulus mulus, sukses kuliah sama kerjanya nanti!",
-      "expression": "proud",
-      "playerExpression": "happy"
+      "text": "Tolong ya nanti kalau selesai makan, piringnya ditaruh ke bak belakang. Kantin bersih tuh bikin selera makan juga enak.",
+      "expression": "thinking",
+      "playerExpression": "neutral"
     }
   ],
   "nodes": {
     "start": {
       "id": "start",
       "speaker": "npc",
-      "text": "Mau jajan apa nih di kantin? Gorengan baru diangkat, nasi kuning juga masih hangat — harga ramah kantong pelajar!",
+      "text": "Mau makan apa, {player}? Nasi kuning baru matang, tempe mendoannya juga masih kemebul hangat!",
       "textVariants": [
-        "Mau jajan apa nih di kantin? Gorengan baru diangkat, nasi kuning juga masih hangat — ramah kantong pelajar!",
-        "Eh jagoan {player} mampir ke kantin! Perut udah bunyi ya habis mikir rumus di kelas? Sini merapat!",
-        "Pas banget nih {player}, kuah bakso sama es teh Ibu Sri lagi seger-segernya hari ini!"
+        "Mau makan apa, {player}? Nasi kuning baru matang, sambalnya barusan Ibu ulek!",
+        "Eh {player} mampir kantin! Kelihatan banget habis pusing pelajaran matematika, ayo isi perut dulu.",
+        "Es teh manis sama gorengan baru naik dari wajan nih, Nak. Mau bungkus buat nanti atau makan di sini?"
       ],
       "expression": "happy",
       "playerExpression": "happy",
       "choices": [
         {
-          "text": "Lihat semua menu kantin dong Bu Sri!",
+          "text": "Lihat semua menu kantin dong, Bu Sri.",
+          "badge": "Katalog",
           "showIf": { "maps": ["school"] },
           "next": null,
           "effects": [{ "type": "open_shop", "shopId": "kantin_sekolah" }]
         },
         {
-          "text": "Pesan Nasi Kuning Komplit satu Bu! (Rp12.000)",
+          "text": "Nasi Kuning Komplit satu porsi, Bu!",
+          "badge": "Rp12.000",
           "showIf": { "maps": ["school"] },
           "requires": { "minCash": 12000 },
-          "disabledReason": "Kas belum cukup (butuh Rp12.000)",
+          "disabledReason": "Kas belum cukup (Rp12.000)",
           "next": "buy_food",
           "effects": [
-            { "type": "ledger_expense", "categoryId": "BEBAN_JAJAN", "amount": 12000, "description": "Makan siang nasi kuning kantin" },
+            { "type": "ledger_expense", "categoryId": "jajan", "amount": 12000, "description": "Makan siang nasi kuning kantin" },
             { "type": "inventory_add", "itemId": "nasi_kuning", "count": 1 },
             { "type": "start_activity", "activityId": "makan_kantin" }
           ]
         },
         {
-          "text": "Es Teh Manis Segar satu Bu! (Rp3.000)",
+          "text": "Es Teh Manis satu gelas, Bu.",
+          "badge": "Rp3.000",
           "showIf": { "maps": ["school"] },
           "requires": { "minCash": 3000 },
-          "disabledReason": "Kas belum cukup (butuh Rp3.000)",
+          "disabledReason": "Kas belum cukup (Rp3.000)",
           "next": "buy_drink",
           "effects": [
-            { "type": "ledger_expense", "categoryId": "BEBAN_JAJAN", "amount": 3000, "description": "Minum teh manis kantin" },
+            { "type": "ledger_expense", "categoryId": "jajan", "amount": 3000, "description": "Minum teh manis kantin" },
             { "type": "inventory_add", "itemId": "es_teh", "count": 1 }
           ]
         },
         {
-          "text": "Lagi lihat-lihat dulu Bu Sri, nanti aku balik lagi!",
+          "text": "Bu Sri udah berapa lama sih jualan di kantin sekolah ini?",
+          "showIf": { "minAffinityStage": 5 },
+          "next": "stage5_story",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_sri", "points": 8 }]
+        },
+        {
+          "text": "Lagi lihat-lihat dulu ya Bu, nanti aku balik.",
           "next": "just_browsing"
         }
       ]
+    },
+    "start_post_sma": {
+      "id": "start_post_sma",
+      "speaker": "npc",
+      "skipTimeGreeting": true,
+      "text": "Ya ampun, alumni SMA kita mampir lagi! Gimana kabar kerjaan sama kuliah di Pusat Kota, {player}? Di sana susah kan cari nasi kuning selezat buatan Ibu Sri, hehe!",
+      "expression": "surprised",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Beneran nggak ada yang ngalahin sambalnya Bu Sri! Boleh lihat menu?",
+          "badge": "Katalog",
+          "showIf": { "maps": ["school"] },
+          "next": null,
+          "effects": [{ "type": "open_shop", "shopId": "kantin_sekolah" }]
+        },
+        {
+          "text": "Alhamdulillah lancar Bu, kangen banget sama suasana kantin sini.",
+          "next": "post_sma_reply",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_sri", "points": 8 }]
+        },
+        {
+          "text": "Cerita awal mula Ibu buka kantin dulu dong, Bu.",
+          "showIf": { "minAffinityStage": 5 },
+          "next": "stage5_story"
+        }
+      ]
+    },
+    "post_sma_reply": {
+      "id": "post_sma_reply",
+      "speaker": "npc",
+      "text": "Seneng banget Ibu dengernya, Nak! Tiap lihat mantan murid balik sambil senyum mantap begini, capek bangun subuh tiap hari rasanya langsung hilang.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "stage5_story": {
+      "id": "stage5_story",
+      "speaker": "npc",
+      "text": "Sudah dua belas tahun, {player}. Awalnya Ibu cuma jualan pakai dua termos nasi sama satu tampah gorengan pinjaman tetangga. Pernah sebulan hujan terus sampai dagangan nggak laku, Ibu hampir nyerah. Untung Ibu belajar nyisihin sedikit-sedikit buat cadangan—eh malah bisa berdiri sampai sekarang.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
     },
     "start_minimarket": {
       "id": "start_minimarket",
       "speaker": "npc",
       "skipTimeGreeting": true,
-      "text": "Eh {player}! Ketemu di Mini Mart nih! Kantin sekolah udah tutup, Ibu lagi kulakan bahan dagangan buat jualan besok pagi!",
-      "textVariants": [
-        "Eh {player}! Kebetulan ketemu di Mini Mart! Ibu lagi belanja minyak sama teh buat stok kantin besok pagi nih.",
-        "Halo Nak! Baru pulang sekolah ya? Ibu lagi beli bahan buat bikin nasi kuning spesial besok di kantin!"
-      ],
+      "text": "Eh {player}! Ketemu di Mini Mart nih. Kantin udah tutup, Ibu lagi cari minyak sama daun teh buat masak besok pagi.",
       "expression": "surprised",
       "playerExpression": "happy",
       "choices": [
         {
-          "text": "Sini aku bantu bawain keranjang belanjaan Bu Sri!",
+          "text": "Sini Bu aku bantu bawain keranjangnya ke kasir.",
           "next": "help_sri",
           "effects": [
-            { "type": "add_affinity", "npcId": "npc_sri", "points": 10 },
+            { "type": "add_affinity", "npcId": "npc_sri", "points": 8 },
             { "type": "add_stats", "gains": { "kekuatan": 1 } }
           ]
         },
         {
-          "text": "Apa sih rahasia nasi kuning Bu Sri enak banget?",
+          "text": "Apa sih rahasia sambal nasi kuning Ibu enak banget?",
           "next": "recipe_secret"
         },
         {
-          "text": "Semangat belanja Bu Sri, sampai ketemu besok di kantin!",
+          "text": "Semangat kulakannya ya Bu Sri!",
           "next": "just_browsing"
         }
       ]
@@ -111,7 +160,7 @@
     "help_sri": {
       "id": "help_sri",
       "speaker": "npc",
-      "text": "Aduh makasih banyak ya {player}, rajin dan ramah banget sih! Besok kalau jajan di kantin Ibu kasih sambel ekstra deh, hehe!",
+      "text": "Aduh makasih banyak ya {player}, enteng tangan banget sih kamu! Besok mampir kantin Ibu kasih kerupuk ekstra deh.",
       "next": null,
       "expression": "proud",
       "playerExpression": "happy"
@@ -119,7 +168,7 @@
     "recipe_secret": {
       "id": "recipe_secret",
       "speaker": "npc",
-      "text": "Rahasianya cuma satu, Nak: dimasak pakai bahan segar, nggak pelit bumbu, sama selalu didoain biar anak-anak yang makan makin semangat belajar!",
+      "text": "Rahasianya simpel: jangan pelit bawang merah, uleknya pakai tenaga beneran bukan blender, terus masaknya nggak sambil cemberut!",
       "next": null,
       "expression": "happy",
       "playerExpression": "happy"
@@ -127,7 +176,7 @@
     "buy_food": {
       "id": "buy_food",
       "speaker": "npc",
-      "text": "Nih nasi kuning spesial plus sambel dikit! Habisin ya biar otak makin encer buat ikut pelajaran!",
+      "text": "Ini nasi kuning hangatnya, sambalnya Ibu taruh pinggir. Habisin ya biar nggak lemas di kelas!",
       "next": null,
       "expression": "happy",
       "playerExpression": "happy"
@@ -135,7 +184,7 @@
     "buy_drink": {
       "id": "buy_drink",
       "speaker": "npc",
-      "text": "Seger nih teh manisnya! Makasih ya {player}, sering-sering mampir!",
+      "text": "Segar nih es tehnya. Makasih ya {player}, uang pas pula, enak Ibu nggak usah cari kembalian!",
       "next": null,
       "expression": "happy",
       "playerExpression": "happy"
@@ -143,7 +192,7 @@
     "just_browsing": {
       "id": "just_browsing",
       "speaker": "npc",
-      "text": "Santai aja Nak! Kapan pun butuh jajan hemat, Ibu Sri siap melayani!",
+      "text": "Santai aja, Nak. Kalau perut udah bunyi tinggal balik ke meja Ibu Sri.",
       "next": null,
       "expression": "happy",
       "playerExpression": "neutral"

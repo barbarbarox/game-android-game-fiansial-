@@ -16,14 +16,14 @@
       "camera": "zoom_in_slow",
       "speaker": "Narator",
       "speakerType": "narrator",
-      "text": "Senja keemasan menyelimuti langit Kota Harmoni. Rasanya baru kemarin kamu bangun pagi di kamar rumah orang tua sambil memegang uang saku pertama di kelas 12 SMA..."
+      "text": "Senja keemasan turun pelan di langit Kampung Halaman dan Pusat Kota. Rasanya baru kemarin kamu bangun pagi di kamar rumah orang tua sambil memegang uang saku pertama di kelas 12 SMA..."
     },
     {
       "id": "b2",
       "image": "assets/stories/ch3_scene2_newchapter_{gender}.webp",
       "speaker": "{player}",
       "speakerType": "player",
-      "text": "Banyak banget yang udah kulalui: belajar nyusun anggaran dari nol, nahan godaan FOMO, jaga kesehatan di Gym, berdoa di Masjid, sampai akhirnya bisa berdiri di Pusat Kota Harmoni ini."
+      "text": "Banyak banget yang udah kulalui: belajar nyusun anggaran dari nol, nahan godaan ikut-ikutan, latihan di Gym, duduk tenang di Masjid Kampung, sampai akhirnya bisa berdiri sendiri di Pusat Kota ini."
     },
     {
       "id": "b3",
@@ -40,6 +40,22 @@
       "speaker": "Bu Ratna",
       "speakerType": "npc",
       "text": "Ibu juga saksi mata perjalananmu di Pusat Kota, {player}. Belajar mengatur uang sewa, kerja keras, dan tetap ramah ke semua warga — nggak semua anak muda sanggup sekuat kamu."
+    },
+    {
+      "id": "b4_amb_kuliah",
+      "image": "assets/stories/ch4_pusat_kota_{gender}.webp",
+      "ifFlagEquals": { "key": "post_sma_ambition", "value": "kuliah" },
+      "speaker": "Kak Nadia",
+      "speakerType": "npc",
+      "text": "Ingat nggak waktu hari pertama turun dari bus kamu bilang mau ngejar prestasi di Universitas Harmoni? Lihat dirimu sekarang—nggak cuma ngomong, tapi beneran kamu jalani!"
+    },
+    {
+      "id": "b4_amb_kerja",
+      "image": "assets/stories/ch4_pusat_kota_{gender}.webp",
+      "ifFlagEquals": { "key": "post_sma_ambition", "value": "kerja" },
+      "speaker": "Pak Hendra",
+      "speakerType": "npc",
+      "text": "Saya ingat hari pertama kamu bilang mau langsung bekerja mandiri. Tidak banyak lulusan baru yang sanggup menepati omongannya sendiri—kamu membuktikannya."
     },
     {
       "id": "b5",

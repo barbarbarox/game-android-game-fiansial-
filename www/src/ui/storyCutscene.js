@@ -500,6 +500,11 @@ export async function playStoryChapter(chapterOrFile, store, onComplete = null, 
       if (choice.effects.flag && choice.effects.flag.key) {
         nextFlags[choice.effects.flag.key] = choice.effects.flag.value ?? true;
       }
+      if (choice.effects.flags && typeof choice.effects.flags === 'object') {
+        for (const [fk, fv] of Object.entries(choice.effects.flags)) {
+          nextFlags[fk] = fv;
+        }
+      }
 
       if (choice.effects.stats) {
         const housing = getHousingInfo(cur.housing);
@@ -510,13 +515,12 @@ export async function playStoryChapter(chapterOrFile, store, onComplete = null, 
       }
 
       if (choice.effects.affinity) {
-        const day = cur.clock?.day || 1;
         for (const [npcId, pts] of Object.entries(choice.effects.affinity)) {
-          const aRes = addAffinityPoints(nextAffinity, npcId, pts, day, 'choice');
+          const aRes = addAffinityPoints(nextAffinity, npcId, pts, cur.clock, 'story');
           nextAffinity = aRes.affinity;
         }
         audioManager.playSfx('affinity_up');
-        toastParts.push('Keakraban Naik!');
+        toastParts.push('Hubungan Berubah');
       }
 
       store.setState({
@@ -555,6 +559,10 @@ export async function playStoryChapter(chapterOrFile, store, onComplete = null, 
         continue;
       }
       if (candidate?.ifNotFlag && curFlags[candidate.ifNotFlag]) {
+        idx++;
+        continue;
+      }
+      if (candidate?.ifFlagEquals && curFlags[candidate.ifFlagEquals.key] !== candidate.ifFlagEquals.value) {
         idx++;
         continue;
       }

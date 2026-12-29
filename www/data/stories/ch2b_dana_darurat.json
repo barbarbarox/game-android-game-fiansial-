@@ -15,7 +15,7 @@
       "camera": "zoom_in_slow",
       "speaker": "Narator",
       "speakerType": "narrator",
-      "text": "Hujan turun rintik-rintik malam ini di Kota Harmoni. Saat melangkah keluar kamar, kamu mendengar Ayah dan Ibu berbicara pelan di meja makan dengan raut wajah sedikit cemas."
+      "text": "Hujan turun rintik-rintik malam ini di Kampung Halaman. Saat melangkah keluar kamar, kamu mendengar Ayah dan Ibu berbicara pelan di meja makan dengan raut wajah sedikit cemas."
     },
     {
       "id": "b2",
@@ -101,24 +101,24 @@
           }
         },
         {
-          "text": "Peluk Ayah & Ibu, bantu tenaga di bengkel & jadikan ini tekad membangun Dana Darurat",
+          "text": "Peluk Ayah & Ibu, bantu dorong motor ke bengkel meski tabungan belum cukup",
           "effects": {
             "stats": {
-              "finansial": 3,
+              "finansial": 2,
               "komunikasi": 2
             },
             "affinity": {
-              "npc_ayah": 18,
-              "npc_ibu": 18
+              "npc_ayah": 12,
+              "npc_ibu": 12
             },
-            "flag": {
-              "key": "helped_family_motor",
-              "value": false
+            "flags": {
+              "helped_family_motor": false,
+              "family_crisis_reduced_allowance": true
             }
           },
           "reply": {
             "speaker": "Ayah",
-            "text": "Nggak apa-apa, Nak, uang Ayah masih bisa diusahakan kok. Yang penting kamu sekarang tahu betapa berharganya punya Dana Darurat — suatu hari nanti kamu pasti siap."
+            "text": "Nggak apa-apa, Nak, Ayah coba pinjam dulu ke bengkel sebelah. Cuma bulan depan mungkin uang sakumu agak Ayah kurangi sedikit ya sampai cicilan servisnya lunas."
           }
         }
       ]
@@ -137,7 +137,7 @@
       "camera": "zoom_out_slow",
       "speaker": "Narator",
       "speakerType": "narrator",
-      "text": "Di balik suara hujan malam itu, satu pelajaran tertanam dalam di hatimu: menabung bukan soal pelit, melainkan bentuk kasih sayang untuk melindungi diri sendiri dan orang-orang tercinta."
+      "text": "Hujan di luar jendela perlahan mereda, menyisakan bau tanah basah dan bunyi jam dinding di ruang tamu. Malam ini terasa jauh lebih dewasa daripada kemarin."
     }
   ]
 }

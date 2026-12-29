@@ -24,14 +24,14 @@
       "camera": "zoom_in_slow",
       "speaker": "Coach Tegar",
       "speakerType": "npc",
-      "text": "Kerja bagus hari ini, {player}! Duduk dulu, ambil minum. Melihat konsistensimu latihan dan ngatur hidup bikin Coach keingat masa muda dulu waktu pertama kali merintis Gym Harmoni ini."
+      "text": "Kerja bagus hari ini, {player}! Duduk dulu, ambil minum. Melihat konsistensimu latihan dan ngatur hidup bikin Coach keingat masa muda dulu waktu pertama kali merintis Gym Kampung ini."
     },
     {
       "id": "b2",
       "image": "assets/stories/intro_gym_{gender}.webp",
       "speaker": "{player}",
       "speakerType": "player",
-      "text": "Wah, Gym Harmoni selengkap ini dulunya mulai dari nol ya, Coach? Gimana ceritanya?"
+      "text": "Wah, Gym Kampung selengkap ini dulunya mulai dari nol ya, Coach? Gimana ceritanya?"
     },
     {
       "id": "b3",
@@ -54,7 +54,7 @@
       "camera": "zoom_out_slow",
       "speaker": "Narator",
       "speakerType": "narrator",
-      "text": "Coach Tegar membagikan program pernapasan & stamina rahasianya khusus untukmu! Kapasitas Maksimal Energimu meningkat +10 secara permanen!"
+      "text": "Coach Tegar membagikan teknik pernapasan dan latihan stamina andalannya kepadamu. Napas terasa lebih panjang—kapasitas energimu meningkat secara permanen."
     }
   ]
 }

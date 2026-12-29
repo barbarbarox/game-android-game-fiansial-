@@ -84,9 +84,11 @@ export function canAccessLocation(state, mapId) {
 }
 
 /**
- * Check if player can take the SMA Graduation Exam / transition to Post-SMA.
- * Naturally unlocks at Month 2 Day 1, OR via Fast-Track Akselerasi once
- * player reaches Day 10+ AND average stat >= 24 so Bab 1.5 & Bab 2.5 have space to breathe!
+ * Check if player can take the SMA Graduation Exam / transition to Post-SMA (v14.0 Realistic Pacing).
+ * Requires at least entering Month 2 (Agustus Tahun 1, after first Monthly Financial Report):
+ *  - Standard: Month >= 2 AND Day >= 15 (15 Agustus+), OR Month >= 3
+ *  - Prepared Fast-Track: Month >= 2 AND (avgStat >= 26 OR school attendance >= 6)
+ * Prevents unrealistic 10-day graduation in mid-July while staying fun and brisk!
  */
 export function checkGraduationEligibility(state) {
   const ls = normalizeLifeStage(state?.lifeStage, state?.clock);
@@ -95,14 +97,18 @@ export function checkGraduationEligibility(state) {
   }
 
   const clock = state?.clock || {};
-  const totalDays = clock.totalDays ?? ((clock.day || 1) - 1);
   const day = clock.day || 1;
   const month = clock.month || 1;
+  const year = clock.year || 1;
   const stats = state?.stats || {};
   const vals = Object.values(stats).filter(v => typeof v === 'number');
   const avgStat = vals.length ? vals.reduce((a, b) => a + b, 0) / vals.length : 15;
+  const attendance = state?.school?.attendanceCount || 0;
 
-  if (month >= 2 || (Math.max(day, totalDays + 1) >= 10 && avgStat >= 24)) {
+  const reachedFullTerm = year >= 2 || month >= 3 || (month >= 2 && day >= 15);
+  const reachedPreparedFastTrack = month >= 2 && (avgStat >= 26 || attendance >= 6);
+
+  if (reachedFullTerm || reachedPreparedFastTrack) {
     return {
       eligible: true,
       alreadyGraduated: false,
@@ -113,12 +119,31 @@ export function checkGraduationEligibility(state) {
   return {
     eligible: false,
     alreadyGraduated: false,
-    reason: `Jalani masa SMA hingga Bulan 2 (atau Akselerasi: Hari 10+ & rata-rata stat ≥ 24, saat ini Hari ${day} · stat ${Math.round(avgStat)}).`
+    reason: `Selesaikan dulu bulan pertama kelas 12 hingga Bulan 2 (Agustus) dengan rata-rata stat ≥ 26 atau ≥ 6× hadir kelas (saat ini: Bulan ${month} Hari ${day} · stat ${Math.round(avgStat)} · hadir ${attendance}×).`
   };
 }
 
 /**
- * Graduate player from SMA into Post-SMA stage (age -> 18+).
+ * Compute official calendar jump upon graduating SMA:
+ * Advances smoothly to 1 Juli Tahun 2 (06:00) so Age 17 -> 18 matches Tahun 1 -> Tahun 2!
+ */
+export function buildGraduationClock(clock = {}) {
+  const nextYear = Math.max(2, (clock.year || 1) + 1);
+  const totalDays = (nextYear - 1) * 365;
+  return {
+    ...clock,
+    year: nextYear,
+    month: 1,
+    day: 1,
+    timeOfDay: 360,
+    gameMinutes: totalDays * 1440 + 360,
+    totalDays,
+    paused: false
+  };
+}
+
+/**
+ * Graduate player from SMA into Post-SMA stage (age -> 18+, synced to Tahun 2!).
  */
 export function graduateToPostSMA(lifeStage, stats, clock = {}) {
   const cur = normalizeLifeStage(lifeStage, clock);
@@ -128,6 +153,7 @@ export function graduateToPostSMA(lifeStage, stats, clock = {}) {
     age: Math.max(18, cur.age + 1),
     graduatedDay: clock.day || 1,
     graduatedMonth: clock.month || 1,
+    graduatedYear: clock.year || 1,
     graduationExamReady: false,
     smaSummarySnapshot: { ...(stats || {}) }
   };

@@ -121,6 +121,9 @@ export const PART_TIME_JOBS = [
   }
 ];
 
+export const REQUIRED_MONTHLY_SHIFTS = 6;
+export const BASE_SALARY_RATIO = 0.6;
+
 export function createCareerState() {
   return {
     pathway: null,           // null | 'kuliah' | 'kerja'
@@ -130,7 +133,9 @@ export function createCareerState() {
     partTimeJobId: null,     // optional part-time job while in college
     partTimeTitle: null,
     shiftsCompleted: 0,
+    shiftsThisMonth: 0,
     classesAttended: 0,
+    classesThisMonth: 0,
     lastSalaryMonth: 0,
     lastTuitionPaidMonth: 0,
     tuitionOverdue: false
@@ -140,7 +145,38 @@ export function createCareerState() {
 export function normalizeCareer(raw) {
   const def = createCareerState();
   if (!raw || typeof raw !== 'object') return def;
-  return { ...def, ...raw };
+  return {
+    ...def,
+    ...raw,
+    shiftsCompleted: Math.max(0, Math.round(raw.shiftsCompleted || 0)),
+    shiftsThisMonth: Math.max(0, Math.round(raw.shiftsThisMonth || 0)),
+    classesAttended: Math.max(0, Math.round(raw.classesAttended || 0)),
+    classesThisMonth: Math.max(0, Math.round(raw.classesThisMonth || 0))
+  };
+}
+
+/**
+ * Compute hybrid monthly base salary payout for a full-time employee at month rollover:
+ *  - >= 6 shifts completed this month -> 100% of Base Salary (60% of monthlySalary)
+ *  - 3..5 shifts completed -> pro-rata share of Base Salary
+ *  - < 3 shifts -> Rp0 (attendance warning from HR)
+ * Note: Individual shifts ALSO pay immediate daily shiftPay upon completion!
+ */
+export function computeMonthlyBaseSalary(careerState) {
+  const c = normalizeCareer(careerState);
+  if (!c.jobId) return { amount: 0, tier: 'none', shifts: c.shiftsThisMonth, required: REQUIRED_MONTHLY_SHIFTS, job: null };
+  const job = FULL_TIME_JOBS.find(j => j.id === c.jobId);
+  if (!job) return { amount: 0, tier: 'none', shifts: c.shiftsThisMonth, required: REQUIRED_MONTHLY_SHIFTS, job: null };
+
+  const fullBase = Math.round(job.monthlySalary * BASE_SALARY_RATIO);
+  if (c.shiftsThisMonth >= REQUIRED_MONTHLY_SHIFTS) {
+    return { amount: fullBase, tier: 'full', shifts: c.shiftsThisMonth, required: REQUIRED_MONTHLY_SHIFTS, job };
+  }
+  if (c.shiftsThisMonth >= 3) {
+    const prorated = Math.round((fullBase * c.shiftsThisMonth) / REQUIRED_MONTHLY_SHIFTS / 10000) * 10000;
+    return { amount: prorated, tier: 'prorata', shifts: c.shiftsThisMonth, required: REQUIRED_MONTHLY_SHIFTS, job };
+  }
+  return { amount: 0, tier: 'warning', shifts: c.shiftsThisMonth, required: REQUIRED_MONTHLY_SHIFTS, job };
 }
 
 /** Check if player stats satisfy a requirement object like { kecerdasan: 45, finansial: 40 }. */

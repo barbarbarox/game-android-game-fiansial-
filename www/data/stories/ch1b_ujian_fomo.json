@@ -115,7 +115,7 @@
           }
         },
         {
-          "text": "Tolak dengan sopan — prioritaskan target tabungan masa depan",
+          "text": "Tolak dengan jujur — tahan pengeluaran demi target tabungan",
           "effects": {
             "stats": {
               "finansial": 4,
@@ -123,7 +123,7 @@
             },
             "affinity": {
               "npc_rani": 15,
-              "npc_budi": 5
+              "npc_budi": -5
             },
             "flag": {
               "key": "fomo_choice",
@@ -132,7 +132,7 @@
           },
           "reply": {
             "speaker": "Budi",
-            "text": "Yah, agak sedih sih nggak bareng... tapi jujur salut juga sama disiplinmu, {player}. Gue doain tabunganmu cepet tembus target ya, nanti gue traktir es teh pas menang!"
+            "text": "Duh… seriusan lu nggak ikut? Yaudah deh, terserah lu aja. Agak nggak asik sih kalau nggak lengkap, tapi ya duit-duit lu sendiri juga."
           }
         }
       ]
@@ -143,7 +143,7 @@
       "camera": "zoom_out_slow",
       "speaker": "Narator",
       "speakerType": "narrator",
-      "text": "Ujian terbesar keuangan remaja sering kali bukan kebutuhan mendesak, melainkan rasa takut ketinggalan tren (FOMO). Pilihanmu hari ini tercatat dalam perjalanan kedewasaanmu."
+      "text": "Sore itu lampu arcade menyala di belakang punggung kalian. Di antara suara mesin yang ramai, kamu berjalan pulang sambil memikirkan keputusan yang baru saja diambil."
     }
   ]
 }

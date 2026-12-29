@@ -4,60 +4,96 @@
   "npcName": "Bu Ratna",
   "portrait": "assets/portraits/portrait_bu_ratna.webp",
   "contextNodes": [
+    { "rentOverdue": true, "nodeId": "start_overdue" },
     { "maps": ["apartemen"], "nodeId": "start_apartemen" },
     { "maps": ["kota_pusat"], "nodeId": "start_kota" },
     { "maps": ["hunian_kos"], "nodeId": "start" }
   ],
   "timeGreetings": {
-    "pagi": "Pagi, {player}! Udah rapi aja nih anak mandiri!",
-    "siang": "Siang, {player}! Gimana aktivitas hari ini?",
-    "sore": "Sore, {player}! Capek ya seharian di luar?",
-    "malam": "Malam, {player}! Jangan lupa kunci pintu sebelum tidur ya."
+    "pagi": "Pagi, {player}. Jangan lupa matiin kipas kalau keluar kamar ya.",
+    "siang": "Siang, {player}. Panas bener hari ini.",
+    "sore": "Sore, {player}. Baru balik dari luar?",
+    "malam": "Malam, {player}. Gerbang depan Ibu kunci jam sebelas ya."
   },
   "variedChats": [
     {
-      "text": "Kunci utama hidup ngekos tuh satu, Nak: selalu pisahin uang sewa bulanan begitu gajian atau awal bulan. Jangan dipakai jajan dulu ya!",
-      "expression": "proud",
+      "text": "Tadi pagi kamar ujung lupa matiin keran kamar mandi, untung Ibu keburu denger suara airnya. Jadi ibu kos tuh kupingnya harus setajam radar.",
+      "expression": "surprised",
       "playerExpression": "happy"
     },
     {
-      "text": "Kalau kamarmu rapi dan nyaman, semangat belajar sama kerja juga ikut naik. Makanya Kos Eksklusif dan Apartemen Studio bikin bonus latihan makin terasa!",
+      "text": "Minggu lalu tukang barusan benerin talang atap belakang biar nggak rembes pas hujan. Biar penghuni kos tidurnya nyenyak nggak sambil tadah ember.",
       "expression": "happy",
       "playerExpression": "happy"
     },
     {
-      "text": "Ibu paling senang lihat anak muda yang baru lulus SMA udah berani atur rumah tangganya sendiri. Kalau ada kendala fasilitas, langsung bilang Bu Ratna ya!",
-      "expression": "proud",
+      "text": "Beda ya anak kos zaman dulu sama sekarang. Dulu kalau lapar malam-malam masak nasi bareng di lorong; sekarang semua serba pesan lewat HP—tapi tetep aja tagihan tanggal satu nggak bisa ditawar, hehe.",
+      "expression": "thinking",
       "playerExpression": "happy"
     }
   ],
   "nodes": {
+    "start_overdue": {
+      "id": "start_overdue",
+      "speaker": "npc",
+      "skipTimeGreeting": true,
+      "text": "{player}, maaf Ibu harus bicara tegas sebentar. Sewa hunianmu bulan ini masih menunggak di catatan Ibu. Ibu tahu merintis itu nggak gampang, tapi tagihan listrik sama air tetap jalan tiap bulan. Segera lunasi lewat aplikasi Karier & Kos di HP, atau kalau terlalu berat kamu bisa pindah ke kelas kos yang lebih hemat dulu ya.",
+      "expression": "thinking",
+      "playerExpression": "surprised",
+      "choices": [
+        {
+          "text": "Maaf Bu Ratna, saya cek & urus pelunasan sewa di HP sekarang.",
+          "badge": "Buka Karier & Kos",
+          "next": null,
+          "effects": [{ "type": "open_karier" }]
+        },
+        {
+          "text": "Terima kasih sudah mengingatkan dengan baik, Bu. Saya segera bereskan.",
+          "next": "overdue_ack"
+        }
+      ]
+    },
+    "overdue_ack": {
+      "id": "overdue_ack",
+      "speaker": "npc",
+      "text": "Iya Nak, Ibu pegang omonganmu ya. Kalau memang bulan ini lagi sempit, nggak usah gengsi turun ke Kos Sederhana dulu sampai gajian stabil.",
+      "next": null,
+      "expression": "neutral",
+      "playerExpression": "thinking"
+    },
     "start": {
       "id": "start",
       "speaker": "npc",
-      "text": "Halo {player}! Nyaman kan tinggal di Rumah Kos Harmoni? Ibu barusan cek kebersihan koridor & buku tagihan bulanan nih.",
+      "text": "Eh {player}. Koridor barusan Ibu pel, jadi agak licin dikit. Kamar aman? Kipas sama lampu nggak ada yang kedip-kedip kan?",
       "textVariants": [
-        "Halo {player}! Nyaman kan tinggal di Rumah Kos Harmoni? Ibu barusan cek kebersihan koridor & buku tagihan bulanan nih.",
-        "Eh {player}, kipas sama meja belajarnya aman kan? Kalau mau upgrade ke Kos Eksklusif AC atau Apartemen Studio tinggal buka HP ya!"
+        "Eh {player}. Kamar aman kan? Kalau ada kran bocor atau lampu mati langsung bilang Ibu ya, jangan didiemin.",
+        "Halo {player}. Ibu barusan rapihin buku catatan sewa bulan ini. Kalau mau pindah kelas kamar atau cek status hunian tinggal buka HP ya."
       ],
       "expression": "happy",
       "playerExpression": "happy",
       "choices": [
         {
-          "text": "Bu Ratna, aku mau cek opsi sewa Kos & Apartemen di HP!",
+          "text": "Saya mau cek opsi sewa Kos & Apartemen di HP, Bu.",
+          "badge": "Karier & Kos",
           "next": null,
           "effects": [{ "type": "open_karier" }]
         },
         {
-          "text": "Bagi tips mengatur biaya kos & makan harian dong Bu!",
+          "text": "Bu Ratna punya tips biar biaya anak kos nggak jebol di tengah bulan?",
           "next": "tips_kos",
           "effects": [
-            { "type": "add_affinity", "npcId": "npc_bu_ratna", "points": 8 },
+            { "type": "add_affinity", "npcId": "npc_bu_ratna", "points": 7 },
             { "type": "add_stats", "gains": { "finansial": 1 } }
           ]
         },
         {
-          "text": "Kamar aman banget kok Bu, aku istirahat dulu ya!",
+          "text": "Bu Ratna kelihatan cerewet tapi sebenernya perhatian banget ke anak-anak kos ya…",
+          "showIf": { "minAffinityStage": 5 },
+          "next": "stage5_story",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_bu_ratna", "points": 8 }]
+        },
+        {
+          "text": "Kamar aman semua Bu, saya masuk dulu ya.",
           "next": "bye_ratna"
         }
       ]
@@ -66,25 +102,31 @@
       "id": "start_apartemen",
       "speaker": "npc",
       "prependTimeGreeting": true,
-      "text": "Selamat datang di Apartemen Studio Harmoni, {player}! Punya dapur pribadi gini bikin kamu bisa masak gratis setiap hari sambil hemat besar lho!",
+      "text": "Pintu Apartemen Studio aman ya, {player}? Enak kan punya dapur sendiri—bau tumisannya aja udah bikin hemat ongkos makan harian.",
       "expression": "proud",
       "playerExpression": "happy",
       "choices": [
         {
-          "text": "Aku mau cek status sewa & fasilitas hunian di HP, Bu.",
+          "text": "Cek status sewa & fasilitas hunian di HP, Bu.",
+          "badge": "Karier & Kos",
           "next": null,
           "effects": [{ "type": "open_karier" }]
         },
         {
-          "text": "Bener banget Bu! Masak sendiri di apartemen bikin pengeluaran makan turun drastis!",
+          "text": "Bener banget Bu, bisa masak sendiri bikin pengeluaran jauh lebih terkontrol.",
           "next": "apt_praise",
           "effects": [
-            { "type": "add_affinity", "npcId": "npc_bu_ratna", "points": 10 },
+            { "type": "add_affinity", "npcId": "npc_bu_ratna", "points": 8 },
             { "type": "add_stats", "gains": { "finansial": 1 } }
           ]
         },
         {
-          "text": "Makasih udah jaga apartemen selalu rapi ya Bu Ratna!",
+          "text": "Bu Ratna selalu sigap banget ngurus gedung ini, makasih ya Bu!",
+          "showIf": { "minAffinityStage": 5 },
+          "next": "stage5_story"
+        },
+        {
+          "text": "Aman Bu Ratna, saya istirahat dulu.",
           "next": "bye_ratna"
         }
       ]
@@ -93,25 +135,33 @@
       "id": "start_kota",
       "speaker": "npc",
       "skipTimeGreeting": true,
-      "text": "Eh {player}! Ketemu di Pusat Kota! Ibu lagi jalan cek lingkungan sekitar Kos sama Apartemen. Kamu lagi mau ke Kampus atau Kantor nih?",
+      "text": "Eh {player}! Ketemu di luar juga. Ibu barusan belanja buah segar di pasar kota—nanti kalau mampir kos, ambil jeruknya di meja depan ya.",
       "expression": "surprised",
       "playerExpression": "happy",
       "choices": [
         {
-          "text": "Lagi muter Pusat Kota sambil ngecek rencana hidup mandiri nih Bu!",
+          "text": "Wah makasih banyak Bu Ratna, baik banget!",
           "next": "kota_chat",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_bu_ratna", "points": 8 }]
+          "effects": [{ "type": "add_affinity", "npcId": "npc_bu_ratna", "points": 7 }]
         },
         {
-          "text": "Hati-hati di jalan ya Bu Ratna, sampai ketemu di hunian!",
+          "text": "Hati-hati di jalan ya Bu, sampai ketemu nanti.",
           "next": "bye_ratna"
         }
       ]
     },
+    "stage5_story": {
+      "id": "stage5_story",
+      "speaker": "npc",
+      "text": "Haha, ketahuan juga ya galaknya cuma di depan doang? Dulu waktu masih muda, Ibu pernah merantau sendirian tanpa kenal siapa-siapa dan sakit demam di kamar kos sempit. Sejak punya rumah kos sendiri, Ibu janji anak-anak rantau di sini boleh Ibu omelin soal matiin lampu, tapi nggak boleh merasa sendirian. Kamu udah Ibu anggap kayak keluarga sendiri, {player}.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
     "tips_kos": {
       "id": "tips_kos",
       "speaker": "npc",
-      "text": "Aturan emas anak kos: biaya tempat tinggal idealnya jangan lebih dari 30% pemasukan bulananmu. Jadi sesuaikan pilihan Kos Sederhana, Kos AC, atau Apartemen sama gaji ya!",
+      "text": "Begitu terima gaji, langsung pisahin uang sewa di paling depan sebelum nyentuh yang lain. Cari kamar yang sesuai isi dompet—kalau sewa terlalu mepet sampai nggak sisa buat makan layak, yang capek badanmu sendiri.",
       "next": null,
       "expression": "thinking",
       "playerExpression": "happy"
@@ -119,7 +169,7 @@
     "apt_praise": {
       "id": "apt_praise",
       "speaker": "npc",
-      "text": "Nah, itu dia mindset orang sukses! Apartemen memang sewanya lebih tinggi, tapi kalau dimaksimalkan buat masak sendiri & fokus belajar/kerja, hasilnya sepadan banget!",
+      "text": "Nah, itu baru cerdas! Nyaman buat istirahat, rapi buat belajar, tapi dapurnya dipakai beneran buat masak bukan cuma buat pajangan.",
       "next": null,
       "expression": "proud",
       "playerExpression": "proud"
@@ -127,7 +177,7 @@
     "kota_chat": {
       "id": "kota_chat",
       "speaker": "npc",
-      "text": "Semangat terus ya {player}! Kalau sudah lulus SMA dan butuh tempat tinggal nyaman dekat kampus dan kantor, pintu Kos & Apartemen Bu Ratna selalu terbuka!",
+      "text": "Sama-sama, Nak! Anak muda yang tinggal jauh dari orang tua harus tetap makan buah biar nggak gampang tumbang.",
       "next": null,
       "expression": "happy",
       "playerExpression": "happy"
@@ -135,7 +185,7 @@
     "bye_ratna": {
       "id": "bye_ratna",
       "speaker": "npc",
-      "text": "Sip, semangat terus ya Nak! Jangan lupa cek tanggal jatuh tempo sewa tiap awal bulan biar bebas tunggakan!",
+      "text": "Sip. Ingat matiin lampu sama keran air sebelum keluar ya!",
       "next": null,
       "expression": "happy",
       "playerExpression": "happy"

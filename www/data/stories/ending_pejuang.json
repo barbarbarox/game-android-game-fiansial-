@@ -1,7 +1,7 @@
 {
   "id": "ending_pejuang",
   "number": "Ending III",
-  "title": "Pejuang Mandiri & Sahabat Kota Harmoni",
+  "title": "Pejuang Mandiri & Sahabat Kampung Halaman",
   "bgm": "story_emotional",
   "beats": [
     {
@@ -10,7 +10,7 @@
       "camera": "zoom_in_slow",
       "speaker": "Narator",
       "speakerType": "narrator",
-      "text": "Lampu-lampu Taman Kota Harmoni mulai menyala keemasan di bawah langit senja. Di sekeliling air mancur, keluarga dan sahabat-sahabat terbaikmu berkumpul mengangkat gelas es teh untuk merayakan perjalananmu."
+      "text": "Lampu-lampu taman mulai menyala keemasan di bawah langit senja. Di sekeliling air mancur, keluarga dan sahabat-sahabat terbaikmu berkumpul mengangkat gelas es teh untuk merayakan perjalananmu."
     },
     {
       "id": "b2",
@@ -25,7 +25,7 @@
       "camera": "pan_right",
       "speaker": "Ibu",
       "speakerType": "npc",
-      "text": "Ibu sama Ayah bahagia sekali lihat kamu tumbuh bukan cuma jadi anak yang mandiri, tapi juga rendah hati, hangat, dan disayang banyak orang di Kota Harmoni ini, Nak."
+      "text": "Ibu sama Ayah bahagia sekali lihat kamu tumbuh bukan cuma jadi anak yang mandiri, tapi juga rendah hati, hangat, dan disayang banyak orang di Kampung Halaman ini, Nak."
     },
     {
       "id": "b4",

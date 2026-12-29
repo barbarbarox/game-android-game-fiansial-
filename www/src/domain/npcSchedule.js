@@ -107,7 +107,7 @@ export const NPC_SPAWN_META = {
   npc_coach_tegar: {
     id: 'npc_coach_tegar',
     name: 'Coach Tegar',
-    role: 'Pelatih Gym Harmoni',
+    role: 'Pelatih Gym Kampung',
     assetId: 'npc_coach_tegar',
     dialogId: 'dia_coach_gym'
   },
@@ -189,7 +189,7 @@ export const NPC_SCHEDULES = {
     { days: 'weekday', start: h(0, 0), end: h(5, 0), mapId: 'home', x: 14.3, y: 4.9, activity: 'Tertidur pulas di kamar', sleeping: true, bedSide: 'right' },
     // Sabtu-Minggu: rumah -> masjid siang -> rumah -> tidur 22:00
     { days: 'weekend', start: h(5, 0), end: h(11, 30), mapId: 'home', x: 12, y: 15.5, activity: 'Santai akhir pekan di rumah' },
-    { days: 'weekend', start: h(11, 30), end: h(13, 30), mapId: 'masjid', x: 6, y: 12.5, activity: 'Beribadah di Masjid Al-Harmoni' },
+    { days: 'weekend', start: h(11, 30), end: h(13, 30), mapId: 'masjid', x: 6, y: 12.5, activity: 'Beribadah di Masjid Kampung' },
     { days: 'weekend', start: h(13, 30), end: h(22, 0), mapId: 'home', x: 12, y: 15.5, activity: 'Kumpul keluarga di rumah' },
     { days: 'weekend', start: h(22, 0), end: h(24, 0), mapId: 'home', x: 14.3, y: 4.9, activity: 'Tertidur pulas di kamar', sleeping: true, bedSide: 'right' },
     { days: 'weekend', start: h(0, 0), end: h(5, 0), mapId: 'home', x: 14.3, y: 4.9, activity: 'Tertidur pulas di kamar', sleeping: true, bedSide: 'right' }
@@ -209,7 +209,7 @@ export const NPC_SCHEDULES = {
   ],
 
   npc_bang_dodi: [
-    { days: 'all', start: h(6, 0), end: h(23, 0), mapId: 'spbu', x: 7, y: 5, activity: 'Bertugas mengisi BBM di SPBU Harmoni' }
+    { days: 'all', start: h(6, 0), end: h(23, 0), mapId: 'spbu', x: 7, y: 5, activity: 'Bertugas mengisi BBM di SPBU Kampung' }
   ],
 
   npc_operator_game: [
@@ -250,6 +250,30 @@ export const NPC_SCHEDULES = {
     { days: 'weekday', start: h(7, 0), end: h(17, 30), mapId: 'kampus', x: 15.5, y: 6.0, activity: 'Membimbing mahasiswa & asistensi di Kampus' },
     { days: 'weekday', start: h(17, 30), end: h(20, 0), mapId: 'kota_pusat', x: 18, y: 14, activity: 'Diskusi komunitas mahasiswa di Pusat Kota' },
     { days: 'weekend', start: h(8, 30), end: h(16, 0), mapId: 'kampus', x: 15.5, y: 6.0, activity: 'Menyiapkan materi riset & beasiswa di Kampus' }
+  ]
+};
+
+/**
+ * Post-SMA Evolved Schedules (v14.0): Once the player graduates SMA, Budi & Rani
+ * graduate too! They stop attending SMA classes every morning and move into their
+ * real Post-SMA routines (Budi as event/arcade crew & Pusat Kota visitor; Rani as college student!).
+ */
+export const POST_SMA_SCHEDULES = {
+  npc_budi: [
+    { days: 'weekday', start: h(8, 0), end: h(12, 30), mapId: 'kota_pusat', x: 28, y: 15, activity: 'Kerja paruh waktu & antar perlengkapan event di Pusat Kota' },
+    { days: 'weekday', start: h(12, 30), end: h(15, 30), mapId: 'town_hub', x: 25.4, y: 14.4, activity: 'Jajan siang & santai di tenda PKL Kampung Halaman' },
+    { days: 'weekday', start: h(15, 30), end: h(21, 30), mapId: 'game_center', x: 10.5, y: 6.0, activity: 'Bantu Kak Riko jadi kru turnamen di Pixel Arena' },
+    { days: 'weekend', start: h(8, 0), end: h(12, 0), mapId: 'gym', x: 11, y: 11, activity: 'Latihan kebugaran akhir pekan di Gym Kampung' },
+    { days: 'weekend', start: h(12, 0), end: h(14, 30), mapId: 'town_hub', x: 30.4, y: 21.5, activity: 'Main bola bareng anak kampung di Lapangan' },
+    { days: 'weekend', start: h(14, 30), end: h(21, 0), mapId: 'game_center', x: 10.5, y: 6.0, activity: 'Nongkrong & mabar akhir pekan di Pixel Arena' }
+  ],
+  npc_rani: [
+    { days: 'weekday', start: h(7, 30), end: h(14, 30), mapId: 'kampus', x: 11.5, y: 8.5, activity: 'Mengikuti perkuliahan & diskusi di Universitas' },
+    { days: 'weekday', start: h(14, 30), end: h(17, 30), mapId: 'kota_pusat', x: 22, y: 17, activity: 'Mengerjakan tugas kuliah & santai di Taman Pusat Kota' },
+    { days: 'weekday', start: h(17, 30), end: h(20, 30), mapId: 'game_center', x: 8.5, y: 6.0, activity: 'Refreshing main rhythm habis kuliah di Pixel Arena' },
+    { days: 'weekend', start: h(9, 0), end: h(13, 0), mapId: 'toko_kosmetik', x: 9.5, y: 6.5, activity: 'Cari skincare hemat di Toko Cantik' },
+    { days: 'weekend', start: h(13, 0), end: h(16, 0), mapId: 'kota_pusat', x: 22, y: 17, activity: 'Jalan santai akhir pekan di Pusat Kota' },
+    { days: 'weekend', start: h(16, 0), end: h(20, 0), mapId: 'game_center', x: 8.5, y: 6.0, activity: 'Mabar sore bareng sahabat di Pixel Arena' }
   ]
 };
 
@@ -304,16 +328,17 @@ export function getNpcLocation(npcId, clock = {}, options = {}) {
       return { npcId, mapId: 'toko_kosmetik', x: 14, y: 9, activity: 'Melayani di Toko Cantik', mapLabel: MAP_LABELS.toko_kosmetik };
     }
     if (npcId === 'npc_bang_dodi' && sid === 'T17') {
-      return { npcId, mapId: 'spbu', x: 7, y: 5, activity: 'Bertugas di SPBU Harmoni', mapLabel: MAP_LABELS.spbu };
+      return { npcId, mapId: 'spbu', x: 7, y: 5, activity: 'Bertugas di SPBU Kampung', mapLabel: MAP_LABELS.spbu };
     }
   }
 
-  const slots = NPC_SCHEDULES[npcId];
+  const isPostSma = options?.lifeStage === 'post_sma';
+  const slots = (isPostSma && POST_SMA_SCHEDULES[npcId]) ? POST_SMA_SCHEDULES[npcId] : NPC_SCHEDULES[npcId];
   if (!slots) return null;
 
   const introGate = NPC_INTRO_GATES[npcId];
   const hasIntroFilter = Array.isArray(options.seenChapters);
-  const needsIntro = Boolean(introGate && hasIntroFilter && !options.seenChapters.includes(introGate.chapterId));
+  const needsIntro = !isPostSma && Boolean(introGate && hasIntroFilter && !options.seenChapters.includes(introGate.chapterId));
 
   for (const slot of slots) {
     if (matchesDayRule(slot.days, dayOfWeek) && minuteOfDay >= slot.start && minuteOfDay < slot.end) {

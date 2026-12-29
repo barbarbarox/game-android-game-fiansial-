@@ -1321,7 +1321,8 @@ export class MapManager {
       options: {
         tutorialActive: Boolean(this.scene._tutorialManager?.isActive?.()),
         tutorialStepId: tutStep?.id || '',
-        seenChapters: st.story?.seenChapters || []
+        seenChapters: st.story?.seenChapters || [],
+        lifeStage: st.lifeStage?.stage || 'sma'
       }
     };
   }

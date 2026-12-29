@@ -48,9 +48,11 @@ export function showMonthlyReportModal(container, state, targetMonth, opts = {})
   const monthNum = Math.max(1, Number(targetMonth) || state?.clock?.month || 1);
   const yearNum = Math.max(1, Number(state?.clock?.year) || 1);
   const monthLabel = `${getMonthName(monthNum)} Tahun ${yearNum}`;
-  const summary = evaluateMonth(state?.ledger, monthNum, { categories: REPORT_CATEGORIES });
+  const summary = evaluateMonth(state?.ledger, monthNum, { categories: REPORT_CATEGORIES }, state?.budget);
   const cash = getCash(state?.ledger);
   const savings = getSavings(state?.ledger);
+  const bRep = summary.budgetReport || { hasBudget: false, adherenceScore: 1, overBudgetCategories: [], rows: [] };
+  const adherencePct = Math.round((bRep.adherenceScore ?? 1) * 100);
 
   const savingsRatePct = summary.income > 0
     ? Math.max(0, Math.round((Math.max(0, summary.netSaved) / summary.income) * 100))
@@ -61,21 +63,23 @@ export function showMonthlyReportModal(container, state, targetMonth, opts = {})
   let gradeColor = '#2E8B57';
   let tipText = 'Pengelolaanmu cukup stabil! Coba sisihkan minimal 20% pemasukan ke tabungan setiap awal bulan.';
 
-  if (summary.income > 0 && savingsRatePct >= 25 && cash > 0) {
+  if (summary.income > 0 && savingsRatePct >= 25 && cash > 0 && (!bRep.hasBudget || bRep.adherenceScore >= 0.75)) {
     grade = 'A';
     gradeLabel = 'Sangat Baik';
     gradeColor = '#2E8B57';
-    tipText = 'Luar biasa! Disiplin menabungmu tinggi dan arus kas sangat sehat. Modal bagus untuk masa depan!';
+    tipText = 'Luar biasa! Disiplin menabung & kepatuhan anggaranmu tinggi, arus kas sehat untuk melangkah lebih jauh.';
   } else if (summary.income > 0 && savingsRatePct >= 10 && cash > 0) {
     grade = 'B';
     gradeLabel = 'Cukup Baik';
     gradeColor = '#2B78C4';
-    tipText = 'Bagus! Pengeluaranmu masih terkendali. Perhatikan pos jajan & hiburan agar tabungan tumbuh makin cepat.';
-  } else if (summary.expense > summary.income) {
+    tipText = bRep.overBudgetCategories?.length
+      ? `Arus kas aman, tapi pos ${bRep.overBudgetCategories.join(', ')} melewati batas anggaran bulan ini.`
+      : 'Bagus! Pengeluaranmu masih terkendali. Perhatikan pos jajan & hiburan agar tabungan tumbuh makin cepat.';
+  } else if (summary.expense > summary.income || (bRep.hasBudget && bRep.adherenceScore < 0.5)) {
     grade = 'C';
     gradeLabel = 'Perlu Berhemat';
     gradeColor = '#C45335';
-    tipText = 'Pengeluaran bulan ini melebihi pemasukan! Kurangi pengeluaran impulsif dan perbanyak makan di rumah.';
+    tipText = 'Pengeluaran bulan ini terlalu ketat atau melebihi batas anggaran. Evaluasi pos jajan & hiburan bulan depan.';
   }
 
   const backdrop = document.createElement('div');
@@ -201,6 +205,48 @@ export function showMonthlyReportModal(container, state, targetMonth, opts = {})
     });
   }
   body.appendChild(bdBox);
+
+  // Real Budget Adherence Section (v14.0)
+  if (bRep.hasBudget && bRep.rows.length > 0) {
+    const BUDGET_LABELS = {
+      makan: 'Makan & Jajan',
+      transport: 'Transportasi',
+      pendidikan: 'Pendidikan & Sewa',
+      hiburan: 'Hiburan & Gaya Hidup',
+      tabungan: 'Target Tabungan'
+    };
+    const adhBox = document.createElement('div');
+    adhBox.style.cssText = 'padding:10px 12px;border-radius:12px;background:#FFFFFF;border:1.5px solid #D9C39E;display:flex;flex-direction:column;gap:5px;';
+    const adhTop = document.createElement('div');
+    adhTop.style.cssText = 'display:flex;justify-content:space-between;align-items:center;';
+    adhTop.append(
+      Object.assign(document.createElement('strong'), { style: 'font-size:12px;color:#523217;', textContent: 'Kepatuhan Anggaran Bulanan' }),
+      Object.assign(document.createElement('span'), {
+        style: `font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;background:${adherencePct >= 75 ? '#ECFBF0' : '#FFF0EC'};color:${adherencePct >= 75 ? '#1E5B24' : '#9A2E1B'};`,
+        textContent: `Skor ${adherencePct}%`
+      })
+    );
+    adhBox.appendChild(adhTop);
+
+    bRep.rows.forEach(r => {
+      if (r.planned <= 0 && r.actual <= 0) return;
+      const line = document.createElement('div');
+      line.style.cssText = 'display:flex;justify-content:space-between;align-items:center;font-size:11px;color:#523217;';
+      const statusTxt = r.isSavings
+        ? (r.over ? 'Belum tercapai' : 'Tercapai')
+        : (r.over ? 'Melewati batas' : 'Sesuai');
+      const statusCol = r.over ? '#B93C23' : '#2E7D32';
+      line.append(
+        Object.assign(document.createElement('span'), { textContent: BUDGET_LABELS[r.key] || r.key }),
+        Object.assign(document.createElement('span'), {
+          style: `font-weight:800;color:${statusCol};`,
+          textContent: `${rp(r.actual)} / ${rp(r.planned)} · ${statusTxt}`
+        })
+      );
+      adhBox.appendChild(line);
+    });
+    body.appendChild(adhBox);
+  }
 
   // Optional Monthly Billing / Mission Notices
   if (Array.isArray(opts.notices) && opts.notices.length > 0) {

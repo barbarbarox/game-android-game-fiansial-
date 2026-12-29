@@ -34,7 +34,7 @@
       "image": "assets/stories/ch1_scene1_corridor_{gender}.webp",
       "speaker": "Budi",
       "speakerType": "npc",
-      "text": "Sama banget! Kemarin aku iseng naik bus ke Pusat Kota Harmoni — Universitas Harmoni sama Gedung Perkantoran tuh megah parah, tapi ya gitu, belum boleh masuk sebelum lulus SMA."
+      "text": "Sama banget! Kemarin aku iseng naik bus ke Pusat Kota — Universitas Harmoni sama Gedung Perkantoran tuh tinggi-tinggi banget, cuma ya gitu, belum bisa daftar sebelum ijazah SMA keluar."
     },
     {
       "id": "b4",
@@ -42,14 +42,14 @@
       "camera": "pan_left",
       "speaker": "Rani",
       "speakerType": "npc",
-      "text": "Eh lagi ngomongin rencana habis lulus ya? Kata kakak kelasku, semua stat kemampuan yang kita bangun dari sekarang tuh langsung kepakai buat lolos beasiswa atau ngelamar kerja nanti!"
+      "text": "Eh lagi ngomongin rencana habis lulus ya? Kata kakak kelasku, semua kemampuan yang kita latih dari sekarang langsung kepakai banget buat daftar beasiswa atau ngelamar kerja nanti."
     },
     {
       "id": "b5",
       "image": "assets/stories/ch1_scene2_future_{gender}.webp",
       "speaker": "Rani",
       "speakerType": "npc",
-      "text": "Nih bocorannya: baca buku di Perpustakaan sekolah naikin Kecerdasan lebih cepat daripada belajar di rumah. Terus ikut kelas langsung ngelatih Kecerdasan, Komunikasi, sama Kerja Tim sekaligus!"
+      "text": "Aku sih paling betah baca di perpustakaan sekolah—lebih tenang daripada kamar sendiri, terus kalau aktif di kelas kita sekalian belajar diskusi bareng juga."
     },
     {
       "id": "b6",

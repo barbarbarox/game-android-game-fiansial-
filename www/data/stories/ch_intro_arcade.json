@@ -35,7 +35,7 @@
       "camera": "pan_left",
       "speaker": "Kak Riko",
       "speakerType": "npc",
-      "text": "Yoi! Di sini bukan cuma buat buang waktu lho — kalau main game strategi dan co-op secara terkendali, kamu bisa ngasah Kerja Tim, Komunikasi, sekaligus Kecerdasan taktik sekaligus! Tapi inget, tetap jaga waktu sama budget hiburan."
+      "text": "Yoi! Main game tim yang rapi itu seru banget buat melatih kekompakan, komunikasi, sama baca taktik—asal tetap ingat waktu sama jatah kantong sendiri."
     },
     {
       "id": "b4",
@@ -82,7 +82,7 @@
       "image": "assets/stories/intro_arcade_{gender}.webp",
       "speaker": "Narator",
       "speakerType": "narrator",
-      "text": "Ronde percobaan bareng Kak Riko berjalan super seru! Kemampuan Kerja Tim, Kecerdasan, dan Komunikasimu langsung terasah."
+      "text": "Ronde percobaan bareng Kak Riko berakhir dengan tawa dan adu tos singkat di depan layar neon."
     }
   ]
 }

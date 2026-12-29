@@ -4,6 +4,9 @@
   "npcName": "Rani",
   "portrait": "assets/portraits/portrait_teman_p.webp",
   "contextNodes": [
+    { "lifeStage": "post_sma", "maps": ["kampus"], "nodeId": "start_post_sma_kampus" },
+    { "lifeStage": "post_sma", "maps": ["kota_pusat"], "nodeId": "start_post_sma_kota" },
+    { "lifeStage": "post_sma", "nodeId": "start_post_sma_other" },
     { "maps": ["school"], "nodeId": "start_school" },
     { "maps": ["toko_kosmetik"], "nodeId": "start_kosmetik" },
     { "maps": ["kota_pusat"], "nodeId": "start_kota_pusat" },
@@ -12,29 +15,29 @@
     { "maps": ["game_center"], "nodeId": "start" }
   ],
   "timeGreetings": {
-    "pagi": "Hai {player}!",
-    "siang": "Eh siang {player}!",
-    "sore": "Sore {player}!",
-    "malam": "Malam {player}!"
+    "pagi": "Hai, {player}.",
+    "siang": "Siang, {player}.",
+    "sore": "Sore, {player}.",
+    "malam": "Malam, {player}."
   },
   "variedChats": [
     {
-      "text": "Sumpah ya, tiap naik bus ke Pusat Kota aku makin nggak sabar lulus SMA! Pengen banget lolos beasiswa penuh di Universitas Harmoni.",
+      "text": "Tadi Budi janjian belajar kelompok jam dua, eh jam setengah tiga baru nongol sambil pegang es teh. Heran banget kok masih bisa santai begitu.",
+      "expression": "thinking",
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Aku lagi nyusun playlist instrumental biar belajar di perpustakaan makin fokus. Kalau pakai lagu ada liriknya, malah ikut nyanyi pelan-pelan.",
       "expression": "happy",
       "playerExpression": "happy"
     },
     {
-      "text": "Pro-tip dari aku nih: baca buku di Perpustakaan Sekolah naikin Kecerdasan jauh lebih ngebut daripada belajar sendirian di kamar!",
-      "expression": "proud",
-      "playerExpression": "surprised"
-    },
-    {
-      "text": "Kamu udah pernah mampir ke Toko Cantik Mbak Maya belum? Serius deh, rawat penampilan itu ngaruh banget buat percaya diri pas wawancara nanti!",
-      "expression": "happy",
+      "text": "Tiap kali jadwal catatanku berantakan satu hari aja, rasanya gelisah banget sampai nggak bisa tidur nyenyak. Kata Ibu aku kebanyakan mikir.",
+      "expression": "thinking",
       "playerExpression": "thinking"
     },
     {
-      "text": "Kalau lagi capek mikirin nilai, coba jalan-jalan pas malam dekat Masjid. Kunang-kunangnya bikin mood langsung balik!",
+      "text": "Kalau kepala lagi penat habis ulangan, duduk sebentar dekat jembatan sungai pas sore tuh adem banget, {player}.",
       "expression": "happy",
       "playerExpression": "happy"
     }
@@ -43,57 +46,145 @@
     "start": {
       "id": "start",
       "speaker": "npc",
-      "text": "Eh {player}! Ketemu di Pixel Arena juga nih! Aku lagi latihan skor di mesin rhythm, tapi tetep kunci jatah koin biar nggak boros, hehe.",
+      "text": "Eh {player}! Ketemu di Pixel Arena juga. Aku cuma kasih jatah diriku main dua lagu rhythm habis belajar, biar kepala nggak panas banget.",
       "textVariants": [
-        "Eh {player}! Ketemu di Pixel Arena! Warna ruangan barunya sekarang cerah & estetik banget ya, makin betah main rhythm!",
-        "Hai {player}! Lagi mau main mesin capit atau co-op bareng? Aku udah jaga budget hiburan maksimal Rp20.000 seminggu kok!",
-        "Wah pas banget ketemu di sini! Habis belajar serius di sekolah, refreshing bentar di Pixel Arena tuh bikin otak segar lagi!"
+        "Eh {player}! Aku lagi istirahat sebentar di mesin rhythm, tapi tetep pegang batas koin mingguan biar nggak bablas.",
+        "Hai {player}! Kaget ya lihat aku di arcade? Sesekali perlu lepas penat juga kok, asal tahu kapan berhenti."
       ],
       "expression": "surprised",
       "playerExpression": "happy",
       "choices": [
         {
-          "text": "Wih gokil! Semangat Ran, fix juara satu rhythm nih!",
+          "text": "Keren banget, jarimu cepet parah di mesin rhythm itu!",
           "next": "cheer_rani",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_rani", "points": 7 }]
+        },
+        {
+          "text": "Kamu nggak terlalu capek ngejar target terus, Ran?",
+          "showIf": { "minAffinityStage": 5 },
+          "next": "stage5_confession",
           "effects": [{ "type": "add_affinity", "npcId": "npc_rani", "points": 8 }]
         },
         {
-          "text": "Keren sih, tapi budget koinnya aman kan Ran?",
-          "next": "budget_advice"
-        },
-        {
-          "text": "Oke deh, aku lanjut keliling Pixel Arena dulu ya Ran!",
+          "text": "Lanjut main ya Ran, aku muter-muter dulu.",
           "next": "goodbye"
         }
       ]
     },
-    "start_school": {
-      "id": "start_school",
+    "stage5_confession": {
+      "id": "stage5_confession",
+      "speaker": "npc",
+      "text": "Jujur ya, {player}… kadang aku takut banget kalau ternyata hasilku nanti nggak sebagus harapan orang tuaku. Semua orang kira aku selalu tenang karena catatanku rapi, padahal semalam sebelum ujian tanganku dingin banget. Makasih ya udah nanya, jarang ada yang sadar.",
+      "next": null,
+      "expression": "thinking",
+      "playerExpression": "happy"
+    },
+    "start_post_sma_kampus": {
+      "id": "start_post_sma_kampus",
       "speaker": "npc",
       "skipTimeGreeting": true,
-      "text": "Hai {player}! Lagi di perpustakaan sekolah juga? Enak banget baca buku di sini, tenang terus Kecerdasan naik lebih cepat!",
+      "text": "Hei {player}! Akhirnya kita benar-benar sampai di Universitas Harmoni juga! Tadi aku barusan begadang nyelesaiin makalah sambil minum kopi sachet, rasanya pengen tepar tapi puas banget.",
       "textVariants": [
-        "Hai {player}! Ketemu di sekolah nih! Kamu udah bikin ringkasan buat ujian kelulusan belum?",
-        "Eh {player}, perpustakaan hari ini sejuk banget ya! Aku lagi nyicil baca buku persiapan masuk Universitas Harmoni nih.",
-        "Semangat sekolahnya {player}! Jangan lupa nanti istirahat makan siang biar fokusmu nggak turun ya!"
+        "Hai {player}! Ruang kuliah di sini jauh lebih luas daripada kelas SMA kita dulu ya. Kamu udah ambil kelas hari ini?",
+        "Eh {player}! Antre tanda tangan dosen tadi panjang banget, untung buku catatanku nggak ketinggalan di kos."
       ],
       "expression": "happy",
       "playerExpression": "happy",
       "choices": [
         {
-          "text": "Bagi tips biar gampang paham materi pelajaran dong Ran!",
+          "text": "Tetap jaga tidurmu ya Ran, jangan kopi terus tengah malam!",
+          "next": "post_sma_reply",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_rani", "points": 8 }]
+        },
+        {
+          "text": "Sekarang udah nggak setakut dulu soal ekspektasi orang tua kan?",
+          "showIf": { "minAffinityStage": 5 },
+          "next": "stage5_confession"
+        },
+        {
+          "text": "Semangat kuliahnya Ran, ketemu lagi nanti!",
+          "next": "goodbye"
+        }
+      ]
+    },
+    "start_post_sma_kota": {
+      "id": "start_post_sma_kota",
+      "speaker": "npc",
+      "skipTimeGreeting": true,
+      "text": "Eh {player}! Baru keluar dari kampus nih, kepalaku penuh materi ekonomi. Di Pusat Kota semuanya serba cepat ya, beda banget sama suasana santai di Kampung Halaman.",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Bener banget, tapi lama-lama seru juga lihat kita bisa bertahan di sini.",
+          "next": "post_sma_reply",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_rani", "points": 7 }]
+        },
+        {
+          "text": "Istirahat yang cukup ya Ran, aku lanjut dulu.",
+          "next": "goodbye"
+        }
+      ]
+    },
+    "start_post_sma_other": {
+      "id": "start_post_sma_other",
+      "speaker": "npc",
+      "skipTimeGreeting": true,
+      "text": "Hai {player}! Akhir pekan akhirnya bisa main sebentar lepas dari tumpukan tugas kuliah. Kangen juga ya suasana santai kayak dulu.",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Iya Ran, sekali-sekali perlu istirahat dari tugas juga!",
+          "next": "post_sma_reply",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_rani", "points": 7 }]
+        },
+        {
+          "text": "Oke Ran, nikmati waktumu ya!",
+          "next": "goodbye"
+        }
+      ]
+    },
+    "post_sma_reply": {
+      "id": "post_sma_reply",
+      "speaker": "npc",
+      "text": "Hehe, iya siap! Lega banget rasanya tahu ada teman lama dari Kampung Halaman yang sama-sama berjuang di kota ini.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "start_school": {
+      "id": "start_school",
+      "speaker": "npc",
+      "skipTimeGreeting": true,
+      "text": "Hai {player}! Lagi cari buku latihan juga? Perpustakaan pagi ini sepi, enak banget buat ngeringkas bab tanpa diganggu suara ribut Budi.",
+      "textVariants": [
+        "Hai {player}! Kamu udah selesai ringkas materi minggu ini belum? Aku lagi agak panik takut waktunya mepet.",
+        "Perpustakaan hari ini adem banget ya. Aku betah banget duduk di pojok jendela sini."
+      ],
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Gimana sih caramu bikin catatan rapi tapi cepat paham, Ran?",
           "next": "study_tips",
           "effects": [
-            { "type": "add_affinity", "npcId": "npc_rani", "points": 10 },
+            { "type": "add_affinity", "npcId": "npc_rani", "points": 7 },
             { "type": "add_stats", "gains": { "kecerdasan": 1 } }
           ]
         },
         {
-          "text": "Kamu habis lulus SMA rencananya mau kuliah atau kerja Ran?",
+          "text": "Kamu kelihatan tegang banget tiap menjelang ujian, Ran…",
+          "showIf": { "minAffinityStage": 5 },
+          "next": "stage5_confession",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_rani", "points": 8 }]
+        },
+        {
+          "text": "Habis lulus nanti kamu udah mantap mau ke Universitas Harmoni?",
           "next": "future_dream"
         },
         {
-          "text": "Oke Ran, semangat bacanya ya! Aku lanjut dulu.",
+          "text": "Oke Ran, semangat bacanya ya.",
           "next": "goodbye"
         }
       ]
@@ -102,26 +193,17 @@
       "id": "start_kosmetik",
       "speaker": "npc",
       "skipTimeGreeting": true,
-      "text": "Eh {player}! Ketemu di Toko Cantik juga! Aku lagi lihat-lihat sunscreen sama lip balm yang ramah kantong pelajar nih.",
-      "textVariants": [
-        "Hai {player}! Wangi banget ya Toko Cantik hari ini! Kamu lagi mau perawatan atau sekadar cek skincare?",
-        "Eh {player}! Mbak Maya tadi kasih saran skincare simpel banget yang nggak bikin dompet jebol, suka deh!"
-      ],
+      "text": "Eh {player}! Ketemu di Toko Cantik juga. Aku cuma mau isi ulang sunscreen—kalau berangkat siang panasnya bikin muka belang.",
       "expression": "happy",
       "playerExpression": "happy",
       "choices": [
         {
-          "text": "Ada rekomendasi skincare hemat yang bagus nggak Ran?",
+          "text": "Ada saran perawatan simpel yang nggak ribet, Ran?",
           "next": "skincare_rec",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_rani", "points": 10 }]
+          "effects": [{ "type": "add_affinity", "npcId": "npc_rani", "points": 7 }]
         },
         {
-          "text": "Cocok banget tempatnya sama gaya rapimu Ran!",
-          "next": "compliment_reply",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_rani", "points": 8 }]
-        },
-        {
-          "text": "Oke Ran, selamat pilih-pilih ya!",
+          "text": "Selamat pilih-pilih ya Ran!",
           "next": "goodbye"
         }
       ]
@@ -130,17 +212,17 @@
       "id": "start_kota_pusat",
       "speaker": "npc",
       "skipTimeGreeting": true,
-      "text": "Hai {player}! Naik bus ke Pusat Kota juga? Aku suka banget duduk dekat Taman Air Mancur sambil lihat gedung Universitas Harmoni!",
+      "text": "Hai {player}! Ikut naik bus ke Pusat Kota juga? Aku suka banget berdiri di depan gerbang Universitas Harmoni—rasanya mimpi kuliah jadi kelihatan makin nyata.",
       "expression": "happy",
       "playerExpression": "happy",
       "choices": [
         {
-          "text": "Semoga setelah lulus SMA kita bisa sama-sama sukses di sini ya Ran!",
+          "text": "Semoga tahun depan kita bisa benar-benar melangkah masuk ke sini ya, Ran.",
           "next": "future_dream",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_rani", "points": 10 }]
+          "effects": [{ "type": "add_affinity", "npcId": "npc_rani", "points": 8 }]
         },
         {
-          "text": "Suasana Pusat Kota memang beda banget ya, rame dan modern!",
+          "text": "Rame banget ya Pusat Kota, aku lanjut keliling dulu.",
           "next": "goodbye"
         }
       ]
@@ -149,17 +231,17 @@
       "id": "start_street_pagi",
       "speaker": "npc",
       "skipTimeGreeting": true,
-      "text": "Pagi {player}! Udara pagi ini segar banget ya! Ayo jalan bareng ke SMA Negeri 1 biar nggak telat!",
+      "text": "Pagi {player}! Udara pagi di Kampung Halaman enak banget ya. Yuk jalan bareng ke sekolah sebelum ramai.",
       "expression": "happy",
       "playerExpression": "happy",
       "choices": [
         {
-          "text": "Yuk Ran! Semangat banget nih masuk sekolah pagi ini!",
+          "text": "Yuk Ran, semangat kelas hari ini!",
           "next": "goodbye",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_rani", "points": 8 }]
+          "effects": [{ "type": "add_affinity", "npcId": "npc_rani", "points": 6 }]
         },
         {
-          "text": "Jangan lupa sarapan ya Ran, sampai ketemu di kelas!",
+          "text": "Sampai ketemu di kelas ya Ran.",
           "next": "goodbye"
         }
       ]
@@ -168,17 +250,17 @@
       "id": "start_street_sore",
       "speaker": "npc",
       "prependTimeGreeting": true,
-      "text": "Langit sore Kota Harmoni cakep banget ya, {player}! Kamu habis dari mana nih?",
+      "text": "Langit sore Kampung Halaman cakep banget ya hari ini, {player}. Kamu habis dari mana?",
       "expression": "happy",
       "playerExpression": "happy",
       "choices": [
         {
-          "text": "Lagi keliling latihan stat & atur keuangan harian nih Ran!",
+          "text": "Baru beres kegiatan harian nih, lagi jalan santai sebelum pulang.",
           "next": "budget_advice",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_rani", "points": 8 }]
+          "effects": [{ "type": "add_affinity", "npcId": "npc_rani", "points": 6 }]
         },
         {
-          "text": "Cuma cari angin sore aja, duluan ya Ran!",
+          "text": "Cari angin sore bentar, duluan ya Ran!",
           "next": "goodbye"
         }
       ]
@@ -186,7 +268,7 @@
     "study_tips": {
       "id": "study_tips",
       "speaker": "npc",
-      "text": "Kuncinya belajar rutin dikit-dikit tapi konsisten, {player}! Apalagi kalau sebelumnya sempat doa ambil Berkah Ilmu di Masjid, rasanya materi langsung nempel semua!",
+      "text": "Aku biasanya nggak langsung hafal semua halaman, {player}. Cukup tulis ulang tiga poin penting pakai bahasaku sendiri di pinggir buku—anehnya jadi lebih cepat nempel pas ujian.",
       "next": null,
       "expression": "proud",
       "playerExpression": "happy"
@@ -194,7 +276,7 @@
     "future_dream": {
       "id": "future_dream",
       "speaker": "npc",
-      "text": "Aku pengen banget lanjut kuliah di Universitas Harmoni sambil kerja sambilan biar mandiri dan nggak ngerepotin orang tua! Yuk kita sama-sama berjuang!",
+      "text": "Iya, aku pengen banget dapat beasiswa di Universitas Harmoni supaya nggak memberatkan orang tua. Kalau perlu ambil kerja sambilan sore juga aku siap.",
       "next": null,
       "expression": "proud",
       "playerExpression": "happy"
@@ -202,23 +284,15 @@
     "skincare_rec": {
       "id": "skincare_rec",
       "speaker": "npc",
-      "text": "Cukup mulai dari sabun cuci muka sama sunscreen harian aja kok! Nggak usah beli yang mahal-mahal, yang penting rutin biar wajah selalu segar.",
+      "text": "Mulai dari sabun cuci muka lembut sama tabir surya aja udah cukup banget kok. Nggak usah ikut-ikutan beli sepuluh botol kalau ujungnya cuma jadi pajangan di meja.",
       "next": null,
       "expression": "happy",
-      "playerExpression": "happy"
-    },
-    "compliment_reply": {
-      "id": "compliment_reply",
-      "speaker": "npc",
-      "text": "Ih makasih {player}, jadi malu hehe! Kamu juga makin rapi dan kelihatan percaya diri belakangan ini!",
-      "next": null,
-      "expression": "proud",
       "playerExpression": "happy"
     },
     "cheer_rani": {
       "id": "cheer_rani",
       "speaker": "npc",
-      "text": "Aamiin, makasih banyak {player}! Doain ya, kalau menang hadiahnya mau langsung aku masukin celengan buat persiapan kuliah!",
+      "text": "Hehe makasih {player}! Lumayan lah buat ngelatih refleks tangan setelah seharian nulis rumus.",
       "next": null,
       "expression": "happy",
       "playerExpression": "happy"
@@ -226,7 +300,7 @@
     "budget_advice": {
       "id": "budget_advice",
       "speaker": "npc",
-      "text": "Aman dong! Aku udah kunci jatah hiburan cuma Rp20.000 seminggu. Kalau udah habis ya stop, anti boncos club!",
+      "text": "Enak ya kalau akhir hari nggak pusing mikirin uang habis buat hal nggak jelas. Terus jaga ritmemu ya, {player}.",
       "next": null,
       "expression": "proud",
       "playerExpression": "proud"
@@ -234,7 +308,7 @@
     "goodbye": {
       "id": "goodbye",
       "speaker": "npc",
-      "text": "Sip {player}! Jangan lupa istirahat cukup ya, sampai ketemu lagi!",
+      "text": "Oke {player}, jangan lupa istirahat ya. Sampai ketemu lagi!",
       "next": null,
       "expression": "happy",
       "playerExpression": "happy"

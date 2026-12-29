@@ -1,17 +1,59 @@
 /**
- * evaluation.js — End-of-phase evaluation for Life Journey.
+ * evaluation.js — Monthly & End-of-phase financial evaluation for Life Journey (v14.0).
+ * Now computes REAL budget adherence against player's monthly budget targets!
  */
 
 import { getTotalIncome, getTotalExpense, getCash, getSavings } from './ledger.js';
 
+const BUDGET_TO_LEDGER_CATS = {
+  makan: ['jajan'],
+  transport: ['transportasi'],
+  pendidikan: ['sekolah', 'pendidikan', 'sewa'],
+  hiburan: ['hiburan', 'gym', 'perawatanDiri', 'lainLain', 'komunikasi']
+};
+
 /**
- * Evaluate a single month.
+ * Evaluate monthly budget adherence comparing actual expenses & savings vs planned budget.
+ */
+export function evaluateBudgetAdherence(ledger, month, budget = null) {
+  if (!budget || typeof budget !== 'object' || !Object.values(budget).some(v => Number(v) > 0)) {
+    return { hasBudget: false, adherenceScore: 1.0, overBudgetCategories: [], rows: [] };
+  }
+
+  const rows = [];
+  const overBudgetCategories = [];
+
+  for (const [bKey, ledgerCats] of Object.entries(BUDGET_TO_LEDGER_CATS)) {
+    const planned = Math.max(0, Number(budget[bKey]) || 0);
+    const actual = ledgerCats.reduce((sum, cid) => sum + getTotalExpense(ledger, month, cid), 0);
+    const over = planned > 0 && actual > planned * 1.05;
+    if (over) overBudgetCategories.push(bKey);
+    rows.push({ key: bKey, planned, actual, over });
+  }
+
+  const plannedSavings = Math.max(0, Number(budget.tabungan) || 0);
+  const actualSavings = (ledger?.entries || [])
+    .filter(e => (e.month || 1) === month && e.kind === 'savings_deposit')
+    .reduce((sum, e) => sum + (e.lines?.find(l => l.side === 'D')?.amount || 0), 0);
+  const metSavings = plannedSavings <= 0 || actualSavings >= plannedSavings * 0.8;
+  rows.push({ key: 'tabungan', planned: plannedSavings, actual: actualSavings, over: !metSavings, isSavings: true });
+
+  const totalChecks = rows.length;
+  const passedChecks = rows.filter(r => !r.over).length;
+  const adherenceScore = totalChecks > 0 ? Math.round((passedChecks / totalChecks) * 100) / 100 : 1.0;
+
+  return { hasBudget: true, adherenceScore, overBudgetCategories, rows };
+}
+
+/**
+ * Evaluate a single month (including real budget adherence when budget is supplied!).
  * @param {object} ledger
  * @param {number} month
- * @param {object} config
+ * @param {object} [config]
+ * @param {object|null} [budget]
  * @returns {object} month summary
  */
-export function evaluateMonth(ledger, month, config = {}) {
+export function evaluateMonth(ledger, month, config = {}, budget = null) {
   const income = getTotalIncome(ledger, month);
   const expense = getTotalExpense(ledger, month);
   const categories = config?.categories ?? {};
@@ -23,6 +65,7 @@ export function evaluateMonth(ledger, month, config = {}) {
   }));
 
   const netSaved = income - expense;
+  const budgetReport = evaluateBudgetAdherence(ledger, month, budget || config?.budget || null);
 
   return {
     month,
@@ -30,6 +73,8 @@ export function evaluateMonth(ledger, month, config = {}) {
     expense,
     netSaved,
     categoryBreakdown,
+    budgetReport,
+    budgetAdherence: budgetReport.adherenceScore
   };
 }
 
@@ -37,14 +82,15 @@ export function evaluateMonth(ledger, month, config = {}) {
  * Evaluate full Phase 1 (all months).
  * @param {object} ledger
  * @param {object} config
+ * @param {object|null} [budget]
  * @returns {object} phase1Result
  */
-export function evaluatePhase1(ledger, config = {}) {
+export function evaluatePhase1(ledger, config = {}, budget = null) {
   const months = config?.months ?? 2;
   const monthResults = [];
 
   for (let m = 1; m <= months; m++) {
-    monthResults.push(evaluateMonth(ledger, m, config));
+    monthResults.push(evaluateMonth(ledger, m, config, budget));
   }
 
   const totalIncome = getTotalIncome(ledger);
@@ -52,10 +98,8 @@ export function evaluatePhase1(ledger, config = {}) {
   const finalCash = getCash(ledger);
   const finalSavings = getSavings(ledger);
 
-  // Savings rate = savings deposited / total income
   const savingsRate = totalIncome > 0 ? finalSavings / totalIncome : 0;
 
-  // Wants ratio = discretionary spending / total expense
   const wantsCategories = ['jajan', 'hiburan', 'perawatanDiri'];
   const wantsSpend = wantsCategories.reduce(
     (sum, cat) => sum + getTotalExpense(ledger, null, cat),
@@ -63,15 +107,15 @@ export function evaluatePhase1(ledger, config = {}) {
   );
   const wantsRatio = totalExpense > 0 ? wantsSpend / totalExpense : 0;
 
-  // Budget adherence (placeholder metric: percentage of months without overspend)
-  const budgetAdherence = 1.0; // Will be computed when budget is passed in
+  const budgetAdherence = monthResults.length > 0
+    ? Math.round((monthResults.reduce((s, r) => s + (r.budgetAdherence ?? 1), 0) / monthResults.length) * 100) / 100
+    : 1.0;
 
-  // Rating
   let rating;
   const thresholds = config.savingsRateThresholds ?? { great: 0.15, good: 0.08 };
   const labels = config.savingsRateLabels ?? { great: 'Sangat Baik', good: 'Cukup Baik', poor: 'Perlu Berlatih' };
 
-  if (savingsRate >= thresholds.great) {
+  if (savingsRate >= thresholds.great && budgetAdherence >= 0.75) {
     rating = labels.great;
   } else if (savingsRate >= thresholds.good) {
     rating = labels.good;
@@ -79,7 +123,6 @@ export function evaluatePhase1(ledger, config = {}) {
     rating = labels.poor;
   }
 
-  // Key decisions summary (from ledger entry descriptions)
   const keyDecisions = ledger.entries
     .filter(e => e.kind === 'expense' && e.description)
     .slice(-10)

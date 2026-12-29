@@ -129,6 +129,22 @@ const ICON_PATHS = {
   fastForward: [
     { tag: 'polygon', attrs: { points: '4,6 12,12 4,18', fill: 'currentColor', stroke: 'none' } },
     { tag: 'polygon', attrs: { points: '12,6 20,12 12,18', fill: 'currentColor', stroke: 'none' } }
+  ],
+  mission: [
+    { tag: 'path', attrs: { d: 'M5 3v18' } },
+    { tag: 'path', attrs: { d: 'M5 4h11l-2.5 4.5L16 13H5' } }
+  ],
+  guide: [
+    { tag: 'path', attrs: { d: 'M3 5.5A2.5 2.5 0 0 1 5.5 3H12v17H5.5A2.5 2.5 0 0 0 3 22V5.5z' } },
+    { tag: 'path', attrs: { d: 'M21 5.5A2.5 2.5 0 0 0 18.5 3H12v17h6.5a2.5 2.5 0 0 1 2.5 2V5.5z' } }
+  ],
+  check: [
+    { tag: 'polyline', attrs: { points: '5,12.5 9.8,17.2 19,7.5' } }
+  ],
+  warning: [
+    { tag: 'path', attrs: { d: 'M12 3L2.5 20h19L12 3z' } },
+    { tag: 'line', attrs: { x1: '12', y1: '9.5', x2: '12', y2: '14' } },
+    { tag: 'circle', attrs: { cx: '12', cy: '17', r: '0.8', fill: 'currentColor', stroke: 'none' } }
   ]
 };
 

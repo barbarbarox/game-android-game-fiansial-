@@ -3,93 +3,190 @@
   "npcId": "npc_kasir_mini",
   "npcName": "Rian",
   "portrait": "assets/portraits/portrait_kasir_minimarket.webp",
+  "contextNodes": [
+    { "lifeStage": "post_sma", "nodeId": "start_post_sma" },
+    { "times": ["malam"], "nodeId": "start_malam" },
+    { "maps": ["minimarket"], "nodeId": "start" }
+  ],
   "timeGreetings": {
-    "pagi": "Selamat datang di Mini Mart~ eh elu lagi {player}, pagi amat!",
-    "siang": "Yoo {player}! Panas ya di luar? Ngadem dulu di sini gratis kok!",
-    "sore": "Sore {player}! Cari cemilan atau mau fotokopi tugas nih?",
-    "malam": "Malam {player}! Shift malem nih, untung ada yang mampir!"
+    "pagi": "Selamat datang di Mini Mart Kampung~ eh elu lagi, {player}.",
+    "siang": "Yoo {player}. Di luar berasa panggang roti ya? Masuk sini aja, AC gratis.",
+    "sore": "Sore, {player}. Cari camilan apa fotokopi catatan mepet deadline?",
+    "malam": "Malam, {player}. Shift malem sepi banget, untung ada manusia lewat."
   },
   "variedChats": [
     {
-      "text": "Jujur ya sebagai anak kasir, aku sering lihat orang masuk cuma mau beli air mineral, keluarnya bawa 5 snack. Bedain butuh sama pengen ya, {player}!",
+      "text": "Tadi ada bapak-bapak masuk bilangnya cuma mau beli air mineral satu. Pas di kasir, keranjangnya penuh keripik, roti, sama es krim tiga biji. Gue cuma bisa senyum sambil bilang 'sekalian pulsanya, Pak?'",
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Paling bikin ngelus dada pas jam tujuh pagi ada pembeli belanja permen dua ribu terus bayar pakai uang seratus ribuan baru keluar ATM. Mesin kasir langsung meratapi nasib.",
       "expression": "thinking",
       "playerExpression": "happy"
     },
     {
-      "text": "Eh snack sama minuman di sini bisa kamu kasih jadi hadiah ke teman atau orang tua lho. Lumayan banget buat naikin keakraban!",
-      "expression": "happy",
-      "playerExpression": "surprised"
+      "text": "Radio toko ini muter lagu yang sama dari hari Senin. Kalau tiba-tiba gue ikut nyanyi sambil scan barcode, pura-pura nggak denger aja ya.",
+      "expression": "surprised",
+      "playerExpression": "happy"
     },
     {
-      "text": "Kerja jaga kasir gini lumayan banget buat ngelatih Komunikasi sama sabar hadapin pelanggan. Cocok buat latihan kerja sambilan pas kuliah nanti!",
-      "expression": "proud",
-      "playerExpression": "thinking"
+      "text": "Kadang lihat orang naro botol dingin di rak sabun cuci karena berubah pikiran, gue pengen banget nanya: itu botol dinginnya lagi cari jodoh apa gimana?",
+      "expression": "thinking",
+      "playerExpression": "happy"
     }
   ],
   "nodes": {
     "start": {
       "id": "start",
       "speaker": "npc",
-      "text": "Mau cari cemilan, beli alat tulis, atau fotokopi catatan yang mepet deadline nih?",
+      "text": "Mau cari minum dingin, alat tulis, atau fotokopi catatan? Scanner kasir hari ini lagi nurut, belum ngambek.",
       "textVariants": [
-        "Mau cari cemilan, beli alat tulis, atau fotokopi catatan yang mepet deadline nih?",
-        "Kulkas minuman barusan diisi stok dingin semua lho, {player}! Ada yang lagi dicari hari ke-{day} ini?",
-        "Kalau mau beli hadiah buat Ibu, Ayah, atau temen sekolah, rak snack sama minuman dingin lengkap semua di sini!"
+        "Mau cari minum dingin, alat tulis, atau fotokopi catatan? Rak depan baru aja gue rapihin.",
+        "Kulkas minuman barusan gue isi ulang sampai penuh. Ada yang lagi dicari hari ini, {player}?",
+        "Kalau mau cari oleh-oleh ringan buat orang rumah atau temen, di rak sebelah lengkap tuh."
       ],
       "expression": "happy",
       "playerExpression": "neutral",
       "choices": [
         {
-          "text": "Buka katalog belanja Mini Mart dong, Rian!",
+          "text": "Buka katalog belanja Mini Mart dong, Rian.",
+          "badge": "Katalog",
           "showIf": { "maps": ["minimarket"] },
           "next": null,
           "effects": [{ "type": "open_shop", "shopId": "minimarket" }]
         },
         {
-          "text": "Ambil Roti & Air Mineral paket hemat (Rp8.000)",
+          "text": "Ambil Roti & Air Mineral paket hemat.",
+          "badge": "Rp8.000",
           "showIf": { "maps": ["minimarket"] },
           "requires": { "minCash": 8000 },
-          "disabledReason": "Kas belum cukup (butuh Rp8.000)",
+          "disabledReason": "Kas belum cukup (Rp8.000)",
           "next": "buy_snack",
           "effects": [
-            { "type": "ledger_expense", "categoryId": "BEBAN_JAJAN", "amount": 8000, "description": "Beli roti dan air mineral di minimarket" },
+            { "type": "ledger_expense", "categoryId": "jajan", "amount": 8000, "description": "Beli roti dan air mineral di minimarket" },
             { "type": "inventory_add", "itemId": "roti_isi", "count": 1 },
             { "type": "inventory_add", "itemId": "air_mineral", "count": 1 },
             { "type": "start_activity", "activityId": "beli_snack_mini" }
           ]
         },
         {
-          "text": "Beli Buku Tulis & Pulpen (Rp7.500 · +2 Kecerdasan)",
+          "text": "Beli Buku Tulis & Pulpen baru.",
+          "badge": "Rp7.500 · Belajar",
           "showIf": { "maps": ["minimarket"] },
           "requires": { "minCash": 7500 },
-          "disabledReason": "Kas belum cukup (butuh Rp7.500)",
+          "disabledReason": "Kas belum cukup (Rp7.500)",
           "next": "buy_stationery",
           "effects": [
-            { "type": "ledger_expense", "categoryId": "BEBAN_PENDIDIKAN", "amount": 7500, "description": "Beli buku tulis & pulpen" },
+            { "type": "ledger_expense", "categoryId": "pendidikan", "amount": 7500, "description": "Beli buku tulis & pulpen" },
             { "type": "add_stats", "gains": { "kecerdasan": 2 } }
           ]
         },
         {
-          "text": "Fotokopi catatan pelajaran (Rp2.000 · +1 Kecerdasan)",
+          "text": "Fotokopi catatan pelajaran dong.",
+          "badge": "Rp2.000 · Belajar",
           "showIf": { "maps": ["minimarket"] },
           "requires": { "minCash": 2000 },
-          "disabledReason": "Kas belum cukup (butuh Rp2.000)",
+          "disabledReason": "Kas belum cukup (Rp2.000)",
           "next": "photocopy",
           "effects": [
-            { "type": "ledger_expense", "categoryId": "BEBAN_PENDIDIKAN", "amount": 2000, "description": "Fotokopi catatan sekolah" },
+            { "type": "ledger_expense", "categoryId": "pendidikan", "amount": 2000, "description": "Fotokopi catatan sekolah" },
             { "type": "add_stats", "gains": { "kecerdasan": 1 } }
           ]
         },
         {
-          "text": "Cuma numpang ngadem sambil lihat-lihat dulu, Rian.",
+          "text": "Capek nggak sih jaga kasir terus, Rian? Lu ada rencana lain nggak?",
+          "showIf": { "minAffinityStage": 5 },
+          "next": "stage5_dream",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_kasir_mini", "points": 8 }]
+        },
+        {
+          "text": "Numpang ngadem sambil lihat-lihat dulu ya.",
           "next": "just_browsing"
         }
       ]
     },
+    "start_malam": {
+      "id": "start_malam",
+      "speaker": "npc",
+      "prependTimeGreeting": true,
+      "text": "Tumben keluar malam-malam, {player}. Gue baru aja nyeduh kopi gelas kedua biar mata nggak nempel. Mau belanja sesuatu?",
+      "expression": "thinking",
+      "playerExpression": "neutral",
+      "choices": [
+        {
+          "text": "Buka katalog belanja Mini Mart dong, Rian.",
+          "badge": "Katalog",
+          "showIf": { "maps": ["minimarket"] },
+          "next": null,
+          "effects": [{ "type": "open_shop", "shopId": "minimarket" }]
+        },
+        {
+          "text": "Semangat shift malamnya ya Rian, jaga kesehatan juga.",
+          "next": "night_shift_reply",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_kasir_mini", "points": 7 }]
+        },
+        {
+          "text": "Cuma mampir sebentar, lanjut jaga ya!",
+          "next": "just_browsing"
+        }
+      ]
+    },
+    "start_post_sma": {
+      "id": "start_post_sma",
+      "speaker": "npc",
+      "skipTimeGreeting": true,
+      "text": "Eh {player}, anak kota mampir ke Mini Mart Kampung lagi! Gimana rasanya udah jadi sesama kaum pekerja dan anak rantau? Baru kerasa kan nikmatnya hari libur satu hari?",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Buka katalog belanja Mini Mart dong, Rian.",
+          "badge": "Katalog",
+          "showIf": { "maps": ["minimarket"] },
+          "next": null,
+          "effects": [{ "type": "open_shop", "shopId": "minimarket" }]
+        },
+        {
+          "text": "Parah sih, sekarang gue makin paham kenapa lu dulu sering menguap di kasir!",
+          "next": "post_sma_worker_talk",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_kasir_mini", "points": 8 }]
+        },
+        {
+          "text": "Gimana rencana buka usaha kecilmu, Rian?",
+          "showIf": { "minAffinityStage": 5 },
+          "next": "stage5_dream"
+        }
+      ]
+    },
+    "stage5_dream": {
+      "id": "stage5_dream",
+      "speaker": "npc",
+      "text": "Wah, jarang ada yang nanya serius. Sebenarnya gue lagi nabung dari gaji kasir buat kuliah kelas malam sambil nyicil modal warung kopi kecil di dekat lapangan. Pelan banget sih jalannya, kadang capek juga… tapi minimal tiap bulan tabungan ada isinya.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "post_sma_worker_talk": {
+      "id": "post_sma_worker_talk",
+      "speaker": "npc",
+      "text": "Haha, selamat datang di klub orang dewasa yang langsung sumringah tiap denger suara notifikasi gajian! Jaga stamina ya, jangan cuma minum kopi doang.",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    "night_shift_reply": {
+      "id": "night_shift_reply",
+      "speaker": "npc",
+      "text": "Makasih, {player}. Di jam segini cuma ada suara kulkas sama jangkrik—ada yang nyapa bentar aja udah bikin melek lagi.",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
     "buy_snack": {
       "id": "buy_snack",
       "speaker": "npc",
-      "text": "Sip, roti sama air mineralnya udah masuk tas! Pilihan hemat nan bergizi nih, mantap!",
+      "text": "Beres, roti sama air mineralnya udah masuk tas. Simpel, kenyang, nggak bikin dompet teriak.",
       "next": null,
       "expression": "happy",
       "playerExpression": "happy"
@@ -97,7 +194,7 @@
     "buy_stationery": {
       "id": "buy_stationery",
       "speaker": "npc",
-      "text": "Ini buku sama pulpennya. Gas terus belajarnya, awas pulpennya jangan sampai ilang dipinjem temen!",
+      "text": "Ini buku sama pulpennya. Awas pulpennya jangan dipinjemin ke Budi, biasanya pulang tinggal tutupnya doang.",
       "next": null,
       "expression": "happy",
       "playerExpression": "happy"
@@ -105,7 +202,7 @@
     "photocopy": {
       "id": "photocopy",
       "speaker": "npc",
-      "text": "Beres! Hasil fotokopinya jernih nggak burik. Semoga ulangannya dapet 100 ya!",
+      "text": "Sip, hasil cetaknya bersih nggak miring. Semoga ulangannya mulus!",
       "next": null,
       "expression": "proud",
       "playerExpression": "happy"
@@ -113,7 +210,7 @@
     "just_browsing": {
       "id": "just_browsing",
       "speaker": "npc",
-      "text": "Santai aja, AC-nya dingin kok. Kalau udah nemu yang dicari tinggal panggil aku di kasir!",
+      "text": "Santai aja, keliling dulu. Kalau mau bayar tinggal panggil di kasir.",
       "next": null,
       "expression": "neutral",
       "playerExpression": "happy"

@@ -5,28 +5,29 @@
   "portrait": "assets/portraits/portrait_kak_nadia.webp",
   "contextNodes": [
     { "maps": ["kota_pusat"], "nodeId": "start_kota" },
+    { "maps": ["kampus"], "minAffinityStage": 5, "nodeId": "start_close" },
     { "maps": ["kampus"], "nodeId": "start" }
   ],
   "timeGreetings": {
-    "pagi": "Pagiii {player}! Semangat kuliah & ngejar ilmu hari ini!",
-    "siang": "Siang {player}! Habis kelas ya? Jangan lupa isi energi!",
-    "sore": "Sore {player}! Masih rajin nongkrong di kampus nih?",
-    "malam": "Malam {player}! Istirahat ya, besok kita gas riset lagi!"
+    "pagi": "Pagiii {player}! Maaf agak belepotan, barusan lari dari ruang printer!",
+    "siang": "Siang, {player}! Udah makan belum? Jangan lupa isi tenaga ya.",
+    "sore": "Sore, {player}! Masih betah di kampus jam segini?",
+    "malam": "Malam, {player}! Jangan ikut-ikutan aku begadang revisi ya, hehe."
   },
   "variedChats": [
     {
-      "text": "Rahasia jadi mahasiswa anti-bokek ala Kak Nadia: kejar Beasiswa Penuh (Kecerdasan ≥ 55 & Finansial ≥ 35) biar UKT Rp0, terus ambil kerja sambilan fleksibel!",
-      "expression": "proud",
-      "playerExpression": "surprised"
-    },
-    {
-      "text": "Kuliah di Universitas Harmoni langsung naikin Kecerdasan (+5), Komunikasi (+2), dan Kerja Tim (+2) sekaligus. Investasi leher ke atas terbaik banget!",
-      "expression": "happy",
+      "text": "Printer ruang riset macet pas tinggal lima menit sebelum bimbingan dosen. Kayaknya mesin printer tuh bisa mencium bau kepanikan mahasiswa ya.",
+      "expression": "surprised",
       "playerExpression": "happy"
     },
     {
-      "text": "Kalau butuh penghasilan tambahan sambil kuliah, kamu bisa ambil part-time Barista, Asisten Lab, Kru Event, atau Asisten Gym lewat aplikasi Karier di HP!",
-      "expression": "thinking",
+      "text": "Jujur ya, semester satu dulu aku sempat hampir nangis lihat tagihan UKT. Untung nekat daftar beasiswa—ternyata pihak kampus nggak cuma lihat nilai doang, mereka juga lihat keseriusan dan kemandirian kita sehari-hari.",
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Semalam aku makan mie rebus pakai telur setengah matang jam sebelas malam sambil ngedit bab tiga. Jangan ditiru ya, tapi entah kenapa rasanya enak banget pas lagi dikejar revisi.",
+      "expression": "happy",
       "playerExpression": "happy"
     }
   ],
@@ -34,48 +35,82 @@
     "start": {
       "id": "start",
       "speaker": "npc",
-      "text": "Hai {player}! Welcome to Universitas Harmoni! Aku Kak Nadia, asisten dosen di sini. Mau cek jalur beasiswa atau diskusi kuliah sambil part-time?",
+      "text": "Hai {player}! Selamat datang di Universitas Harmoni! Aku Nadia, asisten dosen di sini—maaf mejaku agak penuh tumpukan berkas. Mau cek pendaftaran beasiswa atau ngobrol soal kuliah sambil kerja sambilan?",
       "textVariants": [
-        "Hai {player}! Welcome to Universitas Harmoni! Aku Kak Nadia, asisten dosen di sini. Mau cek jalur beasiswa atau diskusi kuliah sambil part-time?",
-        "Halo {player}! Ruang kuliah hari ini cerah banget kan? Yuk manfaatin buat upgrade Kecerdasan, Komunikasi, dan Kerja Tim!"
+        "Hai {player}! Baru selesai bimbingan nih, kepalaku masih agak ngebul. Kamu mau cek jalur kuliah atau diskusi jadwal kelas?",
+        "Halo {player}! Ruang kuliah hari ini sejuk banget. Mau cek portal pendaftaran beasiswa atau cari info kerja sambilan mahasiswa?"
       ],
       "expression": "happy",
       "playerExpression": "happy",
       "choices": [
         {
-          "text": "Kak Nadia, aku mau cek Portal Beasiswa & Part-Time di HP!",
+          "text": "Saya mau buka Portal Kuliah, Beasiswa & Sambilan di HP, Kak.",
+          "badge": "Karier & Kos",
           "next": null,
           "effects": [{ "type": "open_karier" }]
         },
         {
-          "text": "Gimana cara seimbangin jadwal kuliah sama kerja sambilan, Kak?",
+          "text": "Gimana sih cara bertahan kuliah sambil kerja sambilan tanpa tumbang, Kak?",
           "next": "campus_tips",
           "effects": [
-            { "type": "add_affinity", "npcId": "npc_kak_nadia", "points": 10 },
+            { "type": "add_affinity", "npcId": "npc_kak_nadia", "points": 7 },
             { "type": "add_stats", "gains": { "kecerdasan": 1, "komunikasi": 1 } }
           ]
         },
         {
-          "text": "Makasih Kak Nadia, aku mau lanjut ikut kelas dulu!",
+          "text": "Makasih Kak Nadia, aku lanjut ikut kelas dulu!",
           "next": "bye_nadia"
         }
       ]
+    },
+    "start_close": {
+      "id": "start_close",
+      "speaker": "npc",
+      "prependTimeGreeting": true,
+      "text": "Eh {player}! Pas banget, aku lagi butuh teman ngobrol bentar sebelum mata ini lengket lihat layar laptop. Kuliah sama kerjamu minggu ini masih aman terkendali kan?",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Buka Portal Kuliah & Beasiswa di HP dong, Kak.",
+          "badge": "Karier & Kos",
+          "next": null,
+          "effects": [{ "type": "open_karier" }]
+        },
+        {
+          "text": "Kak Nadia kelihatan capek banget minggu ini… pernah ngerasa burnout nggak sih?",
+          "next": "stage5_story",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_kak_nadia", "points": 8 }]
+        },
+        {
+          "text": "Aman Kak! Jangan lupa istirahat sebentar ya, aku lanjut dulu.",
+          "next": "bye_nadia"
+        }
+      ]
+    },
+    "stage5_story": {
+      "id": "stage5_story",
+      "speaker": "npc",
+      "text": "Sering banget, {player}… Semester empat lalu aku pernah duduk bengong di bangku taman kampus selama dua jam karena tugas numpuk barengan shift jaga kafe. Rasanya pengen cuti aja. Tapi ada teman yang cuma duduk di sebelah sambil kasih teh botol hangat tanpa banyak ceramah—anehnya sejak itu aku sadar kita nggak perlu kelihatan kuat sendirian terus.",
+      "next": null,
+      "expression": "thinking",
+      "playerExpression": "happy"
     },
     "start_kota": {
       "id": "start_kota",
       "speaker": "npc",
       "skipTimeGreeting": true,
-      "text": "Eh hai {player}! Lagi main di Pusat Kota ya? Aku Kak Nadia dari Universitas Harmoni. Kalau sudah lulus SMA nanti, main-main ke kampus ya!",
+      "text": "Eh hai {player}! Aku Nadia dari Universitas Harmoni, barusan keluar beli map plastik buat berkas praktikum. Lagi jalan-jalan di Pusat Kota ya?",
       "expression": "happy",
       "playerExpression": "happy",
       "choices": [
         {
-          "text": "Pasti Kak! Aku lagi ngumpulin stat Kecerdasan biar tembus Beasiswa Penuh!",
+          "text": "Iya Kak, aku lagi menyiapkan diri supaya bisa lanjut kuliah dengan beasiswa nanti!",
           "next": "kota_cheer",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_kak_nadia", "points": 8 }]
+          "effects": [{ "type": "add_affinity", "npcId": "npc_kak_nadia", "points": 7 }]
         },
         {
-          "text": "Sampai ketemu di kampus nanti ya, Kak Nadia!",
+          "text": "Semangat ngurus berkasnya ya Kak Nadia!",
           "next": "bye_nadia"
         }
       ]
@@ -83,7 +118,7 @@
     "campus_tips": {
       "id": "campus_tips",
       "speaker": "npc",
-      "text": "Pagi hari fokus ikut kelas pas energimu masih penuh, terus sorenya ambil 1 shift kerja sambilan! Jangan lupa bawa bekal roti atau minum biar nggak pingsan di tengah jalan ya!",
+      "text": "Trikku sih simpel: ambil kelas pagi waktu otak masih segar, terus kerja sambilan sore aja yang jamnya fleksibel—kayak barista, asisten lab, atau kru acara. Jangan lupa bawa camilan di tas biar nggak keliyengan pas pulang kos.",
       "next": null,
       "expression": "proud",
       "playerExpression": "happy"
@@ -91,7 +126,7 @@
     "kota_cheer": {
       "id": "kota_cheer",
       "speaker": "npc",
-      "text": "Keren banget targetnya! Dengan Beasiswa Penuh, kamu bebas biaya UKT tiap bulan dan hasil kerja sambilanmu bisa ditabung utuh. Semangat!",
+      "text": "Keren banget! Serius deh, rasanya lega banget kalau UKT terbantu beasiswa—hasil kerja sambilanmu bisa utuh buat biaya kos dan tabungan sendiri. Ditunggu di kampus ya!",
       "next": null,
       "expression": "proud",
       "playerExpression": "proud"
@@ -99,7 +134,7 @@
     "bye_nadia": {
       "id": "bye_nadia",
       "speaker": "npc",
-      "text": "Semangat terus belajarnya ya {player}! Kalau bingung soal materi atau beasiswa, tinggal panggil Kak Nadia!",
+      "text": "Semangat terus, {player}! Kalau bingung soal mata kuliah atau beasiswa, tinggal samperin aku di ruang dosen.",
       "next": null,
       "expression": "happy",
       "playerExpression": "happy"

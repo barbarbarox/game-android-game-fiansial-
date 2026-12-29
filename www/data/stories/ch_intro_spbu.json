@@ -1,6 +1,6 @@
 {
   "id": "ch_intro_spbu",
-  "number": "Perkenalan · SPBU Harmoni",
+  "number": "Perkenalan · SPBU Kampung",
   "title": "Obrolan Santai di SPBU Bareng Bang Dodi",
   "bgm": "story_warm",
   "completionRewards": {
@@ -19,7 +19,7 @@
       "camera": "zoom_in_slow",
       "speaker": "Bang Dodi",
       "speakerType": "npc",
-      "text": "Yo bos muda! Selamat datang di SPBU Harmoni! Kenalin, gue Bang Dodi — penjaga setia pompa bensin nomor satu di kota ini!"
+      "text": "Yo bos muda! Selamat datang di SPBU Kampung! Kenalin, gue Bang Dodi — penjaga setia pompa bensin nomor satu di sini!"
     },
     {
       "id": "b2",
@@ -41,7 +41,7 @@
       "image": "assets/stories/intro_spbu_{gender}.webp",
       "speaker": "Bang Dodi",
       "speakerType": "npc",
-      "text": "Eh ngomong-ngomong, kalau keliling Kota Harmoni kamu lebih sering bawa motor sendiri atau naik transportasi umum nih?",
+      "text": "Eh ngomong-ngomong, kalau keliling Kampung Halaman kamu lebih sering bawa motor sendiri atau naik bus dan ojek nih?",
       "choices": [
         {
           "text": "\"Bawa motor biar cepat, tapi selalu atur pos bensin di anggaran!\"",
@@ -80,7 +80,7 @@
       "image": "assets/stories/intro_spbu_{gender}.webp",
       "speaker": "Narator",
       "speakerType": "narrator",
-      "text": "Bang Dodi dengan ramah mengecek tekanan ban motormu secara gratis sambil berbagi tips hemat BBM. Stat Finansial & Komunikasimu bertambah!"
+      "text": "Bang Dodi mengecek tekanan ban motormu dengan ramah sambil berbagi cerita jalanan. Obrolan hangat itu terasa ringan di telinga."
     }
   ]
 }

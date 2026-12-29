@@ -1,6 +1,6 @@
 {
   "id": "ch_intro_gym",
-  "number": "Perkenalan · Gym Harmoni",
+  "number": "Perkenalan · Gym Kampung",
   "title": "Pemanasan Perdana Bareng Coach Tegar",
   "bgm": "story_warm",
   "completionRewards": {
@@ -19,7 +19,7 @@
       "camera": "zoom_in_slow",
       "speaker": "Coach Tegar",
       "speakerType": "npc",
-      "text": "Wih, wajah baru di Gym Harmoni! Selamat datang! Panggil aja Coach Tegar. Keren nih anak SMA udah sadar pentingnya jaga stamina sejak dini!"
+      "text": "Wih, wajah baru di Gym Kampung! Selamat datang! Panggil aja Coach Tegar. Keren nih anak SMA udah sadar pentingnya jaga stamina sejak dini!"
     },
     {
       "id": "b2",
@@ -34,7 +34,7 @@
       "camera": "pan_left",
       "speaker": "Coach Tegar",
       "speakerType": "npc",
-      "text": "Spot on! Makin tinggi stat Kekuatanmu, makin besar juga kapasitas energi harianmu nanti — bahkan bisa jadi modal kuat buat karier keren setelah lulus SMA. Yuk coba pemanasan singkat dulu bareng Coach!"
+      "text": "Tepat sekali! Fisik yang terlatih bikin tenagamu jauh lebih panjang untuk sekolah, kerja, maupun aktivitas harian nanti. Yuk coba pemanasan singkat dulu bareng Coach!"
     },
     {
       "id": "b4",
@@ -71,7 +71,7 @@
           },
           "reply": {
             "speaker": "Coach Tegar",
-            "text": "Disiplin dan mau belajar bareng itu kunci atlet sejati! Pintu Gym Harmoni selalu terbuka buatmu!"
+            "text": "Disiplin dan mau belajar bareng itu kunci atlet sejati! Pintu Gym Kampung selalu terbuka buatmu!"
           }
         }
       ]
@@ -81,7 +81,7 @@
       "image": "assets/stories/intro_gym_{gender}.webp",
       "speaker": "Narator",
       "speakerType": "narrator",
-      "text": "Usai sesi pemanasan singkat bersama Coach Tegar, tubuhmu terasa jauh lebih segar dan bugar. Stat Kekuatan & Kerja Timmu naik!"
+      "text": "Usai peregangan singkat bersama Coach Tegar, bahu terasa lebih enteng dan keringat tipis mulai turun di pelipis."
     }
   ]
 }

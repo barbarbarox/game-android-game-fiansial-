@@ -187,8 +187,11 @@ export function createHUD(
   areaBanner.appendChild(areaBannerText);
   centerStack.appendChild(areaBanner);
 
-  const missionBadge = document.createElement('div');
+  const missionBadge = document.createElement('button');
+  missionBadge.type = 'button';
   missionBadge.className = 'hud-mission-badge';
+  missionBadge.title = 'Klik untuk membuka daftar Misi di HP';
+  missionBadge.style.cursor = 'pointer';
   const missionIcon = document.createElement('img');
   missionIcon.className = 'hm-icon-img';
   missionIcon.src = 'assets/icons/icon_misi.png';
@@ -202,6 +205,9 @@ export function createHUD(
   missionBadge.appendChild(missionIcon);
   missionBadge.appendChild(missionTag);
   missionBadge.appendChild(missionTitle);
+  if (onOpenSmartphone) {
+    missionBadge.addEventListener('click', () => onOpenSmartphone('misi'));
+  }
   centerStack.appendChild(missionBadge);
   hudElement.appendChild(centerStack);
 
@@ -407,7 +413,9 @@ export function createHUD(
     const bless = state.blessing || {};
     const buffStr = bless.statBoostCharges > 0
       ? `2x Stat (${bless.statBoostCharges}/3)`
-      : (bless.pendingRezeki ? 'Rezeki di Rumah' : '');
+      : (bless.workBonusCharges > 0
+        ? `+20% Kerja (${bless.workBonusCharges}x)`
+        : (bless.pendingRezeki ? 'Rezeki di Rumah' : ''));
     if (prevHud.buff !== buffStr) {
       prevHud.buff = buffStr;
       if (buffStr) {

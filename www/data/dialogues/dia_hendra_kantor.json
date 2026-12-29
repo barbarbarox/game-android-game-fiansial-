@@ -5,77 +5,116 @@
   "portrait": "assets/portraits/portrait_pak_hendra.webp",
   "contextNodes": [
     { "maps": ["kota_pusat"], "nodeId": "start_kota" },
+    { "maps": ["kantor"], "minAffinityStage": 5, "nodeId": "start_respected" },
     { "maps": ["kantor"], "nodeId": "start" }
   ],
   "timeGreetings": {
-    "pagi": "Selamat pagi, {player}! Siap berkarya dengan maksimal hari ini?",
-    "siang": "Siang, {player}! Jangan lupa makan siang biar fokus kerja tetap tajam.",
-    "sore": "Sore, {player}! Produktivitas sore ini mantap ya!",
-    "malam": "Malam, {player}! Kerja keras itu penting, tapi istirahat cukup juga kunci karier panjang."
+    "pagi": "Pagi, {player}.",
+    "siang": "Siang, {player}.",
+    "sore": "Sore, {player}.",
+    "malam": "Masih di kantor jam segini, {player}?"
   },
   "variedChats": [
     {
-      "text": "Di dunia kerja nyata, nilai akademik saja nggak cukup — Komunikasi, Kerja Tim, Penampilan rapi, dan literasi Finansial itu paket lengkap yang bikin kamu cepat naik posisi!",
-      "expression": "proud",
+      "text": "Dua anak magang bulan lalu mundur di minggu kedua gara-gara kaget jam kerja nggak sesantai jadwal sekolah. Di sini kami cari orang yang tahan konsisten, bukan yang cuma semangat di hari pertama.",
+      "expression": "thinking",
       "playerExpression": "thinking"
     },
     {
-      "text": "Kalau targetmu posisi puncak Analis Keuangan Junior (Rp3,9 juta/bulan), pastikan Kecerdasan ≥ 45 dan Finansial ≥ 40 ya. Pintu HR selalu terbuka buat talenta disiplin!",
-      "expression": "thinking",
-      "playerExpression": "surprised"
+      "text": "Kopi hitam tanpa gula di pantry lantai dua udah dingin lagi gara-gara rapat molor setengah jam. Nasib orang HR, jadwal orang lain rapi tapi jam makan sendiri meleset.",
+      "expression": "neutral",
+      "playerExpression": "happy"
     },
     {
-      "text": "Bapak suka lihat lulusan baru yang rajin menyisihkan gaji ke tabungan. Ingat, gaji besar tanpa kendali anggaran tetap bisa habis di tengah bulan!",
-      "expression": "happy",
-      "playerExpression": "happy"
+      "text": "Nilai rapor tinggi memang bikin berkasmu dilirik, tapi yang bikin kamu bertahan di meja kerja itu cara bicara yang jelas, catatan rapi, dan nggak panik saat tenggat mepet.",
+      "expression": "proud",
+      "playerExpression": "thinking"
     }
   ],
   "nodes": {
     "start": {
       "id": "start",
       "speaker": "npc",
-      "text": "Selamat datang di Gedung Perkantoran Harmoni, {player}! Saya Pak Hendra, Manajer HR di sini. Mau melamar posisi baru atau konsultasi jalur karier?",
+      "text": "Lulusan baru ya? Saya Hendra, bagian HR di sini. Di lapangan, teori buku beda jauh sama ritme kerja harian—kami lihat seberapa disiplin kamu menuntaskan shift tanpa mangkir. Ada keperluan melamar atau cek posisi?",
       "textVariants": [
-        "Selamat datang di Gedung Perkantoran Harmoni, {player}! Saya Pak Hendra, Manajer HR di sini. Mau melamar posisi baru atau konsultasi jalur karier?",
-        "Halo {player}! Sudah siap ambil shift kerja hari ini atau mau cek lowongan posisi dengan gaji lebih tinggi?"
+        "Saya Hendra, bagian HR. Kalau kamu serius cari pengalaman kerja di sini, buktikan dulu lewat ketepatan waktu dan kerapian hasil kerjamu. Mau cek daftar posisi yang terbuka?",
+        "Halo {player}. Meja kerja di sini bergerak cepat—pastikan kamu siap sebelum mengambil tanggung jawab shift. Mau lihat posisi yang sedang dibuka?"
       ],
-      "expression": "happy",
-      "playerExpression": "happy",
+      "expression": "neutral",
+      "playerExpression": "neutral",
       "choices": [
         {
-          "text": "Buka daftar lowongan kerja & karier di HP dong, Pak Hendra!",
+          "text": "Saya mau cek daftar posisi & status karier di HP, Pak.",
+          "badge": "Karier & Kos",
           "next": null,
           "effects": [{ "type": "open_karier" }]
         },
         {
-          "text": "Pak, skill apa yang paling dicari buat posisi gaji tertinggi?",
+          "text": "Apa sih yang biasanya bikin pelamar muda langsung gagal di sini, Pak?",
           "next": "career_advice",
           "effects": [
-            { "type": "add_affinity", "npcId": "npc_pak_hendra", "points": 10 },
+            { "type": "add_affinity", "npcId": "npc_pak_hendra", "points": 7 },
             { "type": "add_stats", "gains": { "komunikasi": 1, "finansial": 1 } }
           ]
         },
         {
-          "text": "Siap Pak, saya lanjut ke meja kerja dulu ya!",
+          "text": "Baik Pak, saya lanjut ke meja kerja dulu.",
           "next": "bye_hendra"
         }
       ]
+    },
+    "start_respected": {
+      "id": "start_respected",
+      "speaker": "npc",
+      "prependTimeGreeting": true,
+      "text": "Jujur ya, {player}, awalnya saya kira kamu bakal kewalahan di minggu kedua kayak beberapa anak baru sebelumnya. Ternyata saya salah. Ngopi bentar yuk—kamu tipe orang yang tenang waktu deadline mepet.",
+      "textVariants": [
+        "Kerjaanmu minggu ini rapi, {player}. Jarang-jarang saya nggak perlu coret laporan dua kali. Mau cek jenjang posisi lain di portal karier?",
+        "Senang lihat anak muda yang omongannya sejalan sama konsistensinya, {player}. Kalau butuh diskusi soal langkah kariermu berikutnya, meja saya selalu terbuka."
+      ],
+      "expression": "proud",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Buka portal posisi karier & shift di HP, Pak.",
+          "badge": "Karier & Kos",
+          "next": null,
+          "effects": [{ "type": "open_karier" }]
+        },
+        {
+          "text": "Dulu waktu Pak Hendra baru lulus, langsung mulus juga masuk kantor?",
+          "next": "stage5_story",
+          "effects": [{ "type": "add_affinity", "npcId": "npc_pak_hendra", "points": 8 }]
+        },
+        {
+          "text": "Terima kasih apresiasinya Pak, saya lanjut shift dulu!",
+          "next": "bye_respected"
+        }
+      ]
+    },
+    "stage5_story": {
+      "id": "stage5_story",
+      "speaker": "npc",
+      "text": "Mulus dari mana, haha. Dulu saya ditolak tujuh perusahaan berturut-turut sampai sepatu pantofel pinjaman kakak saya solnya lepas pas jalan pulang hujan-hujanan. Baru diterima di lamaran kedelapan sebagai staf arsip. Makanya saya agak keras di awal—bukan buat menjatuhkan, tapi biar mental anak baru siap sebelum dihantam dunia kerja beneran.",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
     },
     "start_kota": {
       "id": "start_kota",
       "speaker": "npc",
       "skipTimeGreeting": true,
-      "text": "Halo {player}! Kebetulan ketemu di Pusat Kota Harmoni. Lagi survei kawasan perkantoran ya? Bagus banget persiapkan diri sejak awal!",
-      "expression": "happy",
+      "text": "Halo, {player}. Lagi lihat-lihat kawasan perkantoran Pusat Kota? Bagus kalau kamu sudah mulai mengamati ritme di sini sebelum terjun langsung.",
+      "expression": "neutral",
       "playerExpression": "happy",
       "choices": [
         {
-          "text": "Iya Pak! Saya mau siapin stat dari sekarang biar bisa kerja keren nanti!",
+          "text": "Iya Pak, saya mau melatih diri dulu biar nanti siap kerja di sini.",
           "next": "kota_encourage",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_pak_hendra", "points": 8 }]
+          "effects": [{ "type": "add_affinity", "npcId": "npc_pak_hendra", "points": 7 }]
         },
         {
-          "text": "Selamat beristirahat sore Pak Hendra!",
+          "text": "Selamat beristirahat sore, Pak Hendra.",
           "next": "bye_hendra"
         }
       ]
@@ -83,15 +122,23 @@
     "career_advice": {
       "id": "career_advice",
       "speaker": "npc",
-      "text": "Ada 4 jalur keren di sini: Operasional (entry-level), Marketing & PR (butuh Komunikasi 35 & Penampilan 30), Personal Trainer (Kekuatan 45 & Komunikasi 25), dan Analis Keuangan Junior (Kecerdasan 45 & Finansial 40 — gaji tertinggi!).",
+      "text": "Kebanyakan terlalu fokus cari gaji tertinggi di hari pertama, tapi lupa membangun dasar. Mulai dari posisi yang sesuai kemampuanmu sekarang, jaga kehadiran shift bulanan supaya gaji pokok cair penuh, lalu naik posisi pelan-pelan saat kemampuanmu matang.",
       "next": null,
-      "expression": "proud",
-      "playerExpression": "surprised"
+      "expression": "thinking",
+      "playerExpression": "thinking"
     },
     "kota_encourage": {
       "id": "kota_encourage",
       "speaker": "npc",
-      "text": "Mantap! Begitu kamu lulus SMA, langsung mampir ke meja HR di Gedung Perkantoran. Saya tunggu lamaranmu ya!",
+      "text": "Sikap yang realistis. Nanti kalau sudah lulus SMA dan siap bekerja konsisten, bawa lamaranmu ke Gedung Perkantoran. Kita lihat hasil latihanmu.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "bye_respected": {
+      "id": "bye_respected",
+      "speaker": "npc",
+      "text": "Silakan, {player}. Jangan lupa istirahat cukup—karier itu maraton, bukan lari seratus meter.",
       "next": null,
       "expression": "proud",
       "playerExpression": "happy"
@@ -99,10 +146,10 @@
     "bye_hendra": {
       "id": "bye_hendra",
       "speaker": "npc",
-      "text": "Sukses selalu, {player}! Jaga integritas, terus belajar, dan kelola penghasilanmu dengan bijak.",
+      "text": "Baik, silakan lanjutkan agendamu, {player}. Jaga ketepatan waktu.",
       "next": null,
-      "expression": "happy",
-      "playerExpression": "happy"
+      "expression": "neutral",
+      "playerExpression": "neutral"
     }
   }
 }

@@ -1,13 +1,15 @@
 /**
- * masjidPanel.js — Masjid Al-Harmoni Prayer & Character Blessing Modal (Life Journey v7).
+ * masjidPanel.js — Masjid Kampung Prayer & Character Blessing Modal (Life Journey v14.0).
  * Allows choosing 1 daily prayer option:
  *  - Doa Kelancaran Ilmu & Ikhtiar -> 2x stat gain for next 3 training attempts!
- *  - Doa Kelancaran Rezeki -> Parents give extra money when player returns Home!
+ *  - Doa Kelancaran Rezeki (1x/7 hari) -> SMA: family blessing Rp30rb-Rp60rb at Home;
+ *    Post-SMA: +20% work shift incentive bonus for next 2 shifts!
  *  - Doa Ketenangan Hati & Syukur -> +20 Energy & +2 Literasi Finansial!
  * Anti-XSS: textContent only.
  */
 
-import { MASJID_BLESSING_OPTIONS, normalizeBlessing, prayAtMasjid } from '../domain/blessing.js';
+import { MASJID_BLESSING_OPTIONS, REZEKI_COOLDOWN_DAYS, normalizeBlessing, prayAtMasjid } from '../domain/blessing.js';
+import { getAbsoluteDayKey } from '../domain/clock.js';
 import { changeEnergy } from '../domain/energy.js';
 import { applyStatGain } from '../domain/characterStats.js';
 import { emit, DOMAIN_EVENTS } from '../domain/events.js';
@@ -25,9 +27,15 @@ export function createMasjidModal(container, store, onFeedback = null) {
   closeMasjidModal();
 
   const state = store.getState();
-  const clock = state.clock || { day: 1, month: 1 };
+  const clock = state.clock || { day: 1, month: 1, year: 1 };
+  const absDay = getAbsoluteDayKey(clock);
+  const lifeStage = state.lifeStage?.stage || 'sma';
   const blessing = normalizeBlessing(state.blessing);
-  const alreadyPrayedToday = blessing.lastPrayDay === clock.day && blessing.lastPrayMonth === clock.month;
+  const alreadyPrayedToday = blessing.lastPrayAbsDay === absDay
+    || (blessing.lastPrayAbsDay === -999 && blessing.lastPrayDay === clock.day && blessing.lastPrayMonth === clock.month);
+  const rezekiWaitDays = blessing.lastRezekiAbsDay >= 0
+    ? Math.max(0, REZEKI_COOLDOWN_DAYS - (absDay - blessing.lastRezekiAbsDay))
+    : 0;
 
   const backdrop = document.createElement('div');
   backdrop.className = 'lj-modal-backdrop';
@@ -37,13 +45,13 @@ export function createMasjidModal(container, store, onFeedback = null) {
   modal.className = 'lj-panel lj-masjid-panel';
   modal.setAttribute('role', 'dialog');
   modal.setAttribute('aria-modal', 'true');
-  modal.setAttribute('aria-label', 'Masjid Al-Harmoni — Doa & Berkah');
+  modal.setAttribute('aria-label', 'Masjid Kampung — Doa & Berkah');
 
   const header = document.createElement('div');
   header.className = 'panel-header';
   const title = document.createElement('h2');
   title.className = 'panel-title';
-  title.textContent = '🕌 Masjid Al-Harmoni — Doa & Berkah';
+  title.textContent = 'Masjid Kampung — Doa & Berkah';
   const closeBtn = document.createElement('button');
   closeBtn.type = 'button';
   closeBtn.className = 'btn-close';
@@ -59,7 +67,7 @@ export function createMasjidModal(container, store, onFeedback = null) {
   const statusBanner = document.createElement('div');
   statusBanner.className = 'lj-masjid-status';
   if (alreadyPrayedToday) {
-    statusBanner.textContent = '✓ Kamu sudah berdoa & menerima berkah hari ini. Kembalilah besok untuk memohon berkah baru!';
+    statusBanner.textContent = 'Kamu sudah berdoa & menerima berkah hari ini. Kembalilah besok untuk memohon berkah baru.';
   } else {
     statusBanner.textContent = 'Pilih satu doa hari ini untuk menenangkan hati dan menguatkan ikhtiarmu:';
   }
@@ -70,10 +78,19 @@ export function createMasjidModal(container, store, onFeedback = null) {
   activeBar.className = 'lj-masjid-active-bar';
   const b1 = document.createElement('span');
   b1.className = `lj-buff-pill ${blessing.statBoostCharges > 0 ? 'on' : ''}`;
-  b1.textContent = `✨ Boost 2× Stat: ${blessing.statBoostCharges}/3 percobaan`;
+  b1.textContent = `Boost 2× Stat: ${blessing.statBoostCharges}/3 aktivitas`;
   const b2 = document.createElement('span');
-  b2.className = `lj-buff-pill ${blessing.pendingRezeki ? 'on' : ''}`;
-  b2.textContent = blessing.pendingRezeki ? '🤲 Berkah Rezeki: Aktif (Pulang ke Rumah)' : '🤲 Berkah Rezeki: Belum Aktif';
+  if (lifeStage === 'post_sma') {
+    b2.className = `lj-buff-pill ${blessing.workBonusCharges > 0 ? 'on' : ''}`;
+    b2.textContent = blessing.workBonusCharges > 0
+      ? `Bonus Kerja +20%: ${blessing.workBonusCharges} shift`
+      : 'Bonus Kerja +20%: Belum Aktif';
+  } else {
+    b2.className = `lj-buff-pill ${blessing.pendingRezeki ? 'on' : ''}`;
+    b2.textContent = blessing.pendingRezeki
+      ? 'Berkah Rezeki: Aktif (Pulang ke Rumah)'
+      : (rezekiWaitDays > 0 ? `Doa Rezeki: ${rezekiWaitDays} hari lagi` : 'Berkah Rezeki: Siap');
+  }
   activeBar.appendChild(b1);
   activeBar.appendChild(b2);
   body.appendChild(activeBar);
@@ -88,7 +105,7 @@ export function createMasjidModal(container, store, onFeedback = null) {
     const top = document.createElement('div');
     top.className = 'lj-masjid-card-top';
     const ttl = document.createElement('strong');
-    ttl.textContent = `${opt.icon} ${opt.title}`;
+    ttl.textContent = opt.title;
     const bdg = document.createElement('span');
     bdg.className = 'lj-masjid-badge';
     bdg.textContent = opt.badge;
@@ -99,16 +116,20 @@ export function createMasjidModal(container, store, onFeedback = null) {
     desc.className = 'lj-masjid-desc';
     desc.textContent = opt.description;
 
+    const rezekiOnCooldown = opt.id === 'rezeki' && rezekiWaitDays > 0;
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'btn btn-primary btn-sm';
-    btn.textContent = alreadyPrayedToday ? 'Sudah Berdoa Hari Ini' : 'Panjatkan Doa Ini';
-    btn.disabled = alreadyPrayedToday;
+    btn.textContent = alreadyPrayedToday
+      ? 'Sudah Berdoa Hari Ini'
+      : (rezekiOnCooldown ? `Tersedia ${rezekiWaitDays} Hari Lagi` : 'Panjatkan Doa Ini');
+    btn.disabled = alreadyPrayedToday || rezekiOnCooldown;
 
     btn.addEventListener('click', () => {
       const curSt = store.getState();
-      const curClk = curSt.clock || { day: 1, month: 1 };
-      const res = prayAtMasjid(curSt.blessing, opt.id, curClk.day, curClk.month);
+      const curClk = curSt.clock || { day: 1, month: 1, year: 1 };
+      const curStage = curSt.lifeStage?.stage || 'sma';
+      const res = prayAtMasjid(curSt.blessing, opt.id, curClk, curClk.month || 1, { lifeStage: curStage });
       if (!res.ok) {
         if (onFeedback) onFeedback(res.message);
         return;
@@ -121,7 +142,6 @@ export function createMasjidModal(container, store, onFeedback = null) {
         emit(DOMAIN_EVENTS.ENERGY_CHANGED, eRes.state);
       }
       if (res.statGains && Object.keys(res.statGains).length > 0) {
-        // Ketenangan +2 Finansial does not consume statBoostCharges
         const sRes = applyStatGain(curSt.stats, res.statGains, null, 0);
         updates.stats = sRes.stats;
         emit(DOMAIN_EVENTS.STATS_CHANGED, sRes.stats);
