@@ -4474,7 +4474,7 @@ body.lj-story-active .tutorial-banner {
 
 /* ── HarmoniOS Pastel Smartphone Overlay (Inspired by Uiverse.io by guraycha03) ── */
 .lj-phone-backdrop {
-  position: fixed;
+  position: absolute;
   inset: 0;
   z-index: 10500;
   background: rgba(12, 18, 34, 0.62);
@@ -4791,24 +4791,113 @@ body.lj-story-active .tutorial-banner {
 }
 
 /* ==========================================================================
-   v8.0 HARMONIOS IN-PHONE APP SUITE, HARMONI MAPS, BUS STOP & SKIP TUTORIAL
+   v19.0 TRUE PORTRAIT SMARTPHONE (9:17) + AUTOMATIC LANDSCAPE WORLD MAP MODE
+   + TELEPON APP & ZOOMABLE FULL REAL MAP VIEWER
    ========================================================================== */
 
 .lj-phone-card {
-  width: 344px;
-  max-width: 94vw;
+  width: 266px;
+  height: 506px;
+  max-width: 94%;
+  max-height: 95%;
+  transition: width 0.32s cubic-bezier(0.22, 1, 0.36, 1), height 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .lj-phone {
-  height: 504px;
-  max-height: 94vh;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
   border-radius: 34px;
+  transition: border-radius 0.32s ease;
+}
+
+.lj-phone-front-cam {
+  transition: top 0.32s ease, left 0.32s ease, transform 0.32s ease;
+}
+
+.lj-phone-side-buttons {
+  transition: top 0.32s ease, right 0.32s ease, left 0.32s ease;
 }
 
 .lj-phone-screen {
-  width: 91%;
-  height: 91%;
-  padding: 9px 11px 8px 11px;
+  width: 90.5%;
+  height: 91.5%;
+  margin-top: 8px;
+  padding: 8px 9px 7px 9px;
+  border-radius: 23px;
+  transition: width 0.32s ease, height 0.32s ease, margin 0.32s ease, border-radius 0.32s ease, background 0.35s ease;
+}
+
+/* Automatic Landscape Phone Orientation when opening Peta Dunia! */
+.lj-phone-card.is-landscape {
+  width: 830px;
+  height: 468px;
+  max-width: 95%;
+  max-height: 92%;
+}
+
+.lj-phone-card.is-landscape .lj-phone {
+  border-radius: 30px;
+}
+
+.lj-phone-card.is-landscape .lj-phone-front-cam {
+  top: 50%;
+  left: 11px;
+  transform: translateY(-50%);
+}
+
+.lj-phone-card.is-landscape .lj-phone-side-buttons {
+  top: -5px;
+  right: auto;
+  left: 19%;
+  flex-direction: row;
+  gap: 8px;
+}
+
+.lj-phone-card.is-landscape .lj-phone-side-btn {
+  width: 30px;
+  height: 5px;
+  border-radius: 50px 50px 0 0;
+}
+
+.lj-phone-card.is-landscape .lj-phone-side-btn.bottom {
+  width: 42px;
+  height: 5px;
+}
+
+.lj-phone-card.is-landscape .lj-phone-screen {
+  width: 93.8%;
+  height: 90.5%;
+  margin-top: 0;
+  margin-left: 10px;
+  border-radius: 20px;
+  padding: 6px 9px 5px 9px;
+}
+
+.lj-phone-card.is-landscape .lj-phone-statusbar {
+  padding: 1px 4px 3px 4px;
+}
+
+.lj-phone-card.is-landscape .lj-phone-app-header {
+  padding: 2px 2px 4px 2px;
+  margin-bottom: 4px;
+}
+
+.lj-phone-card.is-landscape .lj-phone-body {
+  overflow: hidden;
+  padding-right: 0;
+  gap: 4px;
+}
+
+.lj-phone-card.is-landscape .lj-phone-home-wrap {
+  padding: 2px 0 0 0;
+  flex-direction: row;
+  justify-content: center;
+  gap: 10px;
+}
+
+.lj-phone-card.is-landscape .lj-phone-home-pill {
+  width: 112px;
 }
 
 .lj-phone-app-header {
@@ -4883,12 +4972,35 @@ body.lj-story-active .tutorial-banner {
   border-radius: 999px;
 }
 
-/* 3-column compact launcher grid for 7 apps */
+/* 3-column compact launcher grid tuned cleanly for authentic 9:17 Portrait Phone */
 .lj-phone-app-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 7px;
-  margin: 4px 0 2px 0;
+  gap: 5px;
+  margin: 2px 0;
+}
+
+.lj-phone-app-tile {
+  position: relative;
+  padding: 5px 3px 5px 3px;
+  border-radius: 13px;
+  gap: 3px;
+}
+
+.lj-phone-app-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+}
+
+.lj-phone-app-label {
+  font-size: 9px;
+  line-height: 1.1;
+  text-align: center;
+}
+
+.lj-phone-app-icon.app-call {
+  background: linear-gradient(135deg, #2ecc71, #149a4e);
 }
 
 .lj-phone-app-icon.app-teal {
@@ -4907,8 +5019,452 @@ body.lj-story-active .tutorial-banner {
   background: linear-gradient(135deg, #6366f1, #4338ca);
 }
 
-.lj-phone-app-tile {
+/* v19.0 Telepon App Dialer & Animated Ringing Screen */
+.ph-dial-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+}
+
+.ph-dial-row.locked {
+  opacity: 0.62;
+}
+
+.ph-dial-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  border: 1.5px solid #ffffff;
+  background: linear-gradient(135deg, #dceaff, #ffe4ee);
+  flex-shrink: 0;
+  image-rendering: auto !important;
+}
+
+.ph-dial-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+
+.ph-dial-info strong {
+  font-size: 11px;
+  font-weight: 800;
+  color: #1F2A44;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ph-dial-info span {
+  font-size: 9px;
+  color: #5A6B8A;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ph-dial-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, #2ecc71, #149a4e);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  flex-shrink: 0;
+  box-shadow: 0 3px 8px rgba(20, 154, 78, 0.32);
+  transition: transform 0.12s ease, filter 0.12s ease;
+}
+
+.ph-dial-btn:hover:not(:disabled) {
+  transform: scale(1.07);
+  filter: brightness(1.06);
+}
+
+.ph-dial-btn.disabled,
+.ph-dial-btn:disabled {
+  background: #cbd5e1;
+  color: #64748b;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
+.ph-calling-stage {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px 10px;
+  text-align: center;
+}
+
+.ph-call-ring-wrap {
   position: relative;
+  width: 108px;
+  height: 108px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ph-call-pulse {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2.5px solid rgba(34, 197, 94, 0.65);
+  animation: ljCallPulse 1.5s ease-out infinite;
+}
+
+.ph-call-pulse.p2 {
+  animation-delay: 0.72s;
+}
+
+@keyframes ljCallPulse {
+  0% { transform: scale(0.74); opacity: 0.9; }
+  100% { transform: scale(1.26); opacity: 0; }
+}
+
+.ph-call-avatar-lg {
+  position: relative;
+  z-index: 2;
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  border: 3px solid #ffffff;
+  background: #e2e8f0;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.24);
+  image-rendering: auto !important;
+}
+
+.ph-call-name {
+  font-size: 15px;
+  font-weight: 900;
+  color: #1F2A44;
+}
+
+.ph-call-status {
+  font-size: 11px;
+  font-weight: 700;
+  color: #0f766e;
+  background: rgba(255, 255, 255, 0.78);
+  padding: 4px 12px;
+  border-radius: 999px;
+}
+
+.ph-call-hangup {
+  margin-top: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #ef4444, #b91c1c);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.36);
+}
+
+/* v19.0 Landscape Full Real Zoomable World Map Viewer */
+.ph-realmap-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+  min-height: 0;
+  height: 100%;
+}
+
+.ph-realmap-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ph-realmap-tabs {
+  display: flex;
+  gap: 4px;
+  background: rgba(255, 255, 255, 0.65);
+  padding: 2px;
+  border-radius: 9px;
+  border: 1px solid rgba(36, 48, 76, 0.12);
+}
+
+.ph-rm-tab {
+  padding: 3px 9px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: #3B4C6D;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.ph-rm-tab.active {
+  background: #2563EB;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(37, 99, 235, 0.28);
+}
+
+.ph-realmap-ctrls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ph-rm-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  height: 24px;
+  border-radius: 7px;
+  border: 1px solid rgba(36, 48, 76, 0.16);
+  background: rgba(255, 255, 255, 0.85);
+  color: #1F2A44;
+  font-size: 9.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.ph-rm-btn.icon {
+  padding: 0 6px;
+  justify-content: center;
+}
+
+.ph-rm-btn.active {
+  background: #0ea5e9;
+  border-color: #0284c7;
+  color: #ffffff;
+}
+
+.ph-rm-zoom-val {
+  min-width: 36px;
+  text-align: center;
+  font-size: 9.5px;
+  font-weight: 900;
+  color: #1F2A44;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 2px 5px;
+  border-radius: 6px;
+}
+
+.ph-realmap-viewport {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #2B4B2F;
+  border: 1.5px solid rgba(36, 48, 76, 0.22);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  touch-action: none;
+  user-select: none;
+  cursor: default;
+}
+
+.ph-realmap-viewport.can-pan {
+  cursor: grab;
+}
+
+.ph-realmap-viewport.can-pan:active {
+  cursor: grabbing;
+}
+
+.ph-realmap-stage {
+  position: relative;
+  max-width: 100%;
+  max-height: 100%;
+  height: 100%;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.ph-realmap-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: auto;
+  pointer-events: none;
+}
+
+.ph-realmap-pins {
+  position: absolute;
+  inset: 0;
+}
+
+.ph-realmap-pins.hidden {
+  display: none;
+}
+
+.ph-realmap-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  padding: 1.5px 5px;
+  border-radius: 6px;
+  border: 1.5px solid #ffffff;
+  background: var(--pin-col, #2563EB);
+  color: #ffffff;
+  font-size: 7.5px;
+  font-weight: 900;
+  letter-spacing: 0.15px;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 2px 5px rgba(10, 15, 30, 0.45);
+  transition: transform 0.12s ease;
+}
+
+.ph-realmap-pin:hover,
+.ph-realmap-pin.selected {
+  transform: translate(-50%, -50%) scale(1.16);
+  z-index: 6;
+  outline: 2px solid #FFE066;
+}
+
+.ph-realmap-pin.here {
+  outline: 2px solid #4ADE80;
+}
+
+.ph-realmap-you {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: #22C55E;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.35), 0 2px 6px rgba(0, 0, 0, 0.45);
+  z-index: 8;
+  pointer-events: none;
+  animation: ljYouPulse 1.4s ease-in-out infinite;
+}
+
+.ph-realmap-you span {
+  position: absolute;
+  left: 50%;
+  bottom: 13px;
+  transform: translateX(-50%);
+  background: #14532D;
+  color: #ECFDF5;
+  font-size: 7.5px;
+  font-weight: 900;
+  padding: 1px 5px;
+  border-radius: 5px;
+  white-space: nowrap;
+  border: 1px solid #86EFAC;
+}
+
+@keyframes ljYouPulse {
+  0%, 100% { box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.45); }
+  50% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0.15); }
+}
+
+.ph-rm-gesture-hint {
+  position: absolute;
+  top: 6px;
+  right: 7px;
+  background: rgba(15, 23, 42, 0.62);
+  color: #F8FAFC;
+  font-size: 8px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 9;
+}
+
+.ph-realmap-infobar {
+  position: absolute;
+  left: 7px;
+  right: 7px;
+  bottom: 7px;
+  z-index: 12;
+  background: rgba(255, 252, 245, 0.94);
+  border: 1.5px solid rgba(36, 48, 76, 0.2);
+  border-radius: 11px;
+  padding: 6px 9px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-shadow: 0 6px 18px rgba(12, 18, 34, 0.35);
+}
+
+.ph-realmap-infobar.hidden {
+  display: none;
+}
+
+.ph-rm-info-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ph-rm-info-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+  font-size: 10.5px;
+  color: #1F2A44;
+}
+
+.ph-rm-info-hrs {
+  font-size: 8.5px;
+  font-weight: 700;
+  color: #526382;
+}
+
+.ph-rm-info-desc {
+  font-size: 9px;
+  color: #3B4B6B;
+  line-height: 1.3;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ph-rm-info-acts {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.ph-rm-close-info {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid rgba(36, 48, 76, 0.16);
+  background: #ffffff;
+  color: #475569;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
 }
 
 .lj-phone-app-badge {

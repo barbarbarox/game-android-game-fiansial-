@@ -126,6 +126,10 @@ export class AmbientLifeSystem {
     this._butterflies = [];
     this._hearts = [];
     this._waterGlints = [];
+    this._lakeZones = [];
+    this._lakeRipples = [];
+    this._lakeRippleGfx = null;
+    this._nextRippleCooldownMs = 600;
     this._passersby = [];
     this._iceCreamVendor = null;
     this._isExterior = false;
@@ -278,11 +282,26 @@ export class AmbientLifeSystem {
 
   _spawnLakeGlints(layout, ts) {
     const zones = layout.lakeZones || [];
+    this._lakeZones = [];
+    this._lakeRipples = [];
+    if (zones.length > 0) {
+      this._lakeRippleGfx = this.scene.add.graphics();
+      this._lakeRippleGfx.setDepth(-142);
+      this._nextRippleCooldownMs = 350;
+    }
+
     for (const z of zones) {
       const cx = z.cx * ts;
       const cy = z.cy * ts;
       const rx = z.rx * ts * 0.72;
       const ry = z.ry * ts * 0.68;
+      this._lakeZones.push({ cx, cy, rx, ry });
+
+      // Seed 2 gentle starting ripples so lake immediately feels alive on entry
+      for (let r = 0; r < 2; r++) {
+        this._spawnSingleLakeRipple({ cx, cy, rx, ry }, r * 0.45);
+      }
+
       for (let i = 0; i < 18; i++) {
         const ang = (i * 2.39996); // golden angle distribution across lake surface
         const rad = Math.sqrt((i + 0.5) / 18);
@@ -300,6 +319,94 @@ export class AmbientLifeSystem {
         });
       }
     }
+  }
+
+  _spawnSingleLakeRipple(zone, initialAgeRatio = 0) {
+    if (!zone) return;
+    // Pick a natural organic spot strictly inside the inner water ellipse (avoiding shoreline & pier!)
+    const ang = Math.random() * Math.PI * 2;
+    const rad = Math.sqrt(Math.random()) * 0.82;
+    const x = zone.cx + Math.cos(ang) * zone.rx * rad;
+    const y = zone.cy + Math.sin(ang) * zone.ry * rad;
+    const maxLife = 1650 + Math.random() * 1250; // 1.65s – 2.9s graceful expansion
+    this._lakeRipples.push({
+      x,
+      y,
+      age: initialAgeRatio * maxLife,
+      maxLife,
+      maxRx: 14 + Math.random() * 15,
+      hasInnerRing: Math.random() < 0.72,
+      hasSplashDrop: Math.random() < 0.38
+    });
+  }
+
+  _updateLakeRipples(dt, isNight, scrollX, scrollY, camW, camH) {
+    if (!this._lakeRippleGfx || this._lakeZones.length === 0) return;
+
+    // Spawn occasional random water ripples across the lake!
+    this._nextRippleCooldownMs -= dt;
+    if (this._nextRippleCooldownMs <= 0 && this._lakeRipples.length < 7) {
+      const z = this._lakeZones[Math.floor(Math.random() * this._lakeZones.length)];
+      this._spawnSingleLakeRipple(z, 0);
+      this._nextRippleCooldownMs = 650 + Math.random() * 1150;
+    }
+
+    const gfx = this._lakeRippleGfx;
+    gfx.clear();
+
+    let drawn = 0;
+    for (let i = this._lakeRipples.length - 1; i >= 0; i--) {
+      const rp = this._lakeRipples[i];
+      rp.age += dt;
+      if (rp.age >= rp.maxLife) {
+        this._lakeRipples.splice(i, 1);
+        continue;
+      }
+
+      const onScreen = rp.x >= scrollX - 48 && rp.x <= scrollX + camW + 48 &&
+                       rp.y >= scrollY - 48 && rp.y <= scrollY + camH + 48;
+      if (!onScreen) continue;
+
+      const t = rp.age / rp.maxLife; // 0 -> 1
+      const easeOut = 1 - Math.pow(1 - t, 1.8);
+      // Smooth fade-in (0..0.15) then graceful fade-out (0.15..1.0)
+      const alphaEnv = t < 0.15 ? (t / 0.15) : Math.max(0, 1 - (t - 0.15) / 0.85);
+      const baseAlpha = (isNight ? 0.32 : 0.62) * alphaEnv;
+      if (baseAlpha <= 0.02) continue;
+
+      // Primary expanding concentric water ring (pixel-crisp 1.5px aqua-white ellipse)
+      const rx1 = 3 + easeOut * rp.maxRx;
+      const ry1 = rx1 * 0.48;
+      const ringCol = isNight ? 0xA8DCFF : 0xEBFAFF;
+      gfx.lineStyle(1.5, ringCol, baseAlpha);
+      gfx.strokeEllipse(Math.round(rp.x), Math.round(rp.y), Math.round(rx1 * 2), Math.round(ry1 * 2));
+
+      // Subtle darker water trough shadow just outside the crest for authentic Stardew water depth!
+      gfx.lineStyle(1, 0x22689B, baseAlpha * 0.36);
+      gfx.strokeEllipse(Math.round(rp.x), Math.round(rp.y + 1), Math.round((rx1 + 1.5) * 2), Math.round((ry1 + 0.8) * 2));
+
+      // Delayed secondary trailing inner concentric ripple ring!
+      if (rp.hasInnerRing && t > 0.22) {
+        const t2 = Math.min(1, (t - 0.22) / 0.78);
+        const rx2 = 2 + (1 - Math.pow(1 - t2, 1.7)) * (rp.maxRx * 0.66);
+        const ry2 = rx2 * 0.48;
+        const a2 = (1 - t2) * (isNight ? 0.26 : 0.50);
+        if (a2 > 0.02) {
+          gfx.lineStyle(1, 0xFFFFFF, a2);
+          gfx.strokeEllipse(Math.round(rp.x), Math.round(rp.y), Math.round(rx2 * 2), Math.round(ry2 * 2));
+        }
+      }
+
+      // Tiny sparkling splash droplet at center during the initial 25% of ripple birth!
+      if (rp.hasSplashDrop && t < 0.26) {
+        const spAlpha = (1 - t / 0.26) * (isNight ? 0.45 : 0.85);
+        const lift = Math.sin((t / 0.26) * Math.PI) * 4;
+        gfx.fillStyle(0xFFFFFF, spAlpha);
+        gfx.fillRect(Math.round(rp.x - 1), Math.round(rp.y - 1 - lift), 2, 2);
+      }
+      drawn++;
+    }
+    gfx.setVisible(drawn > 0);
   }
 
   _spawnIceCreamVendor(layout, ts) {
@@ -488,7 +595,7 @@ export class AmbientLifeSystem {
       const sx = pb.sprite.x;
       const sy = pb.sprite.y - 3;
       const onScreen = sx >= scrollX - 64 && sx <= scrollX + camW + 64 &&
-                       sy >= scrollY - 64 && sy <= scrollY + camH + 64;
+        sy >= scrollY - 64 && sy <= scrollY + camH + 64;
       pb.sprite.setVisible(onScreen);
       pb.shadow.setVisible(onScreen);
       if (onScreen) {
@@ -506,7 +613,7 @@ export class AmbientLifeSystem {
     const sec = elapsedMs * 0.001;
     for (const g of this._waterGlints) {
       const onScreen = g.baseX >= scrollX - 32 && g.baseX <= scrollX + camW + 32 &&
-                       g.baseY >= scrollY - 32 && g.baseY <= scrollY + camH + 32;
+        g.baseY >= scrollY - 32 && g.baseY <= scrollY + camH + 32;
       g.obj.setVisible(onScreen);
       if (!onScreen) continue;
       const pulse = 0.5 + 0.5 * Math.sin(sec * g.speed + g.phase);
@@ -603,7 +710,7 @@ export class AmbientLifeSystem {
     const vx = v.sprite.x;
     const vy = v.sprite.y;
     const onScreen = vx >= scrollX - 80 && vx <= scrollX + camW + 80 &&
-                     vy >= scrollY - 80 && vy <= scrollY + camH + 80;
+      vy >= scrollY - 80 && vy <= scrollY + camH + 80;
     v.sprite.setVisible(onScreen);
     v.shadow.setVisible(onScreen);
     if (onScreen) {
@@ -703,7 +810,7 @@ export class AmbientLifeSystem {
 
       // Sync depth & grounding shadow (only render visible cats cleanly)
       const onScreen = c.sprite.x >= scrollX - 64 && c.sprite.x <= scrollX + camW + 64 &&
-                       c.sprite.y >= scrollY - 64 && c.sprite.y <= scrollY + camH + 64;
+        c.sprite.y >= scrollY - 64 && c.sprite.y <= scrollY + camH + 64;
       c.sprite.setVisible(onScreen);
       c.shadow.setVisible(onScreen);
       if (onScreen) {
@@ -788,7 +895,7 @@ export class AmbientLifeSystem {
       const drawY = b.y + bobY;
 
       const onScreen = drawX >= scrollX - 48 && drawX <= scrollX + camW + 48 &&
-                       drawY >= scrollY - 48 && drawY <= scrollY + camH + 48;
+        drawY >= scrollY - 48 && drawY <= scrollY + camH + 48;
       b.sprite.setVisible(onScreen);
       b.shadow.setVisible(onScreen);
       if (onScreen) {
@@ -799,13 +906,20 @@ export class AmbientLifeSystem {
       }
     }
 
-    // 4. Update Organic Lake Water Shimmer Glints, Random Lakeside Ice-Cream Vendor & Sidewalk Passersby!
+    // 4. Update Organic Lake Water Shimmer Glints, Random Water Ripples, Ice-Cream Vendor & Sidewalk Passersby!
     this._updateLakeGlints(elapsedMs, isNight, scrollX, scrollY, camW, camH);
+    this._updateLakeRipples(dt, isNight, scrollX, scrollY, camW, camH);
     this._updateIceCreamVendor(dt, dtSec, hours, meta, scrollX, scrollY, camW, camH);
     this._updatePassersby(dt, dtSec, hours, scrollX, scrollY, camW, camH);
   }
 
   _clear() {
+    if (this._lakeRippleGfx && !this._lakeRippleGfx.destroyed) {
+      this._lakeRippleGfx.destroy();
+    }
+    this._lakeRippleGfx = null;
+    this._lakeRipples = [];
+    this._lakeZones = [];
     for (const pb of this._passersby || []) {
       if (pb.sprite && !pb.sprite.destroyed) pb.sprite.destroy();
       if (pb.shadow && !pb.shadow.destroyed) pb.shadow.destroy();

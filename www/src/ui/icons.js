@@ -158,6 +158,24 @@ const ICON_PATHS = {
   trending: [
     { tag: 'polyline', attrs: { points: '3,17 9,11 13,15 21,7' } },
     { tag: 'polyline', attrs: { points: '15,7 21,7 21,13' } }
+  ],
+  phoneCall: [
+    { tag: 'path', attrs: { d: 'M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.8 19.8 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z' } }
+  ],
+  zoomIn: [
+    { tag: 'circle', attrs: { cx: '11', cy: '11', r: '7' } },
+    { tag: 'line', attrs: { x1: '21', y1: '21', x2: '16.65', y2: '16.65' } },
+    { tag: 'line', attrs: { x1: '11', y1: '8', x2: '11', y2: '14' } },
+    { tag: 'line', attrs: { x1: '8', y1: '11', x2: '14', y2: '11' } }
+  ],
+  zoomOut: [
+    { tag: 'circle', attrs: { cx: '11', cy: '11', r: '7' } },
+    { tag: 'line', attrs: { x1: '21', y1: '21', x2: '16.65', y2: '16.65' } },
+    { tag: 'line', attrs: { x1: '8', y1: '11', x2: '14', y2: '11' } }
+  ],
+  resetView: [
+    { tag: 'path', attrs: { d: 'M3 12a9 9 0 1 0 3-6.7L3 8' } },
+    { tag: 'polyline', attrs: { points: '3,3 3,8 8,8' } }
   ]
 };
 

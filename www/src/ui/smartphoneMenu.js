@@ -36,23 +36,30 @@ import { getHousingInfo, getPostSmaHousingOptions, normalizeHousing } from '../d
 import { COLLEGE_TIERS, FULL_TIME_JOBS, PART_TIME_JOBS, REQUIRED_MONTHLY_SHIFTS, normalizeCareer, meetsRequirements, getBestCollegeTier, getCollegeTierById, getJobById } from '../domain/career.js';
 import { WORLD_AREAS, resolveAreaForMap } from '../domain/worldAtlas.js';
 import { getOjekAreaContext, canOrderOjek, pickOjekDriver, OJEK_FLAT_FARE, OJEK_RIDE_MINUTES } from '../domain/ojekOnline.js';
+import { buildPhoneCallDialogue, canCallNpc, isPhoneSleepHour } from '../domain/phoneCallDialogues.js';
 import { STORY_CHAPTERS, getHeartEventChapterForNpc, hasSeenChapter } from '../domain/story.js';
 import { checkEndingEligibility, evaluateLifeEnding } from '../domain/ending.js';
 import { ITEMS_MAP } from '../domain/itemsCatalog.js';
 import { emit, DOMAIN_EVENTS } from '../domain/events.js';
 import { saveGame, resetSave, exportSaveCode, importSaveCode } from '../state/persistence.js';
 import { showMonthlyReportModal } from './monthlyReportModal.js';
+import { showQuickDialogue, showPlayerMonologue } from './dialogueBox.js';
 import { audioManager } from '../game/audioManager.js';
 import { createSvgIcon } from './icons.js';
 
 let activePhoneBackdrop = null;
 let activeEscHandler = null;
+let activeRingTimer = null;
 
 export function isSmartphoneOpen() {
   return activePhoneBackdrop !== null;
 }
 
 export function closeSmartphoneMenu() {
+  if (activeRingTimer) {
+    clearTimeout(activeRingTimer);
+    activeRingTimer = null;
+  }
   if (activeEscHandler) {
     window.removeEventListener('keydown', activeEscHandler);
     activeEscHandler = null;
@@ -67,7 +74,7 @@ const DAY_SHORT = ['SEN', 'SEL', 'RAB', 'KAM', 'JUM', 'SAB', 'MIN'];
 const rp = (n) => `Rp${Math.round(n || 0).toLocaleString('id-ID')}`;
 
 const VALID_PHONE_APPS = new Set([
-  'home', 'profil', 'kontak', 'misi', 'panduan',
+  'home', 'telepon', 'profil', 'kontak', 'misi', 'panduan',
   'peta', 'ojek', 'tabungan', 'anggaran', 'karier', 'setelan'
 ]);
 
@@ -218,6 +225,7 @@ export function openSmartphoneMenu(container, store, options = {}) {
   }
 
   const APP_TITLES = {
+    telepon: 'Telepon',
     profil: 'Info Karakter',
     kontak: 'Kontak & Keakraban',
     misi: 'Misi & Target Hidup',
@@ -231,6 +239,10 @@ export function openSmartphoneMenu(container, store, options = {}) {
   };
 
   function navigateTo(appId, playClick = false) {
+    if (activeRingTimer) {
+      clearTimeout(activeRingTimer);
+      activeRingTimer = null;
+    }
     const safeAppId = (typeof appId === 'string' && VALID_PHONE_APPS.has(appId)) ? appId : 'home';
     const curState = store?.getState?.() || {};
     if (curState.flags?.charger_broken && (safeAppId === 'peta' || safeAppId === 'ojek')) {
@@ -239,6 +251,10 @@ export function openSmartphoneMenu(container, store, options = {}) {
     }
     if (playClick) audioManager.playSfx('ui_click');
     currentApp = safeAppId;
+
+    // v19.0 Auto-rotate Smartphone horizontally into sleek Landscape when viewing Peta Dunia!
+    phoneCard.classList.toggle('is-landscape', safeAppId === 'peta');
+
     updateStatusBar();
     bodyEl.scrollTop = 0;
     bodyEl.replaceChildren();
@@ -250,8 +266,9 @@ export function openSmartphoneMenu(container, store, options = {}) {
     } else {
       appHeader.classList.remove('hidden');
       appTitleEl.textContent = APP_TITLES[safeAppId] || 'Aplikasi';
-      homeHint.textContent = 'Kembali ke Beranda';
-      if (safeAppId === 'profil') renderProfil();
+      homeHint.textContent = safeAppId === 'peta' ? 'Putar Balik ke Beranda' : 'Kembali ke Beranda';
+      if (safeAppId === 'telepon') renderTelepon();
+      else if (safeAppId === 'profil') renderProfil();
       else if (safeAppId === 'kontak') renderKontak();
       else if (safeAppId === 'misi') renderMisi();
       else if (safeAppId === 'panduan') renderPanduan();
@@ -356,21 +373,22 @@ export function openSmartphoneMenu(container, store, options = {}) {
       bodyEl.appendChild(alertCard);
     }
 
-    // 10-App Pastel Squircle Launcher Grid (including Misi & Panduan!)
+    // 11-App Pastel Squircle Launcher Grid (v19.0 includes Telepon, Misi, Panduan & Landscape Peta Dunia!)
     const activeMissionCount = (state.missions || []).filter(m => !m.completed).length;
     const appGrid = document.createElement('div');
     appGrid.className = 'lj-phone-app-grid';
 
     const apps = [
+      { id: 'telepon', label: 'Telepon', icon: 'phoneCall', theme: 'app-call' },
       { id: 'profil', label: 'Profil', icon: 'profile', theme: 'app-sky' },
       { id: 'kontak', label: 'Kontak', icon: 'contacts', theme: 'app-rose' },
-      { id: 'misi', label: 'Misi', icon: 'mission', theme: 'app-emerald', badge: activeMissionCount > 0 ? String(activeMissionCount) : '' },
-      { id: 'panduan', label: 'Panduan', icon: 'guide', theme: 'app-indigo' },
       { id: 'peta', label: 'Peta Dunia', icon: 'map', theme: 'app-teal' },
       { id: 'ojek', label: 'Ojek Online', icon: 'ojek', theme: 'app-ojek' },
+      { id: 'misi', label: 'Misi', icon: 'mission', theme: 'app-emerald', badge: activeMissionCount > 0 ? String(activeMissionCount) : '' },
       { id: 'tabungan', label: 'Tabungan', icon: 'wallet', theme: 'app-mint' },
       { id: 'anggaran', label: 'Anggaran', icon: 'budget', theme: 'app-amber' },
       { id: 'karier', label: 'Karier & Kos', icon: 'career', theme: 'app-violet' },
+      { id: 'panduan', label: 'Panduan', icon: 'guide', theme: 'app-indigo' },
       { id: 'setelan', label: 'Setelan', icon: 'settings', theme: 'app-slate' },
     ];
 
@@ -414,6 +432,127 @@ export function openSmartphoneMenu(container, store, options = {}) {
         options.onSkipAllTutorial();
       });
       bodyEl.appendChild(quickSkip);
+    }
+  }
+
+  // ── APP 0b: TELEPON (HUBUNGI NPC & TANYA KEBERADAAN REAL-TIME, v19.0) ───
+  function renderTelepon() {
+    const state = store?.getState?.() || {};
+    const clock = state.clock || { day: 1, month: 1, year: 1, timeOfDay: 480 };
+    const isSleepHour = isPhoneSleepHour(clock);
+
+    const banner = document.createElement('div');
+    banner.className = `ph-info-banner ${isSleepHour ? 'warn' : 'ok'}`;
+    banner.textContent = isSleepHour
+      ? 'Sudah lewat pukul 22:00 (jam tidur). Telepon kemungkinan besar tidak diangkat.'
+      : 'Pilih warga untuk ditelepon dan tanyakan posisi keberadaan mereka sekarang.';
+    bodyEl.appendChild(banner);
+
+    const list = document.createElement('div');
+    list.className = 'ph-stack';
+
+    const npcEntries = Object.values(NPC_REGISTRY);
+    npcEntries.forEach(meta => {
+      const chk = canCallNpc(meta.id, state);
+      const row = document.createElement('div');
+      row.className = `ph-card ph-dial-row ${chk.locked ? 'locked' : ''}`;
+
+      const av = document.createElement('img');
+      av.className = 'ph-dial-avatar';
+      av.src = meta.portrait || '';
+      av.alt = meta.name;
+
+      const info = document.createElement('div');
+      info.className = 'ph-dial-info';
+      const nm = document.createElement('strong');
+      nm.textContent = meta.name;
+      const rl = document.createElement('span');
+      rl.textContent = chk.locked ? 'Belum kenalan (ke SMA dulu)' : (meta.role || 'Warga');
+      info.append(nm, rl);
+
+      const callBtn = document.createElement('button');
+      callBtn.type = 'button';
+      callBtn.className = `ph-dial-btn ${chk.locked ? 'disabled' : ''}`;
+      callBtn.disabled = Boolean(chk.locked);
+      callBtn.title = chk.locked ? chk.reason : `Telepon ${meta.name}`;
+      callBtn.appendChild(createSvgIcon(chk.locked ? 'lock' : 'phoneCall', 14));
+
+      if (!chk.locked) {
+        callBtn.addEventListener('click', () => startOutgoingCall(meta));
+      }
+
+      row.append(av, info, callBtn);
+      list.appendChild(row);
+    });
+
+    bodyEl.appendChild(list);
+
+    function startOutgoingCall(meta) {
+      audioManager.playSfx('phone_open');
+      bodyEl.scrollTop = 0;
+      bodyEl.replaceChildren();
+
+      const stage = document.createElement('div');
+      stage.className = 'ph-calling-stage';
+
+      const ringWrap = document.createElement('div');
+      ringWrap.className = 'ph-call-ring-wrap';
+      const wave1 = document.createElement('span');
+      wave1.className = 'ph-call-pulse p1';
+      const wave2 = document.createElement('span');
+      wave2.className = 'ph-call-pulse p2';
+      const av = document.createElement('img');
+      av.className = 'ph-call-avatar-lg';
+      av.src = meta.portrait || '';
+      av.alt = meta.name;
+      ringWrap.append(wave1, wave2, av);
+
+      const title = document.createElement('strong');
+      title.className = 'ph-call-name';
+      title.textContent = meta.name;
+
+      const status = document.createElement('div');
+      status.className = 'ph-call-status';
+      status.textContent = 'Memanggil... Tut... tut...';
+
+      const cancelBtn = document.createElement('button');
+      cancelBtn.type = 'button';
+      cancelBtn.className = 'ph-call-hangup';
+      cancelBtn.append(createSvgIcon('close', 16), Object.assign(document.createElement('span'), { textContent: 'Tutup' }));
+      cancelBtn.addEventListener('click', () => {
+        if (activeRingTimer) {
+          clearTimeout(activeRingTimer);
+          activeRingTimer = null;
+        }
+        navigateTo('telepon', true);
+      });
+
+      stage.append(ringWrap, title, status, cancelBtn);
+      bodyEl.appendChild(stage);
+
+      activeRingTimer = setTimeout(() => {
+        activeRingTimer = null;
+        const latestState = store?.getState?.() || state;
+        const callPayload = buildPhoneCallDialogue(meta.id, latestState, {
+          currentMapId: latestState.currentMap || 'home'
+        });
+
+        if (!callPayload.answered) {
+          status.textContent = 'Tidak diangkat...';
+          activeRingTimer = setTimeout(() => {
+            activeRingTimer = null;
+            closeSmartphoneMenu();
+            showPlayerMonologue([callPayload.lines[0].text], { expression: 'thinking' });
+          }, 420);
+        } else {
+          status.textContent = 'Tersambung!';
+          activeRingTimer = setTimeout(() => {
+            activeRingTimer = null;
+            closeSmartphoneMenu();
+            showQuickDialogue(callPayload);
+          }, 260);
+        }
+      }, 950);
     }
   }
 
@@ -991,7 +1130,7 @@ export function openSmartphoneMenu(container, store, options = {}) {
     drawGuide();
   }
 
-  // ── APP 3: HARMONI MAPS (PETA DUNIA INTERAKTIF) ────────────────────────
+  // ── APP 3: HARMONI MAPS — FULL REAL ZOOMABLE MAP IN LANDSCAPE PHONE (v19.0) ─
   function renderPeta() {
     const state = store?.getState?.() || {};
     const currentMapId = state.currentMap || 'home';
@@ -999,207 +1138,361 @@ export function openSmartphoneMenu(container, store, options = {}) {
     const clock = state.clock || { day: 1, timeOfDay: 480 };
     const isPostSma = state.lifeStage?.stage === 'post_sma';
 
+    const MAP_IMAGE_SRC = {
+      town_hub: 'assets/maps/worldmap_town_hub.webp',
+      kota_pusat: 'assets/maps/worldmap_kota_pusat.webp'
+    };
+
     let selectedAreaId = playerArea;
     let selectedBldId = null;
+    let showPins = true;
+    let zoom = 1.0;
+    let panX = 0;
+    let panY = 0;
+    const MIN_ZOOM = 1.0;
+    const MAX_ZOOM = 3.5;
 
-    const wrap = document.createElement('div');
-    wrap.className = 'ph-stack';
-    bodyEl.appendChild(wrap);
+    const shell = document.createElement('div');
+    shell.className = 'ph-realmap-shell';
+    bodyEl.appendChild(shell);
+
+    function getLivePlayerPercent(area) {
+      if (selectedAreaId !== playerArea) return null;
+      const worldScene = window.__GAME__?.scene?.getScene?.('World');
+      const px = worldScene?._player?.x ?? state.playerPos?.x;
+      const py = worldScene?._player?.y ?? state.playerPos?.y;
+      if (currentMapId === selectedAreaId && typeof px === 'number' && typeof py === 'number') {
+        const wPx = area.widthTiles * 32;
+        const hPx = area.heightTiles * 32;
+        return {
+          leftPct: Math.max(2, Math.min(98, (px / wPx) * 100)),
+          topPct: Math.max(2, Math.min(98, (py / hPx) * 100)),
+          label: 'Posisimu Sekarang'
+        };
+      }
+      // Inside a building in this district -> pin cleanly over that building!
+      const indoorBld = area.buildings.find(b => b.id === currentMapId);
+      if (indoorBld) {
+        return {
+          leftPct: (indoorBld.x / area.widthTiles) * 100,
+          topPct: (indoorBld.y / area.heightTiles) * 100,
+          label: `Kamu di dalam ${indoorBld.name}`
+        };
+      }
+      return null;
+    }
 
     function drawMapApp() {
-      wrap.replaceChildren();
+      shell.replaceChildren();
       const area = WORLD_AREAS[selectedAreaId] || WORLD_AREAS.town_hub;
-      if (!selectedBldId || !area.buildings.some(b => b.id === selectedBldId)) {
-        const matchCurrent = area.buildings.find(b => b.id === currentMapId);
-        selectedBldId = matchCurrent ? matchCurrent.id : area.buildings[0].id;
-      }
 
-      // Area Segmented Switcher (Kawasan Awal | Pusat Kota)
-      const seg = document.createElement('div');
-      seg.className = 'ph-seg-tabs';
+      // 1. Compact Landscape Top Control Bar (District Toggle + Pin Toggle + Zoom Controls)
+      const toolbar = document.createElement('div');
+      toolbar.className = 'ph-realmap-toolbar';
+
+      const areaTabs = document.createElement('div');
+      areaTabs.className = 'ph-realmap-tabs';
       ['town_hub', 'kota_pusat'].forEach(aid => {
         const a = WORLD_AREAS[aid];
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = `ph-seg-btn ${aid === selectedAreaId ? 'active' : ''}`;
+        btn.className = `ph-rm-tab ${aid === selectedAreaId ? 'active' : ''}`;
         btn.textContent = aid === playerArea ? `${a.name} (Anda)` : a.name;
         btn.addEventListener('click', () => {
+          audioManager.playSfx('ui_click');
           selectedAreaId = aid;
           selectedBldId = null;
+          zoom = 1.0;
+          panX = 0;
+          panY = 0;
           drawMapApp();
         });
-        seg.appendChild(btn);
-      });
-      wrap.appendChild(seg);
-
-      // Interactive Vector Mini-Map Blueprint
-      const mapBox = document.createElement('div');
-      mapBox.className = `ph-minimap-canvas ${selectedAreaId}`;
-
-      // Draw parks & roads proportionally (%)
-      area.parks.forEach(pk => {
-        const el = document.createElement('div');
-        el.className = 'ph-mm-park';
-        el.style.left = `${(pk.x / area.widthTiles) * 100}%`;
-        el.style.top = `${(pk.y / area.heightTiles) * 100}%`;
-        el.style.width = `${(pk.w / area.widthTiles) * 100}%`;
-        el.style.height = `${(pk.h / area.heightTiles) * 100}%`;
-        mapBox.appendChild(el);
-      });
-      area.roads.forEach(rd => {
-        const el = document.createElement('div');
-        el.className = 'ph-mm-road';
-        el.style.left = `${(rd.x / area.widthTiles) * 100}%`;
-        el.style.top = `${(rd.y / area.heightTiles) * 100}%`;
-        el.style.width = `${(rd.w / area.widthTiles) * 100}%`;
-        el.style.height = `${(rd.h / area.heightTiles) * 100}%`;
-        mapBox.appendChild(el);
+        areaTabs.appendChild(btn);
       });
 
-      // Clickable Building Pins on Mini-Map
+      const ctrlGroup = document.createElement('div');
+      ctrlGroup.className = 'ph-realmap-ctrls';
+
+      const pinToggle = document.createElement('button');
+      pinToggle.type = 'button';
+      pinToggle.className = `ph-rm-btn ${showPins ? 'active' : ''}`;
+      pinToggle.title = 'Tampilkan / Sembunyikan Label Bangunan';
+      pinToggle.append(createSvgIcon('mapPin', 12), Object.assign(document.createElement('span'), { textContent: showPins ? 'Label ON' : 'Polos' }));
+
+      const btnZoomOut = document.createElement('button');
+      btnZoomOut.type = 'button';
+      btnZoomOut.className = 'ph-rm-btn icon';
+      btnZoomOut.title = 'Perkecil Peta';
+      btnZoomOut.appendChild(createSvgIcon('zoomOut', 13));
+
+      const zoomBadge = document.createElement('span');
+      zoomBadge.className = 'ph-rm-zoom-val';
+      zoomBadge.textContent = `${Math.round(zoom * 100)}%`;
+
+      const btnZoomIn = document.createElement('button');
+      btnZoomIn.type = 'button';
+      btnZoomIn.className = 'ph-rm-btn icon';
+      btnZoomIn.title = 'Perbesar Peta';
+      btnZoomIn.appendChild(createSvgIcon('zoomIn', 13));
+
+      const btnReset = document.createElement('button');
+      btnReset.type = 'button';
+      btnReset.className = 'ph-rm-btn icon';
+      btnReset.title = 'Reset Zoom';
+      btnReset.appendChild(createSvgIcon('resetView', 12));
+
+      ctrlGroup.append(pinToggle, btnZoomOut, zoomBadge, btnZoomIn, btnReset);
+      toolbar.append(areaTabs, ctrlGroup);
+      shell.appendChild(toolbar);
+
+      // 2. Full-Bleed Real Map Interactive Viewport (Pan + Wheel Zoom + 2-Finger Pinch Zoom!)
+      const viewport = document.createElement('div');
+      viewport.className = 'ph-realmap-viewport';
+
+      const stage = document.createElement('div');
+      stage.className = 'ph-realmap-stage';
+      stage.style.aspectRatio = `${area.widthTiles} / ${area.heightTiles}`;
+
+      const mapImg = document.createElement('img');
+      mapImg.className = 'ph-realmap-img';
+      mapImg.src = MAP_IMAGE_SRC[selectedAreaId] || MAP_IMAGE_SRC.town_hub;
+      mapImg.alt = `Peta Asli ${area.name}`;
+      mapImg.draggable = false;
+      stage.appendChild(mapImg);
+
+      // Optional Clean Toggleable Building Pins (NO NPCs, NO Animals!)
+      const pinLayer = document.createElement('div');
+      pinLayer.className = `ph-realmap-pins ${showPins ? '' : 'hidden'}`;
       area.buildings.forEach(b => {
         const pin = document.createElement('button');
         pin.type = 'button';
         const isSel = b.id === selectedBldId;
         const isHere = b.id === currentMapId;
-        pin.className = `ph-mm-pin ${isSel ? 'selected' : ''} ${isHere ? 'here' : ''}`;
+        pin.className = `ph-realmap-pin ${isSel ? 'selected' : ''} ${isHere ? 'here' : ''}`;
         pin.style.left = `${(b.x / area.widthTiles) * 100}%`;
         pin.style.top = `${(b.y / area.heightTiles) * 100}%`;
         pin.style.setProperty('--pin-col', b.color);
-        pin.title = b.name;
         pin.textContent = b.short;
-        pin.addEventListener('click', () => {
-          selectedBldId = b.id;
-          drawMapApp();
-        });
-        mapBox.appendChild(pin);
-      });
-
-      // If player is walking on the exterior street of this area, show pulsing You dot
-      if (currentMapId === selectedAreaId) {
-        const you = document.createElement('div');
-        you.className = 'ph-mm-you-badge';
-        you.textContent = 'Posisimu: Jalanan Area Ini';
-        mapBox.appendChild(you);
-      }
-
-      wrap.appendChild(mapBox);
-
-      // Selected Building Detail Card
-      const bld = area.buildings.find(b => b.id === selectedBldId) || area.buildings[0];
-      const detail = document.createElement('div');
-      detail.className = 'ph-card ph-map-detail';
-
-      const dTop = document.createElement('div');
-      dTop.className = 'ph-row-between';
-      const dTitle = document.createElement('strong');
-      dTitle.textContent = bld.name;
-      const dRightBadges = document.createElement('div');
-      dRightBadges.style.cssText = 'display:flex;align-items:center;gap:4px;';
-      // Live BUKA / TUTUP / LIBUR status badge (v14.0)
-      if (!bld.decorative && bld.id !== 'halte_awal' && bld.id !== 'halte_kota' && bld.id !== 'home') {
-        const openCheck = isLocationOpen(bld.id, clock);
-        const livePill = document.createElement('span');
-        const isHoliday = !openCheck.open && /libur/i.test(openCheck.reason || '');
-        livePill.className = `ph-status-pill ${openCheck.open ? 'open' : (isHoliday ? 'holiday' : 'closed')}`;
-        livePill.textContent = openCheck.open ? 'BUKA' : (isHoliday ? 'LIBUR' : 'TUTUP');
-        dRightBadges.appendChild(livePill);
-      }
-      const dCat = document.createElement('span');
-      dCat.className = 'ph-pill-sky';
-      dCat.style.background = `${bld.color}22`;
-      dCat.style.color = bld.color;
-      dCat.textContent = bld.category;
-      dRightBadges.appendChild(dCat);
-      dTop.append(dTitle, dRightBadges);
-
-      const dMeta = document.createElement('div');
-      dMeta.className = 'ph-meta-line';
-      const statusText = bld.postSmaOnly
-        ? (isPostSma ? 'Terbuka (Sudah Lulus SMA)' : 'Terkunci sampai Lulus SMA')
-        : bld.access;
-      dMeta.textContent = `Jam: ${bld.hours} · Status: ${statusText}`;
-
-      const dDesc = document.createElement('p');
-      dDesc.className = 'ph-map-desc';
-      dDesc.textContent = bld.desc;
-
-      detail.append(dTop, dMeta, dDesc);
-
-      // Show NPCs currently inside this building (live schedule, Post-SMA aware!)
-      const npcsHere = (!bld.decorative && bld.id !== 'halte_awal' && bld.id !== 'halte_kota')
-        ? getNPCsAtMap(bld.id, clock, {
-          seenChapters: state.story?.seenChapters || [],
-          lifeStage: state.lifeStage?.stage || 'sma'
-        })
-        : [];
-      if (npcsHere.length > 0) {
-        const npcLine = document.createElement('div');
-        npcLine.className = 'ph-loc-line';
-        npcLine.appendChild(createSvgIcon('profile', 11));
-        npcLine.appendChild(Object.assign(document.createElement('span'), {
-          textContent: `Ada di sini sekarang: ${npcsHere.map(n => n.name).join(', ')}`
-        }));
-        detail.appendChild(npcLine);
-      }
-      // Quick Ojek Online shortcut right from Harmoni Maps when viewing current district!
-      if (selectedAreaId === playerArea && typeof options.onOrderOjek === 'function') {
-        const chk = canOrderOjek(state, bld.id);
-        const ojekBtn = document.createElement('button');
-        ojekBtn.type = 'button';
-        ojekBtn.className = chk.ok ? 'ph-btn-sm ojek' : 'ph-btn-sm locked';
-        ojekBtn.disabled = !chk.ok;
-        if (chk.destination?.isCurrentBuilding) {
-          ojekBtn.textContent = 'Kamu sedang di dalam gedung ini';
-        } else if (!chk.ok) {
-          ojekBtn.textContent = `Ojek Online (${rp(OJEK_FLAT_FARE)} · Kas kurang)`;
-        } else {
-          ojekBtn.appendChild(createSvgIcon('ojek', 13));
-          ojekBtn.appendChild(Object.assign(document.createElement('span'), {
-            textContent: `Pesan Ojek ke Depan Sini (${rp(OJEK_FLAT_FARE)})`
-          }));
-          ojekBtn.addEventListener('click', () => {
-            const drv = pickOjekDriver(state.clock, chk.destination.id);
-            options.onOrderOjek(chk.destination, drv);
+        pin.title = b.name;
+        pin.addEventListener('pointerdown', (ev) => ev.stopPropagation());
+        pin.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          audioManager.playSfx('ui_click');
+          selectedBldId = (selectedBldId === b.id) ? null : b.id;
+          renderInfoOverlay();
+          pinLayer.querySelectorAll('.ph-realmap-pin').forEach((el, idx) => {
+            el.classList.toggle('selected', area.buildings[idx]?.id === selectedBldId);
           });
-        }
-        detail.appendChild(ojekBtn);
+        });
+        pinLayer.appendChild(pin);
+      });
+      stage.appendChild(pinLayer);
+
+      // Pulsing Live Player Marker Dot (only in player's current district)
+      const youPos = getLivePlayerPercent(area);
+      if (youPos) {
+        const youDot = document.createElement('div');
+        youDot.className = 'ph-realmap-you';
+        youDot.style.left = `${youPos.leftPct}%`;
+        youDot.style.top = `${youPos.topPct}%`;
+        youDot.title = youPos.label;
+        const tip = document.createElement('span');
+        tip.textContent = 'Kamu';
+        youDot.appendChild(tip);
+        stage.appendChild(youDot);
       }
 
-      wrap.appendChild(detail);
+      viewport.appendChild(stage);
 
-      // Bus Connection Note
-      const busTip = document.createElement('div');
-      busTip.className = 'ph-bus-tip-bar';
-      busTip.appendChild(createSvgIcon('bus', 13));
-      busTip.appendChild(Object.assign(document.createElement('span'), { textContent: area.busInfo }));
-      wrap.appendChild(busTip);
+      // Compact Bottom Info Strip (only appears when player clicks a building pin!)
+      const infoBar = document.createElement('div');
+      infoBar.className = 'ph-realmap-infobar hidden';
+      viewport.appendChild(infoBar);
 
-      // Quick Tap Directory List
-      const dirTitle = document.createElement('div');
-      dirTitle.className = 'ph-section-title';
-      dirTitle.textContent = `Daftar Bangunan (${area.buildings.length})`;
-      wrap.appendChild(dirTitle);
+      function renderInfoOverlay() {
+        infoBar.replaceChildren();
+        if (!selectedBldId) {
+          infoBar.classList.add('hidden');
+          return;
+        }
+        const bld = area.buildings.find(b => b.id === selectedBldId);
+        if (!bld) {
+          infoBar.classList.add('hidden');
+          return;
+        }
+        infoBar.classList.remove('hidden');
 
-      const dirList = document.createElement('div');
-      dirList.className = 'ph-dir-grid';
-      area.buildings.forEach(b => {
-        const item = document.createElement('button');
-        item.type = 'button';
-        item.className = `ph-dir-chip ${b.id === selectedBldId ? 'active' : ''}`;
-        const dot = document.createElement('span');
-        dot.className = 'ph-dir-dot';
-        dot.style.background = b.color;
-        const lbl = document.createElement('span');
-        lbl.textContent = b.name;
-        item.append(dot, lbl);
-        item.addEventListener('click', () => {
-          selectedBldId = b.id;
-          drawMapApp();
+        const leftCol = document.createElement('div');
+        leftCol.className = 'ph-rm-info-main';
+        const row1 = document.createElement('div');
+        row1.className = 'ph-rm-info-head';
+        const ttl = document.createElement('strong');
+        ttl.textContent = bld.name;
+        row1.appendChild(ttl);
+
+        if (!bld.decorative && bld.id !== 'halte_awal' && bld.id !== 'halte_kota' && bld.id !== 'home') {
+          const openCheck = isLocationOpen(bld.id, clock);
+          const pill = document.createElement('span');
+          const isHoliday = !openCheck.open && /libur/i.test(openCheck.reason || '');
+          pill.className = `ph-status-pill ${openCheck.open ? 'open' : (isHoliday ? 'holiday' : 'closed')}`;
+          pill.textContent = openCheck.open ? 'BUKA' : (isHoliday ? 'LIBUR' : 'TUTUP');
+          row1.appendChild(pill);
+        }
+        const hrs = document.createElement('span');
+        hrs.className = 'ph-rm-info-hrs';
+        hrs.textContent = bld.postSmaOnly
+          ? `${bld.hours} · ${isPostSma ? 'Pasca-SMA Terbuka' : 'Terkunci sampai Lulus SMA'}`
+          : bld.hours;
+        row1.appendChild(hrs);
+
+        const desc = document.createElement('div');
+        desc.className = 'ph-rm-info-desc';
+        desc.textContent = bld.desc;
+        leftCol.append(row1, desc);
+
+        const actions = document.createElement('div');
+        actions.className = 'ph-rm-info-acts';
+        if (selectedAreaId === playerArea && typeof options.onOrderOjek === 'function') {
+          const chk = canOrderOjek(state, bld.id);
+          if (chk.ok) {
+            const ojekBtn = document.createElement('button');
+            ojekBtn.type = 'button';
+            ojekBtn.className = 'ph-btn-sm ojek';
+            ojekBtn.append(createSvgIcon('ojek', 12), Object.assign(document.createElement('span'), { textContent: `Ojek ${rp(OJEK_FLAT_FARE)}` }));
+            ojekBtn.addEventListener('click', (ev) => {
+              ev.stopPropagation();
+              const drv = pickOjekDriver(state.clock, chk.destination.id);
+              options.onOrderOjek(chk.destination, drv);
+            });
+            actions.appendChild(ojekBtn);
+          }
+        }
+        const closeInfo = document.createElement('button');
+        closeInfo.type = 'button';
+        closeInfo.className = 'ph-rm-close-info';
+        closeInfo.appendChild(createSvgIcon('close', 12));
+        closeInfo.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          selectedBldId = null;
+          renderInfoOverlay();
+          pinLayer.querySelectorAll('.ph-realmap-pin').forEach(el => el.classList.remove('selected'));
         });
-        dirList.appendChild(item);
+        actions.appendChild(closeInfo);
+
+        infoBar.append(leftCol, actions);
+      }
+
+      // Clamp pan smoothly so map always stays cleanly visible inside viewport
+      function applyTransform() {
+        const vw = viewport.clientWidth || 720;
+        const vh = viewport.clientHeight || 310;
+        const sw = stage.offsetWidth || vw;
+        const sh = stage.offsetHeight || vh;
+        const maxPanX = Math.max(0, (sw * zoom - vw) / 2 + 24);
+        const maxPanY = Math.max(0, (sh * zoom - vh) / 2 + 24);
+        if (zoom <= 1.01) {
+          panX = 0;
+          panY = 0;
+        } else {
+          panX = Math.max(-maxPanX, Math.min(maxPanX, panX));
+          panY = Math.max(-maxPanY, Math.min(maxPanY, panY));
+        }
+        stage.style.transform = `translate3d(${panX.toFixed(1)}px, ${panY.toFixed(1)}px, 0) scale(${zoom.toFixed(3)})`;
+        zoomBadge.textContent = `${Math.round(zoom * 100)}%`;
+        viewport.classList.toggle('can-pan', zoom > 1.02);
+      }
+
+      function setZoom(nextZoom) {
+        const clamped = Math.max(MIN_ZOOM, Math.min(MAX_ZOOM, nextZoom));
+        const ratio = clamped / zoom;
+        zoom = clamped;
+        panX *= ratio;
+        panY *= ratio;
+        applyTransform();
+      }
+
+      pinToggle.addEventListener('click', () => {
+        audioManager.playSfx('ui_click');
+        showPins = !showPins;
+        pinLayer.classList.toggle('hidden', !showPins);
+        pinToggle.classList.toggle('active', showPins);
+        pinToggle.replaceChildren(createSvgIcon('mapPin', 12), Object.assign(document.createElement('span'), { textContent: showPins ? 'Label ON' : 'Polos' }));
       });
-      wrap.appendChild(dirList);
+      btnZoomIn.addEventListener('click', () => setZoom(zoom + 0.5));
+      btnZoomOut.addEventListener('click', () => setZoom(zoom - 0.5));
+      btnReset.addEventListener('click', () => {
+        zoom = 1.0;
+        panX = 0;
+        panY = 0;
+        applyTransform();
+      });
+
+      // Mouse Wheel Zoom
+      viewport.addEventListener('wheel', (ev) => {
+        ev.preventDefault();
+        const delta = ev.deltaY < 0 ? 0.35 : -0.35;
+        setZoom(zoom + delta);
+      }, { passive: false });
+
+      // Pointer Drag Pan + Multi-Touch 2-Finger Pinch Zoom (Web + Android!)
+      const activePointers = new Map();
+      let lastPanClientX = 0;
+      let lastPanClientY = 0;
+      let pinchStartDist = 0;
+      let pinchStartZoom = 1.0;
+
+      viewport.addEventListener('pointerdown', (ev) => {
+        if (ev.target.closest('.ph-realmap-infobar') || ev.target.closest('.ph-realmap-pin')) return;
+        viewport.setPointerCapture(ev.pointerId);
+        activePointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+        if (activePointers.size === 1) {
+          lastPanClientX = ev.clientX;
+          lastPanClientY = ev.clientY;
+        } else if (activePointers.size === 2) {
+          const pts = Array.from(activePointers.values());
+          pinchStartDist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+          pinchStartZoom = zoom;
+        }
+      });
+
+      viewport.addEventListener('pointermove', (ev) => {
+        if (!activePointers.has(ev.pointerId)) return;
+        activePointers.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+        if (activePointers.size === 1 && zoom > 1.01) {
+          const dx = ev.clientX - lastPanClientX;
+          const dy = ev.clientY - lastPanClientY;
+          lastPanClientX = ev.clientX;
+          lastPanClientY = ev.clientY;
+          panX += dx;
+          panY += dy;
+          applyTransform();
+        } else if (activePointers.size === 2) {
+          const pts = Array.from(activePointers.values());
+          const dist = Math.hypot(pts[1].x - pts[0].x, pts[1].y - pts[0].y) || 1;
+          setZoom(pinchStartZoom * (dist / pinchStartDist));
+        }
+      });
+
+      const releasePtr = (ev) => {
+        activePointers.delete(ev.pointerId);
+        if (activePointers.size === 1) {
+          const [rem] = activePointers.values();
+          lastPanClientX = rem.x;
+          lastPanClientY = rem.y;
+        }
+      };
+      viewport.addEventListener('pointerup', releasePtr);
+      viewport.addEventListener('pointercancel', releasePtr);
+
+      // Subtle gesture hint pill at top-right of viewport
+      const hintPill = document.createElement('div');
+      hintPill.className = 'ph-rm-gesture-hint';
+      hintPill.textContent = 'Cubit / Scroll untuk Zoom · Geser Peta · Klik Label';
+      viewport.appendChild(hintPill);
+
+      shell.appendChild(viewport);
+      renderInfoOverlay();
+      requestAnimationFrame(applyTransform);
     }
 
     drawMapApp();

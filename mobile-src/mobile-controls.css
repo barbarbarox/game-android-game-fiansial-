@@ -82,6 +82,12 @@ body.lj-mobile-active .lj-hud {
   -webkit-overflow-scrolling: touch;
 }
 
+/* Allow smooth 1-finger drag pan & 2-finger pinch zoom inside Landscape World Map */
+#ui-container .ph-realmap-viewport,
+.ph-realmap-viewport {
+  touch-action: none !important;
+}
+
 /* Responsive NPC Dialogue on Compact Android Landscape Phones (ZERO clipping on Box OR Choices!) */
 @media (max-height: 480px) {
   #dialogue-overlay {
