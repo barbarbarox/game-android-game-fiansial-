@@ -505,6 +505,9 @@ export class World extends Phaser.Scene {
       }
       const colliders = this._mapManager ? this._mapManager.getColliderRects() : [];
       this._player.update(safeDelta, colliders);
+      if (this._mapManager?.updateOcclusionFade && this._player.sprite) {
+        this._mapManager.updateOcclusionFade(this._player.sprite.x, this._player.sprite.y, safeDelta);
+      }
       if (this._player.moving && this._player.sprite && (time - (this._lastMoveEmitMs || 0) >= 100)) {
         this._lastMoveEmitMs = time;
         emit(DOMAIN_EVENTS.PLAYER_MOVED, { x: this._player.sprite.x, y: this._player.sprite.y });

@@ -76,6 +76,7 @@ export class MapManager {
     // so clearCurrentMap() can destroy them all cleanly.
     this._mapObjects = [];   // generic displayObjects
     this._mapTweens = [];    // bobbing markers / animations owned by current map
+    this._occluders = [];    // exterior buildings & tall trees that smoothly fade when player walks behind them
     this._colliderBodies = []; // physics rectangles
     this._colliderRects = [];  // pixel rects for player translation collision
     this._activeNpcDefs = [];
@@ -250,6 +251,7 @@ export class MapManager {
       }
     }
     this._mapObjects = [];
+    this._occluders = [];
 
     for (const body of this._colliderBodies) {
       if (body && !body.destroyed) {
@@ -1058,6 +1060,19 @@ export class MapManager {
       const img = this.scene.add.image(x, y, obj.assetId);
       img.setOrigin(0.5, 1.0).setDepth(y);
       this._mapObjects.push(img);
+
+      // Register building as smooth occlusion-fader when player walks behind it!
+      const sw = img.displayWidth || img.width || w;
+      const sh = img.displayHeight || img.height || h;
+      this._occluders.push({
+        sprite: img,
+        left: x - sw / 2 + 8,
+        right: x + sw / 2 - 8,
+        top: y - sh,
+        bottom: y - 4,
+        baseY: y,
+        fadeAlpha: 0.42
+      });
       // v16.0 Clean Citampi architecture: rely on crisp architectural facade signage & floating "IN ↓" door markers (zero cluttered rooftop text boxes!)
     } else {
       const gfx = this.scene.add.graphics();
@@ -1083,6 +1098,56 @@ export class MapManager {
       const img = this.scene.add.image(x, y, p.assetId);
       img.setOrigin(0.5, 1.0).setDepth(p.floorLayer ? -150 : y);
       this._mapObjects.push(img);
+
+      // Tall canopies & wide tall props (trees, PKL tents, buses, billboards) softly turn semi-transparent behind player
+      if (!p.floorLayer && (
+        p.assetId?.includes('tree') ||
+        p.assetId === 'prop_pohon_kota' ||
+        p.assetId === 'prop_pohon_kelapa' ||
+        p.assetId?.startsWith('prop_tenda_pkl') ||
+        p.assetId === 'prop_bus_kota' ||
+        p.assetId === 'prop_papan_iklan_kota'
+      )) {
+        const sw = img.displayWidth || img.width || 64;
+        const sh = img.displayHeight || img.height || 96;
+        this._occluders.push({
+          sprite: img,
+          left: x - sw / 2 + 8,
+          right: x + sw / 2 - 8,
+          top: y - sh,
+          bottom: y - 6,
+          baseY: y,
+          fadeAlpha: 0.50
+        });
+      }
+    }
+  }
+
+  /**
+   * Smoothly fade exterior buildings & tall trees to semi-transparent whenever the
+   * player walks behind them, keeping the character clearly visible without hiding the building.
+   */
+  updateOcclusionFade(playerX, playerY, dtMs = 16) {
+    if (!this._occluders || this._occluders.length === 0) return;
+    const pLeft = playerX - 14;
+    const pRight = playerX + 14;
+    const pTop = playerY - 56;
+    const pBottom = playerY - 4;
+    const step = Math.min(1, Math.max(0.08, (dtMs || 16) / 110));
+
+    for (let i = 0; i < this._occluders.length; i++) {
+      const occ = this._occluders[i];
+      if (!occ.sprite || occ.sprite.destroyed) continue;
+      const isBehind = playerY < occ.baseY - 4 &&
+        pRight > occ.left && pLeft < occ.right &&
+        pBottom > occ.top && pTop < occ.bottom;
+      const target = isBehind ? occ.fadeAlpha : 1.0;
+      const cur = occ.sprite.alpha;
+      if (Math.abs(cur - target) > 0.008) {
+        occ.sprite.setAlpha(cur + (target - cur) * step);
+      } else if (cur !== target) {
+        occ.sprite.setAlpha(target);
+      }
     }
   }
 
