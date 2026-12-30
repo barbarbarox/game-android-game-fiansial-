@@ -91,21 +91,25 @@ export function openBusStopModal(container, store, originArea, onTravelComplete,
           id: 'kota_pusat',
           name: 'Pusat Kota',
           tag: 'Rute Aktif · 15 Menit',
-          desc: 'Distrik metropolitan: Universitas Harmoni, Gedung Perkantoran, Rumah Kos, Apartemen Studio, Harmoni Plaza, Bank & Kopi Harmoni.',
+          desc: 'Distrik metropolitan: Mall Ling, PT Barox Jaya, Menara Jaya, Hotel YTTA, Bioskop Barox, Bank Kota, Rumah Kos, Apartemen Studio, Deretan Ruko, & Taman Danau UMKM.',
           note: isPostSma
-            ? 'Semua 4 bangunan utama sudah terbuka dan bisa dimasuki!'
-            : 'Bebas jalan-jalan & melihat kota (pintu masuk 4 gedung utama terbuka setelah lulus SMA).',
+            ? 'Gedung Perkantoran PT Barox Jaya, Rumah Kos & Apartemen sudah terbuka!'
+            : 'Bebas jalan-jalan menikmati kota & Taman Danau UMKM (pintu masuk kantor & hunian terbuka setelah lulus SMA).',
           available: true,
           targetMap: 'kota_pusat',
           targetSpawn: 'from_bus'
         },
         {
-          id: 'pantai_harmoni',
-          name: 'Kawasan Wisata Pantai Harmoni',
-          tag: 'Rute Berikutnya',
-          desc: 'Koridor pesisir dan wisata akhir pekan (segera dibuka pada update selanjutnya).',
-          note: '',
-          available: false
+          id: 'kampus_shuttle',
+          name: 'Universitas Harmoni (Distrik Kampus)',
+          tag: isPostSma ? 'Shuttle Aktif · 15 Menit' : 'Terkunci · Pasca-SMA',
+          desc: 'Kawasan kampus terpisah dari Pusat Kota. Bus mengantar langsung ke gedung Universitas Harmoni untuk kuliah & beasiswa (peta jalanan Kawasan Kampus hadir di update berikutnya).',
+          note: isPostSma
+            ? 'Kamu sudah lulus SMA — siap naik Shuttle Bus langsung ke Universitas Harmoni!'
+            : 'Tempat ini bisa diakses setelah kamu lulus SMA.',
+          available: isPostSma,
+          targetMap: 'kampus',
+          targetSpawn: 'from_town'
         }
       ]
     : [
@@ -120,12 +124,16 @@ export function openBusStopModal(container, store, originArea, onTravelComplete,
           targetSpawn: 'from_bus'
         },
         {
-          id: 'pantai_harmoni',
-          name: 'Kawasan Wisata Pesisir',
-          tag: 'Rute Berikutnya',
-          desc: 'Koridor pesisir dan wisata akhir pekan (segera dibuka pada update selanjutnya).',
-          note: '',
-          available: false
+          id: 'kampus_shuttle',
+          name: 'Universitas Harmoni (Distrik Kampus)',
+          tag: isPostSma ? 'Shuttle Aktif · 15 Menit' : 'Terkunci · Pasca-SMA',
+          desc: 'Kawasan kampus terpisah dari Pusat Kota. Bus mengantar langsung ke gedung Universitas Harmoni untuk kuliah & beasiswa (peta jalanan Kawasan Kampus hadir di update berikutnya).',
+          note: isPostSma
+            ? 'Kamu sudah lulus SMA — siap naik Shuttle Bus langsung ke Universitas Harmoni!'
+            : 'Tempat ini bisa diakses setelah kamu lulus SMA.',
+          available: isPostSma,
+          targetMap: 'kampus',
+          targetSpawn: 'from_town'
         }
       ];
 

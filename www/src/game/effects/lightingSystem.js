@@ -234,13 +234,14 @@ export class LightingSystem {
     const mapW = (layout.world?.widthTiles || 40) * ts;
     const mapH = (layout.world?.heightTiles || 24) * ts;
 
-    // Anchor fireflies naturally around trees, riverbank bushes, meadows, Pos Kamling & parks
+    // Anchor fireflies naturally around trees, riverbank bushes, lakeside meadows, Pos Kamling & parks
     const anchors = [];
     for (const p of layout.props || []) {
       if (p.assetId?.includes('tree') || p.assetId?.includes('kelapa') ||
-          p.assetId?.includes('bush') || p.assetId?.includes('bunga') ||
-          p.assetId?.includes('semak') || p.assetId?.includes('jamur') ||
-          p.assetId?.includes('gazebo')) {
+          p.assetId?.includes('pohon') || p.assetId?.includes('bush') ||
+          p.assetId?.includes('bunga') || p.assetId?.includes('semak') ||
+          p.assetId?.includes('jamur') || p.assetId?.includes('gazebo') ||
+          p.assetId?.includes('alang')) {
         anchors.push({ x: p.x * ts + 16, y: p.y * ts - 6 });
       }
     }
@@ -253,9 +254,18 @@ export class LightingSystem {
         anchors.push({ x: rx * ts, y: ry * ts });
       }
     }
+    // Add lush lakeside meadow & UMKM promenade firefly hotspots in Pusat Kota v17!
+    if (layout.id === 'kota_pusat') {
+      for (const [lx, ly] of [
+        [8, 51], [15, 52], [22, 51], [26, 56], [27, 63], [24, 70],
+        [16, 72], [8, 71], [5, 62], [6, 54], [13, 62], [51, 47]
+      ]) {
+        anchors.push({ x: lx * ts, y: ly * ts });
+      }
+    }
 
     const tints = [0xF6FF92, 0xFFE97D, 0xD2FF85, 0xFFF3A8];
-    const count = layout.id === 'town_hub' ? 40 : 22;
+    const count = layout.id === 'town_hub' ? 40 : (layout.id === 'kota_pusat' ? 36 : 22);
     for (let i = 0; i < count; i++) {
       let bx, by;
       if (anchors.length > 0) {

@@ -168,7 +168,7 @@ export const NPC_SCHEDULES = {
     { days: 'weekday', start: h(16, 30), end: h(20, 30), mapId: 'game_center', x: 8.5, y: 6.0, activity: 'Main rhythm & co-op di Game Center' },
     // Sabtu-Minggu: Toko Kosmetik pagi -> Pusat Kota siang -> Game Center sore
     { days: 'weekend', start: h(9, 0), end: h(13, 0), mapId: 'toko_kosmetik', x: 9.5, y: 6.5, activity: 'Melihat skincare di Toko Cantik' },
-    { days: 'weekend', start: h(13, 0), end: h(15, 0), mapId: 'kota_pusat', x: 35.5, y: 34.0, activity: 'Jalan santai di Taman Air Mancur Pusat Kota' },
+    { days: 'weekend', start: h(13, 0), end: h(15, 0), mapId: 'kota_pusat', x: 51.5, y: 51.0, activity: 'Jalan santai di Taman Air Mancur & Danau Pusat Kota' },
     { days: 'weekend', start: h(15, 0), end: h(20, 0), mapId: 'game_center', x: 8.5, y: 6.0, activity: 'Mabar sore di Game Center' }
   ],
 
@@ -236,19 +236,19 @@ export const NPC_SCHEDULES = {
   // ── 3 NPC Baru Pusat Kota Harmoni (Zero Overlap Guaranteed!) ──
   npc_bu_ratna: [
     { days: 'all', start: h(6, 0), end: h(13, 0), mapId: 'hunian_kos', x: 9.5, y: 6.2, activity: 'Mengecek kebersihan & buku sewa Rumah Kos' },
-    { days: 'all', start: h(13, 0), end: h(15, 30), mapId: 'kota_pusat', x: 14.5, y: 52.3, activity: 'Jalan santai & cek fasilitas kawasan Pusat Kota' },
+    { days: 'all', start: h(13, 0), end: h(15, 30), mapId: 'kota_pusat', x: 47.0, y: 69.8, activity: 'Jalan santai & cek fasilitas kawasan hunian Pusat Kota' },
     { days: 'all', start: h(15, 30), end: h(21, 30), mapId: 'apartemen', x: 11.5, y: 9.5, activity: 'Mengelola lobi & kenyamanan Apartemen Studio' }
   ],
 
   npc_pak_hendra: [
     { days: 'weekday', start: h(7, 30), end: h(18, 0), mapId: 'kantor', x: 15.5, y: 6.2, activity: 'Memimpin HR & wawancara karier di Perkantoran' },
-    { days: 'weekday', start: h(18, 0), end: h(20, 30), mapId: 'kota_pusat', x: 52.8, y: 16.0, activity: 'Santai sore habis jam kantor di Pusat Kota' },
-    { days: 'weekend', start: h(9, 0), end: h(14, 0), mapId: 'kota_pusat', x: 27.6, y: 36.2, activity: 'Ngopi akhir pekan di Kopi Kota dekat Taman Air Mancur' }
+    { days: 'weekday', start: h(18, 0), end: h(20, 30), mapId: 'kota_pusat', x: 67.5, y: 19.6, activity: 'Santai sore habis jam kantor di depan PT Barox Jaya' },
+    { days: 'weekend', start: h(9, 0), end: h(14, 0), mapId: 'kota_pusat', x: 16.8, y: 48.6, activity: 'Ngopi akhir pekan di kawasan UMKM Taman Danau' }
   ],
 
   npc_kak_nadia: [
     { days: 'weekday', start: h(7, 0), end: h(17, 30), mapId: 'kampus', x: 15.5, y: 6.0, activity: 'Membimbing mahasiswa & asistensi di Kampus' },
-    { days: 'weekday', start: h(17, 30), end: h(20, 0), mapId: 'kota_pusat', x: 12.2, y: 16.0, activity: 'Diskusi komunitas mahasiswa di teras Universitas' },
+    { days: 'weekday', start: h(17, 30), end: h(20, 0), mapId: 'kota_pusat', x: 14.0, y: 48.6, activity: 'Diskusi komunitas mahasiswa di Taman Danau & UMKM' },
     { days: 'weekend', start: h(8, 30), end: h(16, 0), mapId: 'kampus', x: 15.5, y: 6.0, activity: 'Menyiapkan materi riset & beasiswa di Kampus' }
   ]
 };
@@ -260,7 +260,7 @@ export const NPC_SCHEDULES = {
  */
 export const POST_SMA_SCHEDULES = {
   npc_budi: [
-    { days: 'weekday', start: h(8, 0), end: h(12, 30), mapId: 'kota_pusat', x: 34.0, y: 16.0, activity: 'Kerja paruh waktu & antar perlengkapan event di Grand Plaza' },
+    { days: 'weekday', start: h(8, 0), end: h(12, 30), mapId: 'kota_pusat', x: 19.0, y: 18.8, activity: 'Kerja paruh waktu & antar perlengkapan event di Mall Ling' },
     { days: 'weekday', start: h(12, 30), end: h(15, 30), mapId: 'town_hub', x: 25.4, y: 14.4, activity: 'Jajan siang & santai di tenda PKL Kampung Halaman' },
     { days: 'weekday', start: h(15, 30), end: h(21, 30), mapId: 'game_center', x: 10.5, y: 6.0, activity: 'Bantu Kak Riko jadi kru turnamen di Pixel Arena' },
     { days: 'weekend', start: h(8, 0), end: h(12, 0), mapId: 'gym', x: 11, y: 11, activity: 'Latihan kebugaran akhir pekan di Gym Kampung' },
@@ -269,10 +269,10 @@ export const POST_SMA_SCHEDULES = {
   ],
   npc_rani: [
     { days: 'weekday', start: h(7, 30), end: h(14, 30), mapId: 'kampus', x: 11.5, y: 8.5, activity: 'Mengikuti perkuliahan & diskusi di Universitas' },
-    { days: 'weekday', start: h(14, 30), end: h(17, 30), mapId: 'kota_pusat', x: 35.5, y: 34.0, activity: 'Mengerjakan tugas kuliah & santai di Taman Air Mancur' },
+    { days: 'weekday', start: h(14, 30), end: h(17, 30), mapId: 'kota_pusat', x: 51.5, y: 51.0, activity: 'Mengerjakan tugas kuliah & santai di Taman Air Mancur' },
     { days: 'weekday', start: h(17, 30), end: h(20, 30), mapId: 'game_center', x: 8.5, y: 6.0, activity: 'Refreshing main rhythm habis kuliah di Pixel Arena' },
     { days: 'weekend', start: h(9, 0), end: h(13, 0), mapId: 'toko_kosmetik', x: 9.5, y: 6.5, activity: 'Cari skincare hemat di Toko Cantik' },
-    { days: 'weekend', start: h(13, 0), end: h(16, 0), mapId: 'kota_pusat', x: 35.5, y: 34.0, activity: 'Jalan santai akhir pekan di Pusat Kota' },
+    { days: 'weekend', start: h(13, 0), end: h(16, 0), mapId: 'kota_pusat', x: 16.8, y: 48.6, activity: 'Jalan santai akhir pekan di Taman Danau & UMKM' },
     { days: 'weekend', start: h(16, 0), end: h(20, 0), mapId: 'game_center', x: 8.5, y: 6.0, activity: 'Mabar sore bareng sahabat di Pixel Arena' }
   ]
 };

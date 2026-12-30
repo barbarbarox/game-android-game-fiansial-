@@ -49,22 +49,30 @@ const TOWN_HUB_CAT_ROUTES = [
 ];
 
 const KOTA_PUSAT_CAT_ROUTES = [
-  // Oren: Central Park Plaza around Taman Air Mancur, Kopi Kota & Bakery
+  // Oren: Lakeside UMKM Promenade & Taman Danau Harmoni Stone Walkway!
   {
     key: 'critter_cat_oren',
-    speed: 28,
+    speed: 26,
     points: [
-      [35.5, 25.0], [35.5, 27.8], [32.6, 29.5], [32.6, 33.8],
-      [38.4, 33.8], [38.4, 29.5], [35.5, 27.8]
+      [11.0, 48.2], [17.0, 48.2], [23.0, 48.4], [26.8, 53.0],
+      [27.0, 61.5], [25.6, 70.0], [18.5, 72.2], [11.5, 72.2], [25.5, 68.5], [26.2, 51.0]
     ]
   },
-  // Calico: North Elevated Promenade Terrace (Universitas -> Hotel -> Grand Plaza -> Bioskop -> Kantor)
+  // Calico: Central Taman Air Mancur Plaza & Ruko Heritage Sidewalk
   {
     key: 'critter_cat_calico',
-    speed: 30,
+    speed: 28,
     points: [
-      [8.2, 16.0], [19.5, 16.0], [32.0, 16.0], [44.2, 16.0],
-      [54.8, 16.0], [42.0, 16.4], [18.0, 16.4]
+      [42.0, 42.6], [51.5, 42.6], [60.0, 42.6], [60.0, 51.5],
+      [51.5, 52.0], [42.0, 51.5]
+    ]
+  },
+  // Oren 2: North Citampi Elevated Ruko Kuliner Terrace
+  {
+    key: 'critter_cat_oren',
+    speed: 29,
+    points: [
+      [34.5, 19.6], [42.0, 19.6], [50.0, 19.6], [54.5, 19.6], [45.0, 20.2]
     ]
   }
 ];
@@ -75,6 +83,8 @@ export class AmbientLifeSystem {
     this._cats = [];
     this._butterflies = [];
     this._hearts = [];
+    this._waterGlints = [];
+    this._iceCreamVendor = null;
     this._isExterior = false;
     this._lastUpdateMs = 0;
   }
@@ -90,6 +100,8 @@ export class AmbientLifeSystem {
     const ts = layout.world?.tileSize || 32;
     this._spawnCats(layout, ts);
     this._spawnButterflies(layout, ts);
+    this._spawnLakeGlints(layout, ts);
+    this._spawnIceCreamVendor(layout, ts);
   }
 
   _spawnCats(layout, ts) {
@@ -140,19 +152,19 @@ export class AmbientLifeSystem {
     const perches = [];
     for (const p of layout.props || []) {
       const aid = p.assetId || '';
-      if (aid === 'prop_pot_bunga' || aid === 'prop_bunga_taman' || aid === 'prop_flowerpot') {
+      if (aid === 'prop_pot_bunga' || aid === 'prop_bunga_taman' || aid === 'prop_flowerpot' || aid === 'prop_taman_bunga_batu' || aid === 'prop_teratai_danau') {
         perches.push({ x: p.x * ts + 16, y: p.y * ts + 10, kind: 'flower' });
-      } else if (aid === 'prop_tree_bunga') {
+      } else if (aid === 'prop_tree_bunga' || aid === 'prop_pohon_tabebuya') {
         perches.push({ x: p.x * ts + 16, y: p.y * ts - 28, kind: 'blossom_tree' });
-      } else if (aid === 'prop_tree_large' || aid === 'prop_tree_small') {
+      } else if (aid === 'prop_tree_large' || aid === 'prop_tree_small' || aid === 'prop_pohon_rindang_danau') {
         perches.push({ x: p.x * ts + 16, y: p.y * ts - 34, kind: 'tree' });
-      } else if (aid === 'prop_rumput_semak' || aid === 'prop_semak_lampu') {
+      } else if (aid === 'prop_rumput_semak' || aid === 'prop_semak_lampu' || aid === 'prop_batu_alang_danau') {
         perches.push({ x: p.x * ts + 16, y: p.y * ts + 12, kind: 'bush' });
       }
     }
     if (perches.length === 0) return;
 
-    const count = layout.id === 'kota_pusat' ? 7 : 12;
+    const count = layout.id === 'kota_pusat' ? 12 : 12;
     for (let i = 0; i < count; i++) {
       // Pick flowers/blossom trees preferentially, with natural variety across map
       const startPerch = perches[(i * 7 + Math.floor(Math.random() * 5)) % perches.length];
@@ -220,7 +232,177 @@ export class AmbientLifeSystem {
     });
   }
 
-  update(timeOfDay, delta = 16, elapsedMs = 0) {
+  _spawnLakeGlints(layout, ts) {
+    const zones = layout.lakeZones || [];
+    for (const z of zones) {
+      const cx = z.cx * ts;
+      const cy = z.cy * ts;
+      const rx = z.rx * ts * 0.72;
+      const ry = z.ry * ts * 0.68;
+      for (let i = 0; i < 18; i++) {
+        const ang = (i * 2.39996); // golden angle distribution across lake surface
+        const rad = Math.sqrt((i + 0.5) / 18);
+        const gx = cx + Math.cos(ang) * rx * rad;
+        const gy = cy + Math.sin(ang) * ry * rad;
+        const w = 6 + (i % 3) * 4;
+        const rect = this.scene.add.rectangle(gx, gy, w, 2, 0xE6F9FF, 0.55);
+        rect.setDepth(-140);
+        this._waterGlints.push({
+          obj: rect,
+          baseX: gx,
+          baseY: gy,
+          phase: i * 1.13,
+          speed: 1.4 + (i % 4) * 0.35
+        });
+      }
+    }
+  }
+
+  _spawnIceCreamVendor(layout, ts) {
+    const ptsRaw = layout.iceCreamVendorPath;
+    if (!Array.isArray(ptsRaw) || ptsRaw.length < 2) return;
+    if (!this.scene.textures.exists('npc_penjual_eskrim')) return;
+
+    const pts = ptsRaw.map(p => ({ x: p.x * ts, y: p.y * ts }));
+    const start = pts[0];
+    const shadow = this.scene.add.ellipse(start.x, start.y - 2, 34, 10, 0x1A1410, 0.34);
+    shadow.setDepth(start.y - 2);
+    const sprite = this.scene.add.sprite(start.x, start.y, 'npc_penjual_eskrim', 0);
+    sprite.setOrigin(0.5, 1.0);
+    sprite.setDepth(start.y);
+    sprite.setVisible(false);
+    shadow.setVisible(false);
+
+    this._iceCreamVendor = {
+      sprite,
+      shadow,
+      points: pts,
+      targetIdx: 1,
+      dir: 1,
+      speed: 34,
+      state: 'walk',
+      stateTimer: 5500,
+      animTimer: 0,
+      animStep: 0,
+      facingRight: true,
+      lastSlotKey: '',
+      activeInSlot: false
+    };
+  }
+
+  _updateLakeGlints(elapsedMs, isNight, scrollX, scrollY, camW, camH) {
+    if (this._waterGlints.length === 0) return;
+    const sec = elapsedMs * 0.001;
+    for (const g of this._waterGlints) {
+      const onScreen = g.baseX >= scrollX - 32 && g.baseX <= scrollX + camW + 32 &&
+                       g.baseY >= scrollY - 32 && g.baseY <= scrollY + camH + 32;
+      g.obj.setVisible(onScreen);
+      if (!onScreen) continue;
+      const pulse = 0.5 + 0.5 * Math.sin(sec * g.speed + g.phase);
+      g.obj.x = g.baseX + Math.sin(sec * 0.9 + g.phase) * 3;
+      g.obj.setAlpha((isNight ? 0.16 : 0.42) * pulse);
+    }
+  }
+
+  _updateIceCreamVendor(dt, dtSec, hours, meta, scrollX, scrollY, camW, camH) {
+    const v = this._iceCreamVendor;
+    if (!v || !v.sprite || v.sprite.destroyed) return;
+
+    // Appears randomly once in a while ("sekali-kali dan random") during sunny/cloudy park hours (08:30–17:30)
+    const clock = meta?.clock || {};
+    const weatherId = meta?.weatherId || 'cerah';
+    const isRainy = weatherId === 'hujan' || weatherId === 'badai' || weatherId === 'gerimis';
+    const inParkHours = hours >= 8.5 && hours <= 17.5 && !isRainy;
+    const slotBucket = Math.floor((clock.timeOfDay ?? (hours * 60)) / 90);
+    const slotKey = `${clock.year || 1}-${clock.month || 1}-${clock.day || 1}-${slotBucket}`;
+
+    if (slotKey !== v.lastSlotKey) {
+      v.lastSlotKey = slotKey;
+      // Deterministic-per-time-window random roll (~55% chance per 90-min daytime window)
+      const hVal = Math.abs(Math.imul((clock.day || 1) * 73 + (clock.month || 1) * 31 + slotBucket * 19, 2654435761)) % 100;
+      v.activeInSlot = inParkHours && hVal < 55;
+      if (v.activeInSlot) {
+        const startIdx = hVal % v.points.length;
+        v.sprite.setPosition(v.points[startIdx].x, v.points[startIdx].y);
+        v.targetIdx = (startIdx + 1) % v.points.length;
+        v.dir = 1;
+        v.state = 'walk';
+        v.stateTimer = 4500 + (hVal % 4) * 1200;
+      }
+    }
+
+    if (!inParkHours || !v.activeInSlot) {
+      v.sprite.setVisible(false);
+      v.shadow.setVisible(false);
+      return;
+    }
+
+    v.stateTimer -= dt;
+    if (v.state === 'walk') {
+      const target = v.points[v.targetIdx];
+      const dx = target.x - v.sprite.x;
+      const dy = target.y - v.sprite.y;
+      const dist = Math.hypot(dx, dy);
+      if (dist <= 4) {
+        // Ping-pong smoothly along the lakeside stone walkway
+        let nextIdx = v.targetIdx + v.dir;
+        if (nextIdx >= v.points.length || nextIdx < 0) {
+          v.dir *= -1;
+          nextIdx = v.targetIdx + v.dir;
+        }
+        v.targetIdx = nextIdx;
+        if (v.stateTimer <= 0 || Math.random() < 0.35) {
+          v.state = 'pause';
+          v.stateTimer = 2600 + Math.random() * 2600;
+          v.animTimer = 0;
+          v.sprite.setFlipX(false);
+          v.sprite.setFrame(5); // cheerful front-facing wave beside his ice-cream cart!
+        }
+      } else {
+        const step = v.speed * dtSec;
+        v.sprite.x += (dx / dist) * step;
+        v.sprite.y += (dy / dist) * step;
+        if (Math.abs(dx) > 1.5) v.facingRight = dx > 0;
+        v.sprite.setFlipX(!v.facingRight);
+
+        // 3-frame cart-pushing walk cycle (frames 2 -> 3 -> 4 -> 3)
+        v.animTimer += dt;
+        if (v.animTimer >= 165) {
+          v.animTimer = 0;
+          v.animStep = (v.animStep + 1) % 4;
+          const walkFrames = [2, 3, 4, 3];
+          v.sprite.setFrame(walkFrames[v.animStep]);
+        }
+      }
+    } else {
+      // Gentle cheerful pause: waves to park visitors (frame 5) or blinks happily (frame 0/1)
+      v.animTimer += dt;
+      if (v.animTimer >= 950) {
+        v.animTimer = 0;
+        v.animStep = (v.animStep + 1) % 3;
+        v.sprite.setFrame(v.animStep === 0 ? 5 : (v.animStep === 1 ? 0 : 1));
+      }
+      if (v.stateTimer <= 0) {
+        v.state = 'walk';
+        v.stateTimer = 4500 + Math.random() * 4500;
+        v.animTimer = 0;
+      }
+    }
+
+    const vx = v.sprite.x;
+    const vy = v.sprite.y;
+    const onScreen = vx >= scrollX - 80 && vx <= scrollX + camW + 80 &&
+                     vy >= scrollY - 80 && vy <= scrollY + camH + 80;
+    v.sprite.setVisible(onScreen);
+    v.shadow.setVisible(onScreen);
+    if (onScreen) {
+      v.sprite.setDepth(vy);
+      v.shadow.setPosition(vx, vy - 2);
+      v.shadow.setDepth(vy - 2);
+    }
+  }
+
+  update(timeOfDay, delta = 16, elapsedMs = 0, meta = null) {
     if (!this._isExterior) return;
     const dt = Math.min(Math.max(delta || 16, 0), 80);
     const dtSec = dt / 1000;
@@ -404,6 +586,10 @@ export class AmbientLifeSystem {
         b.shadow.setAlpha(butterflyAlpha * 0.24);
       }
     }
+
+    // 4. Update Organic Lake Water Shimmer Glints & Random Lakeside Ice-Cream Vendor
+    this._updateLakeGlints(elapsedMs, isNight, scrollX, scrollY, camW, camH);
+    this._updateIceCreamVendor(dt, dtSec, hours, meta, scrollX, scrollY, camW, camH);
   }
 
   _clear() {
@@ -423,6 +609,17 @@ export class AmbientLifeSystem {
       if (h.obj && !h.obj.destroyed) h.obj.destroy();
     }
     this._hearts = [];
+
+    for (const g of this._waterGlints) {
+      if (g.obj && !g.obj.destroyed) g.obj.destroy();
+    }
+    this._waterGlints = [];
+
+    if (this._iceCreamVendor) {
+      if (this._iceCreamVendor.sprite && !this._iceCreamVendor.sprite.destroyed) this._iceCreamVendor.sprite.destroy();
+      if (this._iceCreamVendor.shadow && !this._iceCreamVendor.shadow.destroyed) this._iceCreamVendor.shadow.destroy();
+      this._iceCreamVendor = null;
+    }
   }
 
   destroy() {

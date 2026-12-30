@@ -98,8 +98,11 @@ export class Preload extends Phaser.Scene {
     this.load.image('prop_kuda_per', 'assets/props/prop_kuda_per.png');
     this.load.image('prop_gawang_kiri', 'assets/props/prop_gawang_kiri.png');
     this.load.image('prop_gawang_kanan', 'assets/props/prop_gawang_kanan.png');
-    // v8 & v16.0 Metropolitan Downtown Landmarks, Skyscrapers, Connected Ruko Blocks & Urban Props
+    // v8, v16 & v17.0 Metropolitan Downtown Landmarks, Orthographic Citampi Ruko/Houses, Lakeside UMKM & Parking Props
     this.load.image('terrain_plate_kota_v16', 'assets/terrain/terrain_plate_kota_v16.png');
+    this.load.image('terrain_plate_kota_v17', 'assets/terrain/terrain_plate_kota_v17.png');
+    this.load.image('bld_kampus_perpus', 'assets/buildings/bld_kampus_perpus.png');
+    this.load.image('bld_kampus_kantin', 'assets/buildings/bld_kampus_kantin.png');
     this.load.image('bld_dekor_kafe', 'assets/buildings/bld_dekor_kafe.png');
     this.load.image('bld_dekor_bank', 'assets/buildings/bld_dekor_bank.png');
     this.load.image('bld_dekor_mall', 'assets/buildings/bld_dekor_mall.png');
@@ -111,6 +114,20 @@ export class Preload extends Phaser.Scene {
     this.load.image('bld_dekor_creative_hub', 'assets/buildings/bld_dekor_creative_hub.png');
     this.load.image('bld_blok_ruko_kuliner', 'assets/buildings/bld_blok_ruko_kuliner.png');
     this.load.image('bld_blok_ruko_niaga', 'assets/buildings/bld_blok_ruko_niaga.png');
+    this.load.image('bld_blok_ruko_heritage', 'assets/buildings/bld_blok_ruko_heritage.png');
+    this.load.image('bld_blok_ruko_warna', 'assets/buildings/bld_blok_ruko_warna.png');
+    this.load.image('bld_blok_ruko_mahasiswa', 'assets/buildings/bld_blok_ruko_mahasiswa.png');
+    this.load.image('bld_blok_ruko_gaya_hidup', 'assets/buildings/bld_blok_ruko_gaya_hidup.png');
+    this.load.image('bld_rumah_minimalis_1', 'assets/buildings/bld_rumah_minimalis_1.png');
+    this.load.image('bld_rumah_minimalis_2', 'assets/buildings/bld_rumah_minimalis_2.png');
+    this.load.image('bld_rumah_minimalis_3', 'assets/buildings/bld_rumah_minimalis_3.png');
+    this.load.image('bld_rumah_minimalis_4', 'assets/buildings/bld_rumah_minimalis_4.png');
+    this.load.image('bld_rumah_minimalis_5', 'assets/buildings/bld_rumah_minimalis_5.png');
+    this.load.image('bld_rumah_minimalis_6', 'assets/buildings/bld_rumah_minimalis_6.png');
+    this.load.image('bld_cluster_minimalis_1', 'assets/buildings/bld_cluster_minimalis_1.png');
+    this.load.image('bld_cluster_minimalis_2', 'assets/buildings/bld_cluster_minimalis_2.png');
+    this.load.image('bld_cluster_warga_1', 'assets/buildings/bld_cluster_warga_1.png');
+    this.load.image('bld_cluster_warga_2', 'assets/buildings/bld_cluster_warga_2.png');
     this.load.image('bld_dekor_toko_buku', 'assets/buildings/bld_dekor_toko_buku.png');
     this.load.image('bld_dekor_bakery', 'assets/buildings/bld_dekor_bakery.png');
     this.load.image('bld_dekor_ramen', 'assets/buildings/bld_dekor_ramen.png');
@@ -129,6 +146,32 @@ export class Preload extends Phaser.Scene {
     this.load.image('prop_tiang_listrik_kota', 'assets/props/prop_tiang_listrik_kota.png');
     this.load.image('prop_pagar_taman_kota', 'assets/props/prop_pagar_taman_kota.png');
     this.load.image('prop_bollard_kota', 'assets/props/prop_bollard_kota.png');
+    // v17.0 Lakeside Park, UMKM Bazaar, Parking Fences, Top-Down Parked Cars & Random Ice-Cream Vendor
+    this.load.image('prop_lampu_taman_klasik', 'assets/props/prop_lampu_taman_klasik.png');
+    this.load.image('prop_lampu_taman_ganda', 'assets/props/prop_lampu_taman_ganda.png');
+    this.load.image('prop_bangku_danau', 'assets/props/prop_bangku_danau.png');
+    this.load.image('prop_pagar_danau', 'assets/props/prop_pagar_danau.png');
+    this.load.image('prop_plang_taman', 'assets/props/prop_plang_taman.png');
+    this.load.image('prop_pohon_rindang_danau', 'assets/props/prop_pohon_rindang_danau.png');
+    this.load.image('prop_pohon_tabebuya', 'assets/props/prop_pohon_tabebuya.png');
+    this.load.image('prop_taman_bunga_batu', 'assets/props/prop_taman_bunga_batu.png');
+    this.load.image('prop_teratai_danau', 'assets/props/prop_teratai_danau.png');
+    this.load.image('prop_batu_alang_danau', 'assets/props/prop_batu_alang_danau.png');
+    this.load.image('prop_tong_pilah_kota', 'assets/props/prop_tong_pilah_kota.png');
+    this.load.image('prop_rambu_sepeda_kota', 'assets/props/prop_rambu_sepeda_kota.png');
+    this.load.image('prop_umkm_kopi', 'assets/props/prop_umkm_kopi.png');
+    this.load.image('prop_umkm_kuliner', 'assets/props/prop_umkm_kuliner.png');
+    this.load.image('prop_umkm_kriya', 'assets/props/prop_umkm_kriya.png');
+    this.load.image('prop_gerbang_taman', 'assets/props/prop_gerbang_taman.png');
+    this.load.image('prop_dermaga_danau', 'assets/props/prop_dermaga_danau.png');
+    this.load.image('prop_gazebo_danau', 'assets/props/prop_gazebo_danau.png');
+    this.load.image('prop_pos_parkir', 'assets/props/prop_pos_parkir.png');
+    this.load.image('prop_pagar_parkir_h', 'assets/props/prop_pagar_parkir_h.png');
+    this.load.image('prop_pagar_parkir_v', 'assets/props/prop_pagar_parkir_v.png');
+    this.load.image('prop_mobil_topdown_1', 'assets/props/prop_mobil_topdown_1.png');
+    this.load.image('prop_mobil_topdown_2', 'assets/props/prop_mobil_topdown_2.png');
+    this.load.image('prop_mobil_topdown_3', 'assets/props/prop_mobil_topdown_3.png');
+    this.load.spritesheet('npc_penjual_eskrim', 'assets/characters/npc_penjual_eskrim.png', { frameWidth: 64, frameHeight: 64 });
     // v8 Vehicles, Bus Stop & Urban Street Props
     this.load.image('prop_mobil_sedan_merah', 'assets/props/prop_mobil_sedan_merah.png');
     this.load.image('prop_mobil_suv_biru', 'assets/props/prop_mobil_suv_biru.png');

@@ -456,7 +456,8 @@ export class World extends Phaser.Scene {
       this._weatherSystem.update(curWeather, isExt, safeDelta, time);
     }
     if (this._ambientLife) {
-      this._ambientLife.update(timeOfDay, safeDelta, time);
+      const weatherId = this.store?.getState?.()?.weather?.current || 'cerah';
+      this._ambientLife.update(timeOfDay, safeDelta, time, { clock, weatherId });
     }
 
     // Cached/lightweight overlay check (avoids 240 DOM tree querySelector scans per second!)

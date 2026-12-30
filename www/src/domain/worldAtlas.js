@@ -155,20 +155,21 @@ export const WORLD_AREAS = {
   kota_pusat: {
     id: 'kota_pusat',
     name: 'Pusat Kota',
-    subtitle: 'Distrik Kampus, Karier, Plaza & Hunian Mandiri (Pasca-SMA)',
-    busInfo: 'Halte Bus di ujung Barat kembali ke Kampung Halaman.',
-    widthTiles: 72,
-    heightTiles: 54,
+    subtitle: 'Metropolis Citampi · Mall Ling, PT Barox Jaya, Hotel, Bioskop, Ruko & Taman Danau UMKM',
+    busInfo: 'Halte Bus Pusat Kota menghubungkan ke Kampung Halaman serta Shuttle Universitas Harmoni.',
+    widthTiles: 118,
+    heightTiles: 78,
     roads: [
-      { x: 0, y: 21.0, w: 72, h: 2.8 },
-      { x: 0, y: 37.2, w: 72, h: 1.8 },
-      { x: 20.5, y: 21.0, w: 3.0, h: 33.0 },
-      { x: 48.5, y: 21.0, w: 3.0, h: 33.0 }
+      { x: 0, y: 25.5, w: 118, h: 3.3 },
+      { x: 33.8, y: 25.5, w: 3.0, h: 48.7 },
+      { x: 66.0, y: 25.5, w: 3.0, h: 48.7 },
+      { x: 33.8, y: 39.2, w: 84.2, h: 2.4 },
+      { x: 33.8, y: 71.0, w: 84.2, h: 2.8 }
     ],
     parks: [
-      { x: 0, y: 0, w: 72, h: 11.2 },
-      { x: 30.6, y: 25.6, w: 10.8, h: 9.4 },
-      { x: 67.6, y: 39.2, w: 4.4, h: 12.4 }
+      { x: 0, y: 41.5, w: 33.8, h: 36.5 },
+      { x: 37.5, y: 42.2, w: 28.0, h: 10.8 },
+      { x: 86.6, y: 42.6, w: 13.0, h: 6.8 }
     ],
     buildings: [
       {
@@ -177,142 +178,154 @@ export const WORLD_AREAS = {
         short: 'Halte',
         category: 'Transit Bus',
         color: '#2563EB',
-        x: 4.2, y: 20.1,
+        x: 12.2, y: 30.8,
         hours: '24 Jam',
         access: 'Transit',
-        desc: 'Halte utama Pusat Kota di depan boulevard utama. Naik bus dari sini untuk kembali ke Kampung Halaman (Rumah, SMA, Masjid & sekitarnya).'
-      },
-      {
-        id: 'kampus',
-        name: 'Universitas Harmoni',
-        short: 'Kampus',
-        category: 'Kuliah (Pasca-SMA)',
-        color: '#3B82F6',
-        postSmaOnly: true,
-        x: 8.2, y: 12.5,
-        hours: '07:00 – 20:00',
-        access: 'Pasca-SMA',
-        desc: 'Kampus bergengsi di teras barat Pusat Kota. Setelah lulus SMA, daftar kuliah (tersedia jalur Beasiswa Penuh!) sambil tetap bisa mengambil kerja sambilan.'
-      },
-      {
-        id: 'obj_dekor_hotel',
-        name: 'Hotel Kota',
-        short: 'Hotel',
-        category: 'Landmark Kota',
-        color: '#DC2626',
-        decorative: true,
-        x: 19.5, y: 12.5,
-        hours: 'Pajangan Kota',
-        access: 'Landmark',
-        desc: 'Hotel butik 5 lantai bata merah klasik di boulevard utara Pusat Kota.'
+        desc: 'Halte utama Pusat Kota di boulevard barat. Naik bus dari sini untuk kembali ke Kampung Halaman atau menuju Shuttle Universitas Harmoni.'
       },
       {
         id: 'obj_dekor_mall',
-        name: 'Grand Plaza Mall',
-        short: 'Plaza',
-        category: 'Landmark Kota',
+        name: 'Mall Ling',
+        short: 'Mall',
+        category: 'Landmark Megah',
         color: '#EC4899',
         decorative: true,
-        x: 32.0, y: 12.5,
+        x: 19.0, y: 17.5,
         hours: 'Pajangan Kota',
         access: 'Landmark',
-        desc: 'Pusat perbelanjaan megah 3 lantai dengan kubah kaca di jantung teras atas Pusat Kota.'
+        desc: 'Pusat perbelanjaan megah berlantai 4 di barat laut Pusat Kota lengkap dengan atrium kaca eskalator, ATM, dan lahan parkir berpagar tersendiri.'
       },
       {
-        id: 'obj_dekor_bioskop',
-        name: 'Bioskop Kota',
-        short: 'Bioskop',
-        category: 'Landmark Kota',
-        color: '#7C3AED',
+        id: 'obj_dekor_kafe',
+        name: 'Deretan Ruko Kuliner & Kopi Kota',
+        short: 'Kuliner',
+        category: 'Ruko & Kuliner',
+        color: '#D97706',
         decorative: true,
-        x: 44.2, y: 12.5,
+        x: 44.5, y: 18.5,
         hours: 'Pajangan Kota',
         access: 'Landmark',
-        desc: 'Gedung bioskop ikonik Pusat Kota dengan deretan poster film yang sedang tayang.'
+        desc: 'Teras bertingkat dengan tangga batu granit yang memisahkan Mall Ling & PT Barox Jaya: Kopi Kota, Bakery, Ramen, dan Warung Resto.'
       },
       {
         id: 'kantor',
-        name: 'Gedung Perkantoran',
+        name: 'PT Barox Jaya (Perkantoran)',
         short: 'Kantor',
         category: 'Karier (Pasca-SMA)',
         color: '#0EA5E9',
         postSmaOnly: true,
-        x: 54.8, y: 12.5,
+        x: 69.0, y: 18.5,
         hours: '08:00 – 21:00',
         access: 'Pasca-SMA',
-        desc: 'Menara perkantoran 5 lantai pusat bisnis & karier profesional. Pilih pekerjaan penuh waktu atau sambilan sesuai stat kemampuanmu selama SMA.'
+        desc: 'Menara perkantoran megah PT Barox Jaya dengan lahan parkir khusus berpagar. Pilih pekerjaan penuh waktu atau sambilan sesuai stat kemampuanmu.'
       },
       {
         id: 'obj_dekor_menara',
-        name: 'Menara Kaca Kota',
+        name: 'Menara Jaya (Pencakar Langit)',
         short: 'Menara',
-        category: 'Landmark Kota',
+        category: 'Landmark Megah',
         color: '#64748B',
         decorative: true,
-        x: 64.6, y: 12.5,
+        x: 108.0, y: 19.5,
         hours: 'Pajangan Kota',
         access: 'Landmark',
-        desc: 'Menara pencakar langit 6 lantai berkaca biru yang menghiasi cakrawala timur Pusat Kota.'
+        desc: 'Gedung pencakar langit 6 lantai berkaca biru di ujung timur laut kota, dilengkapi area parkir eksekutif berpagar.'
       },
       {
-        id: 'obj_dekor_kafe',
-        name: 'Kopi Kota Café',
-        short: 'Kafe',
-        category: 'Landmark Kota',
-        color: '#D97706',
+        id: 'obj_taman_danau_umkm',
+        name: 'Taman Danau & Kawasan UMKM',
+        short: 'Danau',
+        category: 'Taman & UMKM',
+        color: '#10B981',
         decorative: true,
-        x: 27.1, y: 33.0,
-        hours: 'Pajangan Kota',
-        access: 'Landmark',
-        desc: 'Kedai kopi modern estetik di tepi Taman Air Mancur, diapit deretan ruko kuliner dan niaga.'
+        x: 16.4, y: 54.0,
+        hours: '24 Jam',
+        access: 'Ruang Terbuka',
+        desc: 'Sudut barat daya yang asri: Danau Harmoni berair biru alami dengan dermaga kayu, gazebo, padang rumput, jalan setapak berlampu, deretan booth UMKM (Kopi, Jajanan, Kriya), dan penjual es krim keliling yang sesekali lewat!'
       },
       {
         id: 'obj_dekor_taman_air',
-        name: 'Taman Air Mancur Kota',
+        name: 'Taman Air Mancur Harmoni',
         short: 'Taman',
-        category: 'Landmark Kota',
+        category: 'Ruang Terbuka',
         color: '#06B6D4',
         decorative: true,
-        x: 36.0, y: 31.0,
-        hours: 'Ruang Terbuka',
+        x: 51.5, y: 49.5,
+        hours: '24 Jam',
         access: 'Landmark',
-        desc: 'Alun-alun air mancur dua tingkat yang sejuk di jantung Pusat Kota, tempat santai mahasiswa dan pekerja kota.'
+        desc: 'Plaza air mancur sejuk berhiaskan pohon tabebuya pink di jantung Pusat Kota, tepat di utara Rumah Kos & Apartemen.'
       },
       {
         id: 'hunian_kos',
-        name: 'Rumah Kos Kota',
+        name: 'Rumah Kos Harmoni',
         short: 'Kos',
         category: 'Hunian Sewa (Pasca-SMA)',
         color: '#10B981',
         postSmaOnly: true,
-        x: 6.6, y: 49.0,
+        x: 44.0, y: 68.5,
         hours: '24 Jam',
         access: 'Pasca-SMA',
-        desc: 'Hunian sewa ekonomis 3 lantai (mulai Rp500.000/bulan) untuk mahasiswa atau pekerja pemula.'
-      },
-      {
-        id: 'obj_dekor_bank',
-        name: 'Bank Kota',
-        short: 'Bank',
-        category: 'Landmark Kota',
-        color: '#475569',
-        decorative: true,
-        x: 28.4, y: 49.0,
-        hours: 'Pajangan Kota',
-        access: 'Landmark',
-        desc: 'Gedung perbankan megah berkolom marmer dengan bilik ATM di distrik selatan Pusat Kota.'
+        desc: 'Hunian sewa ekonomis 3 lantai (mulai Rp500.000/bulan) untuk mahasiswa atau pekerja pemula di kawasan selatan Pusat Kota.'
       },
       {
         id: 'apartemen',
-        name: 'Apartemen Studio',
+        name: 'Apartemen Studio Harmoni',
         short: 'Apt',
         category: 'Hunian Premium (Pasca-SMA)',
         color: '#8B5CF6',
         postSmaOnly: true,
-        x: 56.4, y: 49.0,
+        x: 58.5, y: 68.5,
         hours: '24 Jam',
         access: 'Pasca-SMA',
         desc: 'Apartemen modern 4 lantai berfasilitas lengkap (Rp2.300.000/bulan): kapasitas energi ekstra (+15), bonus stat +15%, dapur pribadi, dan bonus Penampilan pagi.'
+      },
+      {
+        id: 'obj_dekor_hotel',
+        name: 'Hotel YTTA',
+        short: 'Hotel',
+        category: 'Landmark Megah',
+        color: '#DC2626',
+        decorative: true,
+        x: 77.5, y: 65.2,
+        hours: 'Pajangan Kota',
+        access: 'Landmark',
+        desc: 'Hotel megah 4 lantai bata hangat di distrik selatan-timur dengan halaman parkir khusus dan pos penjaga berpagar.'
+      },
+      {
+        id: 'obj_dekor_bank',
+        name: 'Bank Kota Harmoni',
+        short: 'Bank',
+        category: 'Landmark Kota',
+        color: '#475569',
+        decorative: true,
+        x: 93.2, y: 65.2,
+        hours: 'Pajangan Kota',
+        access: 'Landmark',
+        desc: 'Gedung perbankan berkolom marmer dan bilik ATM yang memisahkan Hotel YTTA dengan Bioskop Barox.'
+      },
+      {
+        id: 'obj_dekor_bioskop',
+        name: 'Bioskop Barox',
+        short: 'Bioskop',
+        category: 'Landmark Megah',
+        color: '#7C3AED',
+        decorative: true,
+        x: 108.5, y: 65.2,
+        hours: 'Pajangan Kota',
+        access: 'Landmark',
+        desc: 'Bioskop megah Pusat Kota di ujung tenggara dengan papan neon NOW SHOWING dan halaman parkir khusus.'
+      },
+      {
+        id: 'kampus',
+        name: 'Shuttle Universitas Harmoni',
+        short: 'Kampus',
+        category: 'Kuliah (Pasca-SMA)',
+        color: '#3B82F6',
+        postSmaOnly: true,
+        x: 12.2, y: 31.8,
+        hours: '07:00 – 20:00',
+        access: 'Via Bus Halte',
+        desc: 'Universitas berada di distrik khusus terpisah! Gunakan Shuttle Bus dari Halte Bus Pusat Kota (atau Kampung Halaman) untuk menuju kampus setelah lulus SMA.'
       }
     ]
   }

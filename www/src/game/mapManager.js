@@ -1099,12 +1099,17 @@ export class MapManager {
       img.setOrigin(0.5, 1.0).setDepth(p.floorLayer ? -150 : y);
       this._mapObjects.push(img);
 
-      // Tall canopies & wide tall props (trees, PKL tents, buses, billboards) softly turn semi-transparent behind player
+      // Tall canopies & wide tall props (trees, PKL/UMKM tents, gazebos, park arch, buses, billboards) softly turn semi-transparent behind player
       if (!p.floorLayer && (
         p.assetId?.includes('tree') ||
         p.assetId === 'prop_pohon_kota' ||
         p.assetId === 'prop_pohon_kelapa' ||
+        p.assetId === 'prop_pohon_rindang_danau' ||
+        p.assetId === 'prop_pohon_tabebuya' ||
         p.assetId?.startsWith('prop_tenda_pkl') ||
+        p.assetId?.startsWith('prop_umkm_') ||
+        p.assetId === 'prop_gazebo_danau' ||
+        p.assetId === 'prop_gerbang_taman' ||
         p.assetId === 'prop_bus_kota' ||
         p.assetId === 'prop_papan_iklan_kota'
       )) {
@@ -1316,8 +1321,10 @@ export class MapManager {
       const py = p.y * tileSize + tileSize;
       if (p.assetId?.includes('tree') || p.assetId === 'prop_pohon_kelapa') {
         this._addStaticBody(px, py - 12, 24, 20);
-      } else if (p.assetId === 'prop_pohon_kota') {
+      } else if (p.assetId === 'prop_pohon_kota' || p.assetId === 'prop_pohon_rindang_danau' || p.assetId === 'prop_pohon_tabebuya') {
         this._addStaticBody(px, py - 12, 28, 22);
+      } else if (p.assetId?.includes('mobil_topdown')) {
+        this._addStaticBody(px, py - 48, 52, 84);
       } else if (p.assetId?.includes('mobil')) {
         this._addStaticBody(px, py - 14, 84, 24);
       } else if (p.assetId?.includes('bus_kota')) {
@@ -1334,7 +1341,9 @@ export class MapManager {
         this._addStaticBody(px, py - 9, 24, 14);
       } else if (p.assetId === 'prop_planter_kota') {
         this._addStaticBody(px, py - 14, 104, 24);
-      } else if (p.assetId === 'prop_bangku_kota') {
+      } else if (p.assetId === 'prop_taman_bunga_batu') {
+        this._addStaticBody(px, py - 14, 88, 24);
+      } else if (p.assetId === 'prop_bangku_kota' || p.assetId === 'prop_bangku_danau') {
         this._addStaticBody(px, py - 11, 66, 20);
       } else if (p.assetId === 'prop_vending_machine') {
         this._addStaticBody(px, py - 10, 36, 20);
@@ -1346,6 +1355,8 @@ export class MapManager {
         this._addStaticBody(px, py - 8, 16, 14);
       } else if (p.assetId === 'prop_pagar_kayu_panjang') {
         this._addStaticBody(px, py - 9, 90, 14);
+      } else if (p.assetId === 'prop_tong_pilah_kota' || p.assetId === 'prop_rambu_sepeda_kota') {
+        this._addStaticBody(px, py - 9, 46, 16);
       } else if (p.assetId === 'prop_tong_sampah_kaleng' || p.assetId === 'prop_ban_bekas' || p.assetId === 'prop_cone_jalan') {
         this._addStaticBody(px, py - 8, 22, 14);
       }
