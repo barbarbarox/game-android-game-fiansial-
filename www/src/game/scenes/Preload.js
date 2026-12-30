@@ -118,6 +118,16 @@ export class Preload extends Phaser.Scene {
     this.load.image('bld_blok_ruko_warna', 'assets/buildings/bld_blok_ruko_warna.png');
     this.load.image('bld_blok_ruko_mahasiswa', 'assets/buildings/bld_blok_ruko_mahasiswa.png');
     this.load.image('bld_blok_ruko_gaya_hidup', 'assets/buildings/bld_blok_ruko_gaya_hidup.png');
+    // v17.1 19 Individual Orthographic Shophouses (each fades independently behind player!)
+    for (const rk of [
+      'bld_ruko_kopi', 'bld_ruko_bakery', 'bld_ruko_ramen', 'bld_ruko_resto',
+      'bld_ruko_indomart', 'bld_ruko_apotek', 'bld_ruko_buku', 'bld_ruko_butik',
+      'bld_ruko_her_1', 'bld_ruko_her_2', 'bld_ruko_her_3', 'bld_ruko_her_4',
+      'bld_ruko_war_1', 'bld_ruko_war_2', 'bld_ruko_war_3', 'bld_ruko_war_4',
+      'bld_ruko_barber', 'bld_ruko_tech', 'bld_ruko_creative'
+    ]) {
+      this.load.image(rk, `assets/buildings/${rk}.png`);
+    }
     this.load.image('bld_rumah_minimalis_1', 'assets/buildings/bld_rumah_minimalis_1.png');
     this.load.image('bld_rumah_minimalis_2', 'assets/buildings/bld_rumah_minimalis_2.png');
     this.load.image('bld_rumah_minimalis_3', 'assets/buildings/bld_rumah_minimalis_3.png');
@@ -461,7 +471,7 @@ export class Preload extends Phaser.Scene {
     this.load.spritesheet('char_rider_m', 'assets/characters/char_rider_m.png', { frameWidth: 64, frameHeight: 64 });
     this.load.spritesheet('char_rider_f', 'assets/characters/char_rider_f.png', { frameWidth: 64, frameHeight: 64 });
     this.load.image('icon_motor', 'assets/icons/icon_motor.png');
-    this.load.image('prop_motor_parkir', 'assets/furniture/props/prop_motor_parkir.png');
+    this.load.image('prop_motor_parkir', 'assets/props/prop_motor_biru.png');
 
     // v12.5 100% ALL 32 NPC Spritesheets Unified in Anime Chibi Pixel 6-Frame (288x64 -> 6 x 48x64)!
     const npcChibiCfg = { frameWidth: 48, frameHeight: 64 };

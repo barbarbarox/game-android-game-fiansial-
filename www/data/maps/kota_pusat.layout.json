@@ -2,122 +2,122 @@
   "id": "kota_pusat",
   "displayName": "Pusat Kota",
   "type": "exterior",
-  "version": 17,
+  "version": 18,
   "world": {
-    "widthTiles": 118,
-    "heightTiles": 78,
+    "widthTiles": 96,
+    "heightTiles": 60,
     "tileSize": 32,
     "spawn": {
-      "x": 12.2,
-      "y": 32.0
+      "x": 10.5,
+      "y": 30.6
     },
     "spawns": {
       "default": {
-        "x": 12.2,
-        "y": 32.0
+        "x": 10.5,
+        "y": 30.6
       },
       "from_bus": {
-        "x": 12.2,
-        "y": 32.0
+        "x": 10.5,
+        "y": 30.6
       },
       "from_town_hub": {
-        "x": 12.2,
-        "y": 32.0
+        "x": 10.5,
+        "y": 30.6
       },
       "from_kantor": {
-        "x": 69.0,
-        "y": 19.4
+        "x": 63.0,
+        "y": 17.8
       },
       "from_hunian_kos": {
-        "x": 44.0,
-        "y": 69.8
+        "x": 39.2,
+        "y": 52.8
       },
       "from_apartemen": {
-        "x": 58.5,
-        "y": 69.8
+        "x": 56.8,
+        "y": 52.8
       },
       "from_kampus": {
-        "x": 12.2,
-        "y": 32.0
+        "x": 10.5,
+        "y": 30.6
       }
     }
   },
   "terrain": {
     "mode": "plate",
     "assetId": "terrain_plate_kota_v17",
-    "width": 3776,
-    "height": 2496
+    "width": 3072,
+    "height": 1920
   },
   "lakeZones": [
     {
-      "cx": 13.3,
-      "cy": 61.5,
-      "rx": 7.6,
-      "ry": 6.2
+      "cx": 12.6,
+      "cy": 48.8,
+      "rx": 7.0,
+      "ry": 5.0
     }
   ],
   "meadowFireflyZones": [
     {
-      "x": 4,
-      "y": 46,
-      "w": 28,
-      "h": 28
+      "x": 3,
+      "y": 38,
+      "w": 26,
+      "h": 20
     }
   ],
   "iceCreamVendorPath": [
     {
-      "x": 10.5,
-      "y": 48.8
+      "x": 9.8,
+      "y": 40.4
     },
     {
-      "x": 25.8,
-      "y": 48.8
-    },
-    {
-      "x": 26.8,
-      "y": 57.5
-    },
-    {
-      "x": 26.0,
-      "y": 67.5
+      "x": 23.6,
+      "y": 40.4
     },
     {
       "x": 24.4,
-      "y": 72.2
+      "y": 46.8
     },
     {
-      "x": 15.0,
-      "y": 72.6
+      "x": 23.8,
+      "y": 53.5
     },
     {
-      "x": 7.5,
-      "y": 72.0
+      "x": 22.6,
+      "y": 56.2
+    },
+    {
+      "x": 14.5,
+      "y": 56.4
+    },
+    {
+      "x": 7.0,
+      "y": 56.0
     }
   ],
   "objects": [
     {
       "id": "obj_border_nw_top",
-      "label": "Rumah Minimalis Utara Barat",
+      "label": "Rumah Minimalis Pojok Barat",
       "assetId": "bld_rumah_minimalis_4",
       "decorative": true,
-      "x": 3.8,
-      "y": 11.2,
+      "x": 2.4,
+      "y": 9.2,
       "layer": "buildings",
       "footprint": {
-        "w": 8.0,
-        "h": 8.8
+        "w": 5.2,
+        "h": 9.2
       }
     },
     {
-      "id": "obj_border_nw",
+      "id": "obj_border_nw_bot",
       "label": "Rumah Minimalis Barat",
       "assetId": "bld_rumah_minimalis_1",
       "decorative": true,
-      "x": 3.5,
-      "y": 23.0,
+      "x": 2.2,
+      "y": 21.8,
       "layer": "buildings",
       "footprint": {
-        "w": 7.0,
+        "w": 5.2,
         "h": 9.3
       }
     },
@@ -126,12 +126,12 @@
       "label": "Mall Ling",
       "assetId": "bld_dekor_mall",
       "decorative": true,
-      "x": 19.0,
-      "y": 17.5,
+      "x": 16.0,
+      "y": 16.5,
       "layer": "buildings",
       "footprint": {
         "w": 17.0,
-        "h": 18.2
+        "h": 16.5
       },
       "nightLights": [
         {
@@ -152,62 +152,120 @@
       ]
     },
     {
-      "id": "obj_bg_nc_1",
+      "id": "obj_top_border_1",
       "label": "Cluster Minimalis Utara",
       "assetId": "bld_cluster_minimalis_1",
       "decorative": true,
-      "x": 39.0,
-      "y": 10.6,
+      "x": 33.8,
+      "y": 9.0,
       "layer": "buildings",
       "footprint": {
-        "w": 14.0,
-        "h": 9.6
+        "w": 13.6,
+        "h": 9.0
       }
     },
     {
-      "id": "obj_bg_nc_2",
+      "id": "obj_top_border_2",
       "label": "Rumah Tropis Utara",
       "assetId": "bld_rumah_minimalis_5",
       "decorative": true,
-      "x": 51.5,
-      "y": 10.6,
+      "x": 44.4,
+      "y": 9.0,
       "layer": "buildings",
       "footprint": {
-        "w": 8.5,
-        "h": 9.2
+        "w": 7.6,
+        "h": 9.0
       }
     },
     {
-      "id": "obj_blok_ruko_kuliner",
-      "label": "Deretan Ruko Kuliner",
-      "assetId": "bld_blok_ruko_kuliner",
+      "id": "obj_top_border_3",
+      "label": "Rumah Hijau Utara",
+      "assetId": "bld_rumah_minimalis_3",
       "decorative": true,
-      "x": 44.5,
-      "y": 18.5,
+      "x": 50.8,
+      "y": 9.0,
       "layer": "buildings",
       "footprint": {
-        "w": 24.0,
-        "h": 7.4
+        "w": 5.0,
+        "h": 9.0
+      }
+    },
+    {
+      "id": "obj_ruko_kopi",
+      "label": "Kopi Kota",
+      "assetId": "bld_ruko_kopi",
+      "decorative": true,
+      "x": 30.8,
+      "y": 17.2,
+      "layer": "buildings",
+      "footprint": {
+        "w": 5.8,
+        "h": 3.4
       },
       "nightLights": [
         {
-          "dx": -240,
-          "dy": -52,
+          "dx": 0,
+          "dy": -48,
           "color": "0xFFD884"
-        },
+        }
+      ]
+    },
+    {
+      "id": "obj_ruko_bakery",
+      "label": "Bakery Kota",
+      "assetId": "bld_ruko_bakery",
+      "decorative": true,
+      "x": 36.8,
+      "y": 17.2,
+      "layer": "buildings",
+      "footprint": {
+        "w": 5.8,
+        "h": 3.4
+      },
+      "nightLights": [
         {
-          "dx": -80,
-          "dy": -52,
+          "dx": 0,
+          "dy": -48,
           "color": "0xFFE49A"
-        },
+        }
+      ]
+    },
+    {
+      "id": "obj_ruko_ramen",
+      "label": "Kedai Ramen",
+      "assetId": "bld_ruko_ramen",
+      "decorative": true,
+      "x": 42.8,
+      "y": 17.2,
+      "layer": "buildings",
+      "footprint": {
+        "w": 5.8,
+        "h": 3.4
+      },
+      "nightLights": [
         {
-          "dx": 80,
-          "dy": -52,
+          "dx": 0,
+          "dy": -48,
           "color": "0xFFC878"
-        },
+        }
+      ]
+    },
+    {
+      "id": "obj_ruko_resto",
+      "label": "Warung Resto",
+      "assetId": "bld_ruko_resto",
+      "decorative": true,
+      "x": 48.8,
+      "y": 17.2,
+      "layer": "buildings",
+      "footprint": {
+        "w": 5.8,
+        "h": 3.4
+      },
+      "nightLights": [
         {
-          "dx": 240,
-          "dy": -52,
+          "dx": 0,
+          "dy": -48,
           "color": "0xC8F0FF"
         }
       ]
@@ -217,12 +275,12 @@
       "label": "PT Barox Jaya",
       "assetId": "bld_kantor",
       "postSmaOnly": true,
-      "x": 69.0,
-      "y": 18.5,
+      "x": 63.0,
+      "y": 16.8,
       "layer": "buildings",
       "footprint": {
         "w": 15.0,
-        "h": 23.8
+        "h": 16.8
       },
       "nightLights": [
         {
@@ -243,43 +301,33 @@
       ]
     },
     {
-      "id": "obj_bg_ne_1",
-      "label": "Cluster Warga Timur",
-      "assetId": "bld_cluster_warga_1",
+      "id": "obj_top_border_4",
+      "label": "Rumah Minimalis Timur Utara",
+      "assetId": "bld_rumah_minimalis_3",
       "decorative": true,
-      "x": 90.0,
-      "y": 10.8,
+      "x": 76.8,
+      "y": 9.2,
       "layer": "buildings",
       "footprint": {
-        "w": 15.0,
-        "h": 10.0
+        "w": 6.5,
+        "h": 9.2
       }
     },
     {
-      "id": "obj_blok_ruko_gaya",
-      "label": "Deretan Ruko Gaya Hidup",
-      "assetId": "bld_blok_ruko_gaya_hidup",
+      "id": "obj_ruko_creative",
+      "label": "Creative Hub",
+      "assetId": "bld_ruko_creative",
       "decorative": true,
-      "x": 90.0,
-      "y": 18.5,
+      "x": 76.8,
+      "y": 17.2,
       "layer": "buildings",
       "footprint": {
-        "w": 18.0,
-        "h": 6.8
+        "w": 5.8,
+        "h": 3.4
       },
       "nightLights": [
         {
-          "dx": -160,
-          "dy": -52,
-          "color": "0xFFD98A"
-        },
-        {
           "dx": 0,
-          "dy": -52,
-          "color": "0x9CEBFF"
-        },
-        {
-          "dx": 160,
           "dy": -52,
           "color": "0xFFE29A"
         }
@@ -290,12 +338,12 @@
       "label": "Menara Jaya",
       "assetId": "bld_dekor_menara",
       "decorative": true,
-      "x": 108.0,
-      "y": 19.5,
+      "x": 88.2,
+      "y": 17.2,
       "layer": "buildings",
       "footprint": {
         "w": 14.0,
-        "h": 26.8
+        "h": 17.2
       },
       "nightLights": [
         {
@@ -315,24 +363,24 @@
       "label": "Rumah Minimalis Barat Tengah",
       "assetId": "bld_rumah_minimalis_2",
       "decorative": true,
-      "x": 3.8,
-      "y": 39.2,
+      "x": 2.4,
+      "y": 35.0,
       "layer": "buildings",
       "footprint": {
-        "w": 7.5,
-        "h": 8.9
+        "w": 5.2,
+        "h": 7.0
       }
     },
     {
       "id": "obj_halte_bus",
       "label": "Halte Bus Pusat Kota",
       "assetId": "prop_halte_bus",
-      "x": 12.2,
-      "y": 30.8,
+      "x": 10.5,
+      "y": 29.8,
       "layer": "buildings",
       "footprint": {
-        "w": 4.0,
-        "h": 2.4
+        "w": 3.8,
+        "h": 1.6
       },
       "nightLights": [
         {
@@ -343,147 +391,213 @@
       ]
     },
     {
-      "id": "obj_blok_ruko_niaga",
-      "label": "Deretan Ruko Niaga",
-      "assetId": "bld_blok_ruko_niaga",
+      "id": "obj_ruko_indomart",
+      "label": "Indomart Kota",
+      "assetId": "bld_ruko_indomart",
       "decorative": true,
-      "x": 20.5,
-      "y": 40.2,
+      "x": 9.8,
+      "y": 35.2,
       "layer": "buildings",
       "footprint": {
-        "w": 24.0,
-        "h": 6.9
+        "w": 5.8,
+        "h": 3.4
       },
       "nightLights": [
         {
-          "dx": -240,
-          "dy": -50,
+          "dx": 0,
+          "dy": -46,
           "color": "0xBCE8FF"
-        },
+        }
+      ]
+    },
+    {
+      "id": "obj_ruko_apotek",
+      "label": "Apotek Kota",
+      "assetId": "bld_ruko_apotek",
+      "decorative": true,
+      "x": 15.8,
+      "y": 35.2,
+      "layer": "buildings",
+      "footprint": {
+        "w": 5.8,
+        "h": 3.4
+      },
+      "nightLights": [
         {
-          "dx": -80,
-          "dy": -50,
+          "dx": 0,
+          "dy": -46,
           "color": "0xC6FFE0"
-        },
+        }
+      ]
+    },
+    {
+      "id": "obj_ruko_buku",
+      "label": "Toko Buku",
+      "assetId": "bld_ruko_buku",
+      "decorative": true,
+      "x": 21.8,
+      "y": 35.2,
+      "layer": "buildings",
+      "footprint": {
+        "w": 5.8,
+        "h": 3.4
+      },
+      "nightLights": [
         {
-          "dx": 80,
-          "dy": -50,
+          "dx": 0,
+          "dy": -46,
           "color": "0xFFE29A"
-        },
+        }
+      ]
+    },
+    {
+      "id": "obj_ruko_butik",
+      "label": "Rumah Butik",
+      "assetId": "bld_ruko_butik",
+      "decorative": true,
+      "x": 27.8,
+      "y": 35.2,
+      "layer": "buildings",
+      "footprint": {
+        "w": 5.8,
+        "h": 3.4
+      },
+      "nightLights": [
         {
-          "dx": 240,
-          "dy": -50,
+          "dx": 0,
+          "dy": -46,
           "color": "0xF4C8FF"
         }
       ]
     },
     {
-      "id": "obj_blok_ruko_heritage",
-      "label": "Deretan Ruko Heritage",
-      "assetId": "bld_blok_ruko_heritage",
+      "id": "obj_ruko_tech",
+      "label": "Tech Mart",
+      "assetId": "bld_ruko_tech",
       "decorative": true,
-      "x": 51.5,
-      "y": 38.0,
+      "x": 38.0,
+      "y": 35.6,
       "layer": "buildings",
       "footprint": {
-        "w": 24.0,
-        "h": 7.3
+        "w": 5.8,
+        "h": 3.4
       },
       "nightLights": [
         {
-          "dx": -220,
-          "dy": -50,
-          "color": "0xFFE29A"
-        },
-        {
-          "dx": -70,
-          "dy": -50,
-          "color": "0xFFD884"
-        },
-        {
-          "dx": 80,
-          "dy": -50,
-          "color": "0xFFE29A"
-        },
-        {
-          "dx": 230,
-          "dy": -50,
-          "color": "0xC4EAFF"
+          "dx": 0,
+          "dy": -46,
+          "color": "0x9CEBFF"
         }
       ]
     },
     {
-      "id": "obj_blok_ruko_warna",
-      "label": "Deretan Ruko Warna",
-      "assetId": "bld_blok_ruko_warna",
+      "id": "obj_dekor_bank",
+      "label": "Bank Kota Harmoni",
+      "assetId": "bld_dekor_bank",
       "decorative": true,
-      "x": 82.0,
-      "y": 38.0,
+      "x": 48.0,
+      "y": 35.6,
       "layer": "buildings",
       "footprint": {
-        "w": 24.0,
-        "h": 7.1
+        "w": 11.4,
+        "h": 4.2
       },
       "nightLights": [
         {
-          "dx": -220,
-          "dy": -50,
-          "color": "0xFFE09A"
+          "dx": -80,
+          "dy": -60,
+          "color": "0x9CEBFF"
         },
         {
-          "dx": -70,
-          "dy": -50,
-          "color": "0xB8E6FF"
-        },
-        {
-          "dx": 80,
-          "dy": -50,
-          "color": "0xFFD688"
-        },
-        {
-          "dx": 230,
-          "dy": -50,
-          "color": "0xFFC8DC"
+          "dx": 40,
+          "dy": -80,
+          "color": "0xFFE29E"
         }
       ]
     },
     {
-      "id": "obj_border_emid_1",
-      "label": "Rumah Minimalis Timur 1",
-      "assetId": "bld_rumah_minimalis_3",
+      "id": "obj_ruko_barber",
+      "label": "Barbershop Kota",
+      "assetId": "bld_ruko_barber",
       "decorative": true,
-      "x": 97.6,
-      "y": 38.2,
+      "x": 58.0,
+      "y": 35.6,
       "layer": "buildings",
       "footprint": {
-        "w": 6.5,
-        "h": 10.3
+        "w": 5.8,
+        "h": 3.4
+      },
+      "nightLights": [
+        {
+          "dx": 0,
+          "dy": -46,
+          "color": "0xFFD98A"
+        }
+      ]
+    },
+    {
+      "id": "obj_ruko_war_1",
+      "label": "Ruko Hijau Sage",
+      "assetId": "bld_ruko_war_1",
+      "decorative": true,
+      "x": 68.0,
+      "y": 35.6,
+      "layer": "buildings",
+      "footprint": {
+        "w": 5.8,
+        "h": 3.4
       }
     },
     {
-      "id": "obj_border_emid_2",
-      "label": "Rumah Minimalis Timur 2",
-      "assetId": "bld_rumah_minimalis_4",
+      "id": "obj_ruko_war_2",
+      "label": "Ruko Solar Modern",
+      "assetId": "bld_ruko_war_2",
       "decorative": true,
-      "x": 105.2,
-      "y": 38.2,
+      "x": 74.0,
+      "y": 35.6,
       "layer": "buildings",
       "footprint": {
-        "w": 8.0,
-        "h": 8.8
+        "w": 5.8,
+        "h": 3.4
       }
     },
     {
-      "id": "obj_border_emid_3",
-      "label": "Rumah Minimalis Timur 3",
+      "id": "obj_ruko_war_4",
+      "label": "Butik Coral",
+      "assetId": "bld_ruko_war_4",
+      "decorative": true,
+      "x": 80.0,
+      "y": 35.6,
+      "layer": "buildings",
+      "footprint": {
+        "w": 5.8,
+        "h": 3.4
+      }
+    },
+    {
+      "id": "obj_ruko_her_4",
+      "label": "Ruko Biru Langit",
+      "assetId": "bld_ruko_her_4",
+      "decorative": true,
+      "x": 86.0,
+      "y": 35.6,
+      "layer": "buildings",
+      "footprint": {
+        "w": 5.8,
+        "h": 3.4
+      }
+    },
+    {
+      "id": "obj_border_emid",
+      "label": "Rumah Minimalis Timur",
       "assetId": "bld_rumah_minimalis_6",
       "decorative": true,
-      "x": 113.6,
-      "y": 38.2,
+      "x": 92.6,
+      "y": 35.8,
       "layer": "buildings",
       "footprint": {
-        "w": 8.0,
-        "h": 8.9
+        "w": 6.8,
+        "h": 7.0
       }
     },
     {
@@ -491,12 +605,12 @@
       "label": "Taman Air Mancur Harmoni",
       "assetId": "bld_dekor_taman_air",
       "decorative": true,
-      "x": 51.5,
-      "y": 49.5,
+      "x": 48.0,
+      "y": 48.8,
       "layer": "buildings",
       "footprint": {
-        "w": 5.2,
-        "h": 4.8
+        "w": 4.8,
+        "h": 3.4
       },
       "nightLights": [
         {
@@ -511,12 +625,12 @@
       "label": "Rumah Kos Harmoni",
       "assetId": "bld_hunian_kos",
       "postSmaOnly": true,
-      "x": 44.0,
-      "y": 68.5,
+      "x": 39.2,
+      "y": 51.8,
       "layer": "buildings",
       "footprint": {
-        "w": 11.0,
-        "h": 14.9
+        "w": 9.8,
+        "h": 4.2
       },
       "nightLights": [
         {
@@ -536,12 +650,12 @@
       "label": "Apartemen Studio Harmoni",
       "assetId": "bld_apartemen",
       "postSmaOnly": true,
-      "x": 58.5,
-      "y": 68.5,
+      "x": 56.8,
+      "y": 51.8,
       "layer": "buildings",
       "footprint": {
-        "w": 12.0,
-        "h": 17.6
+        "w": 9.8,
+        "h": 4.2
       },
       "nightLights": [
         {
@@ -561,12 +675,12 @@
       "label": "Hotel YTTA",
       "assetId": "bld_dekor_hotel",
       "decorative": true,
-      "x": 77.5,
-      "y": 65.2,
+      "x": 72.2,
+      "y": 47.4,
       "layer": "buildings",
       "footprint": {
-        "w": 13.5,
-        "h": 23.2
+        "w": 13.0,
+        "h": 6.4
       },
       "nightLights": [
         {
@@ -587,41 +701,16 @@
       ]
     },
     {
-      "id": "obj_dekor_bank",
-      "label": "Bank Kota Harmoni",
-      "assetId": "bld_dekor_bank",
-      "decorative": true,
-      "x": 93.2,
-      "y": 65.2,
-      "layer": "buildings",
-      "footprint": {
-        "w": 12.0,
-        "h": 15.3
-      },
-      "nightLights": [
-        {
-          "dx": -80,
-          "dy": -60,
-          "color": "0x9CEBFF"
-        },
-        {
-          "dx": 40,
-          "dy": -80,
-          "color": "0xFFE29E"
-        }
-      ]
-    },
-    {
       "id": "obj_dekor_bioskop",
       "label": "Bioskop Barox",
       "assetId": "bld_dekor_bioskop",
       "decorative": true,
-      "x": 108.5,
-      "y": 65.2,
+      "x": 88.2,
+      "y": 47.4,
       "layer": "buildings",
       "footprint": {
-        "w": 14.0,
-        "h": 22.7
+        "w": 13.5,
+        "h": 6.4
       },
       "nightLights": [
         {
@@ -646,12 +735,12 @@
       "label": "Cluster Minimalis Selatan 1",
       "assetId": "bld_cluster_minimalis_2",
       "decorative": true,
-      "x": 42.0,
-      "y": 82.0,
+      "x": 39.0,
+      "y": 64.0,
       "layer": "buildings",
       "footprint": {
-        "w": 16.0,
-        "h": 9.6
+        "w": 15.4,
+        "h": 7.5
       }
     },
     {
@@ -659,12 +748,12 @@
       "label": "Cluster Warga Selatan 1",
       "assetId": "bld_cluster_warga_2",
       "decorative": true,
-      "x": 58.2,
-      "y": 82.4,
+      "x": 54.6,
+      "y": 64.4,
       "layer": "buildings",
       "footprint": {
-        "w": 16.0,
-        "h": 10.6
+        "w": 15.4,
+        "h": 7.8
       }
     },
     {
@@ -672,12 +761,12 @@
       "label": "Cluster Minimalis Selatan 2",
       "assetId": "bld_cluster_minimalis_1",
       "decorative": true,
-      "x": 76.2,
-      "y": 82.0,
+      "x": 69.4,
+      "y": 64.0,
       "layer": "buildings",
       "footprint": {
-        "w": 14.0,
-        "h": 9.6
+        "w": 13.6,
+        "h": 7.5
       }
     },
     {
@@ -685,887 +774,928 @@
       "label": "Cluster Warga Selatan 2",
       "assetId": "bld_cluster_warga_1",
       "decorative": true,
-      "x": 91.2,
-      "y": 82.2,
+      "x": 83.6,
+      "y": 64.2,
       "layer": "buildings",
       "footprint": {
-        "w": 15.0,
-        "h": 10.0
+        "w": 14.4,
+        "h": 7.6
       }
     },
     {
       "id": "obj_south_b5",
-      "label": "Cluster Minimalis Selatan 3",
-      "assetId": "bld_cluster_minimalis_2",
+      "label": "Rumah Pojok Tenggara",
+      "assetId": "bld_rumah_minimalis_3",
       "decorative": true,
-      "x": 107.2,
-      "y": 82.0,
+      "x": 93.8,
+      "y": 64.0,
       "layer": "buildings",
       "footprint": {
-        "w": 16.0,
-        "h": 9.6
+        "w": 5.8,
+        "h": 7.5
       }
     }
   ],
   "props": [
     {
       "assetId": "prop_tangga_trotoar",
-      "x": 38.0,
-      "y": 23.0
+      "x": 34.0,
+      "y": 21.6,
+      "floorLayer": true,
+      "walkable": true
     },
     {
       "assetId": "prop_tangga_trotoar",
-      "x": 50.0,
-      "y": 23.0
+      "x": 45.8,
+      "y": 21.6,
+      "floorLayer": true,
+      "walkable": true
     },
     {
       "assetId": "prop_tangga_trotoar",
-      "x": 89.5,
-      "y": 23.0
+      "x": 76.4,
+      "y": 21.6,
+      "floorLayer": true,
+      "walkable": true
     },
     {
       "assetId": "prop_pagar_taman_kota",
-      "x": 33.5,
-      "y": 22.4
+      "x": 29.4,
+      "y": 20.6
     },
     {
       "assetId": "prop_pagar_taman_kota",
-      "x": 43.8,
-      "y": 22.4
+      "x": 39.8,
+      "y": 20.6
     },
     {
       "assetId": "prop_pagar_taman_kota",
-      "x": 54.8,
-      "y": 22.4
+      "x": 50.4,
+      "y": 20.6
     },
     {
       "assetId": "prop_pagar_taman_kota",
-      "x": 83.0,
-      "y": 22.4
-    },
-    {
-      "assetId": "prop_pagar_taman_kota",
-      "x": 95.8,
-      "y": 22.4
-    },
-    {
-      "assetId": "prop_bangku_kota",
-      "x": 35.5,
+      "x": 73.8,
       "y": 20.6
     },
     {
       "assetId": "prop_bangku_kota",
-      "x": 46.5,
-      "y": 20.6
-    },
-    {
-      "assetId": "prop_bangku_kota",
-      "x": 85.5,
-      "y": 20.6
-    },
-    {
-      "assetId": "prop_bangku_kota",
-      "x": 93.8,
-      "y": 20.6
-    },
-    {
-      "assetId": "prop_vending_machine",
-      "x": 32.6,
-      "y": 20.4
-    },
-    {
-      "assetId": "prop_vending_machine",
-      "x": 81.6,
-      "y": 20.4
-    },
-    {
-      "assetId": "prop_pagar_parkir_v",
-      "x": 7.0,
-      "y": 18.5
-    },
-    {
-      "assetId": "prop_pagar_parkir_v",
-      "x": 30.6,
-      "y": 18.5
-    },
-    {
-      "assetId": "prop_pagar_parkir_v",
-      "x": 7.0,
-      "y": 23.9
-    },
-    {
-      "assetId": "prop_pagar_parkir_v",
-      "x": 30.6,
-      "y": 23.9
-    },
-    {
-      "assetId": "prop_pagar_parkir_h",
-      "x": 9.2,
-      "y": 24.4
-    },
-    {
-      "assetId": "prop_pagar_parkir_h",
-      "x": 13.4,
-      "y": 24.4
-    },
-    {
-      "assetId": "prop_pagar_parkir_h",
-      "x": 17.6,
-      "y": 24.4
-    },
-    {
-      "assetId": "prop_pagar_parkir_h",
-      "x": 21.4,
-      "y": 24.4
-    },
-    {
-      "assetId": "prop_pos_parkir",
-      "x": 24.6,
-      "y": 24.4
-    },
-    {
-      "assetId": "prop_mobil_topdown_1",
-      "x": 9.0,
-      "y": 22.4
-    },
-    {
-      "assetId": "prop_mobil_topdown_2",
-      "x": 15.0,
-      "y": 22.4
-    },
-    {
-      "assetId": "prop_mobil_topdown_3",
-      "x": 18.0,
-      "y": 22.4
-    },
-    {
-      "assetId": "prop_pagar_parkir_v",
-      "x": 58.0,
-      "y": 19.2
-    },
-    {
-      "assetId": "prop_pagar_parkir_v",
-      "x": 79.6,
-      "y": 19.2
-    },
-    {
-      "assetId": "prop_pagar_parkir_h",
-      "x": 60.2,
-      "y": 24.4
-    },
-    {
-      "assetId": "prop_pagar_parkir_h",
-      "x": 64.4,
-      "y": 24.4
-    },
-    {
-      "assetId": "prop_pagar_parkir_h",
-      "x": 68.6,
-      "y": 24.4
-    },
-    {
-      "assetId": "prop_pos_parkir",
-      "x": 73.4,
-      "y": 24.4
-    },
-    {
-      "assetId": "prop_mobil_topdown_2",
-      "x": 60.0,
-      "y": 22.6
-    },
-    {
-      "assetId": "prop_mobil_topdown_1",
-      "x": 66.0,
-      "y": 22.6
-    },
-    {
-      "assetId": "prop_mobil_topdown_3",
-      "x": 69.0,
-      "y": 22.6
-    },
-    {
-      "assetId": "prop_pagar_parkir_v",
-      "x": 100.0,
-      "y": 20.0
-    },
-    {
-      "assetId": "prop_pagar_parkir_v",
-      "x": 115.6,
-      "y": 20.0
-    },
-    {
-      "assetId": "prop_pagar_parkir_h",
-      "x": 102.2,
-      "y": 24.4
-    },
-    {
-      "assetId": "prop_pagar_parkir_h",
-      "x": 106.4,
-      "y": 24.4
-    },
-    {
-      "assetId": "prop_pos_parkir",
-      "x": 111.8,
-      "y": 24.4
-    },
-    {
-      "assetId": "prop_mobil_topdown_1",
-      "x": 102.0,
-      "y": 22.7
-    },
-    {
-      "assetId": "prop_mobil_topdown_3",
-      "x": 108.0,
-      "y": 22.7
-    },
-    {
-      "assetId": "prop_pagar_parkir_v",
-      "x": 69.0,
-      "y": 63.5
-    },
-    {
-      "assetId": "prop_pagar_parkir_v",
-      "x": 86.0,
-      "y": 63.5
-    },
-    {
-      "assetId": "prop_pagar_parkir_v",
-      "x": 69.0,
-      "y": 68.9
-    },
-    {
-      "assetId": "prop_pagar_parkir_v",
-      "x": 86.0,
-      "y": 68.9
-    },
-    {
-      "assetId": "prop_pagar_parkir_h",
-      "x": 71.2,
-      "y": 70.0
-    },
-    {
-      "assetId": "prop_pagar_parkir_h",
-      "x": 75.4,
-      "y": 70.0
-    },
-    {
-      "assetId": "prop_pos_parkir",
-      "x": 81.0,
-      "y": 70.0
-    },
-    {
-      "assetId": "prop_mobil_topdown_3",
-      "x": 71.0,
-      "y": 68.3
-    },
-    {
-      "assetId": "prop_mobil_topdown_1",
-      "x": 77.0,
-      "y": 68.3
-    },
-    {
-      "assetId": "prop_pagar_parkir_v",
-      "x": 100.0,
-      "y": 63.5
-    },
-    {
-      "assetId": "prop_pagar_parkir_v",
-      "x": 116.0,
-      "y": 63.5
-    },
-    {
-      "assetId": "prop_pagar_parkir_v",
-      "x": 100.0,
-      "y": 68.9
-    },
-    {
-      "assetId": "prop_pagar_parkir_v",
-      "x": 116.0,
-      "y": 68.9
-    },
-    {
-      "assetId": "prop_pagar_parkir_h",
-      "x": 102.2,
-      "y": 70.0
-    },
-    {
-      "assetId": "prop_pagar_parkir_h",
-      "x": 106.4,
-      "y": 70.0
-    },
-    {
-      "assetId": "prop_pos_parkir",
-      "x": 111.8,
-      "y": 70.0
-    },
-    {
-      "assetId": "prop_mobil_topdown_2",
-      "x": 102.0,
-      "y": 68.3
-    },
-    {
-      "assetId": "prop_mobil_topdown_3",
-      "x": 108.0,
-      "y": 68.3
-    },
-    {
-      "assetId": "prop_bus_kota",
-      "x": 18.8,
-      "y": 27.6
-    },
-    {
-      "assetId": "prop_mobil_putih",
-      "x": 45.0,
-      "y": 26.8
-    },
-    {
-      "assetId": "prop_mobil_sedan_merah",
-      "x": 82.0,
-      "y": 27.8
-    },
-    {
-      "assetId": "prop_mobil_suv_biru",
-      "x": 52.0,
-      "y": 72.0
-    },
-    {
-      "assetId": "prop_motor_merah",
-      "x": 47.8,
-      "y": 69.6
-    },
-    {
-      "assetId": "prop_motor_biru",
-      "x": 62.5,
-      "y": 69.6
-    },
-    {
-      "assetId": "prop_motor_hitam",
-      "x": 22.8,
-      "y": 40.3
-    },
-    {
-      "assetId": "prop_lampu_lalu_lintas",
-      "x": 32.8,
-      "y": 25.0
-    },
-    {
-      "assetId": "prop_lampu_lalu_lintas",
-      "x": 37.2,
-      "y": 29.5
-    },
-    {
-      "assetId": "prop_lampu_lalu_lintas",
-      "x": 65.4,
-      "y": 29.5
-    },
-    {
-      "assetId": "prop_lampu_lalu_lintas",
-      "x": 69.4,
-      "y": 29.5
-    },
-    {
-      "assetId": "prop_lampu_lalu_lintas",
-      "x": 37.2,
-      "y": 41.8
-    },
-    {
-      "assetId": "prop_lampu_lalu_lintas",
-      "x": 69.4,
-      "y": 41.8
-    },
-    {
-      "assetId": "prop_tiang_listrik_kota",
-      "x": 6.0,
-      "y": 25.0
-    },
-    {
-      "assetId": "prop_tiang_listrik_kota",
-      "x": 31.8,
-      "y": 25.0
-    },
-    {
-      "assetId": "prop_tiang_listrik_kota",
-      "x": 44.5,
-      "y": 25.0
-    },
-    {
-      "assetId": "prop_tiang_listrik_kota",
-      "x": 57.2,
-      "y": 25.0
-    },
-    {
-      "assetId": "prop_tiang_listrik_kota",
-      "x": 80.5,
-      "y": 25.0
-    },
-    {
-      "assetId": "prop_tiang_listrik_kota",
-      "x": 98.8,
-      "y": 25.0
-    },
-    {
-      "assetId": "prop_tiang_listrik_kota",
-      "x": 16.5,
-      "y": 38.6
-    },
-    {
-      "assetId": "prop_tiang_listrik_kota",
       "x": 31.5,
-      "y": 38.6
+      "y": 18.6
     },
     {
-      "assetId": "prop_tiang_listrik_kota",
-      "x": 46.5,
-      "y": 38.6
-    },
-    {
-      "assetId": "prop_tiang_listrik_kota",
-      "x": 63.5,
-      "y": 38.6
-    },
-    {
-      "assetId": "prop_tiang_listrik_kota",
-      "x": 76.5,
-      "y": 38.6
-    },
-    {
-      "assetId": "prop_tiang_listrik_kota",
-      "x": 94.5,
-      "y": 38.6
-    },
-    {
-      "assetId": "prop_tong_pilah_kota",
-      "x": 16.0,
-      "y": 30.8
-    },
-    {
-      "assetId": "prop_tong_pilah_kota",
+      "assetId": "prop_bangku_kota",
       "x": 42.5,
-      "y": 38.6
+      "y": 18.6
+    },
+    {
+      "assetId": "prop_vending_machine",
+      "x": 27.8,
+      "y": 18.4
+    },
+    {
+      "assetId": "prop_vending_machine",
+      "x": 79.4,
+      "y": 18.4
     },
     {
       "assetId": "prop_tong_pilah_kota",
-      "x": 74.5,
-      "y": 38.6
+      "x": 29.8,
+      "y": 22.8
     },
     {
       "assetId": "prop_tong_pilah_kota",
-      "x": 52.0,
-      "y": 69.8
+      "x": 37.4,
+      "y": 22.8
     },
     {
       "assetId": "prop_tong_pilah_kota",
-      "x": 90.0,
-      "y": 69.8
+      "x": 49.6,
+      "y": 22.8
     },
     {
-      "assetId": "prop_rambu_sepeda_kota",
-      "x": 27.0,
-      "y": 30.8
+      "assetId": "prop_tong_pilah_kota",
+      "x": 74.2,
+      "y": 22.8
     },
     {
-      "assetId": "prop_rambu_sepeda_kota",
-      "x": 58.0,
-      "y": 38.6
+      "assetId": "prop_tong_pilah_kota",
+      "x": 15.2,
+      "y": 29.0
     },
     {
-      "assetId": "prop_rambu_sepeda_kota",
-      "x": 86.0,
-      "y": 38.6
-    },
-    {
-      "assetId": "prop_lampu_jalan_kota",
-      "x": 29.0,
-      "y": 25.0
-    },
-    {
-      "assetId": "prop_lampu_jalan_kota",
+      "assetId": "prop_tong_pilah_kota",
       "x": 41.0,
-      "y": 25.0
+      "y": 35.6
     },
     {
-      "assetId": "prop_lampu_jalan_kota",
-      "x": 54.0,
-      "y": 25.0
+      "assetId": "prop_tong_pilah_kota",
+      "x": 59.2,
+      "y": 35.6
     },
     {
-      "assetId": "prop_lampu_jalan_kota",
-      "x": 85.0,
-      "y": 25.0
+      "assetId": "prop_tong_pilah_kota",
+      "x": 71.5,
+      "y": 35.6
     },
     {
-      "assetId": "prop_lampu_jalan_kota",
-      "x": 96.0,
-      "y": 25.0
-    },
-    {
-      "assetId": "prop_lampu_jalan_kota",
-      "x": 39.0,
-      "y": 43.2
-    },
-    {
-      "assetId": "prop_lampu_jalan_kota",
-      "x": 64.0,
-      "y": 43.2
-    },
-    {
-      "assetId": "prop_lampu_jalan_kota",
-      "x": 40.0,
-      "y": 70.0
-    },
-    {
-      "assetId": "prop_lampu_jalan_kota",
-      "x": 64.0,
-      "y": 70.0
-    },
-    {
-      "assetId": "prop_lampu_jalan_kota",
+      "assetId": "prop_tong_pilah_kota",
       "x": 88.5,
-      "y": 70.0
+      "y": 35.6
     },
     {
-      "assetId": "prop_pohon_tabebuya",
-      "x": 40.8,
-      "y": 46.8
-    },
-    {
-      "assetId": "prop_pohon_tabebuya",
-      "x": 62.2,
-      "y": 46.8
-    },
-    {
-      "assetId": "prop_pohon_kota",
+      "assetId": "prop_tong_pilah_kota",
       "x": 44.2,
-      "y": 49.6
+      "y": 52.0
+    },
+    {
+      "assetId": "prop_tong_pilah_kota",
+      "x": 53.2,
+      "y": 52.0
     },
     {
       "assetId": "prop_pohon_kota",
-      "x": 58.8,
-      "y": 49.6
-    },
-    {
-      "assetId": "prop_taman_bunga_batu",
-      "x": 46.2,
-      "y": 44.5
-    },
-    {
-      "assetId": "prop_taman_bunga_batu",
-      "x": 56.8,
-      "y": 44.5
-    },
-    {
-      "assetId": "prop_bangku_kota",
-      "x": 46.2,
-      "y": 51.4
-    },
-    {
-      "assetId": "prop_bangku_kota",
-      "x": 56.8,
-      "y": 51.4
-    },
-    {
-      "assetId": "prop_papan_iklan_kota",
-      "x": 38.2,
-      "y": 30.2
-    },
-    {
-      "assetId": "prop_papan_iklan_kota",
-      "x": 70.2,
-      "y": 30.2
+      "x": 27.6,
+      "y": 22.7
     },
     {
       "assetId": "prop_pohon_tabebuya",
-      "x": 89.2,
-      "y": 47.6
-    },
-    {
-      "assetId": "prop_pohon_rindang_danau",
-      "x": 96.8,
-      "y": 47.6
-    },
-    {
-      "assetId": "prop_taman_bunga_batu",
-      "x": 93.0,
-      "y": 44.6
-    },
-    {
-      "assetId": "prop_bangku_danau",
-      "x": 93.0,
-      "y": 48.0
+      "x": 40.0,
+      "y": 22.7
     },
     {
       "assetId": "prop_pohon_kota",
-      "x": 8.2,
-      "y": 12.2
-    },
-    {
-      "assetId": "prop_pohon_tabebuya",
-      "x": 29.6,
-      "y": 10.6
-    },
-    {
-      "assetId": "prop_pohon_kota",
-      "x": 58.5,
-      "y": 10.6
+      "x": 51.8,
+      "y": 22.7
     },
     {
       "assetId": "prop_pohon_tabebuya",
       "x": 78.8,
-      "y": 10.6
+      "y": 22.7
     },
     {
       "assetId": "prop_pohon_kota",
-      "x": 115.8,
-      "y": 48.0
+      "x": 35.8,
+      "y": 35.4
+    },
+    {
+      "assetId": "prop_pohon_tabebuya",
+      "x": 60.2,
+      "y": 35.4
+    },
+    {
+      "assetId": "prop_pohon_kota",
+      "x": 66.2,
+      "y": 35.4
+    },
+    {
+      "assetId": "prop_pohon_tabebuya",
+      "x": 89.2,
+      "y": 35.4
+    },
+    {
+      "assetId": "prop_planter_kota",
+      "x": 31.2,
+      "y": 22.7
+    },
+    {
+      "assetId": "prop_planter_kota",
+      "x": 48.0,
+      "y": 22.7
+    },
+    {
+      "assetId": "prop_pot_bunga",
+      "x": 36.2,
+      "y": 17.6
+    },
+    {
+      "assetId": "prop_pot_bunga",
+      "x": 42.2,
+      "y": 17.6
+    },
+    {
+      "assetId": "prop_pot_bunga",
+      "x": 48.2,
+      "y": 17.6
+    },
+    {
+      "assetId": "prop_pot_bunga",
+      "x": 76.2,
+      "y": 17.6
+    },
+    {
+      "assetId": "prop_taman_bunga_batu",
+      "x": 45.6,
+      "y": 41.0
+    },
+    {
+      "assetId": "prop_taman_bunga_batu",
+      "x": 50.4,
+      "y": 41.0
+    },
+    {
+      "assetId": "prop_bunga_taman",
+      "x": 37.0,
+      "y": 42.6
+    },
+    {
+      "assetId": "prop_bunga_taman",
+      "x": 58.5,
+      "y": 42.6
+    },
+    {
+      "assetId": "prop_pot_bunga",
+      "x": 35.2,
+      "y": 51.8
+    },
+    {
+      "assetId": "prop_pot_bunga",
+      "x": 60.6,
+      "y": 51.8
+    },
+    {
+      "assetId": "prop_semak_lampu",
+      "x": 43.8,
+      "y": 40.2
+    },
+    {
+      "assetId": "prop_semak_lampu",
+      "x": 52.2,
+      "y": 40.2
+    },
+    {
+      "assetId": "prop_rambu_sepeda_kota",
+      "x": 24.5,
+      "y": 29.0
+    },
+    {
+      "assetId": "prop_rambu_sepeda_kota",
+      "x": 54.0,
+      "y": 35.6
+    },
+    {
+      "assetId": "prop_rambu_sepeda_kota",
+      "x": 83.2,
+      "y": 35.6
+    },
+    {
+      "assetId": "prop_pagar_parkir_v",
+      "x": 5.2,
+      "y": 17.5
+    },
+    {
+      "assetId": "prop_pagar_parkir_v",
+      "x": 26.2,
+      "y": 17.5
+    },
+    {
+      "assetId": "prop_pagar_parkir_v",
+      "x": 5.2,
+      "y": 22.9
+    },
+    {
+      "assetId": "prop_pagar_parkir_v",
+      "x": 26.2,
+      "y": 22.9
+    },
+    {
+      "assetId": "prop_pagar_parkir_h",
+      "x": 7.4,
+      "y": 22.8
+    },
+    {
+      "assetId": "prop_pagar_parkir_h",
+      "x": 11.4,
+      "y": 22.8
+    },
+    {
+      "assetId": "prop_pagar_parkir_h",
+      "x": 15.4,
+      "y": 22.8
+    },
+    {
+      "assetId": "prop_pagar_parkir_h",
+      "x": 18.2,
+      "y": 22.8
+    },
+    {
+      "assetId": "prop_pos_parkir",
+      "x": 21.2,
+      "y": 22.8
+    },
+    {
+      "assetId": "prop_mobil_topdown_1",
+      "x": 7.4,
+      "y": 21.3
+    },
+    {
+      "assetId": "prop_mobil_topdown_2",
+      "x": 13.4,
+      "y": 21.3
+    },
+    {
+      "assetId": "prop_mobil_topdown_3",
+      "x": 16.4,
+      "y": 21.3
+    },
+    {
+      "assetId": "prop_pagar_parkir_v",
+      "x": 53.2,
+      "y": 17.8
+    },
+    {
+      "assetId": "prop_pagar_parkir_v",
+      "x": 72.2,
+      "y": 17.8
+    },
+    {
+      "assetId": "prop_pagar_parkir_h",
+      "x": 55.4,
+      "y": 22.8
+    },
+    {
+      "assetId": "prop_pagar_parkir_h",
+      "x": 59.4,
+      "y": 22.8
+    },
+    {
+      "assetId": "prop_pagar_parkir_h",
+      "x": 63.0,
+      "y": 22.8
+    },
+    {
+      "assetId": "prop_pos_parkir",
+      "x": 66.8,
+      "y": 22.8
+    },
+    {
+      "assetId": "prop_mobil_topdown_2",
+      "x": 55.4,
+      "y": 21.4
+    },
+    {
+      "assetId": "prop_mobil_topdown_1",
+      "x": 58.4,
+      "y": 21.4
+    },
+    {
+      "assetId": "prop_mobil_topdown_3",
+      "x": 61.4,
+      "y": 21.4
+    },
+    {
+      "assetId": "prop_pagar_parkir_v",
+      "x": 80.6,
+      "y": 18.2
+    },
+    {
+      "assetId": "prop_pagar_parkir_v",
+      "x": 95.0,
+      "y": 18.2
+    },
+    {
+      "assetId": "prop_pagar_parkir_h",
+      "x": 82.8,
+      "y": 22.8
+    },
+    {
+      "assetId": "prop_pagar_parkir_h",
+      "x": 86.6,
+      "y": 22.8
+    },
+    {
+      "assetId": "prop_pos_parkir",
+      "x": 90.2,
+      "y": 22.8
+    },
+    {
+      "assetId": "prop_mobil_topdown_1",
+      "x": 82.6,
+      "y": 21.4
+    },
+    {
+      "assetId": "prop_mobil_topdown_3",
+      "x": 85.6,
+      "y": 21.4
+    },
+    {
+      "assetId": "prop_pagar_parkir_v",
+      "x": 64.8,
+      "y": 47.8
+    },
+    {
+      "assetId": "prop_pagar_parkir_v",
+      "x": 79.2,
+      "y": 47.8
+    },
+    {
+      "assetId": "prop_pagar_parkir_h",
+      "x": 67.0,
+      "y": 52.0
+    },
+    {
+      "assetId": "prop_pagar_parkir_h",
+      "x": 70.8,
+      "y": 52.0
+    },
+    {
+      "assetId": "prop_pos_parkir",
+      "x": 74.4,
+      "y": 52.0
+    },
+    {
+      "assetId": "prop_mobil_topdown_3",
+      "x": 67.0,
+      "y": 50.6
+    },
+    {
+      "assetId": "prop_mobil_topdown_1",
+      "x": 70.0,
+      "y": 50.6
+    },
+    {
+      "assetId": "prop_pagar_parkir_v",
+      "x": 81.2,
+      "y": 47.8
+    },
+    {
+      "assetId": "prop_pagar_parkir_v",
+      "x": 95.0,
+      "y": 47.8
+    },
+    {
+      "assetId": "prop_pagar_parkir_h",
+      "x": 83.4,
+      "y": 52.0
+    },
+    {
+      "assetId": "prop_pagar_parkir_h",
+      "x": 87.2,
+      "y": 52.0
+    },
+    {
+      "assetId": "prop_pos_parkir",
+      "x": 90.6,
+      "y": 52.0
+    },
+    {
+      "assetId": "prop_mobil_topdown_2",
+      "x": 83.4,
+      "y": 50.6
+    },
+    {
+      "assetId": "prop_mobil_topdown_3",
+      "x": 86.4,
+      "y": 50.6
+    },
+    {
+      "assetId": "prop_tiang_listrik_kota",
+      "x": 4.6,
+      "y": 22.8
+    },
+    {
+      "assetId": "prop_tiang_listrik_kota",
+      "x": 26.8,
+      "y": 22.8
+    },
+    {
+      "assetId": "prop_tiang_listrik_kota",
+      "x": 38.6,
+      "y": 22.8
+    },
+    {
+      "assetId": "prop_tiang_listrik_kota",
+      "x": 52.6,
+      "y": 22.8
+    },
+    {
+      "assetId": "prop_tiang_listrik_kota",
+      "x": 72.8,
+      "y": 22.8
+    },
+    {
+      "assetId": "prop_tiang_listrik_kota",
+      "x": 80.2,
+      "y": 22.8
+    },
+    {
+      "assetId": "prop_lampu_jalan_kota",
+      "x": 31.6,
+      "y": 22.8
+    },
+    {
+      "assetId": "prop_lampu_jalan_kota",
+      "x": 44.0,
+      "y": 22.8
+    },
+    {
+      "assetId": "prop_lampu_jalan_kota",
+      "x": 50.8,
+      "y": 22.8
+    },
+    {
+      "assetId": "prop_lampu_jalan_kota",
+      "x": 75.0,
+      "y": 22.8
+    },
+    {
+      "assetId": "prop_tiang_listrik_kota",
+      "x": 36.8,
+      "y": 35.4
+    },
+    {
+      "assetId": "prop_tiang_listrik_kota",
+      "x": 52.2,
+      "y": 35.4
+    },
+    {
+      "assetId": "prop_tiang_listrik_kota",
+      "x": 67.2,
+      "y": 35.4
+    },
+    {
+      "assetId": "prop_tiang_listrik_kota",
+      "x": 82.6,
+      "y": 35.4
+    },
+    {
+      "assetId": "prop_lampu_jalan_kota",
+      "x": 42.0,
+      "y": 35.4
+    },
+    {
+      "assetId": "prop_lampu_jalan_kota",
+      "x": 58.2,
+      "y": 35.4
+    },
+    {
+      "assetId": "prop_lampu_jalan_kota",
+      "x": 71.0,
+      "y": 35.4
+    },
+    {
+      "assetId": "prop_lampu_jalan_kota",
+      "x": 88.0,
+      "y": 35.4
+    },
+    {
+      "assetId": "prop_lampu_jalan_kota",
+      "x": 35.4,
+      "y": 52.0
+    },
+    {
+      "assetId": "prop_lampu_jalan_kota",
+      "x": 48.2,
+      "y": 52.0
+    },
+    {
+      "assetId": "prop_lampu_jalan_kota",
+      "x": 60.8,
+      "y": 52.0
+    },
+    {
+      "assetId": "prop_lampu_jalan_kota",
+      "x": 80.0,
+      "y": 52.0
+    },
+    {
+      "assetId": "prop_lampu_lalu_lintas",
+      "x": 30.4,
+      "y": 22.8
+    },
+    {
+      "assetId": "prop_lampu_lalu_lintas",
+      "x": 34.8,
+      "y": 27.6
+    },
+    {
+      "assetId": "prop_lampu_lalu_lintas",
+      "x": 61.2,
+      "y": 27.6
+    },
+    {
+      "assetId": "prop_lampu_lalu_lintas",
+      "x": 65.4,
+      "y": 27.6
+    },
+    {
+      "assetId": "prop_lampu_lalu_lintas",
+      "x": 34.8,
+      "y": 39.2
+    },
+    {
+      "assetId": "prop_lampu_lalu_lintas",
+      "x": 65.4,
+      "y": 39.2
+    },
+    {
+      "assetId": "prop_bus_kota",
+      "x": 17.5,
+      "y": 26.2
+    },
+    {
+      "assetId": "prop_mobil_putih",
+      "x": 43.0,
+      "y": 25.4
+    },
+    {
+      "assetId": "prop_mobil_sedan_merah",
+      "x": 74.0,
+      "y": 26.4
+    },
+    {
+      "assetId": "prop_mobil_suv_biru",
+      "x": 48.0,
+      "y": 54.6
+    },
+    {
+      "assetId": "prop_motor_merah",
+      "x": 42.6,
+      "y": 51.8
+    },
+    {
+      "assetId": "prop_motor_biru",
+      "x": 60.0,
+      "y": 51.8
+    },
+    {
+      "assetId": "prop_motor_hitam",
+      "x": 20.5,
+      "y": 34.4
+    },
+    {
+      "assetId": "prop_pohon_tabebuya",
+      "x": 44.8,
+      "y": 49.4
+    },
+    {
+      "assetId": "prop_pohon_tabebuya",
+      "x": 51.4,
+      "y": 49.4
+    },
+    {
+      "assetId": "prop_bangku_kota",
+      "x": 48.0,
+      "y": 43.2
+    },
+    {
+      "assetId": "prop_bangku_kota",
+      "x": 48.0,
+      "y": 51.6
+    },
+    {
+      "assetId": "prop_papan_iklan_kota",
+      "x": 35.4,
+      "y": 28.4
+    },
+    {
+      "assetId": "prop_papan_iklan_kota",
+      "x": 66.0,
+      "y": 28.4
     },
     {
       "assetId": "prop_gerbang_taman",
-      "x": 29.8,
-      "y": 45.6
+      "x": 28.0,
+      "y": 38.4,
+      "walkable": true
     },
     {
       "assetId": "prop_plang_taman",
-      "x": 26.2,
-      "y": 46.4
+      "x": 24.4,
+      "y": 39.0
     },
     {
       "assetId": "prop_umkm_kopi",
-      "x": 10.8,
-      "y": 47.0
+      "x": 9.4,
+      "y": 38.6
     },
     {
       "assetId": "prop_umkm_kuliner",
-      "x": 16.4,
-      "y": 47.0
+      "x": 14.8,
+      "y": 38.6
     },
     {
       "assetId": "prop_umkm_kriya",
-      "x": 22.0,
-      "y": 47.0
+      "x": 20.2,
+      "y": 38.6
     },
     {
       "assetId": "prop_dermaga_danau",
-      "x": 16.0,
-      "y": 56.2,
-      "floorLayer": true
+      "x": 14.2,
+      "y": 45.4,
+      "floorLayer": true,
+      "walkable": true
     },
     {
       "assetId": "prop_gazebo_danau",
-      "x": 29.8,
-      "y": 62.8
-    },
-    {
-      "assetId": "prop_teratai_danau",
-      "x": 8.8,
-      "y": 59.2,
-      "floorLayer": true
-    },
-    {
-      "assetId": "prop_teratai_danau",
-      "x": 13.8,
-      "y": 65.2,
-      "floorLayer": true
-    },
-    {
-      "assetId": "prop_teratai_danau",
-      "x": 18.5,
-      "y": 61.2,
-      "floorLayer": true
-    },
-    {
-      "assetId": "prop_batu_alang_danau",
-      "x": 5.8,
-      "y": 57.0
-    },
-    {
-      "assetId": "prop_batu_alang_danau",
-      "x": 7.2,
-      "y": 67.5
-    },
-    {
-      "assetId": "prop_batu_alang_danau",
-      "x": 21.4,
-      "y": 66.8
-    },
-    {
-      "assetId": "prop_batu_alang_danau",
-      "x": 20.6,
-      "y": 55.2
-    },
-    {
-      "assetId": "prop_pagar_danau",
-      "x": 10.0,
-      "y": 51.0
-    },
-    {
-      "assetId": "prop_pagar_danau",
-      "x": 13.2,
-      "y": 51.0
-    },
-    {
-      "assetId": "prop_pagar_danau",
-      "x": 19.6,
-      "y": 51.0
-    },
-    {
-      "assetId": "prop_pagar_danau",
-      "x": 22.8,
-      "y": 51.0
-    },
-    {
-      "assetId": "prop_lampu_taman_ganda",
-      "x": 7.8,
-      "y": 46.8
-    },
-    {
-      "assetId": "prop_lampu_taman_ganda",
-      "x": 24.8,
-      "y": 46.8
-    },
-    {
-      "assetId": "prop_lampu_taman_klasik",
-      "x": 24.4,
-      "y": 54.5
-    },
-    {
-      "assetId": "prop_lampu_taman_klasik",
-      "x": 28.4,
-      "y": 58.6
-    },
-    {
-      "assetId": "prop_lampu_taman_klasik",
       "x": 27.6,
-      "y": 68.2
+      "y": 49.4
+    },
+    {
+      "assetId": "prop_teratai_danau",
+      "x": 8.2,
+      "y": 47.4,
+      "floorLayer": true,
+      "walkable": true
+    },
+    {
+      "assetId": "prop_teratai_danau",
+      "x": 12.6,
+      "y": 51.8,
+      "floorLayer": true,
+      "walkable": true
+    },
+    {
+      "assetId": "prop_teratai_danau",
+      "x": 17.4,
+      "y": 48.8,
+      "floorLayer": true,
+      "walkable": true
+    },
+    {
+      "assetId": "prop_batu_alang_danau",
+      "x": 5.2,
+      "y": 45.8
+    },
+    {
+      "assetId": "prop_batu_alang_danau",
+      "x": 6.8,
+      "y": 53.6
+    },
+    {
+      "assetId": "prop_batu_alang_danau",
+      "x": 19.8,
+      "y": 53.0
+    },
+    {
+      "assetId": "prop_batu_alang_danau",
+      "x": 19.2,
+      "y": 44.2
+    },
+    {
+      "assetId": "prop_pagar_danau",
+      "x": 8.4,
+      "y": 40.8
+    },
+    {
+      "assetId": "prop_pagar_danau",
+      "x": 11.4,
+      "y": 40.8
+    },
+    {
+      "assetId": "prop_pagar_danau",
+      "x": 17.8,
+      "y": 40.8
+    },
+    {
+      "assetId": "prop_pagar_danau",
+      "x": 20.8,
+      "y": 40.8
     },
     {
       "assetId": "prop_lampu_taman_ganda",
-      "x": 21.0,
-      "y": 72.8
+      "x": 6.8,
+      "y": 38.6
+    },
+    {
+      "assetId": "prop_lampu_taman_ganda",
+      "x": 22.8,
+      "y": 38.6
     },
     {
       "assetId": "prop_lampu_taman_klasik",
-      "x": 13.5,
-      "y": 73.2
+      "x": 22.0,
+      "y": 44.2
     },
     {
       "assetId": "prop_lampu_taman_klasik",
-      "x": 6.5,
-      "y": 72.0
+      "x": 26.2,
+      "y": 46.8
+    },
+    {
+      "assetId": "prop_lampu_taman_klasik",
+      "x": 25.8,
+      "y": 53.4
+    },
+    {
+      "assetId": "prop_lampu_taman_ganda",
+      "x": 19.0,
+      "y": 57.6
+    },
+    {
+      "assetId": "prop_lampu_taman_klasik",
+      "x": 12.2,
+      "y": 57.6
+    },
+    {
+      "assetId": "prop_lampu_taman_klasik",
+      "x": 5.2,
+      "y": 54.4
     },
     {
       "assetId": "prop_bangku_danau",
-      "x": 13.5,
-      "y": 49.4
-    },
-    {
-      "assetId": "prop_bangku_danau",
-      "x": 19.8,
-      "y": 49.4
-    },
-    {
-      "assetId": "prop_bangku_danau",
-      "x": 24.6,
-      "y": 57.8
-    },
-    {
-      "assetId": "prop_bangku_danau",
-      "x": 24.4,
-      "y": 69.5
-    },
-    {
-      "assetId": "prop_bangku_danau",
-      "x": 16.8,
-      "y": 70.6
-    },
-    {
-      "assetId": "prop_bangku_danau",
-      "x": 10.2,
-      "y": 70.4
-    },
-    {
-      "assetId": "prop_taman_bunga_batu",
-      "x": 8.5,
-      "y": 50.2
-    },
-    {
-      "assetId": "prop_taman_bunga_batu",
-      "x": 28.5,
-      "y": 50.0
-    },
-    {
-      "assetId": "prop_taman_bunga_batu",
-      "x": 29.8,
-      "y": 67.4
-    },
-    {
-      "assetId": "prop_taman_bunga_batu",
-      "x": 19.2,
-      "y": 74.6
-    },
-    {
-      "assetId": "prop_taman_bunga_batu",
       "x": 11.8,
-      "y": 74.6
+      "y": 40.2
     },
     {
-      "assetId": "prop_pohon_rindang_danau",
-      "x": 3.2,
-      "y": 46.2
+      "assetId": "prop_bangku_danau",
+      "x": 17.8,
+      "y": 40.2
     },
     {
-      "assetId": "prop_pohon_tabebuya",
-      "x": 6.0,
-      "y": 48.2
+      "assetId": "prop_bangku_danau",
+      "x": 22.8,
+      "y": 47.4
+    },
+    {
+      "assetId": "prop_bangku_danau",
+      "x": 15.6,
+      "y": 54.6
+    },
+    {
+      "assetId": "prop_bangku_danau",
+      "x": 9.4,
+      "y": 54.4
+    },
+    {
+      "assetId": "prop_taman_bunga_batu",
+      "x": 7.0,
+      "y": 40.8
+    },
+    {
+      "assetId": "prop_taman_bunga_batu",
+      "x": 26.2,
+      "y": 41.2
+    },
+    {
+      "assetId": "prop_taman_bunga_batu",
+      "x": 27.6,
+      "y": 53.2
+    },
+    {
+      "assetId": "prop_taman_bunga_batu",
+      "x": 17.4,
+      "y": 58.2
+    },
+    {
+      "assetId": "prop_taman_bunga_batu",
+      "x": 10.2,
+      "y": 58.2
     },
     {
       "assetId": "prop_pohon_rindang_danau",
       "x": 2.6,
-      "y": 53.5
+      "y": 37.8
     },
     {
       "assetId": "prop_pohon_tabebuya",
-      "x": 2.8,
-      "y": 61.5
+      "x": 4.8,
+      "y": 40.4
+    },
+    {
+      "assetId": "prop_pohon_rindang_danau",
+      "x": 2.2,
+      "y": 45.2
+    },
+    {
+      "assetId": "prop_pohon_tabebuya",
+      "x": 2.4,
+      "y": 51.6
     },
     {
       "assetId": "prop_pohon_rindang_danau",
       "x": 2.6,
-      "y": 69.5
-    },
-    {
-      "assetId": "prop_pohon_rindang_danau",
-      "x": 3.8,
-      "y": 76.4
+      "y": 57.4
     },
     {
       "assetId": "prop_pohon_tabebuya",
-      "x": 8.8,
-      "y": 77.0
+      "x": 6.8,
+      "y": 58.8
     },
     {
       "assetId": "prop_pohon_rindang_danau",
-      "x": 15.5,
-      "y": 77.2
+      "x": 13.8,
+      "y": 59.0
     },
     {
       "assetId": "prop_pohon_tabebuya",
-      "x": 23.0,
-      "y": 77.0
+      "x": 21.4,
+      "y": 58.8
     },
     {
       "assetId": "prop_pohon_rindang_danau",
-      "x": 30.2,
-      "y": 76.4
+      "x": 28.4,
+      "y": 58.4
     },
     {
       "assetId": "prop_pohon_tabebuya",
-      "x": 30.5,
-      "y": 54.0
+      "x": 28.6,
+      "y": 44.6
     },
     {
       "assetId": "prop_pohon_rindang_danau",
-      "x": 31.0,
-      "y": 70.2
+      "x": 29.0,
+      "y": 54.2
     }
   ],
   "colliders": [
@@ -1573,449 +1703,148 @@
       "id": "bound_n",
       "x": 0,
       "y": 0,
-      "w": 118,
-      "h": 1
+      "w": 96,
+      "h": 1.0
     },
     {
       "id": "bound_s",
       "x": 0,
-      "y": 77.2,
-      "w": 118,
-      "h": 1
+      "y": 59.2,
+      "w": 96,
+      "h": 1.0
     },
     {
       "id": "bound_w",
       "x": 0,
       "y": 0,
-      "w": 1.2,
-      "h": 78
+      "w": 1.0,
+      "h": 60
     },
     {
       "id": "bound_e",
-      "x": 116.8,
+      "x": 95.0,
       "y": 0,
-      "w": 1.2,
-      "h": 78
+      "w": 1.0,
+      "h": 60
     },
     {
-      "id": "col_border_nw",
-      "x": 0.5,
+      "id": "col_mall_side_l",
+      "x": 5.0,
       "y": 0,
-      "w": 6.6,
-      "h": 22.8
+      "w": 2.8,
+      "h": 16.5
     },
     {
-      "id": "col_mall_body",
-      "x": 10.5,
+      "id": "col_mall_side_r",
+      "x": 24.5,
       "y": 0,
-      "w": 17.0,
-      "h": 17.2
+      "w": 2.2,
+      "h": 16.5
     },
     {
-      "id": "col_mall_fence_l",
-      "x": 7.0,
-      "y": 14.0,
-      "w": 0.9,
-      "h": 10.5
-    },
-    {
-      "id": "col_mall_fence_r",
-      "x": 30.4,
-      "y": 14.0,
-      "w": 0.9,
-      "h": 10.5
-    },
-    {
-      "id": "col_mall_fence_f",
-      "x": 7.2,
-      "y": 24.0,
-      "w": 15.8,
-      "h": 0.8
-    },
-    {
-      "id": "col_mall_pos",
-      "x": 23.6,
-      "y": 23.4,
-      "w": 1.8,
-      "h": 1.2
-    },
-    {
-      "id": "col_mall_cars",
-      "x": 8.0,
-      "y": 20.6,
-      "w": 12.2,
-      "h": 2.6
-    },
-    {
-      "id": "col_ruko_kuliner",
-      "x": 32.0,
+      "id": "col_kantor_side_l",
+      "x": 53.0,
       "y": 0,
-      "w": 25.0,
-      "h": 18.2
-    },
-    {
-      "id": "col_terrace_nc_1",
-      "x": 31.8,
-      "y": 21.8,
-      "w": 4.2,
-      "h": 0.9
-    },
-    {
-      "id": "col_terrace_nc_2",
-      "x": 40.2,
-      "y": 21.8,
-      "w": 7.6,
-      "h": 0.9
-    },
-    {
-      "id": "col_terrace_nc_3",
-      "x": 52.2,
-      "y": 21.8,
-      "w": 5.0,
-      "h": 0.9
-    },
-    {
-      "id": "col_kantor_body",
-      "x": 61.2,
-      "y": 0,
-      "w": 15.6,
-      "h": 18.2
-    },
-    {
-      "id": "col_kantor_fence_l",
-      "x": 57.8,
-      "y": 14.0,
-      "w": 0.9,
-      "h": 10.5
-    },
-    {
-      "id": "col_kantor_fence_r",
-      "x": 79.4,
-      "y": 14.0,
-      "w": 0.9,
-      "h": 10.5
-    },
-    {
-      "id": "col_kantor_fence_f",
-      "x": 58.0,
-      "y": 24.0,
-      "w": 13.0,
-      "h": 0.8
-    },
-    {
-      "id": "col_kantor_pos",
-      "x": 72.4,
-      "y": 23.4,
-      "w": 1.8,
-      "h": 1.2
-    },
-    {
-      "id": "col_kantor_cars",
-      "x": 59.0,
-      "y": 20.8,
-      "w": 12.0,
-      "h": 2.6
-    },
-    {
-      "id": "col_ruko_gaya",
-      "x": 80.8,
-      "y": 0,
-      "w": 18.4,
-      "h": 18.2
-    },
-    {
-      "id": "col_terrace_ne_1",
-      "x": 80.8,
-      "y": 21.8,
-      "w": 6.6,
-      "h": 0.9
-    },
-    {
-      "id": "col_terrace_ne_2",
-      "x": 91.6,
-      "y": 21.8,
-      "w": 7.6,
-      "h": 0.9
-    },
-    {
-      "id": "col_menara_body",
-      "x": 101.0,
-      "y": 0,
-      "w": 14.2,
-      "h": 19.2
-    },
-    {
-      "id": "col_menara_fence_l",
-      "x": 99.8,
-      "y": 14.0,
-      "w": 0.9,
-      "h": 10.5
-    },
-    {
-      "id": "col_menara_fence_r",
-      "x": 115.4,
-      "y": 14.0,
-      "w": 0.9,
-      "h": 10.5
-    },
-    {
-      "id": "col_menara_fence_f",
-      "x": 100.0,
-      "y": 24.0,
-      "w": 9.2,
-      "h": 0.8
-    },
-    {
-      "id": "col_menara_pos",
-      "x": 110.8,
-      "y": 23.4,
-      "w": 1.8,
-      "h": 1.2
-    },
-    {
-      "id": "col_menara_cars",
-      "x": 101.0,
-      "y": 20.8,
-      "w": 9.0,
-      "h": 2.6
-    },
-    {
-      "id": "col_border_wmid",
-      "x": 0.5,
-      "y": 30.2,
-      "w": 7.2,
-      "h": 8.8
-    },
-    {
-      "id": "col_halte_shelter",
-      "x": 10.4,
-      "y": 29.2,
-      "w": 3.6,
-      "h": 1.4
-    },
-    {
-      "id": "col_bus_parked",
-      "x": 16.0,
-      "y": 26.2,
-      "w": 5.4,
-      "h": 1.4
-    },
-    {
-      "id": "col_ruko_niaga",
-      "x": 8.6,
-      "y": 33.4,
-      "w": 23.8,
-      "h": 6.6
-    },
-    {
-      "id": "col_ruko_heritage",
-      "x": 39.5,
-      "y": 30.6,
-      "w": 24.0,
-      "h": 7.2
-    },
-    {
-      "id": "col_ruko_warna",
-      "x": 70.0,
-      "y": 30.8,
-      "w": 24.0,
-      "h": 7.0
-    },
-    {
-      "id": "col_border_emid",
-      "x": 94.8,
-      "y": 29.5,
-      "w": 22.8,
-      "h": 8.6
-    },
-    {
-      "id": "col_fountain",
-      "x": 49.2,
-      "y": 46.2,
-      "w": 4.6,
-      "h": 3.2
-    },
-    {
-      "id": "col_hunian_kos",
-      "x": 38.6,
-      "y": 54.0,
-      "w": 10.8,
-      "h": 14.2
-    },
-    {
-      "id": "col_apartemen",
-      "x": 52.6,
-      "y": 51.5,
-      "w": 11.8,
+      "w": 2.6,
       "h": 16.8
     },
     {
-      "id": "col_se_superblock_buildings",
-      "x": 69.2,
-      "y": 42.2,
-      "w": 47.4,
-      "h": 22.8
+      "id": "col_kantor_side_r",
+      "x": 70.4,
+      "y": 0,
+      "w": 2.4,
+      "h": 16.8
     },
     {
-      "id": "col_hotel_fence_l",
-      "x": 68.8,
-      "y": 64.5,
-      "w": 0.9,
-      "h": 5.6
+      "id": "col_menara_side_l",
+      "x": 80.5,
+      "y": 0,
+      "w": 1.2,
+      "h": 17.2
     },
     {
-      "id": "col_hotel_fence_r",
-      "x": 85.8,
-      "y": 64.5,
-      "w": 0.9,
-      "h": 5.6
+      "id": "col_terrace_1",
+      "x": 27.0,
+      "y": 20.8,
+      "w": 4.8,
+      "h": 0.7
     },
     {
-      "id": "col_hotel_fence_f",
-      "x": 69.0,
-      "y": 69.6,
-      "w": 9.2,
-      "h": 0.8
+      "id": "col_terrace_2",
+      "x": 36.2,
+      "y": 20.8,
+      "w": 7.4,
+      "h": 0.7
     },
     {
-      "id": "col_hotel_pos",
-      "x": 80.0,
-      "y": 69.0,
+      "id": "col_terrace_3",
+      "x": 48.0,
+      "y": 20.8,
+      "w": 5.0,
+      "h": 0.7
+    },
+    {
+      "id": "col_terrace_4",
+      "x": 73.0,
+      "y": 20.8,
+      "w": 1.4,
+      "h": 0.7
+    },
+    {
+      "id": "col_terrace_5",
+      "x": 78.6,
+      "y": 20.8,
       "w": 1.8,
-      "h": 1.2
+      "h": 0.7
     },
     {
-      "id": "col_hotel_cars",
-      "x": 70.0,
-      "y": 66.5,
-      "w": 9.0,
-      "h": 2.6
-    },
-    {
-      "id": "col_bioskop_fence_l",
-      "x": 99.8,
-      "y": 64.5,
-      "w": 0.9,
-      "h": 5.6
-    },
-    {
-      "id": "col_bioskop_fence_r",
-      "x": 115.8,
-      "y": 64.5,
-      "w": 0.9,
-      "h": 5.6
-    },
-    {
-      "id": "col_bioskop_fence_f",
-      "x": 100.0,
-      "y": 69.6,
-      "w": 9.2,
-      "h": 0.8
-    },
-    {
-      "id": "col_bioskop_pos",
-      "x": 110.8,
-      "y": 69.0,
-      "w": 1.8,
-      "h": 1.2
-    },
-    {
-      "id": "col_bioskop_cars",
-      "x": 101.0,
-      "y": 66.5,
-      "w": 9.0,
-      "h": 2.6
-    },
-    {
-      "id": "col_south_border_row",
-      "x": 34.0,
-      "y": 74.2,
-      "w": 84.0,
-      "h": 3.8
-    },
-    {
-      "id": "col_umkm_1",
-      "x": 9.0,
-      "y": 44.2,
-      "w": 3.6,
-      "h": 2.6
-    },
-    {
-      "id": "col_umkm_2",
-      "x": 14.6,
-      "y": 44.2,
-      "w": 3.6,
-      "h": 2.6
-    },
-    {
-      "id": "col_umkm_3",
-      "x": 20.2,
-      "y": 44.2,
-      "w": 3.6,
-      "h": 2.6
-    },
-    {
-      "id": "col_gazebo",
-      "x": 27.8,
-      "y": 59.3,
-      "w": 4.2,
-      "h": 3.4
+      "id": "col_south_border",
+      "x": 31.2,
+      "y": 56.8,
+      "w": 64.8,
+      "h": 3.2
     },
     {
       "id": "col_lake_nw",
-      "x": 5.0,
-      "y": 54.6,
-      "w": 9.2,
-      "h": 12.6
+      "x": 4.8,
+      "y": 44.2,
+      "w": 7.6,
+      "h": 9.4
     },
     {
       "id": "col_lake_ne",
-      "x": 18.0,
-      "y": 54.8,
-      "w": 4.2,
-      "h": 12.2
+      "x": 16.2,
+      "y": 44.5,
+      "w": 4.0,
+      "h": 9.0
     },
     {
-      "id": "col_lake_center_deep",
-      "x": 8.8,
-      "y": 56.6,
-      "w": 12.4,
-      "h": 12.4
+      "id": "col_lake_center",
+      "x": 8.0,
+      "y": 45.8,
+      "w": 11.6,
+      "h": 8.4
     },
     {
-      "id": "col_lake_south_cove",
-      "x": 7.4,
-      "y": 67.2,
-      "w": 12.0,
-      "h": 2.0
+      "id": "col_lake_south",
+      "x": 6.8,
+      "y": 53.0,
+      "w": 10.6,
+      "h": 1.6
     },
     {
-      "id": "col_rail_n1",
-      "x": 8.6,
-      "y": 50.4,
-      "w": 5.8,
-      "h": 0.7
+      "id": "col_park_west",
+      "x": 0.4,
+      "y": 36.0,
+      "w": 3.0,
+      "h": 24.0
     },
     {
-      "id": "col_rail_n2",
-      "x": 18.2,
-      "y": 50.4,
-      "w": 5.8,
-      "h": 0.7
-    },
-    {
-      "id": "col_park_west_trees",
-      "x": 0.5,
-      "y": 44.0,
-      "w": 3.4,
-      "h": 33.5
-    },
-    {
-      "id": "col_park_south_trees",
-      "x": 3.5,
-      "y": 75.5,
-      "w": 29.5,
-      "h": 2.5
+      "id": "col_park_south",
+      "x": 3.0,
+      "y": 58.2,
+      "w": 27.5,
+      "h": 1.8
     }
   ],
   "interactables": [
@@ -2023,8 +1852,8 @@
       "id": "bus_stop_kota",
       "type": "bus_stop",
       "label": "Halte Bus Pusat Kota (Naik Bus)",
-      "x": 10.6,
-      "y": 30.8,
+      "x": 8.9,
+      "y": 29.8,
       "w": 3.2,
       "h": 1.6,
       "originArea": "kota_pusat"
@@ -2033,8 +1862,8 @@
       "id": "door_kantor",
       "type": "door",
       "label": "Masuk PT Barox Jaya (Gedung Perkantoran)",
-      "x": 67.2,
-      "y": 18.6,
+      "x": 61.2,
+      "y": 17.0,
       "w": 3.6,
       "h": 1.4,
       "targetMap": "kantor",
@@ -2045,8 +1874,8 @@
       "id": "door_hunian_kos",
       "type": "door",
       "label": "Masuk Rumah Kos Harmoni",
-      "x": 42.4,
-      "y": 68.6,
+      "x": 37.6,
+      "y": 52.0,
       "w": 3.2,
       "h": 1.4,
       "targetMap": "hunian_kos",
@@ -2057,8 +1886,8 @@
       "id": "door_apartemen",
       "type": "door",
       "label": "Masuk Apartemen Studio Harmoni",
-      "x": 56.8,
-      "y": 68.6,
+      "x": 55.1,
+      "y": 52.0,
       "w": 3.4,
       "h": 1.4,
       "targetMap": "apartemen",
@@ -2068,128 +1897,122 @@
   ],
   "lights": [
     {
-      "x": 10.8,
-      "y": 46.2,
+      "x": 9.4,
+      "y": 38.0,
       "r": 120,
       "color": "0xFFD98A"
     },
     {
-      "x": 16.4,
-      "y": 46.2,
+      "x": 14.8,
+      "y": 38.0,
       "r": 120,
       "color": "0xFFD98A"
     },
     {
-      "x": 22.0,
-      "y": 46.2,
+      "x": 20.2,
+      "y": 38.0,
       "r": 120,
       "color": "0xFFD98A"
     },
     {
-      "x": 29.8,
-      "y": 44.8,
+      "x": 28.0,
+      "y": 37.8,
       "r": 130,
       "color": "0xFFE29E"
     },
     {
-      "x": 29.8,
-      "y": 61.5,
+      "x": 27.6,
+      "y": 48.2,
       "r": 140,
       "color": "0xFFD884"
     },
     {
-      "x": 7.8,
-      "y": 45.199999999999996,
+      "x": 6.8,
+      "y": 37.2,
       "r": 135,
       "color": "0xFFE29E"
     },
     {
-      "x": 24.8,
-      "y": 45.199999999999996,
+      "x": 22.8,
+      "y": 37.2,
       "r": 135,
       "color": "0xFFE29E"
     },
     {
-      "x": 24.4,
-      "y": 52.9,
+      "x": 22.0,
+      "y": 42.800000000000004,
       "r": 135,
       "color": "0xFFE29E"
     },
     {
-      "x": 28.4,
-      "y": 57.0,
+      "x": 26.2,
+      "y": 45.4,
       "r": 135,
       "color": "0xFFE29E"
     },
     {
-      "x": 27.6,
-      "y": 66.60000000000001,
+      "x": 25.8,
+      "y": 52.0,
       "r": 135,
       "color": "0xFFE29E"
     },
     {
-      "x": 21.0,
-      "y": 71.2,
-      "r": 135,
-      "color": "0xFFE29E"
-    },
-    {
-      "x": 13.5,
-      "y": 71.60000000000001,
-      "r": 135,
-      "color": "0xFFE29E"
-    },
-    {
-      "x": 6.5,
-      "y": 70.4,
+      "x": 19.0,
+      "y": 56.2,
       "r": 135,
       "color": "0xFFE29E"
     },
     {
       "x": 12.2,
-      "y": 30.2,
+      "y": 56.2,
+      "r": 135,
+      "color": "0xFFE29E"
+    },
+    {
+      "x": 5.2,
+      "y": 53.0,
+      "r": 135,
+      "color": "0xFFE29E"
+    },
+    {
+      "x": 10.5,
+      "y": 29.4,
       "r": 160,
       "color": "0xFFE4A8"
     },
     {
-      "x": 19.0,
-      "y": 18.8,
+      "x": 16.0,
+      "y": 17.6,
       "r": 160,
       "color": "0xFFE4A8"
     },
     {
-      "x": 69.0,
-      "y": 19.5,
+      "x": 63.0,
+      "y": 17.8,
       "r": 160,
       "color": "0xFFE4A8"
     },
     {
-      "x": 108.0,
-      "y": 20.5,
+      "x": 88.2,
+      "y": 18.2,
       "r": 160,
       "color": "0xFFE4A8"
     },
     {
-      "x": 51.5,
-      "y": 48.0,
+      "x": 48.0,
+      "y": 42.2,
       "r": 160,
       "color": "0xFFE4A8"
     },
     {
-      "x": 77.5,
-      "y": 66.2,
+      "x": 72.2,
+      "y": 48.2,
       "r": 160,
       "color": "0xFFE4A8"
     },
     {
-      "x": 93.2,
-      "y": 66.2,
-      "r": 160,
-      "color": "0xFFE4A8"
-    },
-    {
-      "x": 108.5,
-      "y": 66.2,
+      "x": 88.2,
+      "y": 48.2,
       "r": 160,
       "color": "0xFFE4A8"
     }
@@ -2197,99 +2020,87 @@
   "powerLines": [
     {
       "from": [
-        6.0,
-        21.8
+        4.6,
+        19.6
       ],
       "to": [
-        31.8,
-        21.8
-      ],
-      "strands": 2,
-      "sag": 11
-    },
-    {
-      "from": [
-        31.8,
-        21.8
-      ],
-      "to": [
-        44.5,
-        21.8
-      ],
-      "strands": 2,
-      "sag": 9
-    },
-    {
-      "from": [
-        44.5,
-        21.8
-      ],
-      "to": [
-        57.2,
-        21.8
-      ],
-      "strands": 2,
-      "sag": 9
-    },
-    {
-      "from": [
-        57.2,
-        21.8
-      ],
-      "to": [
-        80.5,
-        21.8
-      ],
-      "strands": 2,
-      "sag": 11
-    },
-    {
-      "from": [
-        80.5,
-        21.8
-      ],
-      "to": [
-        98.8,
-        21.8
+        26.8,
+        19.6
       ],
       "strands": 2,
       "sag": 10
     },
     {
       "from": [
-        16.5,
-        35.4
+        26.8,
+        19.6
       ],
       "to": [
-        31.5,
-        35.4
+        38.6,
+        19.6
       ],
       "strands": 2,
       "sag": 9
     },
     {
       "from": [
-        46.5,
-        35.4
+        38.6,
+        19.6
       ],
       "to": [
-        63.5,
-        35.4
+        52.6,
+        19.6
+      ],
+      "strands": 2,
+      "sag": 9
+    },
+    {
+      "from": [
+        52.6,
+        19.6
+      ],
+      "to": [
+        72.8,
+        19.6
       ],
       "strands": 2,
       "sag": 10
     },
     {
       "from": [
-        76.5,
-        35.4
+        72.8,
+        19.6
       ],
       "to": [
-        94.5,
-        35.4
+        80.2,
+        19.6
       ],
       "strands": 2,
-      "sag": 10
+      "sag": 8
+    },
+    {
+      "from": [
+        36.8,
+        32.2
+      ],
+      "to": [
+        52.2,
+        32.2
+      ],
+      "strands": 2,
+      "sag": 9
+    },
+    {
+      "from": [
+        67.2,
+        32.2
+      ],
+      "to": [
+        82.6,
+        32.2
+      ],
+      "strands": 2,
+      "sag": 9
     }
   ],
   "npcs": []

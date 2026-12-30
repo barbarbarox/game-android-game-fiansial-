@@ -126,9 +126,11 @@ export class MapManager {
     const mapW = (layout.world?.widthTiles || 40) * tileSize;
     const mapH = (layout.world?.heightTiles || 24) * tileSize;
 
-    // v16.0 Citampi Stories-inspired closer gameplay camera zoom so character animations & grand buildings shine!
-    const targetZoom = layout.type === 'interior' ? 1.24 : 1.42;
+    // v17.1 Exact clean binary zoom fractions (1.5x exterior / 1.25x interior) + roundPixels=false
+    // eliminates Phaser fractional-zoom scroll jitter/map vibration while keeping pixelArt NEAREST crisp!
+    const targetZoom = layout.type === 'interior' ? 1.25 : 1.5;
     this.scene.cameras.main.setZoom(targetZoom);
+    this.scene.cameras.main.roundPixels = false;
 
     if (layout.type === 'interior') {
       const padX = tileSize * 6;
@@ -143,7 +145,7 @@ export class MapManager {
     }
 
     if (this.scene._player) {
-      this.scene.cameras.main.startFollow(this.scene._player.sprite, true, 0.1, 0.1);
+      this.scene.cameras.main.startFollow(this.scene._player.sprite, false, 0.18, 0.18);
     }
 
     // Persist current map in store
@@ -1096,11 +1098,26 @@ export class MapManager {
     const y = p.y * tileSize + tileSize;
     if (this.scene.textures.exists(p.assetId)) {
       const img = this.scene.add.image(x, y, p.assetId);
-      img.setOrigin(0.5, 1.0).setDepth(p.floorLayer ? -150 : y);
+      const isWalkableFloor = Boolean(
+        p.floorLayer ||
+        p.assetId === 'prop_tangga_trotoar' ||
+        p.assetId === 'prop_dermaga_danau' ||
+        p.assetId === 'prop_teratai_danau'
+      );
+      const isHorizFence = (
+        p.assetId === 'prop_pagar_parkir_h' ||
+        p.assetId === 'prop_pagar_taman_kota' ||
+        p.assetId === 'prop_pagar_danau' ||
+        p.assetId === 'prop_pagar_kayu_panjang'
+      );
+      // Stairs/piers always sit below feet (-150); horizontal fences anchor depth slightly higher (y-14)
+      // matching their solid collider center so fences block player cleanly without drawing over them!
+      const depth = isWalkableFloor ? -150 : (isHorizFence ? y - 14 : y);
+      img.setOrigin(0.5, 1.0).setDepth(depth);
       this._mapObjects.push(img);
 
       // Tall canopies & wide tall props (trees, PKL/UMKM tents, gazebos, park arch, buses, billboards) softly turn semi-transparent behind player
-      if (!p.floorLayer && (
+      if (!isWalkableFloor && (
         p.assetId?.includes('tree') ||
         p.assetId === 'prop_pohon_kota' ||
         p.assetId === 'prop_pohon_kelapa' ||
@@ -1319,46 +1336,59 @@ export class MapManager {
       if (p.walkable) continue;
       const px = p.x * tileSize + tileSize / 2;
       const py = p.y * tileSize + tileSize;
-      if (p.assetId?.includes('tree') || p.assetId === 'prop_pohon_kelapa') {
-        this._addStaticBody(px, py - 12, 24, 20);
-      } else if (p.assetId === 'prop_pohon_kota' || p.assetId === 'prop_pohon_rindang_danau' || p.assetId === 'prop_pohon_tabebuya') {
-        this._addStaticBody(px, py - 12, 28, 22);
+      if (p.assetId?.includes('tree') || p.assetId === 'prop_pohon_kelapa' ||
+          p.assetId === 'prop_pohon_kota' || p.assetId === 'prop_pohon_rindang_danau' || p.assetId === 'prop_pohon_tabebuya') {
+        // Root-only tight base collider (18x12 at bottom root): blocks bottom root, lets player pass behind trunk/canopy with smooth fade!
+        this._addStaticBody(px, py - 7, 18, 12, p.assetId);
+      } else if (p.assetId === 'prop_pagar_parkir_h') {
+        // Exact visual base collider so horizontal parking fence blocks BEFORE player overlaps it!
+        this._addStaticBody(px, py - 14, 122, 22, p.assetId);
+      } else if (p.assetId === 'prop_pagar_parkir_v') {
+        this._addStaticBody(px, py - 92, 20, 180, p.assetId);
+      } else if (p.assetId === 'prop_pagar_taman_kota' || p.assetId === 'prop_pagar_danau') {
+        this._addStaticBody(px, py - 14, 92, 20, p.assetId);
+      } else if (p.assetId === 'prop_pos_parkir') {
+        this._addStaticBody(px - 22, py - 18, 56, 30, p.assetId);
+      } else if (p.assetId?.startsWith('prop_umkm_')) {
+        this._addStaticBody(px, py - 24, 112, 42, p.assetId);
+      } else if (p.assetId === 'prop_gazebo_danau') {
+        this._addStaticBody(px, py - 34, 126, 62, p.assetId);
       } else if (p.assetId?.includes('mobil_topdown')) {
-        this._addStaticBody(px, py - 48, 52, 84);
+        this._addStaticBody(px, py - 48, 52, 84, p.assetId);
       } else if (p.assetId?.includes('mobil')) {
-        this._addStaticBody(px, py - 14, 84, 24);
+        this._addStaticBody(px, py - 14, 84, 24, p.assetId);
       } else if (p.assetId?.includes('bus_kota')) {
-        this._addStaticBody(px, py - 18, 152, 32);
+        this._addStaticBody(px, py - 18, 152, 32, p.assetId);
       } else if (p.assetId?.includes('motor_')) {
-        this._addStaticBody(px, py - 9, 34, 16);
+        this._addStaticBody(px, py - 9, 34, 16, p.assetId);
       } else if (p.assetId?.includes('gerobak_') || p.assetId?.includes('pkl_') || p.assetId?.includes('tenda_pkl_')) {
-        this._addStaticBody(px, py - 18, 68, 30);
+        this._addStaticBody(px, py - 18, 68, 30, p.assetId);
       } else if (p.assetId?.includes('perosotan_')) {
-        this._addStaticBody(px, py - 20, 112, 32);
+        this._addStaticBody(px, py - 20, 112, 32, p.assetId);
       } else if (p.assetId === 'prop_jungkat_jungkit') {
-        this._addStaticBody(px, py - 10, 62, 16);
+        this._addStaticBody(px, py - 10, 62, 16, p.assetId);
       } else if (p.assetId === 'prop_kuda_per') {
-        this._addStaticBody(px, py - 9, 24, 14);
+        this._addStaticBody(px, py - 9, 24, 14, p.assetId);
       } else if (p.assetId === 'prop_planter_kota') {
-        this._addStaticBody(px, py - 14, 104, 24);
+        this._addStaticBody(px, py - 14, 104, 24, p.assetId);
       } else if (p.assetId === 'prop_taman_bunga_batu') {
-        this._addStaticBody(px, py - 14, 88, 24);
+        this._addStaticBody(px, py - 14, 88, 24, p.assetId);
       } else if (p.assetId === 'prop_bangku_kota' || p.assetId === 'prop_bangku_danau') {
-        this._addStaticBody(px, py - 11, 66, 20);
+        this._addStaticBody(px, py - 11, 66, 20, p.assetId);
       } else if (p.assetId === 'prop_vending_machine') {
-        this._addStaticBody(px, py - 10, 36, 20);
+        this._addStaticBody(px, py - 10, 36, 20, p.assetId);
       } else if (p.assetId === 'prop_papan_iklan_kota') {
-        this._addStaticBody(px, py - 9, 46, 16);
+        this._addStaticBody(px, py - 9, 46, 16, p.assetId);
       } else if (p.assetId === 'prop_bollard_kota') {
-        this._addStaticBody(px, py - 8, 46, 14);
+        this._addStaticBody(px, py - 8, 46, 14, p.assetId);
       } else if (p.assetId === 'prop_tiang_listrik' || p.assetId === 'prop_tiang_listrik_kota' || p.assetId === 'prop_lampu_lalu_lintas') {
-        this._addStaticBody(px, py - 8, 16, 14);
+        this._addStaticBody(px, py - 8, 16, 14, p.assetId);
       } else if (p.assetId === 'prop_pagar_kayu_panjang') {
-        this._addStaticBody(px, py - 9, 90, 14);
+        this._addStaticBody(px, py - 12, 90, 18, p.assetId);
       } else if (p.assetId === 'prop_tong_pilah_kota' || p.assetId === 'prop_rambu_sepeda_kota') {
-        this._addStaticBody(px, py - 9, 46, 16);
+        this._addStaticBody(px, py - 9, 46, 16, p.assetId);
       } else if (p.assetId === 'prop_tong_sampah_kaleng' || p.assetId === 'prop_ban_bekas' || p.assetId === 'prop_cone_jalan') {
-        this._addStaticBody(px, py - 8, 22, 14);
+        this._addStaticBody(px, py - 8, 22, 14, p.assetId);
       }
     }
   }

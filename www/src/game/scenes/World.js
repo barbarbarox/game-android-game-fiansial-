@@ -113,7 +113,8 @@ export class World extends Phaser.Scene {
     const tmpX = 6 * this._tileSize;
     const tmpY = 10 * this._tileSize;
     this._player = new PlayerController(this, tmpX, tmpY, config);
-    this.cameras.main.startFollow(this._player.sprite, true, 0.1, 0.1);
+    this.cameras.main.roundPixels = false;
+    this.cameras.main.startFollow(this._player.sprite, false, 0.18, 0.18);
 
     // 2. NPC Manager (empty until map loads)
     this._npcManager = new NPCManager(this, []);

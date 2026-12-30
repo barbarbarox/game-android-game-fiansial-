@@ -36,20 +36,20 @@ export const OJEK_DROPOFF_COORDS = {
   kos_kampung:   [16.8, 37.6],
   halte_awal:    [51.8, 12.6],
 
-  // ── Pusat Kota (kota_pusat, 118x78 Citampi Orthographic Metropolis + Danau UMKM v17) ──
-  halte_kota:           [12.2, 32.0],
-  kampus:               [12.2, 32.0],
-  kantor:               [69.0, 19.6],
-  hunian_kos:           [44.0, 69.8],
-  apartemen:            [58.5, 69.8],
-  obj_dekor_mall:       [19.0, 18.8],
-  obj_taman_danau_umkm: [16.8, 48.6],
-  obj_dekor_taman_air:  [51.5, 51.0],
-  obj_dekor_kafe:       [44.0, 19.8],
-  obj_dekor_bank:       [93.2, 67.5],
-  obj_dekor_menara:     [112.6, 20.2],
-  obj_dekor_bioskop:    [113.0, 67.2],
-  obj_dekor_hotel:      [82.5, 67.2]
+  // ── Pusat Kota (kota_pusat, 96x60 Compact Citampi Orthographic Metropolis + Danau UMKM v17.1) ──
+  halte_kota:           [10.5, 30.6],
+  kampus:               [10.5, 30.6],
+  kantor:               [63.0, 17.8],
+  hunian_kos:           [39.2, 52.8],
+  apartemen:            [56.8, 52.8],
+  obj_dekor_mall:       [16.0, 17.6],
+  obj_taman_danau_umkm: [24.0, 39.6],
+  obj_dekor_taman_air:  [48.0, 49.8],
+  obj_dekor_kafe:       [35.0, 18.4],
+  obj_dekor_bank:       [48.0, 36.2],
+  obj_dekor_menara:     [91.5, 18.2],
+  obj_dekor_bioskop:    [92.2, 48.0],
+  obj_dekor_hotel:      [76.2, 48.0]
 };
 
 export const OJEK_DRIVERS = [

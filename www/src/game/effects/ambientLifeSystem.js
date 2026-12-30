@@ -49,30 +49,30 @@ const TOWN_HUB_CAT_ROUTES = [
 ];
 
 const KOTA_PUSAT_CAT_ROUTES = [
-  // Oren: Lakeside UMKM Promenade & Taman Danau Harmoni Stone Walkway!
+  // Oren: Lakeside UMKM Promenade & Taman Danau Harmoni Curved Stone Trail!
   {
     key: 'critter_cat_oren',
     speed: 26,
     points: [
-      [11.0, 48.2], [17.0, 48.2], [23.0, 48.4], [26.8, 53.0],
-      [27.0, 61.5], [25.6, 70.0], [18.5, 72.2], [11.5, 72.2], [25.5, 68.5], [26.2, 51.0]
+      [10.2, 39.8], [16.5, 39.8], [23.8, 39.8], [24.4, 46.5],
+      [23.8, 53.5], [22.4, 56.2], [14.5, 56.3], [7.2, 56.0], [23.8, 52.5], [23.8, 41.0]
     ]
   },
-  // Calico: Central Taman Air Mancur Plaza & Ruko Heritage Sidewalk
+  // Calico: Central Taman Air Mancur Plaza & Back-Alley between Kos/Apartemen
   {
     key: 'critter_cat_calico',
     speed: 28,
     points: [
-      [42.0, 42.6], [51.5, 42.6], [60.0, 42.6], [60.0, 51.5],
-      [51.5, 52.0], [42.0, 51.5]
+      [44.5, 43.8], [51.5, 43.8], [51.5, 50.2], [44.5, 50.2]
     ]
   },
-  // Oren 2: North Citampi Elevated Ruko Kuliner Terrace
+  // Oren 2: North Citampi Elevated Ruko Kuliner Terrace & Cozy Back-Alley!
   {
     key: 'critter_cat_oren',
     speed: 29,
     points: [
-      [34.5, 19.6], [42.0, 19.6], [50.0, 19.6], [54.5, 19.6], [45.0, 20.2]
+      [29.5, 18.6], [36.5, 18.6], [44.0, 18.6], [51.0, 18.6],
+      [51.5, 12.2], [40.0, 12.2], [29.0, 12.2]
     ]
   }
 ];
