@@ -118,7 +118,7 @@ export class World extends Phaser.Scene {
     // 2. NPC Manager (empty until map loads)
     this._npcManager = new NPCManager(this, []);
 
-    // 3. Interaction prompt text (fixed to camera)
+    // 3. Interaction prompt text (fixed to camera, centered even on ultrawide Android screens)
     this._promptText = this.add.text(0, 0, '', {
       font: 'bold 13px sans-serif',
       fill: '#D9A441',
@@ -127,6 +127,9 @@ export class World extends Phaser.Scene {
       backgroundColor: '#1F2A44',
       padding: { x: 8, y: 4 }
     }).setOrigin(0.5, 1.0).setDepth(2000).setScrollFactor(0).setVisible(false);
+
+    this._onWorldResize = () => this._positionPromptText();
+    this.scale.on('resize', this._onWorldResize);
 
     // 4. Keyboard input
     this.keyE = this.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.E);
@@ -2457,6 +2460,10 @@ export class World extends Phaser.Scene {
     if (this._onOpenPanelEvent) {
       document.removeEventListener('lj:openPanel', this._onOpenPanelEvent);
       this._onOpenPanelEvent = null;
+    }
+    if (this._onWorldResize) {
+      this.scale.off('resize', this._onWorldResize);
+      this._onWorldResize = null;
     }
     if (this._lightingSystem) {
       this._lightingSystem.destroy();

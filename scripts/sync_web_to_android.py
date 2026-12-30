@@ -190,10 +190,10 @@ def patch_index_html():
         '<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">'
     )
 
-    # Inject mobile stylesheet right after tokens.css
+    # Inject fullscreen flag BEFORE module main.js + mobile stylesheet right after tokens.css
     html = re.sub(
         r'(<link rel="stylesheet" href="src/ui/tokens\.css[^"]*">)',
-        r'\1\n  <link rel="stylesheet" href="mobile/mobile-controls.css">',
+        r'<script>window.__LJ_MOBILE_FULLSCREEN__ = true;</script>\n  \1\n  <link rel="stylesheet" href="mobile/mobile-controls.css">',
         html,
         count=1,
     )

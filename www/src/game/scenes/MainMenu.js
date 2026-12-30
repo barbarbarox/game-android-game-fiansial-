@@ -27,10 +27,24 @@ export class MainMenu extends Phaser.Scene {
 
   create() {
     const { width, height } = this.scale;
+    this._lastMenuW = width;
     this._buttons = [];
     this._selectedIndex = 0;
     this._motes = [];
     this._clouds = [];
+
+    // Re-center MainMenu cleanly if Android immersive fullscreen finishes resizing width
+    this._onScaleResize = (gameSize) => {
+      if (!this.scene?.isActive?.('MainMenu')) return;
+      if (Math.abs((gameSize?.width || 0) - this._lastMenuW) >= 8) {
+        this._lastMenuW = gameSize.width;
+        this.scene.restart();
+      }
+    };
+    this.scale.on('resize', this._onScaleResize);
+    this.events.once('shutdown', () => {
+      if (this._onScaleResize) this.scale.off('resize', this._onScaleResize);
+    });
 
     // Smoothly dismiss HTML pixel-skyline boot loader once MainMenu is mounted
     if (typeof window.__LJ_HIDE_LOADER__ === 'function') {
@@ -53,7 +67,7 @@ export class MainMenu extends Phaser.Scene {
     const verBg = this.add.rectangle(width - 12, height - 10, 212, 20, 0x4E3018, 0.72)
       .setOrigin(1, 1).setStrokeStyle(1, 0xD8B074, 0.8).setDepth(19);
     verBg.setVisible(true);
-    this.add.text(width - 20, height - 14, 'v16.0 · Life Journey — Kampung Halaman', {
+    this.add.text(width - 20, height - 14, 'v16.1 · Life Journey — Kampung Halaman', {
       font: 'bold 10px "Silkscreen", monospace',
       fill: '#FFF5DC',
     }).setOrigin(1, 1).setDepth(20);
@@ -71,7 +85,7 @@ export class MainMenu extends Phaser.Scene {
     const dt = Math.min(delta || 16, 100) / 1000;
     for (const c of this._clouds) {
       c.gfx.x += c.speed * dt;
-      if (c.gfx.x > 1060) c.gfx.x = -120;
+      if (c.gfx.x > (this.scale.width || 960) + 100) c.gfx.x = -120;
     }
     for (const m of this._motes) {
       m.dot.x = m.bx + Math.sin(sec * m.sx + m.px) * 16;
@@ -82,11 +96,16 @@ export class MainMenu extends Phaser.Scene {
   }
 
   _createScenicBackground(width, height) {
-    // 1. Crisp 16:9 Sunlit Pixel-Art Morning Panorama (Stardew x Citampi style)
+    // 1. Crisp 16:9 Sunlit Pixel-Art Morning Panorama (cover-fit so ultrawide 20:9 Android has zero stretch/bars!)
     if (this.textures.exists('bg_main_menu')) {
-      this.add.image(width / 2, height / 2, 'bg_main_menu')
-        .setDisplaySize(width, height)
-        .setDepth(0);
+      const bgImg = this.add.image(width / 2, height / 2, 'bg_main_menu').setDepth(0);
+      const tex = this.textures.get('bg_main_menu').getSourceImage();
+      if (tex && tex.width > 0 && tex.height > 0) {
+        const coverScale = Math.max(width / tex.width, height / tex.height);
+        bgImg.setScale(coverScale);
+      } else {
+        bgImg.setDisplaySize(width, height);
+      }
     } else {
       const sky = this.add.graphics();
       sky.fillGradientStyle(0x6BC4F5, 0x6BC4F5, 0xFFE9B8, 0xFFD994, 1);
@@ -136,15 +155,17 @@ export class MainMenu extends Phaser.Scene {
     };
 
     const charY = 478;
+    const leftCharX = Math.max(96, Math.round(width / 2 - 284));
+    const rightCharX = Math.min(width - 96, Math.round(width / 2 + 284));
     if (this.textures.exists('char_player_m_casual')) {
-      this.add.ellipse(196, charY - 2, 34, 11, 0x3A2210, 0.34).setDepth(4);
-      const charM = this.add.sprite(196, charY, 'char_player_m_casual', 0)
+      this.add.ellipse(leftCharX, charY - 2, 34, 11, 0x3A2210, 0.34).setDepth(4);
+      const charM = this.add.sprite(leftCharX, charY, 'char_player_m_casual', 0)
         .setOrigin(0.5, 1.0).setScale(1.45).setDepth(5);
       attachMenuIdle(charM, 0);
     }
     if (this.textures.exists('char_player_f_casual')) {
-      this.add.ellipse(764, charY - 2, 34, 11, 0x3A2210, 0.34).setDepth(4);
-      const charF = this.add.sprite(764, charY, 'char_player_f_casual', 0)
+      this.add.ellipse(rightCharX, charY - 2, 34, 11, 0x3A2210, 0.34).setDepth(4);
+      const charF = this.add.sprite(rightCharX, charY, 'char_player_f_casual', 0)
         .setOrigin(0.5, 1.0).setScale(1.45).setDepth(5);
       attachMenuIdle(charF, 850);
     }

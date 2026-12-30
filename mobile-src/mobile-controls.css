@@ -48,17 +48,23 @@ html, body {
   image-rendering: pixelated;
 }
 
-/* DOM UI Stage stays exact logical 960x540 & scales proportionally to match Phaser canvas */
+/* DOM UI Stage matches exact dynamic ultrawide logical width x 540h (100% edge-to-edge like Citampi!) */
 #ui-container {
   position: absolute !important;
   top: 50% !important;
   left: 50% !important;
-  width: 960px !important;
+  width: var(--lj-ui-w, 960px) !important;
   height: 540px !important;
   transform: translate(-50%, -50%) scale(var(--lj-ui-scale, 1)) !important;
   transform-origin: center center !important;
   pointer-events: none;
   z-index: 100;
+}
+
+/* Keep top HUD cards comfortably clear of left/right camera notch on punch-hole Android phones */
+body.lj-mobile-active .lj-hud {
+  padding-left: max(12px, calc(env(safe-area-inset-left, 0px) * 0.85)) !important;
+  padding-right: max(12px, calc(env(safe-area-inset-right, 0px) * 0.85)) !important;
 }
 
 /* Smooth vertical touch scrolling inside scrollable phone apps, modals & logs */

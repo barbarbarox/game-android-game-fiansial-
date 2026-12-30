@@ -80,6 +80,8 @@ export class LightingSystem {
   _createDarknessLayer() {
     const viewW = this.scene.cameras.main.width || 960;
     const viewH = this.scene.cameras.main.height || 540;
+    this._lastCamW = viewW;
+    this._lastCamH = viewH;
     const rtW = Math.round(viewW * this._rtScale);
     const rtH = Math.round(viewH * this._rtScale);
     this._rt = this.scene.add.renderTexture(viewW / 2, viewH / 2, rtW, rtH);
@@ -411,8 +413,16 @@ export class LightingSystem {
     const plX = pl?.sprite ? pl.sprite.x : 0;
     const plY = pl?.sprite ? pl.sprite.y : 0;
 
-    // 1. Half-Resolution Darkness RenderTexture — camera-zoom-compensated & dirty-checked!
+    // 1. Half-Resolution Darkness RenderTexture — camera-zoom & ultrawide resize-compensated!
     if (this._rt) {
+      if (camW !== this._lastCamW || camH !== this._lastCamH) {
+        this._lastCamW = camW;
+        this._lastCamH = camH;
+        const rtW = Math.max(16, Math.round(camW * this._rtScale));
+        const rtH = Math.max(16, Math.round(camH * this._rtScale));
+        if (typeof this._rt.resize === 'function') this._rt.resize(rtW, rtH);
+        this._lastRtAlpha = -1;
+      }
       if (cycle.alpha > 0.01) {
         this._rt.setVisible(true);
         this._rt.setPosition(camW / 2, camH / 2);

@@ -19,19 +19,33 @@
 
   document.body.classList.add('lj-mobile-active');
 
-  // ── 1. Responsive Proportional Scaling for #ui-container (Exact 960x540 Stage Fit) ──
+  // ── 1. Edge-to-Edge Dynamic Ultrawide Fullscreen Scaling (Citampi-style 100% fill!) ──
   function updateUiScale() {
     const vw = window.innerWidth || 960;
     const vh = window.innerHeight || 540;
-    const scale = Math.min(vw / 960, vh / 540);
+    // Match logical height 540px exactly and expand logical width to fill 100% of any Android ratio (16:9..22:9)
+    const scale = vh / 540;
+    const logicalW = Math.max(720, Math.min(1440, Math.round(vw / Math.max(0.1, scale))));
     document.documentElement.style.setProperty('--lj-ui-scale', String(scale));
-    if (window.__GAME__?.scale?.refresh) {
-      try { window.__GAME__.scale.refresh(); } catch (_) {}
+    document.documentElement.style.setProperty('--lj-ui-w', `${logicalW}px`);
+    if (typeof window.__LJ_RESIZE_VIEWPORT__ === 'function') {
+      window.__LJ_RESIZE_VIEWPORT__(logicalW, 540);
+    } else if (window.__GAME__?.scale?.resize) {
+      try {
+        window.__GAME__.scale.resize(logicalW, 540);
+        window.__GAME__.scale.refresh();
+      } catch (_) {}
     }
   }
   updateUiScale();
   window.addEventListener('resize', updateUiScale);
-  window.addEventListener('orientationchange', () => setTimeout(updateUiScale, 120));
+  window.addEventListener('orientationchange', () => setTimeout(updateUiScale, 150));
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', updateUiScale);
+  }
+  // Re-sync after Android finishes hiding status/navigation bars during immersive boot
+  setTimeout(updateUiScale, 250);
+  setTimeout(updateUiScale, 750);
 
   // ── 2. Build Clean SVG Icons & Mobile Controls DOM ──
   function makeSvg(pathD, size = 22) {

@@ -11,6 +11,18 @@ import { World } from './scenes/World.js';
 import { createSettingsModal } from '../ui/settings.js';
 import { createCreditsModal } from '../ui/credits.js';
 
+function computeLogicalSize() {
+  if (!window.__LJ_MOBILE_FULLSCREEN__) {
+    return { width: 960, height: 540 };
+  }
+  const vw = window.innerWidth || 960;
+  const vh = window.innerHeight || 540;
+  const landW = Math.max(vw, vh);
+  const landH = Math.min(vw, vh);
+  const ratio = Math.max(1.33, Math.min(2.6, landW / Math.max(1, landH)));
+  return { width: Math.round(540 * ratio), height: 540 };
+}
+
 function initGame() {
   if (window.__GAME__) return;
 
@@ -22,11 +34,13 @@ function initGame() {
     }
   } catch (_) {}
 
+  const initSize = computeLogicalSize();
+
   const config = {
     type: Phaser.AUTO,
     parent: 'game-container',
-    width: 960,
-    height: 540,
+    width: initSize.width,
+    height: initSize.height,
     pixelArt: true,
     antialias: false,
     roundPixels: true,
@@ -59,6 +73,16 @@ function initGame() {
   const game = new Phaser.Game(config);
   window.__GAME__ = game;
   window.game = game;
+
+  window.__LJ_RESIZE_VIEWPORT__ = (targetW, targetH = 540) => {
+    if (!game?.scale) return;
+    const w = Math.max(720, Math.min(1440, Math.round(targetW || initSize.width)));
+    const h = Math.max(480, Math.round(targetH || 540));
+    if (Math.abs(game.scale.width - w) >= 2 || Math.abs(game.scale.height - h) >= 2) {
+      game.scale.resize(w, h);
+    }
+    game.scale.refresh();
+  };
 
   // Global UI event listener for DOM overlays
   document.addEventListener('lj:openPanel', (e) => {

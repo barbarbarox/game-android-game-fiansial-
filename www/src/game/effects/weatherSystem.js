@@ -20,7 +20,9 @@ export class WeatherSystem {
   _initPool() {
     const viewW = this.scene.cameras.main.width || 960;
     const viewH = this.scene.cameras.main.height || 540;
-    this._drops = Array.from({ length: 72 }, (_, i) => ({
+    this._poolW = viewW;
+    this._poolH = viewH;
+    this._drops = Array.from({ length: 84 }, (_, i) => ({
       x: ((i * 137) % viewW),
       y: ((i * 89) % viewH),
       len: 10 + (i % 7) * 2,
@@ -63,6 +65,9 @@ export class WeatherSystem {
     const viewW = cam.width || 960;
     const viewH = cam.height || 540;
     const zoom = cam.zoom || 1;
+    if (Math.abs(viewW - (this._poolW || 960)) >= 24) {
+      this._initPool();
+    }
 
     // Keep full-screen weather overlay mapped 1:1 to screen pixels under any camera zoom!
     this._gfx.setPosition(viewW / 2 - (viewW / 2) / zoom, viewH / 2 - (viewH / 2) / zoom);
