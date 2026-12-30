@@ -361,10 +361,22 @@ export class NPCManager {
     npc.x = slot.x;
     npc.y = slot.y;
 
+    // v18.1 True Multi-Angle NPC Seated Poses (10-frame 480x64 action sheet):
+    //   Frame 7 = Sit Front (down), Frame 8 = Sit Side-Right (flipX for left), Frame 9 = Sit Back (up)
+    const facing = bench.facing || 'down';
+    let sitFrame = 7;
+    let flipX = false;
+    if (facing === 'right') { sitFrame = 8; flipX = false; }
+    else if (facing === 'left') { sitFrame = 8; flipX = true; }
+    else if (facing === 'up') { sitFrame = 9; flipX = false; }
+
     const actKey = npc.actionTextureKey;
     if (npc.body && actKey && this.scene.textures.exists(actKey)) {
-      npc.body.setTexture(actKey, 2); // Frame 2 = Seated Pose!
-      npc.body.setFlipX(bench.facing === 'left');
+      const tex = this.scene.textures.get(actKey);
+      const total = tex ? Math.max(1, tex.frameTotal - 1) : 3;
+      const safeFrame = total >= 10 ? sitFrame : Math.min(2, total - 1);
+      npc.body.setTexture(actKey, safeFrame);
+      npc.body.setFlipX(flipX);
       npc.body.setOrigin(0.5, 1.0);
     }
     if (npc.body) {
@@ -768,27 +780,51 @@ export class NPCManager {
       npc.y += (dy / dist) * step;
       this._syncNpcPositionVisuals(npc);
 
-      // Crisp 4-beat walking stride using companion `<id>_act` sheet (WalkL -> Idle -> WalkR -> Idle)
-      if (npc.body && typeof npc.body.setFlipX === 'function' && Math.abs(dx) > 1.2) {
-        npc.body.setFlipX(dx < 0);
-      }
+      // v18.1 True 4-Direction Walking Animation (ZERO crab-walking!):
+      //   10-frame action sheet: 0/1=WalkDown, 2/3=WalkUp, 4/5/6=WalkSideRight (flipX for Left!)
       npc.walkAnimTimer = (npc.walkAnimTimer || 0) + dtMs;
-      if (npc.walkAnimTimer >= 155) {
+      if (npc.walkAnimTimer >= 145) {
         npc.walkAnimTimer = 0;
         npc.walkStep = ((npc.walkStep || 0) + 1) % 4;
       }
+
+      const isHorizontal = Math.abs(dx) >= Math.abs(dy);
       if (npc.body && npc.actionTextureKey && this.scene.textures.exists(npc.actionTextureKey)) {
-        if (npc.walkStep === 0) {
-          if (npc.body.texture?.key !== npc.actionTextureKey || npc.body.frame?.name !== 0) {
-            npc.body.setTexture(npc.actionTextureKey, 0);
+        const step = npc.walkStep || 0;
+        if (isHorizontal) {
+          // Strict 90-degree side profile walking left or right!
+          const sideFrames = [4, 5, 6, 5];
+          const fr = sideFrames[step];
+          if (npc.body.texture?.key !== npc.actionTextureKey || Number(npc.body.frame?.name) !== fr) {
+            npc.body.setTexture(npc.actionTextureKey, fr);
           }
-        } else if (npc.walkStep === 2) {
-          if (npc.body.texture?.key !== npc.actionTextureKey || npc.body.frame?.name !== 1) {
-            npc.body.setTexture(npc.actionTextureKey, 1);
+          if (typeof npc.body.setFlipX === 'function') {
+            npc.body.setFlipX(dx < 0);
           }
-        } else if (npc.baseTextureKey && this.scene.textures.exists(npc.baseTextureKey)) {
-          if (npc.body.texture?.key !== npc.baseTextureKey || npc.body.frame?.name !== 0) {
-            npc.body.setTexture(npc.baseTextureKey, 0);
+        } else if (dy < 0) {
+          // Walking UP/NORTH (back of head & outfit)
+          const upFrames = [2, 3, 2, 3];
+          const fr = upFrames[step];
+          if (npc.body.texture?.key !== npc.actionTextureKey || Number(npc.body.frame?.name) !== fr) {
+            npc.body.setTexture(npc.actionTextureKey, fr);
+          }
+          if (typeof npc.body.setFlipX === 'function') {
+            npc.body.setFlipX(false);
+          }
+        } else {
+          // Walking DOWN/SOUTH (front stride -> neutral -> opposite stride -> neutral)
+          if (typeof npc.body.setFlipX === 'function') {
+            npc.body.setFlipX(false);
+          }
+          if (step === 0 || step === 2) {
+            const fr = step === 0 ? 0 : 1;
+            if (npc.body.texture?.key !== npc.actionTextureKey || Number(npc.body.frame?.name) !== fr) {
+              npc.body.setTexture(npc.actionTextureKey, fr);
+            }
+          } else if (npc.baseTextureKey && this.scene.textures.exists(npc.baseTextureKey)) {
+            if (npc.body.texture?.key !== npc.baseTextureKey || Number(npc.body.frame?.name) !== 0) {
+              npc.body.setTexture(npc.baseTextureKey, 0);
+            }
           }
         }
       }

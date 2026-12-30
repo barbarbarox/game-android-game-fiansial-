@@ -1147,10 +1147,10 @@ export class MapManager {
           standPos = { x: x - 28, y: y - 14 };
           hitBox = { x: p.x - 0.5, y: p.y - 1.1, w: 1.8, h: 2.3 };
         } else if (facing === 'up') {
-          // Backrest faces camera -> character sits behind backrest (depth = depth - 2) so wood slats wrap naturally in front!
+          // Backrest faces camera -> character sits behind backrest (depth = depth - 2) with head/shoulders cleanly above wood slats!
           slots = [
-            { x: x - 16, y: y - 5, depth: depth - 2 },
-            { x: x + 16, y: y - 5, depth: depth - 2 }
+            { x: x - 16, y: y - 12, depth: depth - 2 },
+            { x: x + 16, y: y - 12, depth: depth - 2 }
           ];
           standPos = { x, y: y + 18 };
           hitBox = { x: p.x - 0.8, y: p.y - 0.5, w: 2.6, h: 1.7 };

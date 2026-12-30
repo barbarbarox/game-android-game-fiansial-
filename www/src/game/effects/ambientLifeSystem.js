@@ -77,7 +77,7 @@ const KOTA_PUSAT_CAT_ROUTES = [
   }
 ];
 
-// v18.0 Sidewalk Passersby: non-interactive citizens strolling cleanly past buildings without stopping!
+// v18.1 Sidewalk Passersby: 11 AI-upgraded citizens with TRUE 4-direction side/back/front walk sprites!
 const PASSERBY_CITIZEN_POOL = [
   'npc_warga_pemuda_trendy',
   'npc_warga_hijab_pastel',
@@ -89,7 +89,6 @@ const PASSERBY_CITIZEN_POOL = [
   'npc_warga_ibu_belanja',
   'npc_warga_bapak_belanja',
   'npc_warga_ojol',
-  'npc_warga_remaja_gamer',
   'npc_warga_nenek'
 ];
 
@@ -363,7 +362,7 @@ export class AmbientLifeSystem {
       const shadow = this.scene.add.ellipse(sx, sy + 2, 22, 9, 0x160E0A, 0.36);
       shadow.setDepth(sy + 11);
 
-      const sprite = this.scene.add.sprite(sx, sy + 3, baseKey, 0);
+      const sprite = this.scene.add.sprite(sx, sy + 3, actKey || baseKey, actKey ? 4 : 0);
       sprite.setOrigin(0.5, 1.0);
       sprite.setDepth(sy + 12);
 
@@ -438,20 +437,40 @@ export class AmbientLifeSystem {
       } else {
         pb.sprite.x += (dx / dist) * step;
         pb.sprite.y += (dy / dist) * step;
-        if (Math.abs(dx) > 1.2) {
-          pb.facingLeft = dx < 0;
-          pb.sprite.setFlipX(pb.facingLeft);
-        }
 
-        // Smooth 4-beat walking stride using companion `<key>_act` walk frames!
+        // v18.1 True 4-Direction Walking Animation (Side-Right [4,5,6,5], Side-Left flipX, Up [2,3], Down [0,idle,1,idle])!
         pb.animTimer += dt;
-        if (pb.animTimer >= 165) {
+        if (pb.animTimer >= 145) {
           pb.animTimer = 0;
           pb.animStep = (pb.animStep + 1) % 4;
-          if (pb.actKey) {
-            if (pb.animStep === 0) pb.sprite.setTexture(pb.actKey, 0);
-            else if (pb.animStep === 2) pb.sprite.setTexture(pb.actKey, 1);
-            else pb.sprite.setTexture(pb.baseKey, 0);
+        }
+        if (pb.actKey) {
+          const isHoriz = Math.abs(dx) >= Math.abs(dy);
+          if (isHoriz) {
+            const sideFrames = [4, 5, 6, 5];
+            const fr = sideFrames[pb.animStep];
+            if (pb.sprite.texture?.key !== pb.actKey || Number(pb.sprite.frame?.name) !== fr) {
+              pb.sprite.setTexture(pb.actKey, fr);
+            }
+            pb.facingLeft = dx < 0;
+            pb.sprite.setFlipX(pb.facingLeft);
+          } else if (dy < 0) {
+            const upFrames = [2, 3, 2, 3];
+            const fr = upFrames[pb.animStep];
+            if (pb.sprite.texture?.key !== pb.actKey || Number(pb.sprite.frame?.name) !== fr) {
+              pb.sprite.setTexture(pb.actKey, fr);
+            }
+            pb.sprite.setFlipX(false);
+          } else {
+            pb.sprite.setFlipX(false);
+            if (pb.animStep === 0 || pb.animStep === 2) {
+              const fr = pb.animStep === 0 ? 0 : 1;
+              if (pb.sprite.texture?.key !== pb.actKey || Number(pb.sprite.frame?.name) !== fr) {
+                pb.sprite.setTexture(pb.actKey, fr);
+              }
+            } else if (pb.sprite.texture?.key !== pb.baseKey || Number(pb.sprite.frame?.name) !== 0) {
+              pb.sprite.setTexture(pb.baseKey, 0);
+            }
           }
         }
       }
