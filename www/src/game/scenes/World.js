@@ -448,16 +448,16 @@ export class World extends Phaser.Scene {
     if (this._lightingSystem) {
       this._lightingSystem.update(timeOfDay, safeDelta, time);
     }
+    const curWeather = getWeatherForDate(stNow?.clock || {}, stNow?.seed || 77);
     if (this._weatherSystem) {
       const isExt = this._mapManager?.currentLayout?.type === 'exterior'
         || this._mapManager?.currentMapId === 'town_hub'
         || this._mapManager?.currentMapId === 'kota_pusat';
-      const curWeather = getWeatherForDate(stNow?.clock || {}, stNow?.seed || 77);
       this._weatherSystem.update(curWeather, isExt, safeDelta, time);
     }
     if (this._ambientLife) {
-      const weatherId = this.store?.getState?.()?.weather?.current || 'cerah';
-      this._ambientLife.update(timeOfDay, safeDelta, time, { clock, weatherId });
+      const weatherId = curWeather?.id || 'cerah';
+      this._ambientLife.update(timeOfDay, safeDelta, time, { clock: stNow?.clock || {}, weatherId });
     }
 
     // Cached/lightweight overlay check (avoids 240 DOM tree querySelector scans per second!)
