@@ -77,7 +77,7 @@ const KOTA_PUSAT_CAT_ROUTES = [
   }
 ];
 
-// v18.1 Sidewalk Passersby: 11 AI-upgraded citizens with TRUE 4-direction side/back/front walk sprites!
+// v18.2 Sidewalk Passersby: 12 AI-upgraded citizens with TRUE 4-direction side/back/front walk sprites!
 const PASSERBY_CITIZEN_POOL = [
   'npc_warga_pemuda_trendy',
   'npc_warga_hijab_pastel',
@@ -89,6 +89,7 @@ const PASSERBY_CITIZEN_POOL = [
   'npc_warga_ibu_belanja',
   'npc_warga_bapak_belanja',
   'npc_warga_ojol',
+  'npc_warga_remaja_gamer',
   'npc_warga_nenek'
 ];
 
