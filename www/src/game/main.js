@@ -1,6 +1,8 @@
 /**
  * main.js — Game entry point for Life Journey
- * Sets up Phaser 3 with pixelArt: true, logical resolution 960x540.
+ * Sets up Phaser 3 with pixelArt: true at crisp 1280x720 logical resolution
+ * so exact integer 2.0x camera zoom maps every world pixel to an exact 2x2 block
+ * (completely eliminating fractional-zoom nearest-neighbor map vibration!).
  */
 
 import { Boot } from './scenes/Boot.js';
@@ -13,14 +15,14 @@ import { createCreditsModal } from '../ui/credits.js';
 
 function computeLogicalSize() {
   if (!window.__LJ_MOBILE_FULLSCREEN__) {
-    return { width: 960, height: 540 };
+    return { width: 1280, height: 720 };
   }
-  const vw = window.innerWidth || 960;
-  const vh = window.innerHeight || 540;
+  const vw = window.innerWidth || 1280;
+  const vh = window.innerHeight || 720;
   const landW = Math.max(vw, vh);
   const landH = Math.min(vw, vh);
   const ratio = Math.max(1.33, Math.min(2.6, landW / Math.max(1, landH)));
-  return { width: Math.round(540 * ratio), height: 540 };
+  return { width: Math.round(720 * ratio), height: 720 };
 }
 
 function initGame() {
@@ -74,10 +76,10 @@ function initGame() {
   window.__GAME__ = game;
   window.game = game;
 
-  window.__LJ_RESIZE_VIEWPORT__ = (targetW, targetH = 540) => {
+  window.__LJ_RESIZE_VIEWPORT__ = (targetW, targetH = 720) => {
     if (!game?.scale) return;
-    const w = Math.max(720, Math.min(1440, Math.round(targetW || initSize.width)));
-    const h = Math.max(480, Math.round(targetH || 540));
+    const w = Math.max(960, Math.min(1920, Math.round(targetW || initSize.width)));
+    const h = Math.max(540, Math.min(1080, Math.round(targetH || 720)));
     if (Math.abs(game.scale.width - w) >= 2 || Math.abs(game.scale.height - h) >= 2) {
       game.scale.resize(w, h);
     }

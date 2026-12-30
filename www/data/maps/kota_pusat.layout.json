@@ -1439,9 +1439,9 @@
       "y": 43.2
     },
     {
-      "assetId": "prop_bangku_kota",
+      "assetId": "prop_bangku_kota_belakang",
       "x": 48.0,
-      "y": 51.6
+      "y": 50.4
     },
     {
       "assetId": "prop_papan_iklan_kota",
@@ -1603,19 +1603,19 @@
       "y": 40.2
     },
     {
-      "assetId": "prop_bangku_danau",
+      "assetId": "prop_bangku_danau_kiri",
       "x": 22.8,
       "y": 47.4
     },
     {
-      "assetId": "prop_bangku_danau",
+      "assetId": "prop_bangku_danau_belakang",
       "x": 15.6,
-      "y": 54.6
+      "y": 55.2
     },
     {
-      "assetId": "prop_bangku_danau",
+      "assetId": "prop_bangku_danau_belakang",
       "x": 9.4,
-      "y": 54.4
+      "y": 55.2
     },
     {
       "assetId": "prop_taman_bunga_batu",
@@ -1696,6 +1696,106 @@
       "assetId": "prop_pohon_rindang_danau",
       "x": 29.0,
       "y": 54.2
+    },
+    {
+      "assetId": "prop_pagar_sambung",
+      "x": 6.3,
+      "y": 15.6
+    },
+    {
+      "assetId": "prop_planter_sudut",
+      "x": 6.3,
+      "y": 16.6
+    },
+    {
+      "assetId": "prop_pagar_sambung",
+      "x": 25.0,
+      "y": 15.5
+    },
+    {
+      "assetId": "prop_rak_sepeda_kota",
+      "x": 24.8,
+      "y": 16.7
+    },
+    {
+      "assetId": "prop_pagar_sambung",
+      "x": 54.3,
+      "y": 15.6
+    },
+    {
+      "assetId": "prop_planter_sudut",
+      "x": 54.3,
+      "y": 16.8
+    },
+    {
+      "assetId": "prop_pagar_sambung",
+      "x": 71.1,
+      "y": 15.6
+    },
+    {
+      "assetId": "prop_peta_kota_sign",
+      "x": 71.1,
+      "y": 16.9
+    },
+    {
+      "assetId": "prop_pagar_sambung",
+      "x": 80.7,
+      "y": 15.8
+    },
+    {
+      "assetId": "prop_vending_machine",
+      "x": 80.9,
+      "y": 17.2
+    },
+    {
+      "assetId": "prop_planter_sudut",
+      "x": 65.1,
+      "y": 46.8
+    },
+    {
+      "assetId": "prop_peta_kota_sign",
+      "x": 78.7,
+      "y": 47.0
+    },
+    {
+      "assetId": "prop_vending_machine",
+      "x": 81.3,
+      "y": 47.0
+    },
+    {
+      "assetId": "prop_peta_kota_sign",
+      "x": 34.0,
+      "y": 18.4
+    },
+    {
+      "assetId": "prop_rak_sepeda_kota",
+      "x": 58.6,
+      "y": 44.0
+    },
+    {
+      "assetId": "prop_bangku_kota_kanan",
+      "x": 44.6,
+      "y": 44.6
+    },
+    {
+      "assetId": "prop_bangku_kota_kiri",
+      "x": 51.4,
+      "y": 44.6
+    },
+    {
+      "assetId": "prop_bangku_danau_kiri",
+      "x": 22.8,
+      "y": 51.6
+    },
+    {
+      "assetId": "prop_bangku_danau_kanan",
+      "x": 4.4,
+      "y": 41.2
+    },
+    {
+      "assetId": "prop_bangku_kota_belakang",
+      "x": 76.2,
+      "y": 18.6
     }
   ],
   "colliders": [
@@ -1845,6 +1945,27 @@
       "y": 58.2,
       "w": 27.5,
       "h": 1.8
+    },
+    {
+      "id": "col_hotel_side_l",
+      "x": 64.7,
+      "y": 41.0,
+      "w": 1.2,
+      "h": 6.4
+    },
+    {
+      "id": "col_hotel_side_r",
+      "x": 78.4,
+      "y": 41.0,
+      "w": 1.1,
+      "h": 6.4
+    },
+    {
+      "id": "col_bioskop_side_l",
+      "x": 81.0,
+      "y": 41.0,
+      "w": 0.8,
+      "h": 6.4
     }
   ],
   "interactables": [

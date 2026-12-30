@@ -1,13 +1,22 @@
 /**
- * npc.js — NPC Manager for Life Journey (v13.0).
- * Spawns NPCs at layout positions, renders animated pixel speech bubbles (`• • •`)
- * over interactive NPCs (NO floating text nameplates!), renders sleeping parents
- * tucked in their master bed with animated `Zzz` sleep bubbles (22:00-05:00),
- * and triggers either regular NPC dialogues or warm solo Player monologues.
+ * npc.js — Living World NPC Manager for Life Journey (v18.0).
+ *
+ * Features:
+ *  - Natural NPC Commuting on exterior maps (town_hub & kota_pusat):
+ *    Both canonical interactive NPCs & time-scheduled decorative citizens arrive by
+ *    walking smoothly out of logical building doors, behind buildings, or map-edge
+ *    streets, and depart by walking cleanly back into doors/edges (zero pop-in/out!).
+ *  - Crisp Walking & Seated Animations via companion 144x64 Action Sheets (`<id>_act`).
+ *  - Flowing, Choice-less Street Greetings when player greets a commuting canonical NPC
+ *    (pauses walk, plays tailored anime-portrait greeting, resumes walking on close!).
+ *  - Outdoor Bench Sitting for ALL NPCs (both decorative & canonical) with live occupant
+ *    tracking so Player shared-bench dialogues know exactly who sits beside them!
+ *  - Animated pixel speech (`• • •`) & sleeping (`Zzz`) bubbles + sleeping parents monologue.
  */
 
 import { createNPCDialog, closeNPCDialog, isNPCDialogOpen } from '../ui/npcDialog.js';
-import { startDialogue, showPlayerMonologue } from '../ui/dialogueBox.js';
+import { startDialogue, showPlayerMonologue, showQuickDialogue } from '../ui/dialogueBox.js';
+import { buildStreetGreeting } from '../domain/livingWorldDialogues.js';
 
 const SLEEPING_PARENT_MONOLOGUES = {
   npc_ibu: [
@@ -84,6 +93,50 @@ const SLEEPING_PARENT_MONOLOGUES = {
   ]
 };
 
+/**
+ * Logical street-edge, alley & building-door entry/exit portals per exterior map
+ * so commuting NPCs ALWAYS arrive from and depart into realistic places!
+ */
+const EXTERIOR_PORTALS = {
+  town_hub: [
+    { x: 1.2, y: 13.4, kind: 'edge' },
+    { x: 58.6, y: 13.4, kind: 'edge' },
+    { x: 1.5, y: 26.2, kind: 'edge' },
+    { x: 58.6, y: 37.4, kind: 'edge' },
+    { x: 7.2, y: 10.8, kind: 'door' },
+    { x: 17.2, y: 11.2, kind: 'door' },
+    { x: 25.3, y: 11.2, kind: 'door' },
+    { x: 31.8, y: 11.0, kind: 'door' },
+    { x: 38.5, y: 11.0, kind: 'door' },
+    { x: 47.4, y: 11.2, kind: 'door' },
+    { x: 54.6, y: 12.6, kind: 'bus' },
+    { x: 6.4, y: 25.4, kind: 'door' },
+    { x: 15.2, y: 25.4, kind: 'door' },
+    { x: 53.2, y: 21.2, kind: 'door' },
+    { x: 40.4, y: 36.8, kind: 'door' },
+    { x: 50.8, y: 36.8, kind: 'door' }
+  ],
+  kota_pusat: [
+    { x: 1.4, y: 30.8, kind: 'edge' },
+    { x: 94.4, y: 30.8, kind: 'edge' },
+    { x: 94.4, y: 52.8, kind: 'edge' },
+    { x: 28.0, y: 12.2, kind: 'alley' },
+    { x: 51.5, y: 12.2, kind: 'alley' },
+    { x: 16.0, y: 17.6, kind: 'door' },
+    { x: 36.0, y: 18.6, kind: 'door' },
+    { x: 45.0, y: 18.6, kind: 'door' },
+    { x: 63.0, y: 17.8, kind: 'door' },
+    { x: 88.2, y: 18.2, kind: 'door' },
+    { x: 14.0, y: 30.8, kind: 'bus' },
+    { x: 43.0, y: 38.0, kind: 'door' },
+    { x: 38.5, y: 48.0, kind: 'door' },
+    { x: 56.5, y: 48.0, kind: 'door' },
+    { x: 72.2, y: 48.2, kind: 'door' },
+    { x: 88.2, y: 48.2, kind: 'door' },
+    { x: 4.5, y: 39.8, kind: 'park_gate' }
+  ]
+};
+
 export class NPCManager {
   /**
    * @param {Phaser.Scene} scene
@@ -95,31 +148,279 @@ export class NPCManager {
     this.activeNpc = null;
     this._sharedParentBedSprite = null;
     this._monologueCursor = { npc_ibu: 0, npc_ayah: 0 };
+    this._greetingCursor = 0;
+    this._currentLayout = null;
+    this._outdoorBenches = [];
 
     for (const def of (npcDefs || [])) {
-      this._spawnNPC(def);
+      this._spawnNPC(def, { initialLoad: true });
     }
   }
 
-  setNPCs(npcDefs) {
+  _destroyNpcVisuals(npc) {
+    if (!npc) return;
+    if (npc.shadow && npc.shadow.destroy) npc.shadow.destroy();
+    if (npc.body && npc.body.destroy) npc.body.destroy();
+    if (npc.label && npc.label.destroy) npc.label.destroy();
+    if (npc.bubble && npc.bubble.destroy) npc.bubble.destroy();
+    if (npc.promptBubble && npc.promptBubble.destroy) npc.promptBubble.destroy();
+  }
+
+  setNPCs(npcDefs, layout = null, outdoorBenches = []) {
+    this._currentLayout = layout || this._currentLayout;
+    this._outdoorBenches = Array.isArray(outdoorBenches) ? outdoorBenches : [];
+
     if (this._sharedParentBedSprite && this._sharedParentBedSprite.destroy) {
       this._sharedParentBedSprite.destroy();
     }
     this._sharedParentBedSprite = null;
 
     for (const npc of this.npcs) {
-      if (npc.shadow && npc.shadow.destroy) npc.shadow.destroy();
-      if (npc.body && npc.body.destroy) npc.body.destroy();
-      if (npc.label && npc.label.destroy) npc.label.destroy();
-      if (npc.bubble && npc.bubble.destroy) npc.bubble.destroy();
-      if (npc.promptBubble && npc.promptBubble.destroy) npc.promptBubble.destroy();
+      this._destroyNpcVisuals(npc);
     }
     this.npcs = [];
     this.activeNpc = null;
 
+    const isExterior = this._isExteriorMap();
     for (const def of (npcDefs || [])) {
-      this._spawnNPC(def);
+      const npc = this._spawnNPC(def, { initialLoad: true });
+      // On initial exterior map load, seat nearby NPCs cleanly onto free outdoor benches!
+      if (npc && isExterior && !npc.sleeping && this._outdoorBenches.length > 0) {
+        const seat = this._findBestBenchForPosition(npc.x, npc.y, def.id, true);
+        if (seat) {
+          this._seatNpcOnBench(npc, seat.bench, seat.slotIdx);
+        }
+      }
     }
+  }
+
+  /**
+   * Smart schedule diffing (v18.0):
+   * On exterior maps (town_hub & kota_pusat), newly arriving NPCs walk in smoothly
+   * from their nearest logical door / alley / map-edge portal, relocated NPCs walk
+   * to their new spot, and departing NPCs walk out to a door / alley / map edge
+   * instead of abruptly vanishing!
+   */
+  syncNPCs(nextDefs, layout = null, outdoorBenches = null) {
+    if (layout) this._currentLayout = layout;
+    if (Array.isArray(outdoorBenches)) this._outdoorBenches = outdoorBenches;
+
+    if (!this._isExteriorMap()) {
+      this.setNPCs(nextDefs, this._currentLayout, this._outdoorBenches);
+      return;
+    }
+
+    const ts = 32;
+    const nextById = new Map();
+    for (const d of (nextDefs || [])) {
+      if (d?.id) nextById.set(d.id, d);
+    }
+
+    // 1. Reconcile existing NPCs (keep, relocate smoothly, or send walking away!)
+    const activeIds = new Set();
+    for (const npc of this.npcs) {
+      const id = npc.def?.id;
+      if (!id) continue;
+      const nextDef = nextById.get(id);
+
+      if (nextDef) {
+        activeIds.add(id);
+        const destX = nextDef.x * ts + ts / 2;
+        const destY = nextDef.y * ts + ts / 2;
+        const wasLeaving = npc.commuteState === 'leaving';
+        const distMoved = Math.hypot((npc.destX ?? npc.x) - destX, (npc.destY ?? npc.y) - destY);
+
+        npc.def = nextDef;
+        if (wasLeaving || distMoved > 28) {
+          // Walk smoothly to updated destination (standing up from bench first if seated!)
+          this._unseatNpc(npc);
+          const seatPlan = this._findBestBenchForPosition(destX, destY, id, false);
+          const finalX = seatPlan ? seatPlan.slot.x : destX;
+          const finalY = seatPlan ? seatPlan.slot.y : destY;
+          npc.pendingBenchSeat = seatPlan || null;
+          npc.destX = finalX;
+          npc.destY = finalY;
+          npc.commuteState = 'moving';
+          npc.waypoints = this._buildSidewalkWaypoints(npc.x, npc.y, finalX, finalY);
+          npc.waypointIdx = 0;
+        }
+      } else if (npc.commuteState !== 'leaving') {
+        // Departing NPC: stand up if seated, walk cleanly out to nearest logical door / alley / edge!
+        this._unseatNpc(npc);
+        npc.pendingBenchSeat = null;
+        const portal = this._pickLogicalPortal(npc.x, npc.y);
+        npc.destX = portal.x;
+        npc.destY = portal.y;
+        npc.commuteState = 'leaving';
+        npc.waypoints = this._buildSidewalkWaypoints(npc.x, npc.y, portal.x, portal.y);
+        npc.waypointIdx = 0;
+      }
+    }
+
+    // 2. Spawn newly arriving NPCs at their nearest logical door / alley / map-edge portal & walk in!
+    for (const [id, def] of nextById.entries()) {
+      if (activeIds.has(id)) continue;
+      const targetX = def.x * ts + ts / 2;
+      const targetY = def.y * ts + ts / 2;
+      const portal = this._pickLogicalPortal(targetX, targetY);
+      const seatPlan = this._findBestBenchForPosition(targetX, targetY, id, false);
+      const finalX = seatPlan ? seatPlan.slot.x : targetX;
+      const finalY = seatPlan ? seatPlan.slot.y : targetY;
+
+      const npc = this._spawnNPC(def, {
+        initialLoad: false,
+        startX: portal.x,
+        startY: portal.y
+      });
+      if (npc) {
+        npc.commuteState = 'entering';
+        npc.pendingBenchSeat = seatPlan || null;
+        npc.destX = finalX;
+        npc.destY = finalY;
+        npc.waypoints = this._buildSidewalkWaypoints(portal.x, portal.y, finalX, finalY);
+        npc.waypointIdx = 0;
+        if (npc.body) npc.body.setAlpha(0.2);
+        if (npc.shadow) npc.shadow.setAlpha(0.15);
+      }
+    }
+  }
+
+  _isExteriorMap() {
+    const id = this._currentLayout?.id || this.scene?._mapManager?.currentMapId || '';
+    return this._currentLayout?.type !== 'interior' && (id === 'town_hub' || id === 'kota_pusat');
+  }
+
+  _pickLogicalPortal(refX, refY) {
+    const mapId = this._currentLayout?.id || this.scene?._mapManager?.currentMapId || 'town_hub';
+    const ts = 32;
+    const pool = (EXTERIOR_PORTALS[mapId] || []).map(p => ({ x: p.x * ts, y: p.y * ts, kind: p.kind }));
+
+    // Filter portals that are reasonably separated (90..480px) so the walk looks genuinely visible & natural!
+    let best = null;
+    let bestScore = Infinity;
+    for (const p of pool) {
+      const d = Math.hypot(p.x - refX, p.y - refY);
+      const penalty = d < 85 ? (220 - d) : (d > 480 ? (d - 420) * 1.3 : 0);
+      const score = d + penalty;
+      if (score < bestScore) {
+        bestScore = score;
+        best = p;
+      }
+    }
+    if (best) return best;
+    return { x: Math.max(32, refX - 180), y: refY, kind: 'edge' };
+  }
+
+  _buildSidewalkWaypoints(fromX, fromY, toX, toY) {
+    const dx = Math.abs(toX - fromX);
+    const dy = Math.abs(toY - fromY);
+    if (dx < 26 || dy < 26) {
+      return [{ x: toX, y: toY }];
+    }
+    // Crisp L-shaped sidewalk turn (horizontal boulevard first, then vertical approach)
+    return [
+      { x: toX, y: fromY },
+      { x: toX, y: toY }
+    ];
+  }
+
+  /**
+   * Check whether an outdoor bench lies nearby (`<= 215px`) with an empty seat slot.
+   * Limits NPC occupancy to AT MOST 1 NPC per 2-seat bench so the player ALWAYS has
+   * a free seat right next to them for Shared Bench sitting & dialogue!
+   */
+  _findBestBenchForPosition(px, py, npcId = '', preferSitBias = false) {
+    if (!this._outdoorBenches || this._outdoorBenches.length === 0) return null;
+    const maxRadius = preferSitBias ? 215 : 190;
+    let best = null;
+    let bestDist = maxRadius;
+
+    for (const b of this._outdoorBenches) {
+      // Skip if any NPC already occupies or is walking to sit on this bench (leave 1 seat free for Player!)
+      const takenCount = this.npcs.filter(n =>
+        n.def?.id !== npcId &&
+        ((n.seatedBench && n.seatedBench.id === b.id) || (n.pendingBenchSeat && n.pendingBenchSeat.bench.id === b.id))
+      ).length;
+      if (takenCount >= 1) continue;
+
+      const d = Math.hypot(b.x - px, b.y - py);
+      if (d < bestDist) {
+        bestDist = d;
+        // Pick seat 0 by default so player naturally takes seat 1 beside them
+        best = { bench: b, slotIdx: 0, slot: b.slots[0] };
+      }
+    }
+    return best;
+  }
+
+  _seatNpcOnBench(npc, bench, slotIdx = 0) {
+    if (!npc || !bench || !bench.slots?.[slotIdx]) return;
+    const slot = bench.slots[slotIdx];
+    npc.seatedBench = bench;
+    npc.seatedSlotIdx = slotIdx;
+    npc.x = slot.x;
+    npc.y = slot.y;
+
+    const actKey = npc.actionTextureKey;
+    if (npc.body && actKey && this.scene.textures.exists(actKey)) {
+      npc.body.setTexture(actKey, 2); // Frame 2 = Seated Pose!
+      npc.body.setFlipX(bench.facing === 'left');
+      npc.body.setOrigin(0.5, 1.0);
+    }
+    if (npc.body) {
+      npc.body.setPosition(slot.x, slot.y);
+      npc.body.setDepth(slot.depth ?? (slot.y + 4));
+      npc.body.setAlpha(1);
+    }
+    if (npc.shadow) {
+      npc.shadow.setPosition(slot.x, slot.y + 1);
+      npc.shadow.setDepth((slot.depth ?? slot.y) - 2);
+      npc.shadow.setAlpha(0.22);
+    }
+    this._syncNpcBubblesPosition(npc);
+  }
+
+  _unseatNpc(npc) {
+    if (!npc || !npc.seatedBench) return;
+    const stand = npc.seatedBench.standPos || { x: npc.x, y: npc.y + 14 };
+    npc.seatedBench = null;
+    npc.seatedSlotIdx = -1;
+    npc.x = stand.x;
+    npc.y = stand.y;
+    if (npc.body && npc.baseTextureKey && this.scene.textures.exists(npc.baseTextureKey)) {
+      npc.body.setTexture(npc.baseTextureKey, 0);
+      npc.body.setFlipX(false);
+    }
+    if (npc.shadow) npc.shadow.setAlpha(0.44);
+    this._syncNpcPositionVisuals(npc);
+  }
+
+  /**
+   * Return all NPCs currently seated on a given outdoor bench ID.
+   */
+  getBenchOccupants(benchId) {
+    if (!benchId) return [];
+    return this.npcs.filter(n => n.seatedBench && n.seatedBench.id === benchId);
+  }
+
+  /**
+   * Return live interactive NPCs with their real-time pixel coordinates
+   * (so walking canonical NPCs can be greeted anywhere along their street path!).
+   */
+  getLiveInteractiveNPCs() {
+    const out = [];
+    for (const n of this.npcs) {
+      if (n.decorative || !n.def) continue;
+      out.push({
+        ...n.def,
+        pixelX: n.x,
+        pixelY: n.y,
+        sleeping: Boolean(n.sleeping),
+        commuting: Boolean(n.commuteState),
+        seated: Boolean(n.seatedBench)
+      });
+    }
+    return out;
   }
 
   _resolveAnimatedTexture(def) {
@@ -127,7 +428,6 @@ export class NPCManager {
     const id = def.id;
     const assetId = def.assetId;
 
-    // 1. Always prefer the individual 6-frame Stardew x Citampi animated spritesheet!
     const idMap = {
       npc_ibu: 'npc_ibu',
       npc_ayah: 'npc_ayah',
@@ -195,23 +495,23 @@ export class NPCManager {
     return { textureKey: null, frame: 0 };
   }
 
-  _spawnNPC(def) {
+  _spawnNPC(def, opts = {}) {
     const scene = this.scene;
     const ts = 32;
-    const x = def.x * ts + ts / 2;
-    const y = def.y * ts + ts / 2;
+    const destX = def.x * ts + ts / 2;
+    const destY = def.y * ts + ts / 2;
+    const x = opts.startX ?? destX;
+    const y = opts.startY ?? destY;
 
     // ── SPECIAL CASE: Sleeping Parents (Ibu & Ayah tucked into master bed, 22:00–05:00) ──
     if (def.sleeping) {
       if (!this._sharedParentBedSprite && scene.textures.exists('furn_kasur_ortu_tidur')) {
-        // Exact 1:1 alignment over `fur_kasur_ortu` (x: 12.5, y: 2, w: 3, h: 3.5 -> center 14.0*32, bottom 5.5*32)
         const bedSprite = scene.add.image(14.0 * ts, 5.5 * ts, 'furn_kasur_ortu_tidur');
         bedSprite.setOrigin(0.5, 1.0);
-        bedSprite.setDepth(5.5 * ts + 1); // 177 -> cleanly above empty bed (176), behind player below bed!
+        bedSprite.setDepth(5.5 * ts + 1);
         this._sharedParentBedSprite = bedSprite;
       }
 
-      // Animated pixel Zzz sleep bubble right above Ibu (left pillow) or Ayah (right pillow)
       const bx = (def.bedSide === 'right' ? 14.85 : 13.15) * ts;
       const by = 2.55 * ts;
       let bubble = null;
@@ -221,7 +521,6 @@ export class NPCManager {
         bubble.setDepth(650);
       }
 
-      // Subtle compact [E] indicator right above sleep bubble when standing near the bed
       const promptBubble = scene.add.container(bx, by - 30);
       promptBubble.setDepth(1500);
       promptBubble.setVisible(false);
@@ -233,7 +532,7 @@ export class NPCManager {
       }).setOrigin(0.5);
       promptBubble.add([pBg, pTxt]);
 
-      this.npcs.push({
+      const entry = {
         def,
         body: null,
         shadow: null,
@@ -245,13 +544,18 @@ export class NPCManager {
         promptBubble,
         x,
         y,
+        destX: x,
+        destY: y,
         sleeping: true,
         interactRadius: 74,
         inRange: false,
         autoOpened: false,
         idleState: null,
-      });
-      return;
+        commuteState: null,
+        seatedBench: null
+      };
+      this.npcs.push(entry);
+      return entry;
     }
 
     // Grounded Stardew-style soft drop shadow
@@ -259,7 +563,7 @@ export class NPCManager {
     shadow.setStrokeStyle(1, 0x0B0705, 0.22);
     shadow.setDepth(y + 13);
 
-    // NPC Sprite or Figure Container
+    // NPC Sprite or Fallback Container
     let body;
     const { textureKey, frame } = this._resolveAnimatedTexture(def);
     let hasIdleAnim = false;
@@ -283,6 +587,10 @@ export class NPCManager {
       body.add([torso, head, outline]);
     }
 
+    const actionTextureKey = (textureKey && scene.textures.exists(`${textureKey}_act`))
+      ? `${textureKey}_act`
+      : null;
+
     const nowMs = scene.time?.now || 0;
     const isChibi6 = totalFrames >= 6 && Boolean(textureKey) && !textureKey.startsWith('npc_sheet_');
     const idleState = {
@@ -300,29 +608,44 @@ export class NPCManager {
     };
 
     if (def.decorative) {
-      // Ambient background pixel character (animated breathing + blinking, NO bubble, non-interactive)
       if (body && def.flipX && typeof body.setFlipX === 'function') {
         body.setFlipX(true);
       }
-      this.npcs.push({
+      const entry = {
         def,
         body,
         shadow,
+        baseTextureKey: textureKey,
+        actionTextureKey,
         label: null,
         bubble: null,
         promptBubble: null,
         x,
         y,
+        destX,
+        destY,
         decorative: true,
         inRange: false,
         autoOpened: false,
         idleState,
-      });
-      return;
+        commuteState: null,
+        waypoints: [],
+        waypointIdx: 0,
+        walkSpeed: 44 + Math.random() * 12,
+        walkAnimTimer: 0,
+        walkStep: 0,
+        pausedForGreeting: false,
+        seatedBench: null,
+        seatedSlotIdx: -1,
+        pendingBenchSeat: null
+      };
+      this.npcs.push(entry);
+      return entry;
     }
 
-    // v13.0 Animated Pixel Speech Bubble (`• • •`) above interactive NPCs — NO text nameplate!
-    const bubbleBaseY = y - (isChibi6 ? 58 : 62);
+    // Animated Pixel Speech Bubble (`• • •`) above interactive NPCs — NO text nameplate!
+    const bubbleOffsetY = isChibi6 ? 58 : 62;
+    const bubbleBaseY = y - bubbleOffsetY;
     let bubble = null;
     if (scene.textures.exists('ui_bubble_chat')) {
       bubble = scene.add.sprite(x + 2, bubbleBaseY, 'ui_bubble_chat', 0);
@@ -330,7 +653,6 @@ export class NPCManager {
       bubble.setDepth(650);
     }
 
-    // Compact pixel `[E]` key badge right above the speech bubble when player approaches
     const promptOffsetY = bubbleBaseY - 30;
     const promptBubble = scene.add.container(x + 2, promptOffsetY);
     promptBubble.setDepth(1500);
@@ -344,33 +666,178 @@ export class NPCManager {
     }).setOrigin(0.5);
     promptBubble.add([promptBg, promptText]);
 
-    scene.tweens.add({
-      targets: promptBubble,
-      y: promptOffsetY - 3,
-      duration: 550,
-      yoyo: true,
-      repeat: -1,
-      ease: 'Sine.easeInOut'
-    });
-
-    this.npcs.push({
+    const entry = {
       def,
       body,
       shadow,
+      baseTextureKey: textureKey,
+      actionTextureKey,
       label: null,
       bubble,
       bubbleType: 'chat',
+      bubbleOffsetY,
       bubbleBaseY,
       bubblePhaseMs: Math.floor(Math.random() * 1200),
       promptBubble,
       x,
       y,
+      destX,
+      destY,
       sleeping: false,
       interactRadius: 54,
       inRange: false,
       autoOpened: false,
       idleState,
-    });
+      commuteState: null,
+      waypoints: [],
+      waypointIdx: 0,
+      walkSpeed: 48 + Math.random() * 8,
+      walkAnimTimer: 0,
+      walkStep: 0,
+      pausedForGreeting: false,
+      seatedBench: null,
+      seatedSlotIdx: -1,
+      pendingBenchSeat: null
+    };
+    this.npcs.push(entry);
+    return entry;
+  }
+
+  _syncNpcBubblesPosition(npc) {
+    if (!npc) return;
+    const bOff = npc.bubbleOffsetY || 58;
+    npc.bubbleBaseY = npc.y - bOff;
+    if (npc.bubble && npc.bubble.active) {
+      npc.bubble.x = npc.x + 2;
+    }
+    if (npc.promptBubble && npc.promptBubble.active) {
+      npc.promptBubble.x = npc.x + 2;
+      npc.promptBubble.y = npc.bubbleBaseY - 30;
+    }
+  }
+
+  _syncNpcPositionVisuals(npc) {
+    if (!npc) return;
+    const isChibi6 = Boolean(npc.idleState?.isChibi6);
+    if (npc.body && npc.body.active) {
+      npc.body.setPosition(npc.x, isChibi6 ? npc.y + 3 : npc.y + 4);
+      npc.body.setDepth(npc.y + 14);
+    }
+    if (npc.shadow && npc.shadow.active) {
+      npc.shadow.setPosition(npc.x, npc.y + 3);
+      npc.shadow.setDepth(npc.y + 13);
+    }
+    this._syncNpcBubblesPosition(npc);
+  }
+
+  /**
+   * Advance walking animation & movement for a commuting NPC (entering, relocating, or leaving).
+   * Returns `true` if the NPC finished leaving and should be removed from `this.npcs`.
+   */
+  _updateNpcCommute(npc, dtMs, time) {
+    if (!npc.commuteState) return false;
+    if (npc.pausedForGreeting) {
+      // Freeze walk & show natural standing idle while greeting player on the street!
+      if (npc.body && npc.baseTextureKey && npc.body.texture?.key !== npc.baseTextureKey && this.scene.textures.exists(npc.baseTextureKey)) {
+        npc.body.setTexture(npc.baseTextureKey, 0);
+      }
+      this._updateNpcIdle(npc, time);
+      return false;
+    }
+
+    const wp = npc.waypoints?.[npc.waypointIdx];
+    if (!wp) {
+      return this._finishNpcCommute(npc);
+    }
+
+    const dx = wp.x - npc.x;
+    const dy = wp.y - npc.y;
+    const dist = Math.hypot(dx, dy);
+    const step = (npc.walkSpeed || 48) * (dtMs / 1000);
+
+    if (dist <= Math.max(3, step * 1.15)) {
+      npc.x = wp.x;
+      npc.y = wp.y;
+      npc.waypointIdx++;
+      this._syncNpcPositionVisuals(npc);
+      if (npc.waypointIdx >= npc.waypoints.length) {
+        return this._finishNpcCommute(npc);
+      }
+    } else {
+      npc.x += (dx / dist) * step;
+      npc.y += (dy / dist) * step;
+      this._syncNpcPositionVisuals(npc);
+
+      // Crisp 4-beat walking stride using companion `<id>_act` sheet (WalkL -> Idle -> WalkR -> Idle)
+      if (npc.body && typeof npc.body.setFlipX === 'function' && Math.abs(dx) > 1.2) {
+        npc.body.setFlipX(dx < 0);
+      }
+      npc.walkAnimTimer = (npc.walkAnimTimer || 0) + dtMs;
+      if (npc.walkAnimTimer >= 155) {
+        npc.walkAnimTimer = 0;
+        npc.walkStep = ((npc.walkStep || 0) + 1) % 4;
+      }
+      if (npc.body && npc.actionTextureKey && this.scene.textures.exists(npc.actionTextureKey)) {
+        if (npc.walkStep === 0) {
+          if (npc.body.texture?.key !== npc.actionTextureKey || npc.body.frame?.name !== 0) {
+            npc.body.setTexture(npc.actionTextureKey, 0);
+          }
+        } else if (npc.walkStep === 2) {
+          if (npc.body.texture?.key !== npc.actionTextureKey || npc.body.frame?.name !== 1) {
+            npc.body.setTexture(npc.actionTextureKey, 1);
+          }
+        } else if (npc.baseTextureKey && this.scene.textures.exists(npc.baseTextureKey)) {
+          if (npc.body.texture?.key !== npc.baseTextureKey || npc.body.frame?.name !== 0) {
+            npc.body.setTexture(npc.baseTextureKey, 0);
+          }
+        }
+      }
+      if (npc.body) npc.body.setScale(1, 1);
+    }
+
+    // Smooth fade-in on arrival out of door/edge, smooth fade-out entering door/edge!
+    if (npc.body) {
+      if (npc.commuteState === 'entering' && npc.body.alpha < 1) {
+        const na = Math.min(1, npc.body.alpha + dtMs / 420);
+        npc.body.setAlpha(na);
+        if (npc.shadow) npc.shadow.setAlpha(0.44 * na);
+      } else if (npc.commuteState === 'leaving') {
+        const distEnd = Math.hypot((npc.destX ?? npc.x) - npc.x, (npc.destY ?? npc.y) - npc.y);
+        if (distEnd < 32) {
+          const na = Math.max(0.08, distEnd / 32);
+          npc.body.setAlpha(na);
+          if (npc.shadow) npc.shadow.setAlpha(0.44 * na);
+        }
+      }
+    }
+
+    this._updateBubbleAnim(npc, time);
+    return false;
+  }
+
+  _finishNpcCommute(npc) {
+    if (npc.commuteState === 'leaving') {
+      this._destroyNpcVisuals(npc);
+      return true; // remove from array
+    }
+
+    // Arrived at scheduled destination!
+    npc.commuteState = null;
+    npc.waypoints = [];
+    npc.waypointIdx = 0;
+    if (npc.body) npc.body.setAlpha(1);
+    if (npc.shadow) npc.shadow.setAlpha(0.44);
+
+    if (npc.pendingBenchSeat) {
+      const { bench, slotIdx } = npc.pendingBenchSeat;
+      npc.pendingBenchSeat = null;
+      this._seatNpcOnBench(npc, bench, slotIdx);
+    } else if (npc.body && npc.baseTextureKey && this.scene.textures.exists(npc.baseTextureKey)) {
+      npc.body.setTexture(npc.baseTextureKey, 0);
+      npc.body.setFlipX(Boolean(npc.def?.flipX));
+      this._syncNpcPositionVisuals(npc);
+    }
+    return false;
   }
 
   _updateBubbleAnim(npc, time) {
@@ -383,7 +850,6 @@ export class NPCManager {
       npc.bubble._lastBubbleFrame = frameIdx;
       npc.bubble.setFrame(frameIdx);
     }
-    // Gentle vertical hover bob (slower & dreamier for Zzz sleep bubbles)
     const bobPeriod = isSleep ? 2100 : 1450;
     const bobAmp = isSleep ? 2.6 : 1.8;
     npc.bubble.y = npc.bubbleBaseY + Math.sin((t / bobPeriod) * Math.PI * 2) * bobAmp;
@@ -394,13 +860,27 @@ export class NPCManager {
   }
 
   _updateNpcIdle(npc, time) {
-    // Animate speech (...) or sleep (Zzz) pixel bubble for all interactive & sleeping NPCs
     this._updateBubbleAnim(npc, time);
 
     const st = npc.idleState;
-    if (!st || !st.hasIdleAnim || !npc.body || typeof npc.body.setFrame !== 'function') return;
+    if (!st || !npc.body) return;
 
-    // Trigger natural, clearly visible anime blink (245ms) + occasional cute double-blink every ~2.1 - 4.1s
+    // Gentle peaceful breathing wave while seated on an outdoor bench!
+    if (npc.seatedBench) {
+      const phase = ((time + st.breathOffsetMs) % (st.breathPeriodMs * 1.15)) / (st.breathPeriodMs * 1.15);
+      const breathWave = 0.5 - 0.5 * Math.cos(phase * Math.PI * 2);
+      npc.body.setScale(1.006 - breathWave * 0.014, 0.996 + breathWave * 0.024);
+      return;
+    }
+
+    if (!st.hasIdleAnim || typeof npc.body.setFrame !== 'function') return;
+
+    // Ensure standing idle texture is active
+    if (npc.baseTextureKey && npc.body.texture?.key !== npc.baseTextureKey && this.scene.textures.exists(npc.baseTextureKey)) {
+      npc.body.setTexture(npc.baseTextureKey, 0);
+      st.lastFrame = -1;
+    }
+
     if (st.doubleBlinkAt > 0 && time >= st.doubleBlinkAt) {
       st.blinkUntil = time + 210;
       st.doubleBlinkAt = 0;
@@ -412,26 +892,24 @@ export class NPCManager {
       st.nextBlinkAt = time + 2100 + Math.random() * 2000;
     }
 
-    // Trigger lively idle micro-gesture (nod [3] or natural sideways glance [5]) every ~4.2 - 7.8s
     if (time >= st.nextGestureAt) {
       st.gestureUntil = time + 820 + Math.random() * 440;
       st.nextGestureAt = time + 4200 + Math.random() * 3600;
       st.gestureFrame = (st.isChibi6 && Math.random() < 0.5) ? 5 : 3;
     }
 
-    // Smooth continuous grounded ribcage breathing curve (desynchronized per NPC!)
     const phase = ((time + st.breathOffsetMs) % st.breathPeriodMs) / st.breathPeriodMs;
     const breathWave = 0.5 - 0.5 * Math.cos(phase * Math.PI * 2);
 
     let nextFrame = 0;
     if (st.isChibi6 && npc.inRange && !npc.decorative) {
-      nextFrame = 4; // Warm happy smiling eyes (^ ^) when player walks up!
+      nextFrame = 4;
     } else if (time < st.blinkUntil) {
-      nextFrame = 2; // Crisp closed-eyelash anime blink
+      nextFrame = 2;
     } else if (time < st.gestureUntil) {
-      nextFrame = st.gestureFrame || 3; // Warm nod or subtle sideways glance
+      nextFrame = st.gestureFrame || 3;
     } else {
-      nextFrame = breathWave >= 0.48 ? 1 : 0; // Crisp 2px pixel inhale chest/head lift!
+      nextFrame = breathWave >= 0.48 ? 1 : 0;
     }
 
     if (nextFrame !== st.lastFrame) {
@@ -439,7 +917,6 @@ export class NPCManager {
       npc.body.setFrame(nextFrame);
     }
 
-    // Smooth grounded squash-and-stretch breathing (anchored at feet)
     const boost = nextFrame === 4 ? 1.15 : 1.0;
     const sx = 1.012 - breathWave * 0.026 * boost;
     const sy = 0.992 + breathWave * 0.042 * boost;
@@ -453,11 +930,12 @@ export class NPCManager {
    * Called every frame in World.update
    * @param {number} time
    * @param {object} player - PlayerController
+   * @param {number} [delta=16]
    */
-  update(time, player) {
+  update(time, player, delta = 16) {
     if (!player) return;
+    const dtMs = Math.min(Math.max(delta || 16, 0), 100);
 
-    // Gentle peaceful breathing rise-and-fall on the shared sleeping parents bed sprite!
     if (this._sharedParentBedSprite && this._sharedParentBedSprite.active) {
       const sleepWave = 0.5 - 0.5 * Math.cos((time / 2400) * Math.PI * 2);
       this._sharedParentBedSprite.setScale(1.0, 1.0 + sleepWave * 0.018);
@@ -467,8 +945,18 @@ export class NPCManager {
     const py = player.y;
     const uiContainer = document.getElementById('ui-container') || document.body;
 
-    for (const npc of this.npcs) {
-      this._updateNpcIdle(npc, time);
+    for (let i = this.npcs.length - 1; i >= 0; i--) {
+      const npc = this.npcs[i];
+
+      if (npc.commuteState) {
+        const shouldRemove = this._updateNpcCommute(npc, dtMs, time);
+        if (shouldRemove) {
+          this.npcs.splice(i, 1);
+          continue;
+        }
+      } else {
+        this._updateNpcIdle(npc, time);
+      }
 
       if (npc.decorative) continue;
       const dx = px - npc.x;
@@ -485,7 +973,7 @@ export class NPCManager {
         const keyEDown = this.scene.keyE && Phaser.Input.Keyboard.JustDown(this.scene.keyE);
         const keySpaceDown = this.scene.keySpace && Phaser.Input.Keyboard.JustDown(this.scene.keySpace);
 
-        if ((keyEDown || keySpaceDown) && !isNPCDialogOpen()) {
+        if ((keyEDown || keySpaceDown) && !isNPCDialogOpen() && !player.isSitting) {
           this.openDialog(npc, uiContainer);
         }
       } else {
@@ -502,10 +990,6 @@ export class NPCManager {
     }
   }
 
-  /**
-   * Look up an active NPC by ID and open its dialogue (or sleeping monologue).
-   * Used by World.js._triggerCurrentInteraction for both Keyboard & Android Touch!
-   */
   openDialogById(npcId) {
     const npc = this.npcs.find(n => !n.decorative && n.def?.id === npcId);
     if (!npc) return false;
@@ -538,7 +1022,7 @@ export class NPCManager {
   openDialog(npc, container) {
     this.activeNpc = npc;
 
-    // v13.0 Sleeping Parents -> warm solo Player monologue (does NOT wake parents!)
+    // 1. Sleeping Parents -> warm solo Player monologue (does NOT wake parents!)
     if (npc?.sleeping || npc?.def?.sleeping) {
       const id = npc.def?.id || 'npc_ibu';
       const pool = SLEEPING_PARENT_MONOLOGUES[id] || SLEEPING_PARENT_MONOLOGUES.npc_ibu;
@@ -552,8 +1036,25 @@ export class NPCManager {
       return;
     }
 
-    // Charming Stardew-style friendly micro-hop when greeted
-    if (npc?.body && this.scene?.tweens) {
+    // 2. v18.0 Commuting / Walking Canonical NPC -> flowing choice-less Street Greeting, then resume walking!
+    if (npc?.commuteState) {
+      npc.pausedForGreeting = true;
+      if (npc.body && this.scene?._player && typeof npc.body.setFlipX === 'function') {
+        npc.body.setFlipX(this.scene._player.x < npc.x);
+      }
+      const greeting = buildStreetGreeting(npc.def?.id, npc.def?.name, this._greetingCursor++);
+      showQuickDialogue({
+        ...greeting,
+        onClose: () => {
+          npc.pausedForGreeting = false;
+          this.activeNpc = null;
+        }
+      });
+      return;
+    }
+
+    // 3. Charming Stardew-style friendly micro-hop when greeted (skip hop if seated on bench!)
+    if (npc?.body && !npc.seatedBench && this.scene?.tweens) {
       const baseY = npc.y + (npc.idleState?.isChibi6 ? 3 : 4);
       this.scene.tweens.killTweensOf(npc.body);
       npc.body.y = baseY;

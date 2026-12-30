@@ -77,6 +77,7 @@ export class MapManager {
     this._mapObjects = [];   // generic displayObjects
     this._mapTweens = [];    // bobbing markers / animations owned by current map
     this._occluders = [];    // exterior buildings & tall trees that smoothly fade when player walks behind them
+    this._outdoorBenches = []; // v18.0 exterior benches on town_hub & kota_pusat (sitting slots + facing)
     this._colliderBodies = []; // physics rectangles
     this._colliderRects = [];  // pixel rects for player translation collision
     this._activeNpcDefs = [];
@@ -126,9 +127,9 @@ export class MapManager {
     const mapW = (layout.world?.widthTiles || 40) * tileSize;
     const mapH = (layout.world?.heightTiles || 24) * tileSize;
 
-    // v17.1 Exact clean binary zoom fractions (1.5x exterior / 1.25x interior) + roundPixels=false
-    // eliminates Phaser fractional-zoom scroll jitter/map vibration while keeping pixelArt NEAREST crisp!
-    const targetZoom = layout.type === 'interior' ? 1.25 : 1.5;
+    // v18.0 Exact INTEGER 2.0x zoom on 1280x720 framebuffer:
+    // Every 1x1 world texel maps to an EXACT 2x2 canvas pixel block -> 100% ZERO map/asset vibration!
+    const targetZoom = 2.0;
     this.scene.cameras.main.setZoom(targetZoom);
     this.scene.cameras.main.roundPixels = false;
 
@@ -145,7 +146,10 @@ export class MapManager {
     }
 
     if (this.scene._player) {
-      this.scene.cameras.main.startFollow(this.scene._player.sprite, false, 0.18, 0.18);
+      if (this.scene._player.isSitting) {
+        this.scene._player.standUp(this._colliderRects);
+      }
+      this.scene.cameras.main.startFollow(this.scene._player.sprite, false, 0.22, 0.22);
     }
 
     // Persist current map in store
@@ -254,6 +258,7 @@ export class MapManager {
     }
     this._mapObjects = [];
     this._occluders = [];
+    this._outdoorBenches = [];
 
     for (const body of this._colliderBodies) {
       if (body && !body.destroyed) {
@@ -1106,6 +1111,7 @@ export class MapManager {
       );
       const isHorizFence = (
         p.assetId === 'prop_pagar_parkir_h' ||
+        p.assetId === 'prop_pagar_sambung' ||
         p.assetId === 'prop_pagar_taman_kota' ||
         p.assetId === 'prop_pagar_danau' ||
         p.assetId === 'prop_pagar_kayu_panjang'
@@ -1115,6 +1121,61 @@ export class MapManager {
       const depth = isWalkableFloor ? -150 : (isHorizFence ? y - 14 : y);
       img.setOrigin(0.5, 1.0).setDepth(depth);
       this._mapObjects.push(img);
+
+      // v18.0 Register outdoor benches on town_hub & kota_pusat for Player & NPC sitting!
+      if (this.currentLayout?.type !== 'interior' && p.assetId?.startsWith('prop_bangku_')) {
+        const aid = p.assetId;
+        let facing = 'down';
+        if (aid.endsWith('_kanan')) facing = 'right';
+        else if (aid.endsWith('_kiri')) facing = 'left';
+        else if (aid.endsWith('_belakang')) facing = 'up';
+
+        const benchId = `bench_${this.currentMapId}_${this._outdoorBenches.length}`;
+        let slots, standPos, hitBox;
+        if (facing === 'right') {
+          slots = [
+            { x: x + 4, y: y - 24, depth: depth + 4 },
+            { x: x + 4, y: y - 4, depth: depth + 6 }
+          ];
+          standPos = { x: x + 28, y: y - 14 };
+          hitBox = { x: p.x - 0.3, y: p.y - 1.1, w: 1.8, h: 2.3 };
+        } else if (facing === 'left') {
+          slots = [
+            { x: x - 4, y: y - 24, depth: depth + 4 },
+            { x: x - 4, y: y - 4, depth: depth + 6 }
+          ];
+          standPos = { x: x - 28, y: y - 14 };
+          hitBox = { x: p.x - 0.5, y: p.y - 1.1, w: 1.8, h: 2.3 };
+        } else if (facing === 'up') {
+          // Backrest faces camera -> character sits behind backrest (depth = depth - 2) so wood slats wrap naturally in front!
+          slots = [
+            { x: x - 16, y: y - 5, depth: depth - 2 },
+            { x: x + 16, y: y - 5, depth: depth - 2 }
+          ];
+          standPos = { x, y: y + 18 };
+          hitBox = { x: p.x - 0.8, y: p.y - 0.5, w: 2.6, h: 1.7 };
+        } else {
+          slots = [
+            { x: x - 16, y: y - 4, depth: depth + 4 },
+            { x: x + 16, y: y - 4, depth: depth + 4 }
+          ];
+          standPos = { x, y: y + 18 };
+          hitBox = { x: p.x - 0.8, y: p.y - 0.5, w: 2.6, h: 1.7 };
+        }
+        this._outdoorBenches.push({
+          id: benchId,
+          assetId: aid,
+          tileX: p.x,
+          tileY: p.y,
+          x,
+          y,
+          depth,
+          facing,
+          slots,
+          standPos,
+          hitBox
+        });
+      }
 
       // Tall canopies & wide tall props (trees, PKL/UMKM tents, gazebos, park arch, buses, billboards) softly turn semi-transparent behind player
       if (!isWalkableFloor && (
@@ -1343,6 +1404,14 @@ export class MapManager {
       } else if (p.assetId === 'prop_pagar_parkir_h') {
         // Exact visual base collider so horizontal parking fence blocks BEFORE player overlaps it!
         this._addStaticBody(px, py - 14, 122, 22, p.assetId);
+      } else if (p.assetId === 'prop_pagar_sambung') {
+        this._addStaticBody(px, py - 14, 68, 22, p.assetId);
+      } else if (p.assetId === 'prop_planter_sudut') {
+        this._addStaticBody(px, py - 16, 62, 28, p.assetId);
+      } else if (p.assetId === 'prop_rak_sepeda_kota') {
+        this._addStaticBody(px, py - 20, 78, 34, p.assetId);
+      } else if (p.assetId === 'prop_peta_kota_sign') {
+        this._addStaticBody(px, py - 11, 44, 18, p.assetId);
       } else if (p.assetId === 'prop_pagar_parkir_v') {
         this._addStaticBody(px, py - 92, 20, 180, p.assetId);
       } else if (p.assetId === 'prop_pagar_taman_kota' || p.assetId === 'prop_pagar_danau') {
@@ -1373,8 +1442,13 @@ export class MapManager {
         this._addStaticBody(px, py - 14, 104, 24, p.assetId);
       } else if (p.assetId === 'prop_taman_bunga_batu') {
         this._addStaticBody(px, py - 14, 88, 24, p.assetId);
-      } else if (p.assetId === 'prop_bangku_kota' || p.assetId === 'prop_bangku_danau') {
+      } else if (p.assetId === 'prop_bangku_kota' || p.assetId === 'prop_bangku_danau' ||
+                 p.assetId === 'prop_bangku_kota_belakang' || p.assetId === 'prop_bangku_danau_belakang' ||
+                 p.assetId === 'prop_bangku_taman_hias') {
         this._addStaticBody(px, py - 11, 66, 20, p.assetId);
+      } else if (p.assetId === 'prop_bangku_kota_kanan' || p.assetId === 'prop_bangku_kota_kiri' ||
+                 p.assetId === 'prop_bangku_danau_kanan' || p.assetId === 'prop_bangku_danau_kiri') {
+        this._addStaticBody(px, py - 28, 24, 52, p.assetId);
       } else if (p.assetId === 'prop_vending_machine') {
         this._addStaticBody(px, py - 10, 36, 20, p.assetId);
       } else if (p.assetId === 'prop_papan_iklan_kota') {
@@ -1394,14 +1468,7 @@ export class MapManager {
   }
 
   _addStaticBody(cx, cy, w, h, name = '') {
-    const body = this.scene.add.rectangle(cx, cy, w, h);
-    this.scene.physics.add.existing(body, true);
-    if (this.scene._player?.sprite) {
-      this.scene.physics.add.collider(this.scene._player.sprite, body);
-    }
-    body.setVisible(false);
-    this._colliderBodies.push(body);
-    this._mapObjects.push(body);
+    // PlayerController uses pure-AABB `_colliderRects` directly (zero unused Arcade Physics allocations -> smoother 60 FPS!)
     this._colliderRects.push({
       x: cx - w / 2,
       y: cy - h / 2,
@@ -1411,6 +1478,10 @@ export class MapManager {
       cy,
       name
     });
+  }
+
+  getOutdoorBenches() {
+    return this._outdoorBenches || [];
   }
 
   getColliderRects() {
@@ -1558,13 +1629,13 @@ export class MapManager {
     const ambient = this._getAmbientNPCs(layout, clock);
     this._activeNpcDefs = scheduled;
     this._lastNpcScheduleSig = `${getMapNpcScheduleSignature(mapId, clock, options)}||${getAmbientCitizensSignature(mapId, clock)}`;
-    this.scene._npcManager.setNPCs([...scheduled, ...ambient]);
+    this.scene._npcManager.setNPCs([...scheduled, ...ambient], layout, this._outdoorBenches);
   }
 
   /**
    * Re-sync NPCs on the active map whenever in-game clock advances.
-   * Ensures canonical NPCs AND time-scheduled ambient citizens arrive/depart smoothly
-   * without disrupting an active dialogue box.
+   * On exterior maps (town_hub & kota_pusat), uses smooth walking arrival/departure diffing
+   * instead of abrupt pop-in/pop-out!
    */
   syncNPCsForTime() {
     if (!this.currentMapId || !this.scene._npcManager) return;
@@ -1576,16 +1647,36 @@ export class MapManager {
       const scheduled = getNPCsAtMap(this.currentMapId, clock, options);
       const ambient = this._getAmbientNPCs(this.currentLayout, clock);
       this._activeNpcDefs = scheduled;
-      this.scene._npcManager.setNPCs([...scheduled, ...ambient]);
+      if (typeof this.scene._npcManager.syncNPCs === 'function') {
+        this.scene._npcManager.syncNPCs([...scheduled, ...ambient], this.currentLayout, this._outdoorBenches);
+      } else {
+        this.scene._npcManager.setNPCs([...scheduled, ...ambient], this.currentLayout, this._outdoorBenches);
+      }
     }
   }
 
   // ── Interactables ─────────────────────────────────────────────────────────
 
   _registerInteractables(layout) {
-    this.scene._interactables = layout.interactables || [];
+    const base = [...(layout.interactables || [])];
+    // v18.0 Append exterior outdoor benches as interactive seats (town_hub & kota_pusat ONLY!)
+    if (layout?.type !== 'interior' && this._outdoorBenches.length > 0) {
+      for (const b of this._outdoorBenches) {
+        base.push({
+          id: b.id,
+          type: 'bench',
+          x: b.hitBox.x,
+          y: b.hitBox.y,
+          w: b.hitBox.w,
+          h: b.hitBox.h,
+          benchRef: b,
+          prompt: 'Tekan [E] Duduk di Bangku'
+        });
+      }
+    }
+    this.scene._interactables = base;
     if (this.scene._interactablesManager?.setInteractables) {
-      this.scene._interactablesManager.setInteractables(layout.interactables || []);
+      this.scene._interactablesManager.setInteractables(base);
     }
   }
 }

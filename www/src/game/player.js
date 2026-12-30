@@ -19,6 +19,7 @@ export class PlayerController {
     const gender = (rawGender === 'f' || rawGender === 'female') ? 'f' : 'm';
     const playerName = state?.character?.name || state?.playerName || 'Pemain';
     this.textureKey = gender === 'f' ? 'char_player_f_casual' : 'char_player_m_casual';
+    this.sitTextureKey = gender === 'f' ? 'char_player_f_sit' : 'char_player_m_sit';
 
     // Grounded 2-tone drop shadow at feet (visible on both dark asphalt & bright interior tiles)
     this.shadow = scene.add.ellipse(x, y, 24, 10, 0x160E0A, 0.46);
@@ -96,6 +97,12 @@ export class PlayerController {
     this._riderBounceTimer = 0;
     this.isMounted = false;
     this.isMounting = false;
+    this.isSitting = false;
+    this.activeBench = null;
+    this.activeSeatSlot = -1;
+    this._preSitPos = null;
+    this._sitLockUntil = 0;
+    this._sitBreathTimer = 0;
     this._motorFuelAccumulatorMs = 0;
     this._bikeUnderlay = null;
 
@@ -257,6 +264,79 @@ export class PlayerController {
     if (callback) callback();
   }
 
+  /**
+   * Seat the player cleanly onto an outdoor bench slot (v18.0: town_hub & kota_pusat ONLY).
+   * Uses dedicated male/female sitting spritesheets (`char_player_m_sit` / `char_player_f_sit`):
+   *   Frame 0 = Front (facing down), Frame 1 = Side Right (flipX for left), Frame 2 = Back (facing up).
+   */
+  sitOnBench(bench, slotIndex = 0) {
+    if (!bench || !Array.isArray(bench.slots) || bench.slots.length === 0) return false;
+    const slot = bench.slots[slotIndex] || bench.slots[0];
+    if (this.isMounted) this.dismount();
+    this.clearPath();
+
+    this._preSitPos = { x: this.sprite.x, y: this.sprite.y };
+    this.isSitting = true;
+    this.activeBench = bench;
+    this.activeSeatSlot = slotIndex;
+    this.facing = bench.facing || 'down';
+    this.vx = 0;
+    this.vy = 0;
+    this.moving = false;
+    this._sitLockUntil = Date.now() + 280;
+    this._sitBreathTimer = 0;
+
+    let sitFrame = 0;
+    let flipX = false;
+    if (this.facing === 'right') { sitFrame = 1; flipX = false; }
+    else if (this.facing === 'left') { sitFrame = 1; flipX = true; }
+    else if (this.facing === 'up') { sitFrame = 2; flipX = false; }
+
+    if (this.hasTexture && this.scene.textures.exists(this.sitTextureKey)) {
+      this.sprite.setTexture(this.sitTextureKey, sitFrame);
+      this.sprite.setFlipX(flipX);
+      this.sprite.setOrigin(0.5, 1.0);
+    }
+
+    this.sprite.setPosition(slot.x, slot.y);
+    this.sprite.setDepth(slot.depth ?? (slot.y + 2));
+    if (this.shadow) {
+      this.shadow.setPosition(slot.x, slot.y + 1);
+      this.shadow.setDepth((slot.depth ?? slot.y) - 2);
+      this.shadow.setAlpha(0.22);
+    }
+    this._updateIndicator();
+    return true;
+  }
+
+  /**
+   * Stand up safely from an outdoor bench, restoring standing sprite & ensuring zero collider overlap.
+   */
+  standUp(colliders = null) {
+    if (!this.isSitting) return false;
+    const targetPos = this._preSitPos || this.activeBench?.standPos || { x: this.sprite.x, y: this.sprite.y + 18 };
+    this.isSitting = false;
+    this.activeBench = null;
+    this.activeSeatSlot = -1;
+    this._preSitPos = null;
+    this.vx = 0;
+    this.vy = 0;
+    this.moving = false;
+
+    if (this.hasTexture && this.scene.textures.exists(this.textureKey)) {
+      this.sprite.setTexture(this.textureKey, 0);
+      this.sprite.setFlipX(false);
+      this.sprite.setScale(1, 1);
+    }
+
+    this.sprite.setPosition(targetPos.x, targetPos.y);
+    if (this.shadow) this.shadow.setAlpha(0.46);
+    const cols = colliders || this.scene?._mapManager?.getColliderRects?.() || [];
+    this.ensureSafePosition(cols);
+    this.syncVisuals();
+    return true;
+  }
+
   _updateVehicleAppearance(mounted) {
     const gender = this._store?.getState()?.character?.gender || 'm';
     const riderKey = gender === 'f' ? 'char_rider_f' : 'char_rider_m';
@@ -369,6 +449,18 @@ export class PlayerController {
     const joy = window.__LJ_MOBILE_INPUT__;
     const hasJoy = Boolean(joy && joy.active && (Math.abs(joy.dx) > 0.05 || Math.abs(joy.dy) > 0.05));
     const hasManual = up || down || left || right || hasJoy;
+
+    // While sitting on an outdoor bench: stay seated until player moves (after brief 280ms grace!)
+    if (this.isSitting) {
+      if (hasManual && Date.now() >= (this._sitLockUntil || 0)) {
+        this.standUp(colliders);
+      } else {
+        this.vx = 0;
+        this.vy = 0;
+        this.moving = false;
+        return;
+      }
+    }
 
     let effSpeed = this.speed;
     const st = this._store ? this._store.getState() : null;
@@ -652,6 +744,15 @@ export class PlayerController {
   _animate(delta) {
     if (!this.hasTexture) return;
     const safeDelta = Math.min(Math.max(delta || 0, 0), 100);
+
+    if (this.isSitting) {
+      // Gentle living breathing rhythm while sitting peacefully on an outdoor bench!
+      this._sitBreathTimer = (this._sitBreathTimer || 0) + safeDelta;
+      const bPhase = (this._sitBreathTimer % 1800) / 1800;
+      const bWave = 0.5 - 0.5 * Math.cos(bPhase * Math.PI * 2);
+      this.sprite.setScale(1.006 - bWave * 0.014, 0.996 + bWave * 0.024);
+      return;
+    }
 
     if (this.isMounted) {
       // v8.6 Crisp 2x Pixel Scooter Sheet (3 cols x 2 rows = 6 frames: row 0 normal, row 1 engine bounce)

@@ -45,7 +45,7 @@ html, body {
   display: flex !important;
   align-items: center !important;
   justify-content: center !important;
-  image-rendering: pixelated;
+  image-rendering: auto;
 }
 
 /* DOM UI Stage matches exact dynamic ultrawide logical width x 540h (100% edge-to-edge like Citampi!) */

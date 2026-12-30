@@ -48,7 +48,8 @@ import { pickActivityMoment } from '../../domain/activityMoments.js';
 import { NPC_REGISTRY, addAffinityPoints } from '../../domain/affinity.js';
 import { MapManager } from '../mapManager.js';
 import { showTimeSkip } from '../../ui/timeSkip.js';
-import { startDialogue, chooseOption, getDialogueState, closeDialogue } from '../../ui/dialogueBox.js';
+import { startDialogue, chooseOption, getDialogueState, closeDialogue, showQuickDialogue } from '../../ui/dialogueBox.js';
+import { buildStrangerBenchDialogue, buildKnownNpcBenchDialogue } from '../../domain/livingWorldDialogues.js';
 import { MissionFxManager } from '../effects/missionFx.js';
 import { createHotbar } from '../../ui/hotbar.js';
 import { changeEnergy, calculateActivityDrain, canPerformActivity, DEFAULT_ENERGY_CONFIG } from '../../domain/energy.js';
@@ -114,7 +115,21 @@ export class World extends Phaser.Scene {
     const tmpY = 10 * this._tileSize;
     this._player = new PlayerController(this, tmpX, tmpY, config);
     this.cameras.main.roundPixels = false;
-    this.cameras.main.startFollow(this._player.sprite, false, 0.18, 0.18);
+    this.cameras.main.startFollow(this._player.sprite, false, 0.22, 0.22);
+
+    // v18.0 Exact half-world-pixel (= 1.0 canvas pixel at integer zoom 2.0) camera snap in postupdate:
+    // Guarantees EVERY world texel maps to an exact 2x2 canvas block with ZERO walking vibration/glitch!
+    this._onPostUpdateSnap = () => {
+      const cam = this.cameras?.main;
+      if (!cam) return;
+      const z = cam.zoom || 2;
+      cam.scrollX = Math.round(cam.scrollX * z) / z;
+      cam.scrollY = Math.round(cam.scrollY * z) / z;
+    };
+    this.events.on('postupdate', this._onPostUpdateSnap);
+    this.events.once('shutdown', () => {
+      if (this._onPostUpdateSnap) this.events.off('postupdate', this._onPostUpdateSnap);
+    });
 
     // 2. NPC Manager (empty until map loads)
     this._npcManager = new NPCManager(this, []);
@@ -524,7 +539,7 @@ export class World extends Phaser.Scene {
         this._checkInteractables();
       }
       if (this._npcManager) {
-        this._npcManager.update(time, this._player);
+        this._npcManager.update(time, this._player, safeDelta);
       }
       if (this._guidanceArrow && (time - (this._lastGuidanceMs || 0) >= 120)) {
         this._lastGuidanceMs = time;
@@ -1145,9 +1160,10 @@ export class World extends Phaser.Scene {
     if (!this._promptText) return;
     const cam = this.cameras.main;
     const z = cam.zoom || 1;
-    const camW = cam.width || 960;
-    const camH = cam.height || 540;
-    const targetScreenY = camH - 86;
+    const camW = cam.width || 1280;
+    const camH = cam.height || 720;
+    const bottomMargin = Math.round(camH * (86 / 540));
+    const targetScreenY = camH - bottomMargin;
     const localY = camH / 2 + (targetScreenY - camH / 2) / z;
     this._promptText.setPosition(camW / 2, localY).setScale(1 / z);
   }
@@ -1591,6 +1607,10 @@ export class World extends Phaser.Scene {
   }
 
   _triggerCurrentInteraction() {
+    if (this._player?.isSitting) {
+      this._player.standUp(this._mapManager?.getColliderRects?.());
+      return;
+    }
     this._checkInteractables(true);
     const best = this._currentCandidateMeta;
     if (!best) return;
@@ -1612,13 +1632,20 @@ export class World extends Phaser.Scene {
       return;
     }
 
+    if (this._player?.isSitting) {
+      this._currentInteractable = null;
+      this._currentCandidateMeta = null;
+      this._positionPromptText();
+      this._promptText.setText('E / Gerak · Berdiri');
+      this._promptText.setVisible(true);
+      return;
+    }
+
     const px = this._player.x;
     const py = this._player.y;
     const facing = this._player.facing || 'down';
-    const camW = this.cameras.main.width || 960;
-    const camH = this.cameras.main.height || 540;
 
-    const npcs = this._mapManager?.getActiveNPCDefs?.() || [];
+    const npcs = this._npcManager?.getLiveInteractiveNPCs?.() || this._mapManager?.getActiveNPCDefs?.() || [];
     const store = this.game.registry.get('store');
     const tutorial = store?.getState()?.tutorial;
     const activeTargetId = tutorial?.active ? tutorial.targetId : null;
@@ -1649,6 +1676,53 @@ export class World extends Phaser.Scene {
     const uiContainer = document.getElementById('ui-container') || document.body;
     const store = this.game.registry.get('store');
     const config = this.cache.json.get('phase1config') || {};
+
+    // 0. Outdoor Bench Sitting (v18.0: town_hub & kota_pusat ONLY!)
+    if (int.type === 'bench' && int.benchRef && this._player) {
+      const bench = int.benchRef;
+      const occupants = this._npcManager?.getBenchOccupants?.(bench.id) || [];
+      const takenSlots = new Set(occupants.map(o => o.seatedSlotIdx));
+      let freeSlotIdx = -1;
+      if (occupants.length === 0) {
+        // Pick seat closest to player when bench is empty
+        const d0 = Math.hypot(bench.slots[0].x - this._player.x, bench.slots[0].y - this._player.y);
+        const d1 = bench.slots[1] ? Math.hypot(bench.slots[1].x - this._player.x, bench.slots[1].y - this._player.y) : Infinity;
+        freeSlotIdx = d1 < d0 ? 1 : 0;
+      } else {
+        for (let s = 0; s < bench.slots.length; s++) {
+          if (!takenSlots.has(s)) { freeSlotIdx = s; break; }
+        }
+      }
+      if (freeSlotIdx === -1) {
+        this.showPromptFeedback('Bangku ini sudah penuh diduduki warga.', 2200);
+        return;
+      }
+
+      const doSit = () => {
+        if (this._player.isMounted) {
+          this._player.dismount();
+          this._spawnParkedMotor(this._player.x, this._player.y + 10);
+        }
+        this._player.sitOnBench(bench, freeSlotIdx);
+      };
+
+      if (occupants.length === 0) {
+        doSit();
+      } else {
+        const occ = occupants[0];
+        this._benchDlgSeed = (this._benchDlgSeed || 0) + 1;
+        if (occ.decorative) {
+          // Unknown / decorative citizen -> clean PORTRAITLESS dialogue box only, then sit!
+          const dlg = buildStrangerBenchDialogue(occ.def, this._benchDlgSeed);
+          showQuickDialogue({ ...dlg, onClose: doSit });
+        } else {
+          // Known canonical NPC -> warm anime-portrait dialogue, then sit beside them!
+          const dlg = buildKnownNpcBenchDialogue(occ.def?.id, occ.def?.name, this._benchDlgSeed);
+          showQuickDialogue({ ...dlg, onClose: doSit });
+        }
+      }
+      return;
+    }
 
     // 1. Door / Exit transition
     if (int.type === 'door' || int.type === 'exit') {
@@ -2695,6 +2769,11 @@ export class World extends Phaser.Scene {
       }
     }
 
+    // If player is currently seated on an outdoor bench, stand up cleanly before click-to-move!
+    if (this._player.isSitting) {
+      this._player.standUp(this._mapManager?.getColliderRects?.());
+    }
+
     // Convert screen coordinates to world coordinates taking camera zoom & scroll into account
     const wp = this.cameras.main.getWorldPoint(pointer.x, pointer.y);
 
@@ -2720,9 +2799,10 @@ export class World extends Phaser.Scene {
   _findClickableAt(wx, wy) {
     const ts = this._tileSize || 32;
 
-    // 1. Check NPCs
+    // 1. Check NPCs (skip non-interactive decorative citizens)
     if (this._npcManager && this._npcManager.npcs) {
       for (const npc of this._npcManager.npcs) {
+        if (npc.decorative) continue;
         const dist = Math.hypot(wx - npc.x, wy - npc.y);
         if (dist < 32) {
           return {

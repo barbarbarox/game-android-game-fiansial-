@@ -1461,6 +1461,31 @@
       "assetId": "prop_jamur_merah",
       "x": 1.4,
       "y": 34.0
+    },
+    {
+      "assetId": "prop_bangku_danau_belakang",
+      "x": 29.8,
+      "y": 24.9
+    },
+    {
+      "assetId": "prop_bangku_danau_kanan",
+      "x": 20.6,
+      "y": 20.8
+    },
+    {
+      "assetId": "prop_bangku_danau_kiri",
+      "x": 38.4,
+      "y": 20.8
+    },
+    {
+      "assetId": "prop_bangku_danau",
+      "x": 28.4,
+      "y": 17.0
+    },
+    {
+      "assetId": "prop_bangku_kota_belakang",
+      "x": 45.2,
+      "y": 36.8
     }
   ],
   "powerLines": [

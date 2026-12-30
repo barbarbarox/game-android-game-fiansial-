@@ -23,16 +23,18 @@
   function updateUiScale() {
     const vw = window.innerWidth || 960;
     const vh = window.innerHeight || 540;
-    // Match logical height 540px exactly and expand logical width to fill 100% of any Android ratio (16:9..22:9)
-    const scale = vh / 540;
-    const logicalW = Math.max(720, Math.min(1440, Math.round(vw / Math.max(0.1, scale))));
-    document.documentElement.style.setProperty('--lj-ui-scale', String(scale));
-    document.documentElement.style.setProperty('--lj-ui-w', `${logicalW}px`);
+    // DOM UI stays locked to crisp 540h scale while Phaser framebuffer renders at 720h
+    // so exact integer 2.0x camera zoom eliminates ALL fractional-pixel map vibration!
+    const uiScale = vh / 540;
+    const uiW = Math.max(720, Math.min(1440, Math.round(vw / Math.max(0.1, uiScale))));
+    const phaserW = Math.max(960, Math.min(1920, Math.round(uiW * (720 / 540))));
+    document.documentElement.style.setProperty('--lj-ui-scale', String(uiScale));
+    document.documentElement.style.setProperty('--lj-ui-w', `${uiW}px`);
     if (typeof window.__LJ_RESIZE_VIEWPORT__ === 'function') {
-      window.__LJ_RESIZE_VIEWPORT__(logicalW, 540);
+      window.__LJ_RESIZE_VIEWPORT__(phaserW, 720);
     } else if (window.__GAME__?.scale?.resize) {
       try {
-        window.__GAME__.scale.resize(logicalW, 540);
+        window.__GAME__.scale.resize(phaserW, 720);
         window.__GAME__.scale.refresh();
       } catch (_) {}
     }
@@ -231,10 +233,13 @@
 
   function getContextAction(world) {
     if (!world) return null;
+    if (world._player?.isSitting) {
+      return { type: 'stand_up', label: 'Berdiri', icon: 'action' };
+    }
     // 1. Nearby interactive NPC in range
     const nearNpc = world._npcManager?.npcs?.find((n) => !n.decorative && n.inRange);
     if (nearNpc) {
-      return { type: 'npc', npc: nearNpc, label: 'Bicara', icon: 'talk' };
+      return { type: 'npc', npc: nearNpc, label: nearNpc.commuteState ? 'Sapa' : 'Bicara', icon: 'talk' };
     }
     // 2. Best interactable candidate tracked by World._checkInteractables()
     const cand = world._currentCandidateMeta;
@@ -245,7 +250,10 @@
       const t = cand.target;
       let label = 'Aksi';
       let icon = 'action';
-      if (t.type === 'door' || t.type === 'exit') {
+      if (t.type === 'bench') {
+        label = 'Duduk';
+        icon = 'action';
+      } else if (t.type === 'door' || t.type === 'exit') {
         label = t.type === 'exit' ? 'Keluar' : 'Masuk';
         icon = 'door';
       } else if (t.type === 'bus_stop') {
@@ -279,7 +287,9 @@
     if (!ctx) return;
 
     const uiContainer = document.getElementById('ui-container') || document.body;
-    if (ctx.type === 'npc') {
+    if (ctx.type === 'stand_up') {
+      world._player.standUp(world._mapManager?.getColliderRects?.());
+    } else if (ctx.type === 'npc') {
       world._npcManager.openDialog(ctx.npc, uiContainer);
     } else if (ctx.type === 'npc_meta') {
       const match = world._npcManager?.npcs?.find((n) => n.def?.id === ctx.target?.id);

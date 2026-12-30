@@ -70,8 +70,8 @@ export function findBestInteractionTarget(player, interactables = [], npcs = [],
   // 1. Evaluate NPCs (skip decorative ambient background characters)
   for (const npc of npcs) {
     if (npc.decorative) continue;
-    const nx = (npc.x !== undefined ? npc.x * 32 + 16 : npc.pixelX ?? 0);
-    const ny = (npc.y !== undefined ? npc.y * 32 + 24 : npc.pixelY ?? 0);
+    const nx = (npc.pixelX !== undefined ? npc.pixelX : (npc.x !== undefined ? npc.x * 32 + 16 : 0));
+    const ny = (npc.pixelY !== undefined ? npc.pixelY : (npc.y !== undefined ? npc.y * 32 + 24 : 0));
     const dist = Math.hypot(nx - px, ny - py);
     const maxRange = npc.sleeping ? (range + 30) : (range + 10);
 
@@ -82,13 +82,16 @@ export function findBestInteractionTarget(player, interactables = [], npcs = [],
       const score = dist - bonus + penalty;
 
       const name = npc.name || 'NPC';
+      const prompt = npc.sleeping
+        ? `E · Lihat ${name} (Sedang Tidur)`
+        : (npc.commuting ? `E · Sapa ${name}` : `E · Bicara dengan ${name}`);
       candidates.push({
         target: npc,
         entityType: 'npc',
         id: npc.id,
         score,
         dist,
-        prompt: npc.sleeping ? `E · Lihat ${name} (Sedang Tidur)` : `E · Bicara dengan ${name}`,
+        prompt,
         x: nx,
         y: ny
       });

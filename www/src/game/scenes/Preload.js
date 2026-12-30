@@ -153,6 +153,9 @@ export class Preload extends Phaser.Scene {
     this.load.image('prop_papan_iklan_kota', 'assets/props/prop_papan_iklan_kota.png');
     this.load.image('prop_pohon_kota', 'assets/props/prop_pohon_kota.png');
     this.load.image('prop_bangku_kota', 'assets/props/prop_bangku_kota.png');
+    this.load.image('prop_bangku_kota_kanan', 'assets/props/prop_bangku_kota_kanan.png');
+    this.load.image('prop_bangku_kota_kiri', 'assets/props/prop_bangku_kota_kiri.png');
+    this.load.image('prop_bangku_kota_belakang', 'assets/props/prop_bangku_kota_belakang.png');
     this.load.image('prop_tiang_listrik_kota', 'assets/props/prop_tiang_listrik_kota.png');
     this.load.image('prop_pagar_taman_kota', 'assets/props/prop_pagar_taman_kota.png');
     this.load.image('prop_bollard_kota', 'assets/props/prop_bollard_kota.png');
@@ -160,6 +163,13 @@ export class Preload extends Phaser.Scene {
     this.load.image('prop_lampu_taman_klasik', 'assets/props/prop_lampu_taman_klasik.png');
     this.load.image('prop_lampu_taman_ganda', 'assets/props/prop_lampu_taman_ganda.png');
     this.load.image('prop_bangku_danau', 'assets/props/prop_bangku_danau.png');
+    this.load.image('prop_bangku_danau_kanan', 'assets/props/prop_bangku_danau_kanan.png');
+    this.load.image('prop_bangku_danau_kiri', 'assets/props/prop_bangku_danau_kiri.png');
+    this.load.image('prop_bangku_danau_belakang', 'assets/props/prop_bangku_danau_belakang.png');
+    this.load.image('prop_rak_sepeda_kota', 'assets/props/prop_rak_sepeda_kota.png');
+    this.load.image('prop_peta_kota_sign', 'assets/props/prop_peta_kota_sign.png');
+    this.load.image('prop_pagar_sambung', 'assets/props/prop_pagar_sambung.png');
+    this.load.image('prop_planter_sudut', 'assets/props/prop_planter_sudut.png');
     this.load.image('prop_pagar_danau', 'assets/props/prop_pagar_danau.png');
     this.load.image('prop_plang_taman', 'assets/props/prop_plang_taman.png');
     this.load.image('prop_pohon_rindang_danau', 'assets/props/prop_pohon_rindang_danau.png');
@@ -465,9 +475,11 @@ export class Preload extends Phaser.Scene {
     this.load.image('item_mie_goreng', 'assets/items/item_mie_goreng.png');
     this.load.image('item_bakso', 'assets/items/item_bakso.png');
 
-    // v12.1 Anime Chibi Pixel Player 6x4 (24-frame 48x64) & 3x2 Rider (64x64) spritesheets
+    // v12.1 Anime Chibi Pixel Player 6x4 (24-frame 48x64), v18.0 Sitting (3-frame 48x64) & 3x2 Rider (64x64)
     this.load.spritesheet('char_player_m_casual', 'assets/characters/char_player_m_casual.png', { frameWidth: 48, frameHeight: 64 });
     this.load.spritesheet('char_player_f_casual', 'assets/characters/char_player_f_casual.png', { frameWidth: 48, frameHeight: 64 });
+    this.load.spritesheet('char_player_m_sit', 'assets/characters/char_player_m_sit.png', { frameWidth: 48, frameHeight: 64 });
+    this.load.spritesheet('char_player_f_sit', 'assets/characters/char_player_f_sit.png', { frameWidth: 48, frameHeight: 64 });
     this.load.spritesheet('char_rider_m', 'assets/characters/char_rider_m.png', { frameWidth: 64, frameHeight: 64 });
     this.load.spritesheet('char_rider_f', 'assets/characters/char_rider_f.png', { frameWidth: 64, frameHeight: 64 });
     this.load.image('icon_motor', 'assets/icons/icon_motor.png');
@@ -518,6 +530,24 @@ export class Preload extends Phaser.Scene {
     this.load.spritesheet('npc_warga_ojol', 'assets/npcs/npc_warga_ojol.png', npcChibiCfg);
     this.load.spritesheet('npc_warga_musisi_indie', 'assets/npcs/npc_warga_musisi_indie.png', npcChibiCfg);
     this.load.spritesheet('npc_warga_wanita_karier', 'assets/npcs/npc_warga_wanita_karier.png', npcChibiCfg);
+
+    // v18.0 Companion 3-Frame NPC Action Sheets (Walk Left, Walk Right, Seated Pose — 144x64)
+    const npcActionKeys = [
+      'npc_ibu', 'npc_ayah', 'npc_budi', 'npc_budi_v6', 'npc_siti',
+      'npc_penjual_kantin', 'npc_kasir_minimarket', 'npc_penjaga_kosmetik',
+      'npc_petugas_spbu', 'npc_penjaga_game', 'npc_pak_anto', 'npc_coach_tegar',
+      'npc_ustadz_farhan', 'npc_bu_ratna', 'npc_pak_hendra', 'npc_kak_nadia',
+      'npc_siswa_1', 'npc_siswa_2', 'npc_siswa_3', 'npc_siswa_4', 'npc_siswa_5', 'npc_siswa_6',
+      'npc_warga_bapak_peci', 'npc_warga_ibu_mukena', 'npc_warga_pemuda_koko',
+      'npc_warga_ibu_belanja', 'npc_warga_bapak_belanja', 'npc_warga_gym_pria',
+      'npc_warga_gym_wanita', 'npc_warga_remaja_gamer', 'npc_warga_mahasiswi',
+      'npc_warga_pekerja', 'npc_warga_pemuda_trendy', 'npc_warga_hijab_pastel',
+      'npc_warga_anak_kampung', 'npc_warga_cewek_sporty', 'npc_warga_nenek',
+      'npc_warga_ojol', 'npc_warga_musisi_indie', 'npc_warga_wanita_karier'
+    ];
+    for (const nk of npcActionKeys) {
+      this.load.spritesheet(`${nk}_act`, `assets/npcs/actions/${nk}_act.png`, npcChibiCfg);
+    }
 
     // v8 Dual-District Exterior Terrain Plates (loaded ONCE each -> saves ~12 MB VRAM!)
     this.load.image('terrain_plate_hub_v8', 'assets/terrain/terrain_plate_hub_v8.png');

@@ -26,8 +26,16 @@ export class MainMenu extends Phaser.Scene {
   }
 
   create() {
-    const { width, height } = this.scale;
-    this._lastMenuW = width;
+    const rawW = this.scale.width || 1280;
+    const rawH = this.scale.height || 720;
+    const uiZoom = rawH / 540;
+    const width = Math.round(rawW / uiZoom);
+    const height = 540;
+    this._uiWidth = width;
+    this.cameras.main.setZoom(uiZoom);
+    this.cameras.main.centerOn(width / 2, height / 2);
+
+    this._lastMenuW = rawW;
     this._buttons = [];
     this._selectedIndex = 0;
     this._motes = [];
@@ -56,7 +64,7 @@ export class MainMenu extends Phaser.Scene {
     const meta = this.cache.json.get('meta') || {
       gameTitle: 'Life Journey',
       subtitle: 'Simulasi Kehidupan, Kemampuan & Literasi Finansial',
-      version: '10.5'
+      version: '18.0'
     };
 
     this._createScenicBackground(width, height);
@@ -67,7 +75,7 @@ export class MainMenu extends Phaser.Scene {
     const verBg = this.add.rectangle(width - 12, height - 10, 212, 20, 0x4E3018, 0.72)
       .setOrigin(1, 1).setStrokeStyle(1, 0xD8B074, 0.8).setDepth(19);
     verBg.setVisible(true);
-    this.add.text(width - 20, height - 14, 'v17.1 · Life Journey — Kampung Halaman & Pusat Kota', {
+    this.add.text(width - 20, height - 14, 'v18.0 · Life Journey — Kampung Halaman & Pusat Kota', {
       font: 'bold 10px "Silkscreen", monospace',
       fill: '#FFF5DC',
     }).setOrigin(1, 1).setDepth(20);
@@ -85,7 +93,7 @@ export class MainMenu extends Phaser.Scene {
     const dt = Math.min(delta || 16, 100) / 1000;
     for (const c of this._clouds) {
       c.gfx.x += c.speed * dt;
-      if (c.gfx.x > (this.scale.width || 960) + 100) c.gfx.x = -120;
+      if (c.gfx.x > (this._uiWidth || 960) + 100) c.gfx.x = -120;
     }
     for (const m of this._motes) {
       m.dot.x = m.bx + Math.sin(sec * m.sx + m.px) * 16;

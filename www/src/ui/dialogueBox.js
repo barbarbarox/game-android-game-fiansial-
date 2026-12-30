@@ -585,11 +585,11 @@ function displayNode(nodeId) {
   const npcName = NPC_REGISTRY[cid]?.name || currentDialogue.npcName || 'NPC';
 
   if (activeSpeaker === 'player') {
-    nameplate.textContent = playerName;
+    nameplate.textContent = node.speakerName || playerName;
     nameplate.className = 'dialogue-nameplate side-player';
     setActiveSpeakerVisual('player');
   } else {
-    nameplate.textContent = npcName;
+    nameplate.textContent = node.speakerName || npcName;
     nameplate.className = 'dialogue-nameplate side-npc';
     setActiveSpeakerVisual('npc');
   }
@@ -1147,7 +1147,9 @@ export async function startDialogue(dialogueOrId, npcId = null, onClose = null, 
     if (playerPlaceholder) playerPlaceholder.classList.add('hidden');
   }
 
-  // Restore normal two-portrait & quick-action controls (in case previous was a solo player monologue)
+  // Restore normal two-portrait & quick-action controls (in case previous was a solo/box-only dialogue)
+  const playerWrap = document.getElementById('dlg-player-portrait');
+  if (playerWrap) playerWrap.classList.remove('hidden');
   const npcWrap = document.getElementById('dlg-npc-portrait');
   if (npcWrap) npcWrap.classList.remove('hidden');
   const chatBtn = document.getElementById('dlg-btn-chat');
@@ -1190,6 +1192,8 @@ export function closeDialogue() {
   const drawer = document.getElementById('dlg-gift-drawer');
   if (drawer) drawer.classList.add('hidden');
 
+  const playerWrap = document.getElementById('dlg-player-portrait');
+  if (playerWrap) playerWrap.classList.remove('hidden');
   const npcWrap = document.getElementById('dlg-npc-portrait');
   if (npcWrap) npcWrap.classList.remove('hidden');
   const chatBtn = document.getElementById('dlg-btn-chat');
@@ -1250,6 +1254,8 @@ export function showPlayerMonologue(lines, options = {}) {
   if (hotbar) hotbar.style.display = 'none';
 
   // Spotlight ONLY player portrait; hide NPC portrait, affinity pill, chat & gift controls
+  const playerWrap = document.getElementById('dlg-player-portrait');
+  if (playerWrap) playerWrap.classList.remove('hidden');
   const npcWrap = document.getElementById('dlg-npc-portrait');
   if (npcWrap) npcWrap.classList.add('hidden');
   const pill = document.getElementById('dlg-affinity-pill');
@@ -1273,6 +1279,107 @@ export function showPlayerMonologue(lines, options = {}) {
     playerImg.src = resolveExpressionSrc(playerPortraitSrc, expr);
     playerImg.classList.remove('hidden');
     if (playerPlaceholder) playerPlaceholder.classList.add('hidden');
+  }
+
+  dialogueContainer.classList.remove('hidden');
+  dialogueContainer.classList.add('visible');
+
+  displayNode('start');
+  return true;
+}
+
+/**
+ * Show a flowing, choice-less quick dialogue (v18.0):
+ *  - Street Greetings with walking canonical NPCs (`showNpcPortrait: true`)
+ *  - Shared Bench exchanges with known NPCs (`showNpcPortrait: true`)
+ *  - Shared Bench exchanges with unknown/decorative citizens (`showNpcPortrait: false`,
+ *    showing ONLY the clean dialogue box with ZERO NPC/portrait clutter!).
+ */
+export function showQuickDialogue(options = {}) {
+  ensureDialogueDOM();
+  const rawLines = Array.isArray(options.lines) ? options.lines.filter(l => l && l.text) : [];
+  if (rawLines.length === 0) {
+    if (typeof options.onClose === 'function') options.onClose();
+    return false;
+  }
+
+  const showNpcPortrait = options.showNpcPortrait !== false;
+  const cid = resolveCanonicalNpcId(options.npcId || '');
+  const meta = cid ? NPC_REGISTRY[cid] : null;
+  const resolvedNpcName = options.npcName || meta?.name || 'Warga';
+
+  const nodes = {};
+  rawLines.forEach((line, i) => {
+    const id = i === 0 ? 'start' : `qline_${i}`;
+    nodes[id] = {
+      id,
+      speaker: line.speaker || 'npc',
+      speakerName: line.speakerName || (line.speaker === 'player' ? undefined : resolvedNpcName),
+      text: line.text,
+      expression: line.expression || 'happy',
+      playerExpression: line.playerExpression || 'happy',
+      skipTimeGreeting: true,
+      next: i + 1 < rawLines.length ? `qline_${i + 1}` : null
+    };
+  });
+
+  currentDialogue = {
+    id: '__quick_dialogue__',
+    npcId: showNpcPortrait ? cid : '',
+    npcName: resolvedNpcName,
+    nodes
+  };
+  currentNpcId = showNpcPortrait ? cid : '';
+  onDialogueClose = typeof options.onClose === 'function' ? options.onClose : null;
+
+  const hotbar = document.getElementById('hud-hotbar');
+  if (hotbar) hotbar.style.display = 'none';
+
+  const playerWrap = document.getElementById('dlg-player-portrait');
+  const npcWrap = document.getElementById('dlg-npc-portrait');
+  const pill = document.getElementById('dlg-affinity-pill');
+  const chatBtn = document.getElementById('dlg-btn-chat');
+  const giftBtn = document.getElementById('dlg-btn-gift');
+
+  if (chatBtn) chatBtn.classList.add('hidden');
+  if (giftBtn) giftBtn.classList.add('hidden');
+
+  const store = getStore();
+  const state = store?.getState?.() || {};
+  const isFemale = state.character?.gender === 'f' || state.character?.gender === 'female';
+  const playerPortraitSrc = isFemale ? 'assets/portraits/portrait_player_f.webp' : 'assets/portraits/portrait_player_m.webp';
+
+  if (showNpcPortrait && meta?.portrait) {
+    if (playerWrap) playerWrap.classList.remove('hidden');
+    if (npcWrap) npcWrap.classList.remove('hidden');
+    basePlayerPortraitSrc = playerPortraitSrc;
+    baseNpcPortraitSrc = meta.portrait;
+    currentPlayerExpression = 'neutral';
+    currentNpcExpression = 'neutral';
+
+    const playerImg = document.querySelector('#dlg-player-portrait .portrait-img');
+    const playerPlaceholder = document.querySelector('#dlg-player-portrait .portrait-img-placeholder');
+    if (playerImg) {
+      playerImg.src = resolveExpressionSrc(playerPortraitSrc, 'happy');
+      playerImg.classList.remove('hidden');
+      if (playerPlaceholder) playerPlaceholder.classList.add('hidden');
+    }
+
+    const npcImg = document.querySelector('#dlg-npc-portrait .portrait-img');
+    const npcPlaceholder = document.querySelector('#dlg-npc-portrait .portrait-img-placeholder');
+    if (npcImg) {
+      npcImg.src = resolveExpressionSrc(meta.portrait, 'happy');
+      npcImg.classList.remove('hidden');
+      if (npcPlaceholder) npcPlaceholder.classList.add('hidden');
+    }
+    updateAffinityBadge();
+  } else {
+    // Unknown / Decorative Citizen NPC: clean dialogue box ONLY (ZERO portraits!)
+    if (playerWrap) playerWrap.classList.add('hidden');
+    if (npcWrap) npcWrap.classList.add('hidden');
+    if (pill) pill.classList.add('hidden');
+    basePlayerPortraitSrc = '';
+    baseNpcPortraitSrc = '';
   }
 
   dialogueContainer.classList.remove('hidden');

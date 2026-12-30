@@ -77,6 +77,48 @@ const KOTA_PUSAT_CAT_ROUTES = [
   }
 ];
 
+// v18.0 Sidewalk Passersby: non-interactive citizens strolling cleanly past buildings without stopping!
+const PASSERBY_CITIZEN_POOL = [
+  'npc_warga_pemuda_trendy',
+  'npc_warga_hijab_pastel',
+  'npc_warga_cewek_sporty',
+  'npc_warga_pekerja',
+  'npc_warga_mahasiswi',
+  'npc_warga_wanita_karier',
+  'npc_warga_musisi_indie',
+  'npc_warga_ibu_belanja',
+  'npc_warga_bapak_belanja',
+  'npc_warga_ojol',
+  'npc_warga_remaja_gamer',
+  'npc_warga_nenek'
+];
+
+const TOWN_HUB_PASSERBY_ROUTES = [
+  // Main commercial boulevard sidewalk (west road edge -> past School/Warung/Klinik/MiniMart/Kosmetik -> east edge)
+  { points: [[1.0, 11.8], [14.0, 11.8], [31.5, 11.8], [46.0, 11.8], [58.8, 12.6]] },
+  // Reverse commercial boulevard lower sidewalk
+  { points: [[58.8, 14.2], [43.0, 14.2], [26.0, 14.2], [11.0, 14.2], [1.0, 14.2]] },
+  // Alun-Alun north promenade -> east side -> south lane
+  { points: [[19.5, 17.2], [30.0, 17.2], [39.5, 17.2], [40.2, 26.2], [58.8, 37.2]] },
+  // South neighborhood street (from behind Masjid/Home past Gym & Pixel Arena to east edge)
+  { points: [[1.4, 26.2], [16.5, 26.2], [21.0, 26.2], [34.5, 37.4], [58.8, 37.4]] }
+];
+
+const KOTA_PUSAT_PASSERBY_ROUTES = [
+  // North Elevated Ruko Kuliner Terrace (alley west -> past Kopi/Bakery/Ramen/Resto -> alley east)
+  { points: [[28.2, 12.4], [28.2, 19.2], [40.0, 19.2], [51.6, 19.2], [51.6, 12.4]] },
+  // Main Avenue South Sidewalk (west edge -> past Halte Bus -> Bank Kota -> Bioskop/Hotel -> east edge)
+  { points: [[1.2, 30.8], [18.0, 30.8], [42.0, 30.8], [68.0, 30.8], [94.6, 30.8]] },
+  // Main Avenue Reverse Sidewalk (east -> west)
+  { points: [[94.6, 31.8], [74.0, 31.8], [48.0, 31.8], [22.0, 31.8], [1.2, 31.8]] },
+  // Lakeside UMKM Promenade & Taman Danau East Trail (entering park gate -> around lake -> south lane)
+  { points: [[4.4, 39.6], [15.5, 39.6], [24.2, 39.6], [24.2, 55.6], [11.5, 55.8], [4.4, 55.6]] },
+  // South Residential Boulevard (Rumah Kos -> Taman Air Mancur -> Apartemen -> Hotel -> east edge)
+  { points: [[31.5, 52.8], [48.0, 52.8], [64.0, 52.8], [80.0, 52.8], [94.6, 52.8]] },
+  // Central Commercial Plaza Sidewalk (past Bank Kota -> south toward Taman Air Mancur -> west)
+  { points: [[61.8, 38.4], [48.0, 38.4], [34.5, 38.4], [34.5, 52.6], [58.0, 52.6]] }
+];
+
 export class AmbientLifeSystem {
   constructor(scene) {
     this.scene = scene;
@@ -84,6 +126,7 @@ export class AmbientLifeSystem {
     this._butterflies = [];
     this._hearts = [];
     this._waterGlints = [];
+    this._passersby = [];
     this._iceCreamVendor = null;
     this._isExterior = false;
     this._lastUpdateMs = 0;
@@ -102,6 +145,7 @@ export class AmbientLifeSystem {
     this._spawnButterflies(layout, ts);
     this._spawnLakeGlints(layout, ts);
     this._spawnIceCreamVendor(layout, ts);
+    this._spawnPassersby(layout, ts);
   }
 
   _spawnCats(layout, ts) {
@@ -290,6 +334,153 @@ export class AmbientLifeSystem {
     };
   }
 
+  /**
+   * v18.0 Spawn decorative sidewalk passersby who stroll continuously past buildings
+   * from one edge/door to the other without stopping permanently, cycling outfits naturally!
+   */
+  _spawnPassersby(layout, ts) {
+    const routes = layout.id === 'kota_pusat'
+      ? KOTA_PUSAT_PASSERBY_ROUTES
+      : (layout.id === 'town_hub' ? TOWN_HUB_PASSERBY_ROUTES : []);
+    if (routes.length === 0) return;
+
+    const availableKeys = PASSERBY_CITIZEN_POOL.filter(k => this.scene.textures.exists(k));
+    if (availableKeys.length === 0) return;
+
+    for (let i = 0; i < routes.length; i++) {
+      const rPts = routes[i].points.map(([tx, ty]) => ({ x: tx * ts, y: ty * ts }));
+      const baseKey = availableKeys[(i * 3 + Math.floor(Math.random() * availableKeys.length)) % availableKeys.length];
+      const actKey = this.scene.textures.exists(`${baseKey}_act`) ? `${baseKey}_act` : null;
+
+      // Distribute initial progress along route so passersby are immediately visible strolling naturally!
+      const startSeg = i % Math.max(1, rPts.length - 1);
+      const frac = 0.2 + ((i * 0.27) % 0.6);
+      const p0 = rPts[startSeg];
+      const p1 = rPts[startSeg + 1] || p0;
+      const sx = p0.x + (p1.x - p0.x) * frac;
+      const sy = p0.y + (p1.y - p0.y) * frac;
+
+      const shadow = this.scene.add.ellipse(sx, sy + 2, 22, 9, 0x160E0A, 0.36);
+      shadow.setDepth(sy + 11);
+
+      const sprite = this.scene.add.sprite(sx, sy + 3, baseKey, 0);
+      sprite.setOrigin(0.5, 1.0);
+      sprite.setDepth(sy + 12);
+
+      this._passersby.push({
+        sprite,
+        shadow,
+        baseKey,
+        actKey,
+        availableKeys,
+        points: rPts,
+        targetIdx: startSeg + 1,
+        reverse: false,
+        speed: 40 + (i % 3) * 6 + Math.random() * 6,
+        animTimer: Math.random() * 160,
+        animStep: 0,
+        facingLeft: false,
+        cooldownMs: 0
+      });
+    }
+  }
+
+  _updatePassersby(dt, dtSec, hours, scrollX, scrollY, camW, camH) {
+    if (this._passersby.length === 0) return;
+    // Fewer passersby late at night (23:00–05:00) for realistic town atmosphere
+    const isLateNight = hours >= 23.0 || hours < 5.0;
+
+    for (let i = 0; i < this._passersby.length; i++) {
+      const pb = this._passersby[i];
+      if (!pb.sprite || pb.sprite.destroyed) continue;
+
+      if (isLateNight && i >= 2) {
+        pb.sprite.setVisible(false);
+        pb.shadow.setVisible(false);
+        continue;
+      }
+
+      if (pb.cooldownMs > 0) {
+        pb.cooldownMs -= dt;
+        pb.sprite.setVisible(false);
+        pb.shadow.setVisible(false);
+        continue;
+      }
+
+      const target = pb.points[pb.targetIdx];
+      if (!target) continue;
+
+      const dx = target.x - pb.sprite.x;
+      const dy = target.y - (pb.sprite.y - 3);
+      const dist = Math.hypot(dx, dy);
+      const step = pb.speed * dtSec;
+
+      if (dist <= Math.max(4, step * 1.15)) {
+        pb.sprite.x = target.x;
+        pb.sprite.y = target.y + 3;
+        pb.targetIdx += pb.reverse ? -1 : 1;
+
+        // Reached end of sidewalk route (map edge / alley / door): cycle to a fresh citizen & walk back!
+        if (pb.targetIdx >= pb.points.length || pb.targetIdx < 0) {
+          pb.reverse = !pb.reverse;
+          pb.targetIdx = pb.reverse ? (pb.points.length - 2) : 1;
+          const startPt = pb.reverse ? pb.points[pb.points.length - 1] : pb.points[0];
+          pb.sprite.setPosition(startPt.x, startPt.y + 3);
+          const nextKey = pb.availableKeys[Math.floor(Math.random() * pb.availableKeys.length)];
+          pb.baseKey = nextKey;
+          pb.actKey = this.scene.textures.exists(`${nextKey}_act`) ? `${nextKey}_act` : null;
+          pb.sprite.setTexture(pb.baseKey, 0);
+          pb.cooldownMs = 1800 + Math.random() * 3400; // brief natural gap before next passerby enters
+          pb.sprite.setVisible(false);
+          pb.shadow.setVisible(false);
+          continue;
+        }
+      } else {
+        pb.sprite.x += (dx / dist) * step;
+        pb.sprite.y += (dy / dist) * step;
+        if (Math.abs(dx) > 1.2) {
+          pb.facingLeft = dx < 0;
+          pb.sprite.setFlipX(pb.facingLeft);
+        }
+
+        // Smooth 4-beat walking stride using companion `<key>_act` walk frames!
+        pb.animTimer += dt;
+        if (pb.animTimer >= 165) {
+          pb.animTimer = 0;
+          pb.animStep = (pb.animStep + 1) % 4;
+          if (pb.actKey) {
+            if (pb.animStep === 0) pb.sprite.setTexture(pb.actKey, 0);
+            else if (pb.animStep === 2) pb.sprite.setTexture(pb.actKey, 1);
+            else pb.sprite.setTexture(pb.baseKey, 0);
+          }
+        }
+      }
+
+      // Smooth fade at route endpoints so passersby never pop into/out of existence!
+      const startPt = pb.points[0];
+      const endPt = pb.points[pb.points.length - 1];
+      const edgeDist = Math.min(
+        Math.hypot(pb.sprite.x - startPt.x, (pb.sprite.y - 3) - startPt.y),
+        Math.hypot(pb.sprite.x - endPt.x, (pb.sprite.y - 3) - endPt.y)
+      );
+      const fadeAlpha = edgeDist < 36 ? Math.max(0.1, edgeDist / 36) : 1.0;
+
+      const sx = pb.sprite.x;
+      const sy = pb.sprite.y - 3;
+      const onScreen = sx >= scrollX - 64 && sx <= scrollX + camW + 64 &&
+                       sy >= scrollY - 64 && sy <= scrollY + camH + 64;
+      pb.sprite.setVisible(onScreen);
+      pb.shadow.setVisible(onScreen);
+      if (onScreen) {
+        pb.sprite.setAlpha(fadeAlpha);
+        pb.sprite.setDepth(sy + 12);
+        pb.shadow.setPosition(sx, sy + 2);
+        pb.shadow.setDepth(sy + 11);
+        pb.shadow.setAlpha(0.36 * fadeAlpha);
+      }
+    }
+  }
+
   _updateLakeGlints(elapsedMs, isNight, scrollX, scrollY, camW, camH) {
     if (this._waterGlints.length === 0) return;
     const sec = elapsedMs * 0.001;
@@ -409,10 +600,11 @@ export class AmbientLifeSystem {
     const hours = (((timeOfDay ?? 480) / 60) % 24 + 24) % 24;
 
     const cam = this.scene.cameras.main;
-    const scrollX = cam?.scrollX || 0;
-    const scrollY = cam?.scrollY || 0;
-    const camW = cam?.width || 960;
-    const camH = cam?.height || 540;
+    const wv = cam?.worldView;
+    const scrollX = wv ? wv.left : (cam?.scrollX || 0);
+    const scrollY = wv ? wv.top : (cam?.scrollY || 0);
+    const camW = wv ? wv.width : (cam?.width || 1280);
+    const camH = wv ? wv.height : (cam?.height || 720);
     const pl = this.scene._player?.sprite;
     const plX = pl ? pl.x : -9999;
     const plY = pl ? pl.y : -9999;
@@ -587,12 +779,18 @@ export class AmbientLifeSystem {
       }
     }
 
-    // 4. Update Organic Lake Water Shimmer Glints & Random Lakeside Ice-Cream Vendor
+    // 4. Update Organic Lake Water Shimmer Glints, Random Lakeside Ice-Cream Vendor & Sidewalk Passersby!
     this._updateLakeGlints(elapsedMs, isNight, scrollX, scrollY, camW, camH);
     this._updateIceCreamVendor(dt, dtSec, hours, meta, scrollX, scrollY, camW, camH);
+    this._updatePassersby(dt, dtSec, hours, scrollX, scrollY, camW, camH);
   }
 
   _clear() {
+    for (const pb of this._passersby || []) {
+      if (pb.sprite && !pb.sprite.destroyed) pb.sprite.destroy();
+      if (pb.shadow && !pb.shadow.destroyed) pb.shadow.destroy();
+    }
+    this._passersby = [];
     for (const c of this._cats) {
       if (c.sprite && !c.sprite.destroyed) c.sprite.destroy();
       if (c.shadow && !c.shadow.destroyed) c.shadow.destroy();
