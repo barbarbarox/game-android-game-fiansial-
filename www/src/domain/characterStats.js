@@ -193,7 +193,7 @@ export function getAverageStat(stats) {
 export function getEffectiveMaxEnergy(stats, housingId = 'rumah_ortu') {
   const s = normalizeStats(stats);
   const strBonus = Math.max(0, Math.floor((s.kekuatan - 20) / 10) * 2);
-  const housingBonus = housingId === 'apartemen_studio' ? 15 : (housingId === 'kos_eksklusif' ? 5 : 0);
+  const housingBonus = housingId === 'rumah_impian' ? 20 : (housingId === 'apartemen_studio' ? 15 : (housingId === 'kos_eksklusif' ? 5 : 0));
   return 100 + Math.min(20, strBonus) + housingBonus;
 }
 

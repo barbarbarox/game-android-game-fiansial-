@@ -18,8 +18,11 @@ import { normalizeAcademics } from '../domain/academics.js';
 import { normalizeEquipment } from '../domain/equipment.js';
 import { normalizeUmkm } from '../domain/umkm.js';
 import { normalizeBank } from '../domain/bank.js';
+import { normalizeOwnership } from '../domain/homeOwnership.js';
+import { normalizeFestivals } from '../domain/festivals.js';
+import { syncEndgameMissions } from '../domain/endgameMissions.js';
 
-export const SCHEMA_VERSION = 8;
+export const SCHEMA_VERSION = 9;
 
 /** Whitelist of allowed top-level keys and their types. */
 export const SAVE_SCHEMA = {
@@ -64,7 +67,10 @@ export const SAVE_SCHEMA = {
   // v25.0 / Schema v8 fields (Equipment, UMKM Taman Danau & Bank Kota)
   equipment: { type: 'object', required: false },
   umkm: { type: 'object', required: false },
-  bank: { type: 'object', required: false }
+  bank: { type: 'object', required: false },
+  // v26.0 / Schema v9 fields (Dream Home Ownership & Annual Festivals)
+  ownership: { type: 'object', required: false },
+  festivals: { type: 'object', required: false }
 };
 
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
@@ -246,6 +252,8 @@ export function migrateSave(data) {
   clean.equipment = normalizeEquipment(clean.equipment);
   clean.umkm = normalizeUmkm(clean.umkm);
   clean.bank = normalizeBank(clean.bank);
+  clean.ownership = normalizeOwnership(clean.ownership);
+  clean.festivals = normalizeFestivals(clean.festivals);
 
   // v14.0 Ensure Post-SMA saves automatically have missions M8-M13 available
   if (clean.lifeStage.stage === 'post_sma' && Array.isArray(clean.missions)) {
@@ -261,6 +269,7 @@ export function migrateSave(data) {
     for (const pm of postSmaDefaults) {
       if (!ids.has(pm.id)) clean.missions.push(pm);
     }
+    clean.missions = syncEndgameMissions(clean).missions;
   }
 
   return clean;

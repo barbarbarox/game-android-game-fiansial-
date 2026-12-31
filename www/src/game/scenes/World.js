@@ -19,9 +19,13 @@ import { createWardrobeModal, closeWardrobeModal } from '../../ui/wardrobeModal.
 import { createAcademicsModal, closeAcademicsModal } from '../../ui/academicsModal.js';
 import { openServiceModal, closeServiceModal } from '../../ui/equipmentShopModal.js';
 import { openMiniGame, closeMiniGameModal } from '../../ui/miniGames.js';
+import { openEndgameModal, closeEndgameModal } from '../../ui/endgameModal.js';
 import { recordAcademicActivity, canAttendSeminar, recordSeminarAttended } from '../../domain/academics.js';
 import { getEquipmentStatMultipliers } from '../../domain/equipment.js';
 import { settleMonthlyBank, repayLoan } from '../../domain/bank.js';
+import { getSalaryMultiplierForRank } from '../../domain/promotion.js';
+import { normalizeOwnership, payKprInstallment } from '../../domain/homeOwnership.js';
+import { syncEndgameMissions } from '../../domain/endgameMissions.js';
 import { createDecisionModal, closeDecisionModal, isDecisionModalOpen } from '../../ui/decisionDialog.js';
 import { showActivityMomentModal, closeActivityMomentModal, isActivityMomentOpen } from '../../ui/activityMomentModal.js';
 import { showMonthlyReportModal, closeMonthlyReportModal } from '../../ui/monthlyReportModal.js';
@@ -266,6 +270,9 @@ export class World extends Phaser.Scene {
             container: uiHost,
             onFeedback: (msg, dur) => this.showPromptFeedback(msg, dur)
           });
+        } else if (['promosi', 'rumah', 'festival'].includes(p)) {
+          const uiHost = document.getElementById('ui-container') || document.body;
+          openEndgameModal(store, { container: uiHost, initialTab: p });
         }
       };
       document.addEventListener('lj:openPanel', this._onOpenPanelEvent);
@@ -856,6 +863,24 @@ export class World extends Phaser.Scene {
             shiftsThisMonth: 0,
             classesThisMonth: 0
           };
+
+          // 4. v26.0 Monthly KPR Dream Home Installment (when owned via KPR)
+          const ownState = normalizeOwnership(cur.ownership);
+          if (ownState.owned && ownState.kprRemaining > 0) {
+            const kprAmt = Math.min(ownState.kprRemaining, ownState.kprMonthlyPayment || 500000);
+            const kRes = payMonthlyBill(
+              kprAmt,
+              () => createRentEntry(clk.day, ev.newMonth, kprAmt, 'Cicilan KPR Rumah Impian', clk.timeOfDay || 360),
+              'Cicilan KPR Rumah Impian'
+            );
+            if (kRes.paid) {
+              updates.ownership = payKprInstallment(ownState, kprAmt).ownership;
+            }
+          }
+
+          // 5. v26.0 Sync long-term missions M14–M20 automatically
+          const mRes = syncEndgameMissions({ ...cur, ...updates, ledger });
+          updates.missions = mRes.missions;
         }
 
         if (ledger !== cur.ledger) {
@@ -2186,8 +2211,11 @@ export class World extends Phaser.Scene {
             const latest = store.getState();
             const clkNow = latest.clock || clk;
             const mgTip = mgRes?.bonusCash || 0;
-            const totalPay = job.shiftPay + (bonusRes.bonusAmount || 0) + hendraBonus + laptopBonus + mgTip;
+            const rankMult = isPartTime ? 1.0 : getSalaryMultiplierForRank(latest.career?.rankLevel || 0);
+            const rankedShiftPay = Math.round(job.shiftPay * rankMult);
+            const totalPay = rankedShiftPay + (bonusRes.bonusAmount || 0) + hendraBonus + laptopBonus + mgTip;
             const payTags = [];
+            if (rankMult > 1) payTags.push(`Pangkat ${latest.career?.rankLabel || ''} ×${rankMult.toFixed(2)}`);
             if (bonusRes.applied) payTags.push('+20% Berkah Kerja');
             if (hendraBonus > 0) payTags.push(`+${Math.round(hendraRate * 100)}% HR Pak Hendra`);
             if (laptopBonus > 0) payTags.push('Laptop Pro');
@@ -2907,6 +2935,7 @@ export class World extends Phaser.Scene {
     closeAcademicsModal();
     closeServiceModal();
     closeMiniGameModal();
+    closeEndgameModal();
     this.scene.stop('World');
     this.scene.start('MainMenu');
   }

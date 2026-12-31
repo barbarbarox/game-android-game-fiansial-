@@ -834,7 +834,14 @@ export function openSmartphoneMenu(container, store, options = {}) {
       M10: { hint: 'Kerjakan shift di Kantor atau ikuti sesi kuliah di Kampus sampai total 6×.', app: 'karier', btn: 'Cek Progres' },
       M11: { hint: 'Pastikan kas/tabungan cukup saat tanggal 1 tiba agar sewa hunian lunas otomatis.', app: 'karier', btn: 'Cek Hunian' },
       M12: { hint: 'Kumpulkan saldo tabungan minimal Rp2.000.000 sebagai dana darurat mandiri.', app: 'tabungan', btn: 'Cek Tabungan' },
-      M13: { hint: 'Penuhi syarat kemandirian Pasca-SMA lalu buka Bab 5 di aplikasi Karier & Kos.', app: 'karier', btn: 'Cek Tonggak' }
+      M13: { hint: 'Penuhi syarat kemandirian Pasca-SMA lalu buka Bab 5 di aplikasi Karier & Kos.', app: 'karier', btn: 'Cek Tonggak' },
+      M14: { hint: 'Selesaikan Skripsi 100% & Wisuda Sarjana dengan predikat Cumlaude di Universitas Barox.', app: 'karier', btn: 'Buka Portal' },
+      M15: { hint: 'Kerjakan shift kerja & tingkatkan stat untuk promosi Staff/Senior PT Barox Jaya.', app: 'karier', btn: 'Cek Promosi' },
+      M16: { hint: 'Capai puncak jabatan Manager PT Barox Jaya (24 shift & avg stat 55).', app: 'karier', btn: 'Cek Promosi' },
+      M17: { hint: 'Sewa & kelola Booth UMKM Mandiri di Taman Danau hingga omzet Rp1.000.000.', app: 'karier', btn: 'UMKM Mandiri' },
+      M18: { hint: 'Kembangkan portofolio Investasi & Deposito Bank Kota hingga Rp10.000.000.', app: 'investasi', btn: 'Investasi' },
+      M19: { hint: 'Rayakan minimal 2 Festival Tahunan (Agustus, Oktober, atau Ramadhan/Lebaran).', app: 'karier', btn: 'Cek Festival' },
+      M20: { hint: 'Beli Rumah Impian (Tunai / KPR) agar bebas sewa bulanan selamanya!', app: 'karier', btn: 'Rumah Impian' }
     };
 
     // Progress Header Hero Card
@@ -1897,7 +1904,10 @@ export function openSmartphoneMenu(container, store, options = {}) {
     for (const [panel, lbl] of [
       ['equipment', '🛒 Peralatan'],
       ['bank_kota', '🏦 Bank Kota'],
-      ['umkm_booth', '🏪 UMKM Mandiri']
+      ['umkm_booth', '🏪 UMKM Mandiri'],
+      ['promosi', '🚀 Promosi'],
+      ['rumah', '🏡 Rumah Impian'],
+      ['festival', '🎉 Festival']
     ]) {
       const b = document.createElement('button');
       b.type = 'button';

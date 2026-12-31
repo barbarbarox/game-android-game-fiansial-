@@ -7,6 +7,7 @@
  */
 
 import { normalizeStats } from './characterStats.js';
+import { getSalaryMultiplierForRank, getRankByLevel } from './promotion.js';
 
 export const COLLEGE_TIERS = [
   {
@@ -136,6 +137,8 @@ export function createCareerState() {
     shiftsThisMonth: 0,
     classesAttended: 0,
     classesThisMonth: 0,
+    rankLevel: 0,
+    rankLabel: 'Junior',
     lastSalaryMonth: 0,
     lastTuitionPaidMonth: 0,
     tuitionOverdue: false
@@ -145,9 +148,12 @@ export function createCareerState() {
 export function normalizeCareer(raw) {
   const def = createCareerState();
   if (!raw || typeof raw !== 'object') return def;
+  const rankLevel = Math.max(0, Math.min(3, Math.round(raw.rankLevel || 0)));
   return {
     ...def,
     ...raw,
+    rankLevel,
+    rankLabel: getRankByLevel(rankLevel).label,
     shiftsCompleted: Math.max(0, Math.round(raw.shiftsCompleted || 0)),
     shiftsThisMonth: Math.max(0, Math.round(raw.shiftsThisMonth || 0)),
     classesAttended: Math.max(0, Math.round(raw.classesAttended || 0)),
@@ -168,7 +174,8 @@ export function computeMonthlyBaseSalary(careerState) {
   const job = FULL_TIME_JOBS.find(j => j.id === c.jobId);
   if (!job) return { amount: 0, tier: 'none', shifts: c.shiftsThisMonth, required: REQUIRED_MONTHLY_SHIFTS, job: null, message: '' };
 
-  const fullBase = Math.round(job.monthlySalary * BASE_SALARY_RATIO);
+  const rankMult = getSalaryMultiplierForRank(c.rankLevel);
+  const fullBase = Math.round(job.monthlySalary * BASE_SALARY_RATIO * rankMult);
   if (c.shiftsThisMonth >= REQUIRED_MONTHLY_SHIFTS) {
     return {
       amount: fullBase,

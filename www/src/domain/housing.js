@@ -70,6 +70,22 @@ export const HOUSING_OPTIONS = [
     smaOnly: false,
     facilities: ['Studio Modern + AC', 'Dapur Pribadi (Masak Hemat)', 'Sofa & Pemandangan Kota', 'Fresh Morning (+15% Stat, +15 Max Energi)'],
     description: 'Hunian apartemen premium dengan fasilitas lengkap, dapur sendiri, dan lingkungan yang mendongkrak produktivitas.'
+  },
+  {
+    id: 'rumah_impian',
+    name: 'Rumah Impian Pribadi',
+    tier: 'Milik Sendiri',
+    monthlyRent: 0,
+    mapId: 'apartemen',
+    sleepRecoveryPercent: 100,
+    statBonusRate: 0.20,
+    maxEnergyBonus: 20,
+    hasPrivateKitchen: true,
+    morningAppearanceBonus: 2,
+    smaOnly: false,
+    ownedOnly: true,
+    facilities: ['Bebas Sewa Permanen!', 'Tema Kamar Kustom', 'Dapur Pribadi', 'Puncak Kenyamanan (+20% Stat, +20 Max Energi)'],
+    description: 'Rumah pribadi hasil kerja keras & disiplin finansial — tanpa tagihan sewa selamanya!'
   }
 ];
 
@@ -102,5 +118,5 @@ export function getHousingInfo(housingStateOrId) {
 }
 
 export function getPostSmaHousingOptions() {
-  return HOUSING_OPTIONS.filter(h => !h.smaOnly);
+  return HOUSING_OPTIONS.filter(h => !h.smaOnly && !h.ownedOnly);
 }
