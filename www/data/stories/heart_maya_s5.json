@@ -1,0 +1,93 @@
+{
+  "id": "heart_maya_s5",
+  "number": "Side-Story · Mbak Maya ♥5",
+  "title": "Mbak Maya & Jebakan Tren Skincare Overpriced",
+  "bgm": "story_warm",
+  "completionRewards": {
+    "stats": {
+      "penampilan": 5,
+      "finansial": 4
+    },
+    "affinity": {
+      "npc_mbak_maya": 25
+    },
+    "flag": {
+      "key": "maya_heart5_done",
+      "value": true
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "image": "assets/stories/intro_kosmetik_{gender}.webp",
+      "camera": "zoom_in_slow",
+      "speaker": "Mbak Maya",
+      "speakerType": "npc",
+      "text": "Eh {player}, pas banget kamu mampir! Tadi Mbak baru aja nolak tawaran distributor serum 'viral' seharga setengah juta per botol buat dipajang di Toko Cantik."
+    },
+    {
+      "id": "b2",
+      "image": "assets/stories/intro_kosmetik_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Wah, padahal kalau barang viral biasanya langsung laku keras ya, Mbak Maya? Kenapa malah ditolak?"
+    },
+    {
+      "id": "b3",
+      "image": "assets/stories/intro_kosmetik_{gender}.webp",
+      "camera": "pan_left",
+      "speaker": "Mbak Maya",
+      "speakerType": "npc",
+      "text": "Dulu waktu baru merintis, Mbak sendiri pernah kalap beli skincare mahal demi kelihatan 'glow up' sampai uang belanja mingguan ludes—eh kulitnya malah iritasi! Mbak lihat komposisi serum viral tadi biasa aja, cuma menang kemasan mewah. Mbak nggak tega jual barang kemahalan ke anak-anak sekolah dan warga kampung."
+    },
+    {
+      "id": "b4",
+      "image": "assets/stories/intro_kosmetik_{gender}.webp",
+      "speaker": "Mbak Maya",
+      "speakerType": "npc",
+      "text": "Menurut kamu, {player}, kunci percaya diri dan tampil rapi yang sehat itu gimana sih?",
+      "choices": [
+        {
+          "text": "\"Pakai produk dasar yang aman sesuai anggaran, rutin jaga kebersihan, dan cukup istirahat!\"",
+          "effects": {
+            "stats": {
+              "penampilan": 3,
+              "finansial": 3
+            },
+            "affinity": {
+              "npc_mbak_maya": 20
+            }
+          },
+          "reply": {
+            "speaker": "Mbak Maya",
+            "text": "Seratus persen setuju!! Merawat diri itu bentuk sayang sama tubuh sendiri, bukan ajang pamer botol mahal sampai bikin dompet tipis!"
+          }
+        },
+        {
+          "text": "\"Mulai dari senyum ramah, sikap sopan, dan pakaian bersih rapi setiap hari!\"",
+          "effects": {
+            "stats": {
+              "penampilan": 3,
+              "komunikasi": 3
+            },
+            "affinity": {
+              "npc_mbak_maya": 20
+            }
+          },
+          "reply": {
+            "speaker": "Mbak Maya",
+            "text": "Ih bener banget! Aura positif sama tutur kata hangat tuh skincare paling ampuh yang nggak ada duanya!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "image": "assets/stories/intro_kosmetik_{gender}.webp",
+      "camera": "zoom_out_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Mbak Maya menyelipkan kartu Member Cantik Prioritas ke tanganmu sambil tersenyum ceria. Kini kamu resmi mendapat Diskon 10% di Toko Cantik Kosmetik (naik ke 15% di Tahap 7)!"
+    }
+  ]
+}

@@ -4,8 +4,31 @@
   "npcName": "Mbak Maya",
   "portrait": "assets/portraits/portrait_penjaga_kosmetik.webp",
   "contextNodes": [
-    { "lifeStage": "post_sma", "nodeId": "start_post_sma" },
-    { "maps": ["toko_kosmetik"], "nodeId": "start" }
+    {
+      "lifeStage": "post_sma",
+      "minAffinityStage": 7,
+      "nodeId": "start_bestie_post"
+    },
+    {
+      "maps": [
+        "toko_kosmetik"
+      ],
+      "times": [
+        "sore",
+        "malam"
+      ],
+      "nodeId": "start_sore"
+    },
+    {
+      "lifeStage": "post_sma",
+      "nodeId": "start_post_sma"
+    },
+    {
+      "maps": [
+        "toko_kosmetik"
+      ],
+      "nodeId": "start"
+    }
   ],
   "timeGreetings": {
     "pagi": "Halooo {player}! Pagi-pagi udah seger aja nih!",
@@ -28,6 +51,16 @@
       "text": "Rawat diri itu nggak harus punya sepuluh botol mahal kok. Sabun cuci muka yang cocok, pelembab tipis, sama tidur cukup udah bikin wajah kelihatan cerah banget.",
       "expression": "proud",
       "playerExpression": "happy"
+    },
+    {
+      "text": "Minggu ini banyak mahasiswi Universitas Barox mampir cari tabir surya tahan keringat—katanya taman sungai kampus itu teduh tapi siang hari tetap silau banget!",
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Jangan lupa bersihin wajah pelan-pelan habis naik motor ya, {player}. Debu jalan raya itu kecil-kecil tapi paling rajin bikin kulit kusam.",
+      "expression": "thinking",
+      "playerExpression": "happy"
     }
   ],
   "nodes": {
@@ -45,34 +78,77 @@
         {
           "text": "Lihat katalog produk Toko Cantik dong, Mbak Maya.",
           "badge": "Katalog",
-          "showIf": { "maps": ["toko_kosmetik"] },
+          "showIf": {
+            "maps": [
+              "toko_kosmetik"
+            ]
+          },
           "next": null,
-          "effects": [{ "type": "open_shop", "shopId": "toko_kosmetik" }]
+          "effects": [
+            {
+              "type": "open_shop",
+              "shopId": "toko_kosmetik"
+            }
+          ]
         },
         {
           "text": "Ambil paket Lip Balm & Sunscreen Remaja dong, Mbak.",
           "badge": "Rp25.000 · Perawatan",
-          "showIf": { "maps": ["toko_kosmetik"] },
-          "requires": { "minCash": 25000 },
+          "showIf": {
+            "maps": [
+              "toko_kosmetik"
+            ]
+          },
+          "requires": {
+            "minCash": 25000
+          },
           "disabledReason": "Kas belum cukup (Rp25.000)",
           "next": "buy_skincare",
           "effects": [
-            { "type": "ledger_expense", "categoryId": "perawatanDiri", "amount": 25000, "description": "Beli lip balm & sunscreen remaja" },
-            { "type": "add_stats", "gains": { "penampilan": 2 } },
-            { "type": "start_activity", "activityId": "konsultasi_skincare" }
+            {
+              "type": "ledger_expense",
+              "categoryId": "perawatanDiri",
+              "amount": 25000,
+              "description": "Beli lip balm & sunscreen remaja"
+            },
+            {
+              "type": "add_stats",
+              "gains": {
+                "penampilan": 2
+              }
+            },
+            {
+              "type": "start_activity",
+              "activityId": "konsultasi_skincare"
+            }
           ]
         },
         {
           "text": "Boleh coba tester pelembab kulit dulu, Mbak?",
           "badge": "Gratis · 1×/Hari",
-          "showIf": { "maps": ["toko_kosmetik"] },
+          "showIf": {
+            "maps": [
+              "toko_kosmetik"
+            ]
+          },
           "next": "test_product",
-          "effects": [{ "type": "start_activity", "activityId": "tester_skincare" }]
+          "effects": [
+            {
+              "type": "start_activity",
+              "activityId": "tester_skincare"
+            }
+          ]
         },
         {
           "text": "Mbak Maya, aku lagi libur sekolah—boleh bantu rapihin etalase sama bungkus pesanan?",
           "badge": "+Rp30.000 · 90 Mnt · Akhir Pekan",
-          "showIf": { "maps": ["toko_kosmetik"], "weekend": true, "canWeekendHelp": true },
+          "showIf": {
+            "maps": [
+              "toko_kosmetik"
+            ],
+            "weekend": true,
+            "canWeekendHelp": true
+          },
           "next": "weekend_help_done",
           "effects": [
             {
@@ -81,7 +157,10 @@
               "minutes": 90,
               "title": "Bantu Mbak Maya Rapikan Etalase Butik",
               "description": "Kerja bantu akhir pekan di Toko Cantik",
-              "stats": { "penampilan": 2, "komunikasi": 1 },
+              "stats": {
+                "penampilan": 2,
+                "komunikasi": 1
+              },
               "npcId": "npc_mbak_maya",
               "affinityPoints": 6
             }
@@ -89,9 +168,28 @@
         },
         {
           "text": "Dulu Mbak Maya gimana ceritanya sampai bisa buka butik secantik ini di kampung?",
-          "showIf": { "minAffinityStage": 5 },
+          "showIf": {
+            "minAffinityStage": 5
+          },
           "next": "stage5_story",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_mbak_maya", "points": 8 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_mbak_maya",
+              "points": 8
+            }
+          ]
+        },
+        {
+          "text": "Bagi tips rawat diri yang hemat kantong pelajar dong, Mbak!",
+          "next": "budget_beauty_tips",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_mbak_maya",
+              "points": 6
+            }
+          ]
         },
         {
           "text": "Cuma lihat-lihat etalase dulu ya, Mbak!",
@@ -110,22 +208,70 @@
         {
           "text": "Lihat katalog produk Toko Cantik dong, Mbak.",
           "badge": "Katalog",
-          "showIf": { "maps": ["toko_kosmetik"] },
+          "showIf": {
+            "maps": [
+              "toko_kosmetik"
+            ]
+          },
           "next": null,
-          "effects": [{ "type": "open_shop", "shopId": "toko_kosmetik" }]
+          "effects": [
+            {
+              "type": "open_shop",
+              "shopId": "toko_kosmetik"
+            }
+          ]
         },
         {
           "text": "Bagi tips tampil rapi & percaya diri buat dunia kerja dong, Mbak Maya!",
           "next": "post_sma_tips",
           "effects": [
-            { "type": "add_affinity", "npcId": "npc_mbak_maya", "points": 7 },
-            { "type": "add_stats", "gains": { "penampilan": 1 } }
+            {
+              "type": "add_affinity",
+              "npcId": "npc_mbak_maya",
+              "points": 7
+            },
+            {
+              "type": "add_stats",
+              "gains": {
+                "penampilan": 1
+              }
+            }
           ]
         },
         {
           "text": "Mbak dulu waktu merintis butik ini pernah diremehkan orang nggak?",
-          "showIf": { "minAffinityStage": 5 },
+          "showIf": {
+            "minAffinityStage": 5
+          },
           "next": "stage5_story"
+        },
+        {
+          "text": "Tips tampil rapi buat kuliah di Universitas Barox dong, Mbak!",
+          "showIf": {
+            "pathway": "kuliah"
+          },
+          "next": "campus_glow_tips",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_mbak_maya",
+              "points": 7
+            }
+          ]
+        },
+        {
+          "text": "Tips biar tetap segar seharian kerja di kantor dong, Mbak!",
+          "showIf": {
+            "pathway": "kerja"
+          },
+          "next": "office_glow_tips",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_mbak_maya",
+              "points": 7
+            }
+          ]
         },
         {
           "text": "Mampir nyapa sebentar aja Mbak, nanti balik lagi!",
@@ -177,6 +323,172 @@
       "id": "just_browsing",
       "speaker": "npc",
       "text": "Santai aja, keliling lihat-lihat dulu! Kalau bingung soal jenis kulit tinggal tanya Mbak Maya ya.",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    "start_sore": {
+      "id": "start_sore",
+      "speaker": "npc",
+      "prependTimeGreeting": true,
+      "text": "Habis aktivitas seharian di luar, pasti kulit kerasa kena debu sama panas ya, {player}? Mau lihat katalog produk atau konsultasi perawatan ringan?",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Lihat katalog Toko Cantik dong, Mbak Maya.",
+          "badge": "Katalog",
+          "showIf": {
+            "maps": [
+              "toko_kosmetik"
+            ]
+          },
+          "next": null,
+          "effects": [
+            {
+              "type": "open_shop",
+              "shopId": "toko_kosmetik"
+            }
+          ]
+        },
+        {
+          "text": "Gimana rahasia tampil rapi tapi tetap hemat buat pelajar?",
+          "next": "budget_beauty_tips",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_mbak_maya",
+              "points": 7
+            },
+            {
+              "type": "add_stats",
+              "gains": {
+                "penampilan": 1
+              }
+            }
+          ]
+        },
+        {
+          "text": "Gimana kabar Toko Cantik setelah Mbak tolak serum mahal kemarin?",
+          "showIf": {
+            "flag": "maya_heart5_done"
+          },
+          "next": "heart5_followup",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_mbak_maya",
+              "points": 7
+            }
+          ]
+        },
+        {
+          "text": "Mampir nyapa sebentar aja ya, Mbak!",
+          "next": "just_browsing"
+        }
+      ]
+    },
+    "start_bestie_post": {
+      "id": "start_bestie_post",
+      "speaker": "npc",
+      "prependTimeGreeting": true,
+      "text": "Ya ampun {player}, makin bersinar aja auramu sekarang! Sebagai Member Cantik Prioritas, diskon sahabat 15% kamu selalu aktif ya di kasir Mbak Maya!",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Belanja perawatan pakai diskon sahabat dong, Mbak!",
+          "badge": "Katalog VIP",
+          "showIf": {
+            "maps": [
+              "toko_kosmetik"
+            ]
+          },
+          "next": null,
+          "effects": [
+            {
+              "type": "open_shop",
+              "shopId": "toko_kosmetik"
+            }
+          ]
+        },
+        {
+          "text": "Lagi kuliah di Universitas Barox nih Mbak, butuh tips tampil segar pagi-pagi!",
+          "showIf": {
+            "pathway": "kuliah"
+          },
+          "next": "campus_glow_tips",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_mbak_maya",
+              "points": 7
+            }
+          ]
+        },
+        {
+          "text": "Lagi kerja di kantor nih Mbak, mau cari perawatan biar nggak kelihatan capek.",
+          "showIf": {
+            "pathway": "kerja"
+          },
+          "next": "office_glow_tips",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_mbak_maya",
+              "points": 7
+            }
+          ]
+        },
+        {
+          "text": "Gimana kabar toko setelah Mbak tolak produk overpriced kemarin?",
+          "showIf": {
+            "flag": "maya_heart5_done"
+          },
+          "next": "heart5_followup"
+        },
+        {
+          "text": "Makasih banyak Mbak Maya, aku pamit dulu ya!",
+          "next": "bye_bestie"
+        }
+      ]
+    },
+    "budget_beauty_tips": {
+      "id": "budget_beauty_tips",
+      "speaker": "npc",
+      "text": "Cukup tiga langkah dasar: cuci muka lembut pagi-malam, pelembab secukupnya, dan sunscreen sebelum keluar rumah. Hemat di dompet, tapi hasilnya jauh lebih sehat daripada ikut-ikutan tren mahal!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "heart5_followup": {
+      "id": "heart5_followup",
+      "speaker": "npc",
+      "text": "Alhamdulillah makin banyak langganan tetap, {player}! Ibu-ibu sampai mahasiswi pada bilang paling tenang belanja di sini karena Mbak selalu jujur kasih rekomendasi sesuai anggaran.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "campus_glow_tips": {
+      "id": "campus_glow_tips",
+      "speaker": "npc",
+      "text": "Buat anak Universitas Barox yang sering pindah gedung dari Fakultas ke Perpus, jangan lupa bawa tisu wajah sama lip balm di tas! Plus jas almamater yang rapi bikin kesanmu makin keren.",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    "office_glow_tips": {
+      "id": "office_glow_tips",
+      "speaker": "npc",
+      "text": "Ruangan ber-AC kantor itu diam-diam bikin kulit kering lho! Minum air putih yang cukup sama pakai pelembab ringan sebelum berangkat shift dijamin bikin wajah tetap fresh sampai sore.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "bye_bestie": {
+      "id": "bye_bestie",
+      "speaker": "npc",
+      "text": "Hati-hati di jalan ya {player}! Tetap jaga kesehatan dan percaya diri, kamu pasti bersinar!",
       "next": null,
       "expression": "happy",
       "playerExpression": "happy"

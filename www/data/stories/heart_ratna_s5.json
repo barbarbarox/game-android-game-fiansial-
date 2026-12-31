@@ -1,0 +1,93 @@
+{
+  "id": "heart_ratna_s5",
+  "number": "Side-Story · Bu Ratna ♥5",
+  "title": "Tiga Kamar Pertama: Kisah Bu Ratna Merintis Kos",
+  "bgm": "story_warm",
+  "completionRewards": {
+    "stats": {
+      "finansial": 5,
+      "komunikasi": 3
+    },
+    "affinity": {
+      "npc_bu_ratna": 25
+    },
+    "flag": {
+      "key": "ratna_heart5_done",
+      "value": true
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "image": "assets/stories/ch4_pusat_kota_{gender}.webp",
+      "camera": "zoom_in_slow",
+      "speaker": "Bu Ratna",
+      "speakerType": "npc",
+      "text": "Eh {player}, sini duduk sebentar di teras. Ibu lagi beresin map lama terus nemu foto rumah kos ini lima belas tahun lalu — lihat deh, dulu cuma tiga kamar kecil berdinding papan lho!"
+    },
+    {
+      "id": "b2",
+      "image": "assets/stories/ch4_pusat_kota_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Seriusan, Bu Ratna?! Nggak nyangka banget sekarang bisa jadi gedung kos tiga lantai sekaligus pengelola apartemen serapi ini!"
+    },
+    {
+      "id": "b3",
+      "image": "assets/stories/ch3_scene2_newchapter_{gender}.webp",
+      "camera": "pan_left",
+      "speaker": "Bu Ratna",
+      "speakerType": "npc",
+      "text": "Dulu almarhum Bapak cuma mewariskan tanah sempit dan pesan satu kalimat: 'Kalau kelola uang, pisahkan uang dapur dari uang perbaikan rumah.' Setiap uang sewa masuk, Ibu tahan diri nggak beli barang mewah — 40% langsung Ibu tabung buat renovasi satu kamar demi satu kamar."
+    },
+    {
+      "id": "b4",
+      "image": "assets/stories/ch4_pusat_kota_{gender}.webp",
+      "speaker": "Bu Ratna",
+      "speakerType": "npc",
+      "text": "Menurutmu, {player}, apa yang bikin penghuni betah bertahun-tahun di sebuah tempat rantau?",
+      "choices": [
+        {
+          "text": "\"Aturan sewa yang jelas dan adil, tapi pemiliknya peduli seperti keluarga sendiri.\"",
+          "effects": {
+            "stats": {
+              "finansial": 3,
+              "komunikasi": 3
+            },
+            "affinity": {
+              "npc_bu_ratna": 20
+            }
+          },
+          "reply": {
+            "speaker": "Bu Ratna",
+            "text": "Aduh, pas banget sama isi hati Ibu! Tegas soal tanggal bayar itu biar sama-sama belajar tanggung jawab, tapi di luar itu kalian semua sudah Ibu anggap anak sendiri di kota."
+          }
+        },
+        {
+          "text": "\"Kebersihan yang dijaga bareng-bareng dan suasana tenang buat istirahat pulang kerja.\"",
+          "effects": {
+            "stats": {
+              "kerjaTim": 3,
+              "penampilan": 3
+            },
+            "affinity": {
+              "npc_bu_ratna": 20
+            }
+          },
+          "reply": {
+            "speaker": "Bu Ratna",
+            "text": "Betul sekali! Kamar yang bersih dan tenang bikin energi besok pagi balik penuh. Penghuni teladan seperti kamu bikin hati Ibu selalu adem!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "image": "assets/stories/ch4_pusat_kota_{gender}.webp",
+      "camera": "zoom_out_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Bu Ratna menutup album foto tuanya dengan mata berbinar hangat. Sebagai Penghuni Teladan, kamu resmi mendapat Diskon Sewa Hunian 5% setiap bulan (dan naik ke 10% di Tahap 7)!"
+    }
+  ]
+}

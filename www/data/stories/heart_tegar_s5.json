@@ -46,7 +46,31 @@
       "image": "assets/stories/intro_gym_{gender}.webp",
       "speaker": "Coach Tegar",
       "speakerType": "npc",
-      "text": "Ingat ini baik-baik, {player}: melatih otot sama melatih tabungan itu ilmunya PERSIS SAMA — nggak ada yang instan dalam semalam, tapi kebiasaan kecil yang konsisten bakal bikin kamu tak terhentikan!"
+      "text": "Ingat ini baik-baik, {player}: melatih otot sama melatih tabungan itu ilmunya PERSIS SAMA — nggak ada yang instan dalam semalam, tapi kebiasaan kecil yang konsisten bakal bikin kamu tak terhentikan!",
+      "choices": [
+        {
+          "text": "\"Siap Coach! Aku mau terapkan prinsip konsisten sedikit demi sedikit itu di tabungan & latihan!\"",
+          "effects": {
+            "stats": { "finansial": 3, "kekuatan": 2 },
+            "affinity": { "npc_coach_tegar": 20 }
+          },
+          "reply": {
+            "speaker": "Coach Tegar",
+            "text": "NAH ITU DIA MENTAL JUARA! Nggak usah silau lihat hasil instan orang lain—fokus tambah satu repetisi dan satu lembar tabungan tiap hari!"
+          }
+        },
+        {
+          "text": "\"Inspiratif banget, Coach! Suatu hari nanti aku juga pengin bangun sesuatu yang bermanfaat buat warga!\"",
+          "effects": {
+            "stats": { "kerjaTim": 3, "komunikasi": 2 },
+            "affinity": { "npc_coach_tegar": 20 }
+          },
+          "reply": {
+            "speaker": "Coach Tegar",
+            "text": "Mantap jiwa! Coach yakin 100% kamu bakal jadi kebanggaan Kampung Halaman. Pintu Gym Kampung selalu terbuka buat murid inti seperti kamu!"
+          }
+        }
+      ]
     },
     {
       "id": "b5",

@@ -1,0 +1,93 @@
+{
+  "id": "heart_anto_s5",
+  "number": "Side-Story · Pak Anto ♥5",
+  "title": "Malam Hujan di Pos Kamling & Solidaritas Warga",
+  "bgm": "story_warm",
+  "completionRewards": {
+    "stats": {
+      "komunikasi": 5,
+      "kerjaTim": 4
+    },
+    "affinity": {
+      "npc_pak_anto": 25
+    },
+    "flag": {
+      "key": "anto_heart5_done",
+      "value": true
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "image": "assets/stories/ch0_scene3_town_{gender}.webp",
+      "camera": "zoom_in_slow",
+      "speaker": "Pak Anto",
+      "speakerType": "npc",
+      "text": "Eh {player}, mampir sebentar ke dekat Pos Kamling yuk! Bapak baru bikin teh jahe hangat dua gelas—habis benerin talang jembatan dekat sungai yang tadi sedikit geser kena arus."
+    },
+    {
+      "id": "b2",
+      "image": "assets/stories/ch0_scene3_town_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Pak Anto nggak pernah capek ya keliling jaga kampung dari pagi sampai malam? Padahal kadang hujan deras juga Bapak tetap cek saluran air."
+    },
+    {
+      "id": "b3",
+      "image": "assets/stories/ending_pejuang_{gender}.webp",
+      "camera": "pan_left",
+      "speaker": "Pak Anto",
+      "speakerType": "npc",
+      "text": "Haha, kalau dibilang capek ya kadang pegel juga lutut Bapak, {player}. Tapi dulu waktu keluarga Bapak pernah kena musibah banjir kecil, tetangga satu RT langsung gotong royong bantu tanpa diminta. Dari situ Bapak sadar: kekayaan paling berharga di Kampung Halaman itu bukan cuma saldo tabungan, tapi rasa saling jaga antarwarga."
+    },
+    {
+      "id": "b4",
+      "image": "assets/stories/ending_pejuang_{gender}.webp",
+      "speaker": "Pak Anto",
+      "speakerType": "npc",
+      "text": "Nanti kalau kamu sudah sukses besar, jangan lupa sama Kampung Halaman ya, {player}. Menurutmu hal sederhana apa yang bikin kampung ini selalu hangat?",
+      "choices": [
+        {
+          "text": "\"Saling menyapa di jalan dan ikut bantu kerja bakti kapan pun sempat, Pak!\"",
+          "effects": {
+            "stats": {
+              "komunikasi": 3,
+              "kerjaTim": 3
+            },
+            "affinity": {
+              "npc_pak_anto": 20
+            }
+          },
+          "reply": {
+            "speaker": "Pak Anto",
+            "text": "Nah! Sederhana tapi bikin hati adem. Anak muda sopan kayak kamu bikin Bapak yakin Kampung Halaman bakal terus maju dan rukun!"
+          }
+        },
+        {
+          "text": "\"Bantu warga lokal berkembang—belanja di warung kampung dan dukung UMKM sekitar!\"",
+          "effects": {
+            "stats": {
+              "finansial": 4,
+              "komunikasi": 2
+            },
+            "affinity": {
+              "npc_pak_anto": 20
+            }
+          },
+          "reply": {
+            "speaker": "Pak Anto",
+            "text": "Wih cerdas banget pikiranmu, {player}! Kalau uang berputar di pedagang kampung sendiri, semua keluarga ikut merasakan berkahnya!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "image": "assets/stories/ending_pejuang_{gender}.webp",
+      "camera": "zoom_out_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Kalian menyeruput teh jahe hangat sambil menatap lampu-lampu Kampung Halaman yang menyala ramah. Kamu resmi diakui sebagai Warga Teladan RT 01 oleh Pak Anto!"
+    }
+  ]
+}

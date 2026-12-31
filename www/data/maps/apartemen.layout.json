@@ -392,13 +392,23 @@
       "prompt": "Tekan [E] Belajar & Riset Produktif (+15% Bonus Apartemen)"
     },
     {
+      "id": "int_apt_lemari",
+      "type": "wardrobe",
+      "action": "open_wardrobe",
+      "x": 2.3,
+      "y": 9.4,
+      "w": 2.2,
+      "h": 1.4,
+      "prompt": "Tekan [E] Buka Lemari Pakaian & Kostum (Almamater / Kantor)"
+    },
+    {
       "id": "int_apt_sewa",
       "type": "housing_manage",
       "action": "open_housing_panel",
-      "x": 3,
-      "y": 9,
-      "w": 3,
-      "h": 2,
+      "x": 5.8,
+      "y": 9.4,
+      "w": 2.6,
+      "h": 1.6,
       "prompt": "Tekan [E] Kelola Sewa & Fasilitas Hunian"
     },
     {

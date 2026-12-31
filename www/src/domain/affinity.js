@@ -481,3 +481,190 @@ export function giveItemToNPC(affinityState, inventory, npcId, itemId, currentDa
     itemLabel
   };
 }
+
+// ============================================================================
+// v23.0 PERMANENT FRIENDSHIP PERKS & STAGE 5 / 7 / 10 MILESTONE REWARDS
+// ============================================================================
+
+export const FRIENDSHIP_PERKS = {
+  npc_ibu: {
+    stage5: { title: 'Masakan Penuh Cinta', desc: '+10 Energi ekstra setiap makan masakan Ibu di Rumah & bekal mingguan Pasca-SMA.' },
+    stage7: { title: 'Restu Keluarga Hangat', statGains: { finansial: 2, komunikasi: 2 }, desc: 'Bonus permanen +2 Finansial & +2 Komunikasi.' },
+    stage10: { title: 'Ikatan Keluarga Sejati', statGains: { finansial: 4, penampilan: 3, komunikasi: 3 }, desc: 'Bonus puncak +4 Finansial, +3 Penampilan & +3 Komunikasi.' }
+  },
+  npc_ayah: {
+    stage5: { title: 'Nasihat Kepala Keluarga', desc: '+10 Energi ekstra saat makan bersama di Rumah & wawasan finansial Ayah.' },
+    stage7: { title: 'Teladan Disiplin Ayah', statGains: { finansial: 3, kekuatan: 2 }, desc: 'Bonus permanen +3 Finansial & +2 Kekuatan.' },
+    stage10: { title: 'Kebanggaan Ayah Sejati', statGains: { finansial: 4, kekuatan: 3, kerjaTim: 3 }, desc: 'Bonus puncak +4 Finansial, +3 Kekuatan & +3 Kerja Tim.' }
+  },
+  npc_budi: {
+    stage5: { title: 'Partner Mabar Sejati', desc: '+1 Kerja Tim ekstra setiap aktivitas bermain/olahraga bersama.' },
+    stage7: { title: 'Sahabat Anti-FOMO', statGains: { kerjaTim: 3, komunikasi: 2 }, desc: 'Bonus permanen +3 Kerja Tim & +2 Komunikasi.' },
+    stage10: { title: 'Bro Seumur Hidup', statGains: { kerjaTim: 4, komunikasi: 4, kekuatan: 2 }, desc: 'Bonus puncak +4 Kerja Tim, +4 Komunikasi & +2 Kekuatan.' }
+  },
+  npc_rani: {
+    stage5: { title: 'Partner Belajar Cerdas', desc: '+1 Kecerdasan ekstra setiap sesi belajar sekolah / riset perpustakaan.' },
+    stage7: { title: 'Rekan Prestasi Sejati', statGains: { kecerdasan: 3, komunikasi: 2 }, desc: 'Bonus permanen +3 Kecerdasan & +2 Komunikasi.' },
+    stage10: { title: 'Sahabat Inspiratif', statGains: { kecerdasan: 4, komunikasi: 4, penampilan: 2 }, desc: 'Bonus puncak +4 Kecerdasan, +4 Komunikasi & +2 Penampilan.' }
+  },
+  npc_sri: {
+    stage5: { title: 'Langganan Kantin Bu Sri', shopId: 'kantin_sekolah', discount: 0.10, bonusEnergy: 5, desc: 'Diskon 10% di Kantin Sekolah + porsi ekstra (+5 Energi makan di tempat!).' },
+    stage7: { title: 'Anak Kesayangan Kantin', statGains: { kekuatan: 2, komunikasi: 2 }, desc: 'Bonus permanen +2 Kekuatan & +2 Komunikasi (Diskon naik ke 15%!).', discount: 0.15 },
+    stage10: { title: 'Keluarga Besar Bu Sri', statGains: { kekuatan: 3, finansial: 3, komunikasi: 3 }, desc: 'Bonus puncak +3 Kekuatan, +3 Finansial & +3 Komunikasi.' }
+  },
+  npc_kasir_mini: {
+    stage5: { title: 'Member VIP Mini Mart', shopId: 'minimarket', discount: 0.10, desc: 'Diskon 10% untuk semua jajanan & kebutuhan di Mini Mart Kampung.' },
+    stage7: { title: 'Teman Shift Rian', statGains: { finansial: 2, komunikasi: 2 }, desc: 'Bonus permanen +2 Finansial & +2 Komunikasi (Diskon Mini Mart 15%!).', discount: 0.15 },
+    stage10: { title: 'Partner Niaga Kampung', statGains: { finansial: 4, komunikasi: 3, kerjaTim: 2 }, desc: 'Bonus puncak +4 Finansial, +3 Komunikasi & +2 Kerja Tim.' }
+  },
+  npc_mbak_maya: {
+    stage5: { title: 'Member Cantik Prioritas', shopId: 'toko_kosmetik', discount: 0.10, desc: 'Diskon 10% di Toko Cantik Kosmetik + bonus +1 Penampilan saat perawatan.' },
+    stage7: { title: 'Aura Karisma Alami', statGains: { penampilan: 3, komunikasi: 2 }, desc: 'Bonus permanen +3 Penampilan & +2 Komunikasi (Diskon Butik 15%!).', discount: 0.15 },
+    stage10: { title: 'Ikon Percaya Diri', statGains: { penampilan: 5, komunikasi: 4 }, desc: 'Bonus puncak +5 Penampilan & +4 Komunikasi.' }
+  },
+  npc_bang_dodi: {
+    stage5: { title: 'Voucher Hemat SPBU', shopId: 'spbu', discount: 0.10, desc: 'Diskon 10% setiap pengisian bensin motor di SPBU Kampung!' },
+    stage7: { title: 'Sobat Aspal Kampung', statGains: { finansial: 2, kekuatan: 2 }, desc: 'Bonus permanen +2 Finansial & +2 Kekuatan (Diskon SPBU 15%!).', discount: 0.15 },
+    stage10: { title: 'Boss Muda Andalan SPBU', statGains: { finansial: 4, kekuatan: 3, komunikasi: 2 }, desc: 'Bonus puncak +4 Finansial, +3 Kekuatan & +2 Komunikasi.' }
+  },
+  npc_operator_game: {
+    stage5: { title: 'VIP Pass Pixel Arena', shopId: 'game_center_kafe', discount: 0.10, desc: 'Diskon 10% kafe & sesi main di Pixel Arena Game Center!' },
+    stage7: { title: 'Kapten Tim Arcade', statGains: { kerjaTim: 3, kecerdasan: 2 }, desc: 'Bonus permanen +3 Kerja Tim & +2 Kecerdasan (Diskon Arena 15%!).', discount: 0.15 },
+    stage10: { title: 'Legenda Pixel Arena', statGains: { kerjaTim: 5, komunikasi: 3, kecerdasan: 2 }, desc: 'Bonus puncak +5 Kerja Tim, +3 Komunikasi & +2 Kecerdasan.' }
+  },
+  npc_pak_anto: {
+    stage5: { title: 'Warga Teladan RT 01', desc: 'Tunjangan solidaritas +Rp10.000 ekstra setiap bantu kerja bakti & +2 Komunikasi.' },
+    stage7: { title: 'Kepercayaan Warga Kampung', statGains: { komunikasi: 3, kerjaTim: 2 }, desc: 'Bonus permanen +3 Komunikasi & +2 Kerja Tim.' },
+    stage10: { title: 'Sahabat Kehormatan Kampung', statGains: { komunikasi: 4, kerjaTim: 4, finansial: 2 }, desc: 'Bonus puncak +4 Komunikasi, +4 Kerja Tim & +2 Finansial.' }
+  },
+  npc_coach_tegar: {
+    stage5: { title: 'Murid Inti Coach Tegar', desc: 'Sesi privat GRATIS 1×/minggu + hemat 15% energi setiap latihan di Gym Kampung!' },
+    stage7: { title: 'Stamina Atlet Muda', statGains: { kekuatan: 3, kerjaTim: 2 }, desc: 'Bonus permanen +3 Kekuatan & +2 Kerja Tim.' },
+    stage10: { title: 'Fisik Baja Sejati', statGains: { kekuatan: 5, penampilan: 3, kerjaTim: 2 }, desc: 'Bonus puncak +5 Kekuatan, +3 Penampilan & +2 Kerja Tim.' }
+  },
+  npc_ustadz_farhan: {
+    stage5: { title: 'Jamaah Istiqomah', desc: 'Doa Kelancaran Ilmu di Masjid Kampung mendapat +1 charge ekstra (4× Boost 2× Stat!).' },
+    stage7: { title: 'Hati Qanaah & Lapang', statGains: { finansial: 3, kecerdasan: 2 }, desc: 'Bonus permanen +3 Finansial & +2 Kecerdasan.' },
+    stage10: { title: 'Teladan Keseimbangan Hidup', statGains: { finansial: 4, kecerdasan: 3, komunikasi: 3 }, desc: 'Bonus puncak +4 Finansial, +3 Kecerdasan & +3 Komunikasi.' }
+  },
+  npc_bu_ratna: {
+    stage5: { title: 'Penghuni Teladan Kos', desc: 'Diskon 5% biaya sewa bulanan Kos & Apartemen (naik jadi 10% di Tahap 7!).' },
+    stage7: { title: 'Kepercayaan Penuh Ibu Kos', statGains: { finansial: 3, komunikasi: 2 }, desc: 'Diskon sewa hunian 10% permanen + bonus +3 Finansial & +2 Komunikasi!' },
+    stage10: { title: 'Keluarga Besar Pusat Kota', statGains: { finansial: 5, komunikasi: 4 }, desc: 'Bonus puncak +5 Finansial & +4 Komunikasi.' }
+  },
+  npc_pak_hendra: {
+    stage5: { title: 'Karyawan Rekomendasi HR', desc: 'Bonus insentif +10% setiap gaji shift kerja di PT Barox Jaya!' },
+    stage7: { title: 'Mentoring Eksekutif Muda', statGains: { finansial: 3, komunikasi: 2 }, desc: 'Insentif kerja +15% + bonus permanen +3 Finansial & +2 Komunikasi!' },
+    stage10: { title: 'Talenta Terbaik PT Barox Jaya', statGains: { finansial: 5, komunikasi: 3, kerjaTim: 3 }, desc: 'Bonus puncak +5 Finansial, +3 Komunikasi & +3 Kerja Tim.' }
+  },
+  npc_kak_nadia: {
+    stage5: { title: 'Bimbingan Riset Senior', desc: '+1 Kecerdasan ekstra pada setiap sesi kuliah di Universitas Barox!' },
+    stage7: { title: 'Asisten Riset Andalan', statGains: { kecerdasan: 3, komunikasi: 2 }, desc: 'Bonus permanen +3 Kecerdasan & +2 Komunikasi.' },
+    stage10: { title: 'Rekan Akademik Sejati', statGains: { kecerdasan: 5, komunikasi: 3, finansial: 2 }, desc: 'Bonus puncak +5 Kecerdasan, +3 Komunikasi & +2 Finansial.' }
+  }
+};
+
+const SHOP_VENDOR_NPC_MAP = {
+  kantin_sekolah: 'npc_sri',
+  kantin: 'npc_sri',
+  minimarket: 'npc_kasir_mini',
+  toko_kosmetik: 'npc_mbak_maya',
+  kosmetik: 'npc_mbak_maya',
+  spbu: 'npc_bang_dodi',
+  game_center_kafe: 'npc_operator_game',
+  game_center: 'npc_operator_game',
+  gamecenter: 'npc_operator_game'
+};
+
+export function getShopDiscountRate(affinityState, shopId) {
+  const npcId = SHOP_VENDOR_NPC_MAP[shopId];
+  if (!npcId) return { rate: 0, npcId: null, npcName: '', label: '' };
+  const aff = getNpcAffinity(affinityState, npcId);
+  const name = NPC_REGISTRY[npcId]?.name || 'Sahabat';
+  if (aff.stage >= 7) {
+    return { rate: 0.15, npcId, npcName: name, label: `Diskon Sahabat ${name} 15% (♥7)` };
+  }
+  if (aff.stage >= 5) {
+    return { rate: 0.10, npcId, npcName: name, label: `Diskon Sahabat ${name} 10% (♥5)` };
+  }
+  return { rate: 0, npcId, npcName: name, label: '' };
+}
+
+export function getShopBonusEnergy(affinityState, shopId) {
+  const npcId = SHOP_VENDOR_NPC_MAP[shopId];
+  if (npcId !== 'npc_sri') return 0;
+  const aff = getNpcAffinity(affinityState, 'npc_sri');
+  return aff.stage >= 5 ? 5 : 0;
+}
+
+export function getHousingDiscountRate(affinityState) {
+  const aff = getNpcAffinity(affinityState, 'npc_bu_ratna');
+  if (aff.stage >= 7) return 0.10;
+  if (aff.stage >= 5) return 0.05;
+  return 0;
+}
+
+export function getWorkPayBonusRate(affinityState) {
+  const aff = getNpcAffinity(affinityState, 'npc_pak_hendra');
+  if (aff.stage >= 7) return 0.15;
+  if (aff.stage >= 5) return 0.10;
+  return 0;
+}
+
+export function getExtraBlessingCharges(affinityState) {
+  const aff = getNpcAffinity(affinityState, 'npc_ustadz_farhan');
+  return aff.stage >= 5 ? 1 : 0;
+}
+
+export function getHomeMealBonusEnergy(affinityState) {
+  const ibu = getNpcAffinity(affinityState, 'npc_ibu');
+  const ayah = getNpcAffinity(affinityState, 'npc_ayah');
+  return (ibu.stage >= 5 || ayah.stage >= 5) ? 10 : 0;
+}
+
+export function getGymEnergyDiscount(affinityState) {
+  const aff = getNpcAffinity(affinityState, 'npc_coach_tegar');
+  return aff.stage >= 5 ? 0.15 : 0;
+}
+
+export function getCollegeBonusIntel(affinityState) {
+  const aff = getNpcAffinity(affinityState, 'npc_kak_nadia');
+  return aff.stage >= 5 ? 1 : 0;
+}
+
+export function getNpcPerkSummary(affinityState, npcId) {
+  const cid = resolveCanonicalNpcId(npcId);
+  const spec = FRIENDSHIP_PERKS[cid];
+  if (!spec) return null;
+  const stage = getNpcAffinity(affinityState, cid).stage;
+  return {
+    npcId: cid,
+    stage,
+    stage5: { ...spec.stage5, unlocked: stage >= 5 },
+    stage7: { ...spec.stage7, unlocked: stage >= 7 },
+    stage10: { ...spec.stage10, unlocked: stage >= 10 }
+  };
+}
+
+export function getMilestoneRewardForStage(npcId, stage) {
+  const cid = resolveCanonicalNpcId(npcId);
+  const spec = FRIENDSHIP_PERKS[cid];
+  if (!spec) return null;
+  if (stage === 7 && spec.stage7) return { stage: 7, ...spec.stage7 };
+  if (stage === 10 && spec.stage10) return { stage: 10, ...spec.stage10 };
+  if (stage === 5 && spec.stage5) return { stage: 5, ...spec.stage5 };
+  return null;
+}
+
+export function getActiveFriendshipPerks(affinityState) {
+  const active = [];
+  for (const npcId of Object.keys(FRIENDSHIP_PERKS)) {
+    const info = getNpcPerkSummary(affinityState, npcId);
+    if (!info || info.stage < 5) continue;
+    const name = NPC_REGISTRY[npcId]?.name || npcId;
+    if (info.stage5.unlocked) active.push({ npcId, npcName: name, stage: 5, title: info.stage5.title, desc: info.stage5.desc });
+    if (info.stage7.unlocked) active.push({ npcId, npcName: name, stage: 7, title: info.stage7.title, desc: info.stage7.desc });
+    if (info.stage10.unlocked) active.push({ npcId, npcName: name, stage: 10, title: info.stage10.title, desc: info.stage10.desc });
+  }
+  return active;
+}

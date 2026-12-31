@@ -4,11 +4,44 @@
   "npcName": "Ibu",
   "portrait": "assets/portraits/portrait_ibu.webp",
   "contextNodes": [
-    { "maps": ["minimarket"], "nodeId": "start_minimarket" },
-    { "maps": ["home"], "lifeStage": "post_sma", "nodeId": "start_post_sma" },
-    { "maps": ["home"], "times": ["malam"], "nodeId": "start_home_malam" },
-    { "maps": ["home"], "times": ["siang", "sore"], "nodeId": "start_home_siang_sore" },
-    { "maps": ["home"], "nodeId": "start" }
+    {
+      "maps": [
+        "minimarket"
+      ],
+      "nodeId": "start_minimarket"
+    },
+    {
+      "maps": [
+        "home"
+      ],
+      "lifeStage": "post_sma",
+      "nodeId": "start_post_sma"
+    },
+    {
+      "maps": [
+        "home"
+      ],
+      "times": [
+        "malam"
+      ],
+      "nodeId": "start_home_malam"
+    },
+    {
+      "maps": [
+        "home"
+      ],
+      "times": [
+        "siang",
+        "sore"
+      ],
+      "nodeId": "start_home_siang_sore"
+    },
+    {
+      "maps": [
+        "home"
+      ],
+      "nodeId": "start"
+    }
   ],
   "timeGreetings": {
     "pagi": "Pagi, Nak.",
@@ -54,19 +87,36 @@
         {
           "text": "Bu, aku mau ambil uang saku bulan ke-{month}.",
           "badge": "1× / Bulan",
-          "showIf": { "maps": ["home"], "allowanceDue": true },
+          "showIf": {
+            "maps": [
+              "home"
+            ],
+            "allowanceDue": true
+          },
           "next": "allowance_given"
         },
         {
           "text": "Ibu masak apa pagi ini? Wanginya sampai kamar.",
-          "showIf": { "maps": ["home"] },
+          "showIf": {
+            "maps": [
+              "home"
+            ]
+          },
           "next": "ask_breakfast"
         },
         {
           "text": "Bu, dulu waktu Ibu baru nikah sama Ayah gimana cara ngatur uangnya?",
-          "showIf": { "minAffinityStage": 5 },
+          "showIf": {
+            "minAffinityStage": 5
+          },
           "next": "stage5_memory",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_ibu", "points": 8 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ibu",
+              "points": 8
+            }
+          ]
         },
         {
           "text": "Aku pamit berangkat dulu ya Bu.",
@@ -90,24 +140,47 @@
         {
           "text": "Bu, uang saku bulan ke-{month} belum sempat aku ambil.",
           "badge": "1× / Bulan",
-          "showIf": { "maps": ["home"], "allowanceDue": true },
+          "showIf": {
+            "maps": [
+              "home"
+            ],
+            "allowanceDue": true
+          },
           "next": "allowance_given"
         },
         {
           "text": "Laper nih Bu, di meja ada lauk apa?",
-          "showIf": { "maps": ["home"] },
+          "showIf": {
+            "maps": [
+              "home"
+            ]
+          },
           "next": "ask_lunch"
         },
         {
           "text": "Lumayan rame hari ini Bu, tadi ketemu banyak orang di kampung.",
           "next": "chat_day_story",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_ibu", "points": 7 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ibu",
+              "points": 7
+            }
+          ]
         },
         {
           "text": "Bu, boleh cerita soal masa muda Ibu sama Ayah dulu?",
-          "showIf": { "minAffinityStage": 5 },
+          "showIf": {
+            "minAffinityStage": 5
+          },
           "next": "stage5_memory",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_ibu", "points": 8 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ibu",
+              "points": 8
+            }
+          ]
         },
         {
           "text": "Aku mau beres-beres ke kamar dulu ya Bu.",
@@ -131,18 +204,33 @@
         {
           "text": "Bu, mumpung ingat aku mau ambil uang saku bulan ke-{month}.",
           "badge": "1× / Bulan",
-          "showIf": { "maps": ["home"], "allowanceDue": true },
+          "showIf": {
+            "maps": [
+              "home"
+            ],
+            "allowanceDue": true
+          },
           "next": "allowance_given"
         },
         {
           "text": "Aku mau makan malam dulu ya Bu sebelum tidur.",
-          "showIf": { "maps": ["home"] },
+          "showIf": {
+            "maps": [
+              "home"
+            ]
+          },
           "next": "ask_dinner"
         },
         {
           "text": "Makasih ya Bu udah nyiapin semuanya hari ini. Selamat malam.",
           "next": "goodnight_ibu",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_ibu", "points": 6 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ibu",
+              "points": 6
+            }
+          ]
         }
       ]
     },
@@ -161,22 +249,52 @@
         {
           "text": "Ibu bawain bekal buat di kos? Aku kangen banget masakan Ibu!",
           "badge": "Bekal 1×/Minggu",
-          "showIf": { "canClaimWeeklyBekal": true },
+          "showIf": {
+            "canClaimWeeklyBekal": true
+          },
           "next": "give_weekly_bekal",
           "effects": [
-            { "type": "claim_weekly_bekal" },
-            { "type": "add_affinity", "npcId": "npc_ibu", "points": 10 }
+            {
+              "type": "claim_weekly_bekal"
+            },
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ibu",
+              "points": 10
+            }
           ]
         },
         {
           "text": "Alhamdulillah aman kok Bu, aku udah bisa atur makan sama tagihan sendiri.",
           "next": "post_sma_proud",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_ibu", "points": 8 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ibu",
+              "points": 8
+            }
+          ]
         },
         {
           "text": "Bu, dulu waktu Ibu baru mulai hidup mandiri sama Ayah rasanya gimana?",
-          "showIf": { "minAffinityStage": 5 },
+          "showIf": {
+            "minAffinityStage": 5
+          },
           "next": "stage5_memory"
+        },
+        {
+          "text": "Kuliah di Universitas Barox seru banget Bu, kampusnya indah & aku dapat banyak ilmu!",
+          "showIf": {
+            "pathway": "kuliah"
+          },
+          "next": "ibu_barox_pride",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ibu",
+              "points": 8
+            }
+          ]
         },
         {
           "text": "Aku mampir sebentar aja Bu, nanti sore balik lagi.",
@@ -224,8 +342,17 @@
           "text": "Sini Bu aku bantu pilihin belanjaannya.",
           "next": "help_groceries",
           "effects": [
-            { "type": "add_affinity", "npcId": "npc_ibu", "points": 8 },
-            { "type": "add_stats", "gains": { "komunikasi": 1 } }
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ibu",
+              "points": 8
+            },
+            {
+              "type": "add_stats",
+              "gains": {
+                "komunikasi": 1
+              }
+            }
           ]
         },
         {
@@ -268,14 +395,24 @@
       "expression": "proud",
       "playerExpression": "happy",
       "effects": [
-        { "type": "grant_allowance" },
-        { "type": "set_flag", "flagKey": "received_allowance_month1", "value": true }
+        {
+          "type": "grant_allowance"
+        },
+        {
+          "type": "set_flag",
+          "flagKey": "received_allowance_month1",
+          "value": true
+        }
       ],
       "choices": [
         {
           "text": "Siap Bu, aku langsung atur anggarannya di HP.",
           "next": "budget_reminder",
-          "effects": [{ "type": "open_budget" }]
+          "effects": [
+            {
+              "type": "open_budget"
+            }
+          ]
         },
         {
           "text": "Makasih banyak ya Bu!",
@@ -369,6 +506,14 @@
       "text": "Sama-sama, Nak. Semangat ya hari ini.",
       "next": null,
       "expression": "happy",
+      "playerExpression": "happy"
+    },
+    "ibu_barox_pride": {
+      "id": "ibu_barox_pride",
+      "speaker": "npc",
+      "text": "Ya ampun Nak, Ibu terharu banget denger cerita kampus Universitas Barox! Katanya ada taman sungai yang teduh ya? Kapan-kapan kalau wisuda nanti, Ayah sama Ibu wajib datang foto bareng di gerbangnya!",
+      "next": null,
+      "expression": "proud",
       "playerExpression": "happy"
     }
   }

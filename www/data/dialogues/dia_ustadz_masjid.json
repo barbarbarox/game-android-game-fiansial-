@@ -4,9 +4,34 @@
   "npcName": "Ustadz Farhan",
   "portrait": "assets/portraits/portrait_ustadz_farhan.webp",
   "contextNodes": [
-    { "lifeStage": "post_sma", "nodeId": "start_post_sma" },
-    { "times": ["malam"], "nodeId": "start_malam" },
-    { "maps": ["masjid"], "nodeId": "start" }
+    {
+      "lifeStage": "post_sma",
+      "minAffinityStage": 7,
+      "nodeId": "start_akrab_post"
+    },
+    {
+      "maps": [
+        "masjid"
+      ],
+      "weekend": true,
+      "nodeId": "start_weekend"
+    },
+    {
+      "lifeStage": "post_sma",
+      "nodeId": "start_post_sma"
+    },
+    {
+      "times": [
+        "malam"
+      ],
+      "nodeId": "start_malam"
+    },
+    {
+      "maps": [
+        "masjid"
+      ],
+      "nodeId": "start"
+    }
   ],
   "timeGreetings": {
     "pagi": "Assalamu'alaikum, {player}. Suara burung pagi ini ramai sekali ya.",
@@ -34,6 +59,16 @@
       "text": "Teh hangat tawar setelah kajian sore di teras masjid tuh nikmatnya sederhana sekali. Kapan-kapan duduk sebentar ya kalau senggang.",
       "expression": "proud",
       "playerExpression": "happy"
+    },
+    {
+      "text": "Anak-anak mahasiswa Universitas Barox kadang singgah ke Masjid Kampung saat pulang akhir pekan. Melihat anak muda tetap menjaga ibadah di tengah kesibukan itu sangat menyejukkan.",
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Bersedekah tidak pernah mengurangi rezeki, {player} — justru ia melatih hati kita agar tidak diperbudak oleh angka saldo.",
+      "expression": "happy",
+      "playerExpression": "happy"
     }
   ],
   "nodes": {
@@ -51,20 +86,53 @@
         {
           "text": "Saya mau berdoa & memohon ketenangan hari ini, Ustadz.",
           "badge": "Doa Harian",
-          "showIf": { "maps": ["masjid"] },
+          "showIf": {
+            "maps": [
+              "masjid"
+            ]
+          },
           "next": null,
-          "effects": [{ "type": "open_masjid_prayer" }]
+          "effects": [
+            {
+              "type": "open_masjid_prayer"
+            }
+          ]
         },
         {
           "text": "Kadang saya agak cemas mikirin nanti setelah lulus SMA, Ustadz…",
           "next": "advice",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_ustadz_farhan", "points": 7 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ustadz_farhan",
+              "points": 7
+            }
+          ]
         },
         {
           "text": "Ustadz waktu muda dulu pernah merasa ragu menentukan jalan hidup juga?",
-          "showIf": { "minAffinityStage": 5 },
+          "showIf": {
+            "minAffinityStage": 5
+          },
           "next": "stage5_story",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_ustadz_farhan", "points": 8 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ustadz_farhan",
+              "points": 8
+            }
+          ]
+        },
+        {
+          "text": "Apa makna qanaah saat mengatur uang sehari-hari, Ustadz?",
+          "next": "qanaah_lesson",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ustadz_farhan",
+              "points": 6
+            }
+          ]
         },
         {
           "text": "Terima kasih Ustadz, saya pamit lanjut dulu.",
@@ -83,14 +151,28 @@
         {
           "text": "Saya ingin berdoa sebentar sebelum pulang tidur, Ustadz.",
           "badge": "Doa Harian",
-          "showIf": { "maps": ["masjid"] },
+          "showIf": {
+            "maps": [
+              "masjid"
+            ]
+          },
           "next": null,
-          "effects": [{ "type": "open_masjid_prayer" }]
+          "effects": [
+            {
+              "type": "open_masjid_prayer"
+            }
+          ]
         },
         {
           "text": "Cuma ingin duduk tenang sebentar sebelum pulang, Ustadz.",
           "next": "night_peace",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_ustadz_farhan", "points": 7 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ustadz_farhan",
+              "points": 7
+            }
+          ]
         },
         {
           "text": "Saya pamit pulang dulu ya Ustadz, Assalamu'alaikum.",
@@ -109,19 +191,63 @@
         {
           "text": "Saya ingin berdoa memohon kelancaran ikhtiar hari ini, Ustadz.",
           "badge": "Doa Harian",
-          "showIf": { "maps": ["masjid"] },
+          "showIf": {
+            "maps": [
+              "masjid"
+            ]
+          },
           "next": null,
-          "effects": [{ "type": "open_masjid_prayer" }]
+          "effects": [
+            {
+              "type": "open_masjid_prayer"
+            }
+          ]
         },
         {
           "text": "Lumayan menantang Ustadz—kadang capek ngatur kerja, kuliah, dan biaya sendiri.",
           "next": "post_sma_comfort",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_ustadz_farhan", "points": 8 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ustadz_farhan",
+              "points": 8
+            }
+          ]
         },
         {
           "text": "Dulu Ustadz waktu muda gimana mengatasi rasa ragu soal masa depan?",
-          "showIf": { "minAffinityStage": 5 },
+          "showIf": {
+            "minAffinityStage": 5
+          },
           "next": "stage5_story"
+        },
+        {
+          "text": "Mohon doanya Ustadz, saya sedang kuliah di Universitas Barox.",
+          "showIf": {
+            "pathway": "kuliah"
+          },
+          "next": "post_kuliah_doa",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ustadz_farhan",
+              "points": 7
+            }
+          ]
+        },
+        {
+          "text": "Mohon doanya Ustadz, saya sedang meniti karier di Pusat Kota.",
+          "showIf": {
+            "pathway": "kerja"
+          },
+          "next": "post_kerja_doa",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ustadz_farhan",
+              "points": 7
+            }
+          ]
         },
         {
           "text": "Saya pamit lanjut dulu ya Ustadz.",
@@ -165,6 +291,170 @@
       "id": "bye",
       "speaker": "npc",
       "text": "Wa'alaikumussalam, hati-hati di jalan ya, {player}. Semoga harimu dimudahkan.",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    "start_weekend": {
+      "id": "start_weekend",
+      "speaker": "npc",
+      "prependTimeGreeting": true,
+      "text": "Akhir pekan yang cerah, {player}. Baru saja selesai kajian pagi bersama warga kampung. Mau memanjatkan doa harian atau berbincang sejenak di serambi?",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Saya mau berdoa & memohon berkah hari ini, Ustadz.",
+          "badge": "Doa Harian",
+          "showIf": {
+            "maps": [
+              "masjid"
+            ]
+          },
+          "next": null,
+          "effects": [
+            {
+              "type": "open_masjid_prayer"
+            }
+          ]
+        },
+        {
+          "text": "Apa inti sifat qanaah dalam mengatur keuangan sehari-hari, Ustadz?",
+          "next": "qanaah_lesson",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ustadz_farhan",
+              "points": 7
+            },
+            {
+              "type": "add_stats",
+              "gains": {
+                "finansial": 1
+              }
+            }
+          ]
+        },
+        {
+          "text": "Alhamdulillah program beasiswa buku masjid berjalan lancar ya, Ustadz?",
+          "showIf": {
+            "flag": "ustadz_heart5_done"
+          },
+          "next": "heart5_followup",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ustadz_farhan",
+              "points": 7
+            }
+          ]
+        },
+        {
+          "text": "Saya pamit melanjutkan aktivitas dulu ya, Ustadz.",
+          "next": "bye"
+        }
+      ]
+    },
+    "start_akrab_post": {
+      "id": "start_akrab_post",
+      "speaker": "npc",
+      "prependTimeGreeting": true,
+      "text": "Assalamu'alaikum, {player}. MasyaAllah, wajahmu semakin tenang dan matang sejak meniti hidup mandiri. Setiap kamu singgah ke Masjid Kampung, hati saya ikut bersyukur.",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Saya ingin berdoa memohon keberkahan ilmu & rezeki hari ini, Ustadz.",
+          "badge": "Doa Harian ♥5 (4× Boost)",
+          "showIf": {
+            "maps": [
+              "masjid"
+            ]
+          },
+          "next": null,
+          "effects": [
+            {
+              "type": "open_masjid_prayer"
+            }
+          ]
+        },
+        {
+          "text": "Alhamdulillah saya sedang menempuh kuliah di Universitas Barox, mohon doanya Ustadz.",
+          "showIf": {
+            "pathway": "kuliah"
+          },
+          "next": "post_kuliah_doa",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ustadz_farhan",
+              "points": 8
+            }
+          ]
+        },
+        {
+          "text": "Alhamdulillah saya sedang meniti karier di Pusat Kota, mohon doanya agar tetap amanah.",
+          "showIf": {
+            "pathway": "kerja"
+          },
+          "next": "post_kerja_doa",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ustadz_farhan",
+              "points": 8
+            }
+          ]
+        },
+        {
+          "text": "Kabar dana sosial & beasiswa buku masjid gimana sekarang, Ustadz?",
+          "showIf": {
+            "flag": "ustadz_heart5_done"
+          },
+          "next": "heart5_followup"
+        },
+        {
+          "text": "Terima kasih atas bimbingannya selalu, Ustadz.",
+          "next": "bye_akrab"
+        }
+      ]
+    },
+    "qanaah_lesson": {
+      "id": "qanaah_lesson",
+      "speaker": "npc",
+      "text": "Qanaah bukan berarti malas berusaha, {player}. Justru kita berikhtiar sebaik mungkin—belajar, bekerja, menabung—lalu merasa cukup dengan hasil halal tanpa silau oleh gaya hidup berlebihan orang lain.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "heart5_followup": {
+      "id": "heart5_followup",
+      "speaker": "npc",
+      "text": "Alhamdulillah, bulan ini sepuluh anak kampung sudah mendapat paket buku dan seragam dari kas sosial masjid. Semua berawal dari amanah dan pencatatan yang jujur.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "post_kuliah_doa": {
+      "id": "post_kuliah_doa",
+      "speaker": "npc",
+      "text": "Semoga Allah mudahkan setiap ujianmu di Universitas Barox dan jadikan ilmumu jalan kebaikan bagi keluarga serta masyarakat luas, aamiin.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "post_kerja_doa": {
+      "id": "post_kerja_doa",
+      "speaker": "npc",
+      "text": "Semoga setiap peluh keringatmu di Pusat Kota bernilai ibadah, dijauhkan dari rezeki yang meragukan, dan selalu membawa ketenteraman bagi orang tuamu.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "bye_akrab": {
+      "id": "bye_akrab",
+      "speaker": "npc",
+      "text": "Wa'alaikumussalam, {player}. Jaga shalat, jaga amanah, dan jaga kesehatanmu di mana pun berada.",
       "next": null,
       "expression": "happy",
       "playerExpression": "happy"

@@ -1,0 +1,93 @@
+{
+  "id": "heart_rian_s5",
+  "number": "Side-Story · Rian ♥5",
+  "title": "Catatan Shift Malam & Impian Toko Rian",
+  "bgm": "story_warm",
+  "completionRewards": {
+    "stats": {
+      "finansial": 5,
+      "komunikasi": 3
+    },
+    "affinity": {
+      "npc_kasir_mini": 25
+    },
+    "flag": {
+      "key": "rian_heart5_done",
+      "value": true
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "image": "assets/stories/intro_minimarket_{gender}.webp",
+      "camera": "zoom_in_slow",
+      "speaker": "Rian",
+      "speakerType": "npc",
+      "text": "Woi {player}, toko lagi sepi bentar nih. Gue boleh pamer sesuatu nggak? Liat buku kecil yang selalu gue umpetin di bawah laci kasir ini deh!"
+    },
+    {
+      "id": "b2",
+      "image": "assets/stories/intro_minimarket_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Wih apaan tuh, Rian? Isinya tabel angka rapi banget — ada catatan barang paling laris sama hitungan modal segala!"
+    },
+    {
+      "id": "b3",
+      "image": "assets/stories/intro_minimarket_{gender}.webp",
+      "camera": "pan_left",
+      "speaker": "Rian",
+      "speakerType": "npc",
+      "text": "Hehe, ini rencana masa depan gue, {player}. Banyak orang ngira jaga kasir cuma scan barcode doang. Padahal gue sambil belajar pola stok barang, jam belanja warga, sama nyisihin 30% gaji bulanan biar tiga tahun lagi bisa buka toko alat tulis & kopi kecil sendiri!"
+    },
+    {
+      "id": "b4",
+      "image": "assets/stories/intro_minimarket_{gender}.webp",
+      "speaker": "Rian",
+      "speakerType": "npc",
+      "text": "Kadang gue masih minder sih, takut modal belum kekumpul atau kalah saing. Kalau menurut lo gimana, {player}?",
+      "choices": [
+        {
+          "text": "\"Catat arus kasnya ketat & mulai dari skala kecil tanpa utang konsumtif dulu, Rian!\"",
+          "effects": {
+            "stats": {
+              "finansial": 4,
+              "kecerdasan": 2
+            },
+            "affinity": {
+              "npc_kasir_mini": 20
+            }
+          },
+          "reply": {
+            "speaker": "Rian",
+            "text": "Gokil, lu ngomong kayak konsultan bisnis beneran! Bener banget, mulai kecil tapi sehat jauh lebih aman daripada langsung nekat berutang gede!"
+          }
+        },
+        {
+          "text": "\"Pelayanan lu yang ramah & hafal pelanggan itu modal utama yang nggak bisa ditiru minimarket besar!\"",
+          "effects": {
+            "stats": {
+              "komunikasi": 4,
+              "kerjaTim": 2
+            },
+            "affinity": {
+              "npc_kasir_mini": 20
+            }
+          },
+          "reply": {
+            "speaker": "Rian",
+            "text": "Wahaha makasih bro! Jadi makin pede nih gue! Nanti pas toko gue buka, lu wajib jadi pelanggan pertama ya!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "image": "assets/stories/intro_minimarket_{gender}.webp",
+      "camera": "zoom_out_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Rian mengacungkan jempol dengan mata penuh semangat. Sebagai Member VIP Mini Mart Kampung, kamu kini resmi mendapat Diskon 10% untuk semua belanjaan di Mini Mart (naik ke 15% di Tahap 7)!"
+    }
+  ]
+}

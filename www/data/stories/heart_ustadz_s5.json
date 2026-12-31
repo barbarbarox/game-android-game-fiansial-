@@ -1,0 +1,93 @@
+{
+  "id": "heart_ustadz_s5",
+  "number": "Side-Story · Ustadz Farhan ♥5",
+  "title": "Amanah Kotak Sedekah & Solidaritas Kampung",
+  "bgm": "story_emotional",
+  "completionRewards": {
+    "stats": {
+      "finansial": 4,
+      "kecerdasan": 4
+    },
+    "affinity": {
+      "npc_ustadz_farhan": 25
+    },
+    "flag": {
+      "key": "ustadz_heart5_done",
+      "value": true
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "image": "assets/stories/ch2_scene1_mosque_dusk.webp",
+      "camera": "zoom_in_slow",
+      "speaker": "Ustadz Farhan",
+      "speakerType": "npc",
+      "text": "Assalamu'alaikum, {player}. Kebetulan sekali kamu singgah sore ini. Saya baru saja selesai mencatat laporan keuangan kotak infak masjid di papan pengumuman depan."
+    },
+    {
+      "id": "b2",
+      "image": "assets/stories/ch2_scene2_ustadz_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Wa'alaikumussalam, Ustadz. Rapi banget catatannya—semua pemasukan sama pengeluaran sampai beli lampu teras ditulis terbuka ya?"
+    },
+    {
+      "id": "b3",
+      "image": "assets/stories/ch2_scene2_ustadz_{gender}.webp",
+      "camera": "pan_left",
+      "speaker": "Ustadz Farhan",
+      "speakerType": "npc",
+      "text": "Betul, {player}. Dua tahun lalu, sempat ada warga yang ragu menyumbang karena laporan kas lama kurang rapi. Sejak kita biasakan mencatat setiap rupiah secara jujur dan terbuka, alhamdulillah dana sosial kampung justru cukup untuk membantu beasiswa buku anak-anak yatim di sekitar sini."
+    },
+    {
+      "id": "b4",
+      "image": "assets/stories/ch2_scene2_ustadz_{gender}.webp",
+      "speaker": "Ustadz Farhan",
+      "speakerType": "npc",
+      "text": "Menurutmu sendiri, {player}, mengapa amanah dan keterbukaan dalam mengelola harta itu begitu penting?",
+      "choices": [
+        {
+          "text": "\"Karena pencatatan yang jujur menjaga kepercayaan orang lain sekaligus menenangkan hati kita.\"",
+          "effects": {
+            "stats": {
+              "finansial": 4,
+              "komunikasi": 2
+            },
+            "affinity": {
+              "npc_ustadz_farhan": 20
+            }
+          },
+          "reply": {
+            "speaker": "Ustadz Farhan",
+            "text": "MasyaAllah, tepat sekali. Rezeki yang dikelola dengan amanah dan dicatat rapi akan selalu membawa ketenangan, bukan kecemasan."
+          }
+        },
+        {
+          "text": "\"Karena setiap kebaikan kecil yang dikelola tertib bisa membantu jauh lebih banyak warga.\"",
+          "effects": {
+            "stats": {
+              "kerjaTim": 3,
+              "kecerdasan": 3
+            },
+            "affinity": {
+              "npc_ustadz_farhan": 20
+            }
+          },
+          "reply": {
+            "speaker": "Ustadz Farhan",
+            "text": "Indah sekali pemikiranmu, Nak. Niat baik yang dipadukan dengan pengelolaan tertib akan melahirkan manfaat yang panjang."
+          }
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "image": "assets/stories/ch2_scene1_mosque_dusk.webp",
+      "camera": "zoom_out_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Angin senja menyapu serambi Masjid Kampung dengan tenang. Sebagai Jamaah Istiqomah, Doa Kelancaran Ilmu harianmu kini mendapat +1 charge ekstra (4× aktivitas Boost 2× Stat)!"
+    }
+  ]
+}

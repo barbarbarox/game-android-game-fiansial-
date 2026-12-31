@@ -12,6 +12,7 @@ import { MASJID_BLESSING_OPTIONS, REZEKI_COOLDOWN_DAYS, normalizeBlessing, prayA
 import { getAbsoluteDayKey } from '../domain/clock.js';
 import { changeEnergy } from '../domain/energy.js';
 import { applyStatGain } from '../domain/characterStats.js';
+import { getExtraBlessingCharges } from '../domain/affinity.js';
 import { emit, DOMAIN_EVENTS } from '../domain/events.js';
 
 let activeBackdrop = null;
@@ -74,11 +75,13 @@ export function createMasjidModal(container, store, onFeedback = null) {
   body.appendChild(statusBanner);
 
   // Active status pills
+  const extraCharges = getExtraBlessingCharges(state.affinity);
+  const maxCharges = 3 + extraCharges;
   const activeBar = document.createElement('div');
   activeBar.className = 'lj-masjid-active-bar';
   const b1 = document.createElement('span');
   b1.className = `lj-buff-pill ${blessing.statBoostCharges > 0 ? 'on' : ''}`;
-  b1.textContent = `Boost 2× Stat: ${blessing.statBoostCharges}/3 aktivitas`;
+  b1.textContent = `Boost 2× Stat: ${blessing.statBoostCharges}/${maxCharges} aktivitas`;
   const b2 = document.createElement('span');
   if (lifeStage === 'post_sma') {
     b2.className = `lj-buff-pill ${blessing.workBonusCharges > 0 ? 'on' : ''}`;
@@ -129,7 +132,10 @@ export function createMasjidModal(container, store, onFeedback = null) {
       const curSt = store.getState();
       const curClk = curSt.clock || { day: 1, month: 1, year: 1 };
       const curStage = curSt.lifeStage?.stage || 'sma';
-      const res = prayAtMasjid(curSt.blessing, opt.id, curClk, curClk.month || 1, { lifeStage: curStage });
+      const res = prayAtMasjid(curSt.blessing, opt.id, curClk, curClk.month || 1, {
+        lifeStage: curStage,
+        extraCharges: getExtraBlessingCharges(curSt.affinity)
+      });
       if (!res.ok) {
         if (onFeedback) onFeedback(res.message);
         return;

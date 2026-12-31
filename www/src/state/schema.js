@@ -13,8 +13,10 @@ import { normalizeCareer } from '../domain/career.js';
 import { normalizeStoryState } from '../domain/story.js';
 import { normalizeInventory } from '../domain/inventory.js';
 import { normalizeInvestment } from '../domain/investment.js';
+import { normalizeWardrobe } from '../domain/wardrobe.js';
+import { normalizeAcademics } from '../domain/academics.js';
 
-export const SCHEMA_VERSION = 6;
+export const SCHEMA_VERSION = 7;
 
 /** Whitelist of allowed top-level keys and their types. */
 export const SAVE_SCHEMA = {
@@ -52,7 +54,10 @@ export const SAVE_SCHEMA = {
   career: { type: 'object', required: false },
   story: { type: 'object', required: false },
   // v15.0 / Schema v6 fields
-  investment: { type: 'object', required: false }
+  investment: { type: 'object', required: false },
+  // v22–v23 / Schema v7 fields (Wardrobe & University Academics)
+  wardrobe: { type: 'object', required: false },
+  academics: { type: 'object', required: false }
 };
 
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
@@ -229,6 +234,8 @@ export function migrateSave(data) {
   clean.career = normalizeCareer(clean.career);
   clean.story = normalizeStoryState(clean.story);
   clean.investment = normalizeInvestment(clean.investment);
+  clean.wardrobe = normalizeWardrobe(clean.wardrobe, clean.lifeStage);
+  clean.academics = normalizeAcademics(clean.academics, clean.career);
 
   // v14.0 Ensure Post-SMA saves automatically have missions M8-M13 available
   if (clean.lifeStage.stage === 'post_sma' && Array.isArray(clean.missions)) {

@@ -1,0 +1,93 @@
+{
+  "id": "heart_riko_s5",
+  "number": "Side-Story · Kak Riko ♥5",
+  "title": "Kak Riko & Turnamen Sehat Tanpa Candu",
+  "bgm": "story_warm",
+  "completionRewards": {
+    "stats": {
+      "kerjaTim": 5,
+      "komunikasi": 4
+    },
+    "affinity": {
+      "npc_operator_game": 25
+    },
+    "flag": {
+      "key": "riko_heart5_done",
+      "value": true
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "image": "assets/stories/intro_arcade_{gender}.webp",
+      "camera": "zoom_in_slow",
+      "speaker": "Kak Riko",
+      "speakerType": "npc",
+      "text": "Yo {player}! Sini bentar deh. Gue baru aja pasang pengumuman aturan baru di pintu Pixel Arena: batas main pelajar maksimal dua jam per hari sama jam tutup ketat."
+    },
+    {
+      "id": "b2",
+      "image": "assets/stories/intro_arcade_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Lho, bukannya kalau dibatasi gitu pemasukan koin arcade bisa berkurang, Kak Riko?"
+    },
+    {
+      "id": "b3",
+      "image": "assets/stories/ch1b_fomo_arcade_{gender}.webp",
+      "camera": "pan_left",
+      "speaker": "Kak Riko",
+      "speakerType": "npc",
+      "text": "Minggu lalu ada ibu-ibu datang nyari anaknya yang bolos bimbel dan habisin uang SPP buat gacha top-up. Gue langsung keinget diri gue dulu zaman SMA yang pernah kecanduan main sampai nilai anjlok. Gue pengen Pixel Arena jadi tempat nongkrong sehat buat latihan strategi & kerja tim, bukan tempat anak-anak merusak masa depannya."
+    },
+    {
+      "id": "b4",
+      "image": "assets/stories/intro_arcade_{gender}.webp",
+      "speaker": "Kak Riko",
+      "speakerType": "npc",
+      "text": "Biar tempat ini tetap rame tapi orang tua kampung juga tenang, ide kegiatan apa yang paling keren menurut lo, {player}?",
+      "choices": [
+        {
+          "text": "\"Bikin Turnamen Co-Op Akhir Pekan dengan hadiah alat tulis & voucher buku belajar!\"",
+          "effects": {
+            "stats": {
+              "kerjaTim": 4,
+              "kecerdasan": 2
+            },
+            "affinity": {
+              "npc_operator_game": 20
+            }
+          },
+          "reply": {
+            "speaker": "Kak Riko",
+            "text": "Wih brilian banget!! Jadi anak-anak tetap bisa adu strategi & kerja tim pas libur, dan orang tua mereka malah ikut bangga dukung!"
+          }
+        },
+        {
+          "text": "\"Buat paket hemat 1 jam + minuman buat yang bawa bukti sudah beres tugas sekolah!\"",
+          "effects": {
+            "stats": {
+              "finansial": 3,
+              "komunikasi": 3
+            },
+            "affinity": {
+              "npc_operator_game": 20
+            }
+          },
+          "reply": {
+            "speaker": "Kak Riko",
+            "text": "Haha, jenius! Hiburan jadi hadiah buat kerja keras, bukan pelarian dari tanggung jawab. Gue langsung terapkan ide itu minggu ini!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "image": "assets/stories/intro_arcade_{gender}.webp",
+      "camera": "zoom_out_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Kak Riko menyerahkan kartu VIP Pass Pixel Arena berkilau padamu. Kini semua camilan kafe dan hiburan di Pixel Arena otomatis mendapat Diskon 10% (naik ke 15% di Tahap 7)!"
+    }
+  ]
+}

@@ -4,8 +4,28 @@
   "npcName": "Kak Riko",
   "portrait": "assets/portraits/portrait_penjaga_game.webp",
   "contextNodes": [
-    { "lifeStage": "post_sma", "nodeId": "start_post_sma" },
-    { "maps": ["game_center"], "nodeId": "start" }
+    {
+      "lifeStage": "post_sma",
+      "minAffinityStage": 7,
+      "nodeId": "start_bestie_post"
+    },
+    {
+      "maps": [
+        "game_center"
+      ],
+      "weekend": true,
+      "nodeId": "start_weekend"
+    },
+    {
+      "lifeStage": "post_sma",
+      "nodeId": "start_post_sma"
+    },
+    {
+      "maps": [
+        "game_center"
+      ],
+      "nodeId": "start"
+    }
   ],
   "timeGreetings": {
     "pagi": "Yo pagi, {player}! Baru buka rolling door udah mampir aja?",
@@ -28,6 +48,16 @@
       "text": "Main game bareng teman tuh seru banget buat lepas penat dan latihan kompak, asal nggak kalap sampai uang makan sebulan ludes buat beli koin doang.",
       "expression": "thinking",
       "playerExpression": "happy"
+    },
+    {
+      "text": "Kalau lagi ngatur turnamen akhir pekan, hal terseru bukan pas finalnya—tapi pas lihat dua anak yang awalnya nggak kenal jadi salaman gara-gara kompak satu tim.",
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Mesin rhythm yang di pojok itu paling sering jadi tempat curhat nggak langsung. Kalau ada yang mukul tombolnya kenceng banget, gue langsung tawarin es teh gratis biar adem.",
+      "expression": "happy",
+      "playerExpression": "happy"
     }
   ],
   "nodes": {
@@ -45,34 +75,92 @@
         {
           "text": "Lihat menu minuman & camilan kafe dong, Kak.",
           "badge": "Kafe",
-          "showIf": { "maps": ["game_center"] },
+          "showIf": {
+            "maps": [
+              "game_center"
+            ]
+          },
           "next": null,
-          "effects": [{ "type": "open_shop", "shopId": "game_center_kafe" }]
+          "effects": [
+            {
+              "type": "open_shop",
+              "shopId": "game_center_kafe"
+            }
+          ]
         },
         {
           "text": "Main arcade & co-op 1 jam dong, Kak!",
           "badge": "Rp15.000 · 1 Jam",
-          "showIf": { "maps": ["game_center"] },
-          "requires": { "minCash": 15000 },
+          "showIf": {
+            "maps": [
+              "game_center"
+            ]
+          },
+          "requires": {
+            "minCash": 15000
+          },
           "disabledReason": "Kas belum cukup (Rp15.000)",
           "next": "play_game",
           "effects": [
-            { "type": "ledger_expense", "categoryId": "hiburan", "amount": 15000, "description": "Main game arcade 1 jam" },
-            { "type": "start_activity", "activityId": "main_game" }
+            {
+              "type": "ledger_expense",
+              "categoryId": "hiburan",
+              "amount": 15000,
+              "description": "Main game arcade 1 jam"
+            },
+            {
+              "type": "start_activity",
+              "activityId": "main_game"
+            }
           ]
         },
         {
           "text": "Nonton anak-anak sekolah tanding di layar besar.",
           "badge": "Gratis · 30 Mnt",
-          "showIf": { "maps": ["game_center"] },
+          "showIf": {
+            "maps": [
+              "game_center"
+            ]
+          },
           "next": "watch_tournament",
-          "effects": [{ "type": "start_activity", "activityId": "nonton_turnamen" }]
+          "effects": [
+            {
+              "type": "start_activity",
+              "activityId": "nonton_turnamen"
+            }
+          ]
         },
         {
           "text": "Ngurus tempat arcade kayak gini ribet nggak sih, Kak?",
-          "showIf": { "minAffinityStage": 5 },
+          "showIf": {
+            "minAffinityStage": 5
+          },
           "next": "stage5_story",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_operator_game", "points": 8 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_operator_game",
+              "points": 8
+            }
+          ]
+        },
+        {
+          "text": "Bagi tips biar main co-op makin kompak dong, Kak.",
+          "next": "coop_tips",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_operator_game",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "text": "Kartu VIP Pass Pixel Arena aku aktif kan, Kak?",
+          "showIf": {
+            "minAffinityStage": 5
+          },
+          "next": "vip_perk_chat"
         },
         {
           "text": "Cuma mampir lihat-lihat dulu ya, Kak Riko.",
@@ -91,24 +179,74 @@
         {
           "text": "Main satu jam lepas penat dong, Kak!",
           "badge": "Rp15.000 · 1 Jam",
-          "showIf": { "maps": ["game_center"] },
-          "requires": { "minCash": 15000 },
+          "showIf": {
+            "maps": [
+              "game_center"
+            ]
+          },
+          "requires": {
+            "minCash": 15000
+          },
           "disabledReason": "Kas belum cukup (Rp15.000)",
           "next": "play_game",
           "effects": [
-            { "type": "ledger_expense", "categoryId": "hiburan", "amount": 15000, "description": "Main game arcade 1 jam" },
-            { "type": "start_activity", "activityId": "main_game" }
+            {
+              "type": "ledger_expense",
+              "categoryId": "hiburan",
+              "amount": 15000,
+              "description": "Main game arcade 1 jam"
+            },
+            {
+              "type": "start_activity",
+              "activityId": "main_game"
+            }
           ]
         },
         {
           "text": "Seru juga ya jadi kru event turnamen, aku cek nanti di HP!",
           "next": "post_sma_event_chat",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_operator_game", "points": 7 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_operator_game",
+              "points": 7
+            }
+          ]
         },
         {
           "text": "Biaya perawatan mesin di sini masih aman kan, Kak?",
-          "showIf": { "minAffinityStage": 5 },
+          "showIf": {
+            "minAffinityStage": 5
+          },
           "next": "stage5_story"
+        },
+        {
+          "text": "Aku lagi kuliah di Universitas Barox sekarang, Kak!",
+          "showIf": {
+            "pathway": "kuliah"
+          },
+          "next": "post_kuliah_chat",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_operator_game",
+              "points": 7
+            }
+          ]
+        },
+        {
+          "text": "Aku lagi sibuk kerja mandiri di Pusat Kota, Kak!",
+          "showIf": {
+            "pathway": "kerja"
+          },
+          "next": "post_kerja_chat",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_operator_game",
+              "points": 7
+            }
+          ]
         },
         {
           "text": "Mampir nyapa sebentar aja, Kak Riko.",
@@ -155,6 +293,206 @@
       "next": null,
       "expression": "happy",
       "playerExpression": "neutral"
+    },
+    "start_weekend": {
+      "id": "start_weekend",
+      "speaker": "npc",
+      "prependTimeGreeting": true,
+      "text": "Akhir pekan nih, {player}! Pixel Arena lagi rame-ramenya—banyak anak kampung sama mahasiswa datang buat tanding co-op santai. Mau ikut ramaikan arena atau nongkrong di kafe boba?",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Lihat menu kafe & camilan Pixel Arena dong, Kak!",
+          "badge": "Kafe",
+          "showIf": {
+            "maps": [
+              "game_center"
+            ]
+          },
+          "next": null,
+          "effects": [
+            {
+              "type": "open_shop",
+              "shopId": "game_center_kafe"
+            }
+          ]
+        },
+        {
+          "text": "Main arcade 1 jam mumpung libur!",
+          "badge": "Rp15.000 · 1 Jam",
+          "showIf": {
+            "maps": [
+              "game_center"
+            ]
+          },
+          "requires": {
+            "minCash": 15000
+          },
+          "disabledReason": "Kas belum cukup (Rp15.000)",
+          "next": "play_game",
+          "effects": [
+            {
+              "type": "ledger_expense",
+              "categoryId": "hiburan",
+              "amount": 15000,
+              "description": "Main game arcade akhir pekan"
+            },
+            {
+              "type": "start_activity",
+              "activityId": "main_game"
+            }
+          ]
+        },
+        {
+          "text": "Kak Riko, gimana aturan turnamen sehat yang kemarin kita obrolin?",
+          "showIf": {
+            "flag": "riko_heart5_done"
+          },
+          "next": "heart5_followup",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_operator_game",
+              "points": 7
+            }
+          ]
+        },
+        {
+          "text": "Bagi tips main strategi biar kerja tim makin kompak dong, Kak.",
+          "next": "coop_tips",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_operator_game",
+              "points": 6
+            },
+            {
+              "type": "add_stats",
+              "gains": {
+                "kerjaTim": 1
+              }
+            }
+          ]
+        },
+        {
+          "text": "Cuma mampir lihat suasana rame dulu, Kak!",
+          "next": "just_looking"
+        }
+      ]
+    },
+    "start_bestie_post": {
+      "id": "start_bestie_post",
+      "speaker": "npc",
+      "prependTimeGreeting": true,
+      "text": "Woi {player}, kapten andalan Pixel Arena! Sibuk kuliah di Universitas Barox atau kejar shift di Pusat Kota, lo tetep inget mampir sini. Kartu VIP diskon 15% lo masih aktif terus lho!",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Mampir kafe & beli camilan pakai VIP Pass dong, Kak!",
+          "badge": "Kafe VIP",
+          "showIf": {
+            "maps": [
+              "game_center"
+            ]
+          },
+          "next": null,
+          "effects": [
+            {
+              "type": "open_shop",
+              "shopId": "game_center_kafe"
+            }
+          ]
+        },
+        {
+          "text": "Kuliah di Universitas Barox lagi padat banget, butuh hiburan terukur bentar.",
+          "showIf": {
+            "pathway": "kuliah"
+          },
+          "next": "post_kuliah_chat",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_operator_game",
+              "points": 8
+            }
+          ]
+        },
+        {
+          "text": "Habis kejar deadline kantor nih, pengen lepas penat sehat bentar.",
+          "showIf": {
+            "pathway": "kerja"
+          },
+          "next": "post_kerja_chat",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_operator_game",
+              "points": 8
+            }
+          ]
+        },
+        {
+          "text": "Kabar aturan turnamen sehat gimana sekarang, Kak?",
+          "showIf": {
+            "flag": "riko_heart5_done"
+          },
+          "next": "heart5_followup"
+        },
+        {
+          "text": "Gue lanjut jalan dulu ya Kak, sukses terus Pixel Arena!",
+          "next": "bye_bestie"
+        }
+      ]
+    },
+    "heart5_followup": {
+      "id": "heart5_followup",
+      "speaker": "npc",
+      "text": "Meledak positif banget, {player}! Minggu lalu dua orang tua malah ikut nonton anaknya tanding co-op sambil minum boba. Omzet stabil, hati gue pun tenang banget sekarang.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "coop_tips": {
+      "id": "coop_tips",
+      "speaker": "npc",
+      "text": "Jangan cuma ngejar skor sendiri—kasih info jelas ke rekan tim, akui kalau salah langkah, dan jangan nyalahin orang pas kalah. Ilmu itu kepake banget nanti di dunia kerja maupun kuliah!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "post_kuliah_chat": {
+      "id": "post_kuliah_chat",
+      "speaker": "npc",
+      "text": "Mantap, anak Universitas Barox! Kalau abis kelas pusing lihat catatan, main satu jam di sini oke banget buat nge-refresh otak—asal tetep patuh pos hiburan di anggaran ya, haha!",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    "post_kerja_chat": {
+      "id": "post_kerja_chat",
+      "speaker": "npc",
+      "text": "Keren banget udah jadi pekerja mandiri! Self-reward itu wajib kok asal terukur—mending jajan boba sama main satu sesi bareng temen daripada belanja impulsif tengah malam.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "vip_perk_chat": {
+      "id": "vip_perk_chat",
+      "speaker": "npc",
+      "text": "Tenang aja, status VIP Pass lo udah tercatat di kasir! Setiap belanja kafe atau main di sini langsung kepotong diskon sahabat otomatis.",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    "bye_bestie": {
+      "id": "bye_bestie",
+      "speaker": "npc",
+      "text": "Gas terus {player}! Pintu Pixel Arena selalu kebuka lebar buat lo kapan pun butuh istirahat sejenak.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
     }
   }
 }

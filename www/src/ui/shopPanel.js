@@ -10,6 +10,7 @@
 import { getCash, addEntry, createExpenseEntry } from '../domain/ledger.js';
 import { addItem, canAdd, normalizeInventory, getBackpackCount } from '../domain/inventory.js';
 import { refuelPercent, refuelAmount, calculateFillCost } from '../domain/vehicle.js';
+import { getShopDiscountRate, getShopBonusEnergy } from '../domain/affinity.js';
 import { emit, DOMAIN_EVENTS } from '../domain/events.js';
 
 let activeBackdrop = null;
@@ -274,6 +275,21 @@ export async function createShopModal(container, store, shopId, options = {}) {
 
   statusBar.appendChild(cashBadge);
   statusBar.appendChild(capBadge);
+
+  const discountInfo = getShopDiscountRate(state.affinity, targetShopId);
+  const bonusEnergyEat = getShopBonusEnergy(state.affinity, targetShopId);
+  const applyDiscount = (rawPrice) => discountInfo.rate > 0
+    ? Math.max(500, Math.round((rawPrice * (1 - discountInfo.rate)) / 500) * 500)
+    : rawPrice;
+
+  if (discountInfo.rate > 0) {
+    const discBadge = document.createElement('span');
+    discBadge.className = 'shop-discount-badge';
+    discBadge.textContent = bonusEnergyEat > 0
+      ? `♥ ${discountInfo.label} · +${bonusEnergyEat} Energi Makan`
+      : `♥ ${discountInfo.label}`;
+    statusBar.appendChild(discBadge);
+  }
   contentCol.appendChild(statusBar);
 
   function updateStatusBadges() {
@@ -301,7 +317,7 @@ export async function createShopModal(container, store, shopId, options = {}) {
 
   // 4. Special Mode: SPBU Fuel Refuel
   if (shopDef.kind === 'fuel' || targetShopId === 'spbu') {
-    renderFuelPanel(contentCol, store, shopDef, rupiah, setVendorSpeech, vendor, updateStatusBadges, showShopNotice);
+    renderFuelPanel(contentCol, store, shopDef, rupiah, setVendorSpeech, vendor, updateStatusBadges, showShopNotice, discountInfo);
     bodyLayout.appendChild(contentCol);
     modal.appendChild(bodyLayout);
 
@@ -409,9 +425,12 @@ export async function createShopModal(container, store, shopId, options = {}) {
         desc.className = 'shop-item-desc';
         desc.textContent = `+${item.energy || 15} Energi · ${item.consumeMinutes || 3} mnt`;
 
+        const unitPrice = applyDiscount(item.price);
         const price = document.createElement('span');
         price.className = 'shop-item-price';
-        price.textContent = rupiah.format(item.price);
+        price.textContent = discountInfo.rate > 0
+          ? `${rupiah.format(unitPrice)} (hemat ${Math.round(discountInfo.rate * 100)}%)`
+          : rupiah.format(item.price);
 
         info.appendChild(name);
         info.appendChild(desc);
@@ -492,7 +511,7 @@ export async function createShopModal(container, store, shopId, options = {}) {
         buyBtn.textContent = 'Beli';
 
         function updateBuyButton() {
-          const totalCost = item.price * qty;
+          const totalCost = unitPrice * qty;
           const freshCash = getCash(store.getState().ledger);
           const freshInv = store.getState().inventory;
 
@@ -516,7 +535,7 @@ export async function createShopModal(container, store, shopId, options = {}) {
         }
 
         buyBtn.addEventListener('click', () => {
-          const totalCost = item.price * qty;
+          const totalCost = unitPrice * qty;
           const freshState = store.getState();
           const freshCash = getCash(freshState.ledger);
 
@@ -589,7 +608,7 @@ export async function createShopModal(container, store, shopId, options = {}) {
 
             const curEnergy = freshState.energy?.current || 100;
             const maxEnergy = freshState.energy?.max || 100;
-            const energyAdd = (item.energy || 15) * qty;
+            const energyAdd = ((item.energy || 15) + bonusEnergyEat) * qty;
             const newEnergy = Math.min(maxEnergy, curEnergy + energyAdd);
             const nextEnergyState = {
               ...(freshState.energy || { max: maxEnergy, exhaustionCount: 0 }),
@@ -650,9 +669,12 @@ export async function createShopModal(container, store, shopId, options = {}) {
         desc.className = 'shop-item-desc';
         desc.textContent = good.desc || good.category || '';
 
+        const goodPrice = applyDiscount(good.price);
         const price = document.createElement('span');
         price.className = 'shop-item-price';
-        price.textContent = rupiah.format(good.price);
+        price.textContent = discountInfo.rate > 0
+          ? `${rupiah.format(goodPrice)} (hemat ${Math.round(discountInfo.rate * 100)}%)`
+          : rupiah.format(good.price);
 
         info.appendChild(name);
         info.appendChild(desc);
@@ -667,7 +689,7 @@ export async function createShopModal(container, store, shopId, options = {}) {
         buyBtn.textContent = 'Beli';
 
         const freshCash = getCash(store.getState().ledger);
-        if (freshCash < good.price) {
+        if (freshCash < goodPrice) {
           buyBtn.disabled = true;
           buyBtn.title = 'Uang kas tidak mencukupi';
         }
@@ -675,7 +697,7 @@ export async function createShopModal(container, store, shopId, options = {}) {
         buyBtn.addEventListener('click', () => {
           const freshState = store.getState();
           const cash = getCash(freshState.ledger);
-          if (cash < good.price) {
+          if (cash < goodPrice) {
             setVendorSpeech(vendor.noCash);
             showShopNotice('Uang kas tidak mencukupi!');
             return;
@@ -691,7 +713,7 @@ export async function createShopModal(container, store, shopId, options = {}) {
             clock.day || 1,
             clock.month || 1,
             cat,
-            good.price,
+            goodPrice,
             `Beli ${good.label}`,
             clock.timeOfDay || 480
           );
@@ -757,7 +779,7 @@ export async function createShopModal(container, store, shopId, options = {}) {
   document.addEventListener('keydown', activeKeydownHandler);
 }
 
-function renderFuelPanel(contentCol, store, shopDef, rupiah, setVendorSpeech, vendor, updateStatusBadges, showShopNotice = () => {}) {
+function renderFuelPanel(contentCol, store, shopDef, rupiah, setVendorSpeech, vendor, updateStatusBadges, showShopNotice = () => {}, discountInfo = { rate: 0, label: '' }) {
   const container = document.createElement('div');
   container.className = 'shop-items-container';
 
@@ -769,7 +791,9 @@ function renderFuelPanel(contentCol, store, shopDef, rupiah, setVendorSpeech, ve
   infoNotice.style.fontSize = '12px';
   infoNotice.style.color = '#F7EEDA';
   infoNotice.style.marginBottom = '12px';
-  infoNotice.textContent = 'Pilih nominal pengisian bahan bakar motor Anda (Pertalite).';
+  infoNotice.textContent = discountInfo.rate > 0
+    ? `Pilih nominal pengisian BBM (Pertalite) · ${discountInfo.label} aktif!`
+    : 'Pilih nominal pengisian bahan bakar motor Anda (Pertalite).';
   container.appendChild(infoNotice);
 
   const presetsGrid = document.createElement('div');
@@ -782,6 +806,10 @@ function renderFuelPanel(contentCol, store, shopDef, rupiah, setVendorSpeech, ve
     { label: 'Isi Penuh Tangki (100%)', isFull: true }
   ];
 
+  const applyFuelDiscount = (raw) => discountInfo.rate > 0
+    ? Math.max(1000, Math.round((raw * (1 - discountInfo.rate)) / 500) * 500)
+    : raw;
+
   presets.forEach(p => {
     const btn = document.createElement('button');
     btn.type = 'button';
@@ -791,12 +819,13 @@ function renderFuelPanel(contentCol, store, shopDef, rupiah, setVendorSpeech, ve
     const curGas = state.gasoline ?? 100;
     const pricePerPercent = shopDef.fuel?.pricePerPercent || 500;
 
-    let cost = p.amount;
+    let rawCost = p.amount;
     let percentText = `+${p.percent}%`;
     if (p.isFull) {
-      cost = calculateFillCost(curGas, pricePerPercent);
+      rawCost = calculateFillCost(curGas, pricePerPercent);
       percentText = `Isi hingga 100% (+${100 - curGas}%)`;
     }
+    const cost = applyFuelDiscount(rawCost);
 
     const titleSpan = document.createElement('span');
     titleSpan.textContent = p.label;
@@ -839,13 +868,16 @@ function renderFuelPanel(contentCol, store, shopDef, rupiah, setVendorSpeech, ve
       }
 
       if (res && res.cost > 0) {
+        const finalCost = applyFuelDiscount(res.cost);
         const clock = freshState.clock || {};
         const expEntry = createExpenseEntry(
           clock.day || 1,
           clock.month || 1,
           'transportasi',
-          res.cost,
-          `Isi bensin di SPBU (+${res.addedPercent}%)`,
+          finalCost,
+          discountInfo.rate > 0
+            ? `Isi bensin SPBU (+${res.addedPercent}% · Diskon Sahabat)`
+            : `Isi bensin di SPBU (+${res.addedPercent}%)`,
           clock.timeOfDay || 480
         );
         const ledgerRes = addEntry(freshState.ledger, expEntry);

@@ -4,9 +4,33 @@
   "npcName": "Coach Tegar",
   "portrait": "assets/portraits/portrait_coach_tegar.webp",
   "contextNodes": [
-    { "maps": ["town_hub"], "nodeId": "start_jogging" },
-    { "lifeStage": "post_sma", "maps": ["gym"], "nodeId": "start_post_sma" },
-    { "maps": ["gym"], "nodeId": "start" }
+    {
+      "lifeStage": "post_sma",
+      "maps": [
+        "gym"
+      ],
+      "minAffinityStage": 7,
+      "nodeId": "start_atlet_post"
+    },
+    {
+      "maps": [
+        "town_hub"
+      ],
+      "nodeId": "start_jogging"
+    },
+    {
+      "lifeStage": "post_sma",
+      "maps": [
+        "gym"
+      ],
+      "nodeId": "start_post_sma"
+    },
+    {
+      "maps": [
+        "gym"
+      ],
+      "nodeId": "start"
+    }
   ],
   "timeGreetings": {
     "pagi": "Pagi, {player}! Udah pemanasan?",
@@ -34,6 +58,16 @@
       "text": "Badan yang terlatih itu kerasa banget bedanya pas jadwalmu padat — kamu nggak gampang tumbang walau kegiatan sambung-menyambung dari pagi sampai sore.",
       "expression": "proud",
       "playerExpression": "happy"
+    },
+    {
+      "text": "Kapasitas energimu otomatis makin panjang setiap stat Kekuatan naik kelipatan 10 lho! Makanya latihan fisik itu investasi produktivitas jangka panjang.",
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Jangan lupa minum air putih sebelum dan sesudah angkat beban. Otot yang dehidrasi itu gampang kram!",
+      "expression": "happy",
+      "playerExpression": "happy"
     }
   ],
   "nodes": {
@@ -51,58 +85,145 @@
         {
           "text": "Latihan beban di rak barbel, Coach!",
           "badge": "Rp15.000 · Kekuatan",
-          "showIf": { "maps": ["gym"] },
-          "requires": { "minCash": 15000 },
+          "showIf": {
+            "maps": [
+              "gym"
+            ]
+          },
+          "requires": {
+            "minCash": 15000
+          },
           "disabledReason": "Kas belum cukup (Rp15.000)",
           "next": "after_train",
           "effects": [
-            { "type": "ledger_expense", "categoryId": "gym", "amount": 15000, "description": "Latihan beban di Gym Kampung" },
-            { "type": "start_activity", "activityId": "gym_beban" },
-            { "type": "add_affinity", "npcId": "npc_coach_tegar", "points": 8 }
+            {
+              "type": "ledger_expense",
+              "categoryId": "gym",
+              "amount": 15000,
+              "description": "Latihan beban di Gym Kampung"
+            },
+            {
+              "type": "start_activity",
+              "activityId": "gym_beban"
+            },
+            {
+              "type": "add_affinity",
+              "npcId": "npc_coach_tegar",
+              "points": 8
+            }
           ]
         },
         {
           "text": "Kardio treadmill & sepeda statis aja hari ini.",
           "badge": "Rp10.000 · Stamina",
-          "showIf": { "maps": ["gym"] },
-          "requires": { "minCash": 10000 },
+          "showIf": {
+            "maps": [
+              "gym"
+            ]
+          },
+          "requires": {
+            "minCash": 10000
+          },
           "disabledReason": "Kas belum cukup (Rp10.000)",
           "next": "after_train",
           "effects": [
-            { "type": "ledger_expense", "categoryId": "gym", "amount": 10000, "description": "Latihan kardio di Gym Kampung" },
-            { "type": "start_activity", "activityId": "gym_kardio" },
-            { "type": "add_affinity", "npcId": "npc_coach_tegar", "points": 7 }
+            {
+              "type": "ledger_expense",
+              "categoryId": "gym",
+              "amount": 10000,
+              "description": "Latihan kardio di Gym Kampung"
+            },
+            {
+              "type": "start_activity",
+              "activityId": "gym_kardio"
+            },
+            {
+              "type": "add_affinity",
+              "npcId": "npc_coach_tegar",
+              "points": 7
+            }
           ]
         },
         {
           "text": "Sesi latihan privat & koreksi postur bareng Coach.",
           "badge": "Rp25.000 · Privat",
-          "showIf": { "maps": ["gym"] },
-          "requires": { "minCash": 25000 },
+          "showIf": {
+            "maps": [
+              "gym"
+            ]
+          },
+          "requires": {
+            "minCash": 25000
+          },
           "disabledReason": "Kas belum cukup (Rp25.000)",
           "next": "after_coach",
           "effects": [
-            { "type": "ledger_expense", "categoryId": "gym", "amount": 25000, "description": "Sesi privat Coach Tegar" },
-            { "type": "start_activity", "activityId": "gym_coach" },
-            { "type": "add_affinity", "npcId": "npc_coach_tegar", "points": 12 }
+            {
+              "type": "ledger_expense",
+              "categoryId": "gym",
+              "amount": 25000,
+              "description": "Sesi privat Coach Tegar"
+            },
+            {
+              "type": "start_activity",
+              "activityId": "gym_coach"
+            },
+            {
+              "type": "add_affinity",
+              "npcId": "npc_coach_tegar",
+              "points": 12
+            }
           ]
         },
         {
           "text": "Ambil sesi latihan privat gratis mingguan bareng Coach!",
           "badge": "Gratis 1×/Minggu ♥5",
-          "showIf": { "maps": ["gym"], "canFreeCoachSession": true },
+          "showIf": {
+            "maps": [
+              "gym"
+            ],
+            "canFreeCoachSession": true
+          },
           "next": "after_free_coach",
           "effects": [
-            { "type": "claim_free_coach_session" },
-            { "type": "start_activity", "activityId": "gym_coach" },
-            { "type": "add_affinity", "npcId": "npc_coach_tegar", "points": 10 }
+            {
+              "type": "claim_free_coach_session"
+            },
+            {
+              "type": "start_activity",
+              "activityId": "gym_coach"
+            },
+            {
+              "type": "add_affinity",
+              "npcId": "npc_coach_tegar",
+              "points": 10
+            }
           ]
         },
         {
           "text": "Coach dulu kenapa sih milih bangun gym di Kampung Halaman?",
-          "showIf": { "minAffinityStage": 5 },
+          "showIf": {
+            "minAffinityStage": 5
+          },
           "next": "stage5_story",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_coach_tegar", "points": 8 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_coach_tegar",
+              "points": 8
+            }
+          ]
+        },
+        {
+          "text": "Gimana caranya biar energi harian nggak gampang habis, Coach?",
+          "next": "stamina_tips",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_coach_tegar",
+              "points": 6
+            }
+          ]
         },
         {
           "text": "Cuma mampir nyapa dulu Coach, belum bawa baju ganti.",
@@ -121,44 +242,114 @@
         {
           "text": "Latihan beban buat jaga stamina kerja dong, Coach!",
           "badge": "Rp15.000 · Kekuatan",
-          "showIf": { "maps": ["gym"] },
-          "requires": { "minCash": 15000 },
+          "showIf": {
+            "maps": [
+              "gym"
+            ]
+          },
+          "requires": {
+            "minCash": 15000
+          },
           "disabledReason": "Kas belum cukup (Rp15.000)",
           "next": "after_train",
           "effects": [
-            { "type": "ledger_expense", "categoryId": "gym", "amount": 15000, "description": "Latihan beban di Gym Kampung" },
-            { "type": "start_activity", "activityId": "gym_beban" },
-            { "type": "add_affinity", "npcId": "npc_coach_tegar", "points": 8 }
+            {
+              "type": "ledger_expense",
+              "categoryId": "gym",
+              "amount": 15000,
+              "description": "Latihan beban di Gym Kampung"
+            },
+            {
+              "type": "start_activity",
+              "activityId": "gym_beban"
+            },
+            {
+              "type": "add_affinity",
+              "npcId": "npc_coach_tegar",
+              "points": 8
+            }
           ]
         },
         {
           "text": "Kardio biar nggak kaku habis duduk seharian.",
           "badge": "Rp10.000 · Stamina",
-          "showIf": { "maps": ["gym"] },
-          "requires": { "minCash": 10000 },
+          "showIf": {
+            "maps": [
+              "gym"
+            ]
+          },
+          "requires": {
+            "minCash": 10000
+          },
           "disabledReason": "Kas belum cukup (Rp10.000)",
           "next": "after_train",
           "effects": [
-            { "type": "ledger_expense", "categoryId": "gym", "amount": 10000, "description": "Latihan kardio di Gym Kampung" },
-            { "type": "start_activity", "activityId": "gym_kardio" },
-            { "type": "add_affinity", "npcId": "npc_coach_tegar", "points": 7 }
+            {
+              "type": "ledger_expense",
+              "categoryId": "gym",
+              "amount": 10000,
+              "description": "Latihan kardio di Gym Kampung"
+            },
+            {
+              "type": "start_activity",
+              "activityId": "gym_kardio"
+            },
+            {
+              "type": "add_affinity",
+              "npcId": "npc_coach_tegar",
+              "points": 7
+            }
           ]
         },
         {
           "text": "Ambil sesi latihan privat gratis mingguan bareng Coach!",
           "badge": "Gratis 1×/Minggu ♥5",
-          "showIf": { "maps": ["gym"], "canFreeCoachSession": true },
+          "showIf": {
+            "maps": [
+              "gym"
+            ],
+            "canFreeCoachSession": true
+          },
           "next": "after_free_coach",
           "effects": [
-            { "type": "claim_free_coach_session" },
-            { "type": "start_activity", "activityId": "gym_coach" },
-            { "type": "add_affinity", "npcId": "npc_coach_tegar", "points": 10 }
+            {
+              "type": "claim_free_coach_session"
+            },
+            {
+              "type": "start_activity",
+              "activityId": "gym_coach"
+            },
+            {
+              "type": "add_affinity",
+              "npcId": "npc_coach_tegar",
+              "points": 10
+            }
           ]
         },
         {
           "text": "Cedera lutut Coach dulu masih sering kerasa nggak kalau cuaca dingin?",
-          "showIf": { "minAffinityStage": 5 },
+          "showIf": {
+            "minAffinityStage": 5
+          },
           "next": "stage5_story"
+        },
+        {
+          "text": "Syarat jadi Personal Trainer atau Asisten Gym apa aja, Coach?",
+          "next": "trainer_career_tip",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_coach_tegar",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "text": "Gym Kampung makin ramai banget sekarang ya, Coach!",
+          "showIf": {
+            "flag": "tegar_heart5_done"
+          },
+          "next": "heart5_followup"
         },
         {
           "text": "Makasih dukungannya Coach, mampir nyapa sebentar aja!",
@@ -190,8 +381,17 @@
           "text": "Bagi tips peregangan pagi biar nggak gampang ngantuk, Coach.",
           "next": "morning_stretch_tip",
           "effects": [
-            { "type": "add_affinity", "npcId": "npc_coach_tegar", "points": 7 },
-            { "type": "add_stats", "gains": { "kekuatan": 1 } }
+            {
+              "type": "add_affinity",
+              "npcId": "npc_coach_tegar",
+              "points": 7
+            },
+            {
+              "type": "add_stats",
+              "gains": {
+                "kekuatan": 1
+              }
+            }
           ]
         },
         {
@@ -244,6 +444,139 @@
       "id": "bye",
       "speaker": "npc",
       "text": "Santai aja! Gym Kampung buka dari jam 06:00 sampai 21:00. Kapan pun siap keringetan, pintu terbuka lebar.",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    "start_atlet_post": {
+      "id": "start_atlet_post",
+      "speaker": "npc",
+      "prependTimeGreeting": true,
+      "text": "YO {player}! Murid inti andalan Coach udah datang! Dengan keakraban kita, latihanmu di sini jauh lebih efisien (hemat 15% energi) plus jatah sesi privat gratis mingguan tetap siap!",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Ambil sesi privat GRATIS mingguan bareng Coach!",
+          "badge": "Gratis 1×/Minggu ♥5",
+          "showIf": {
+            "maps": [
+              "gym"
+            ],
+            "canFreeCoachSession": true
+          },
+          "next": "after_free_coach",
+          "effects": [
+            {
+              "type": "claim_free_coach_session"
+            },
+            {
+              "type": "start_activity",
+              "activityId": "gym_coach"
+            },
+            {
+              "type": "add_affinity",
+              "npcId": "npc_coach_tegar",
+              "points": 10
+            }
+          ]
+        },
+        {
+          "text": "Latihan beban penuh hari ini, Coach!",
+          "badge": "Rp15.000 · Kekuatan",
+          "showIf": {
+            "maps": [
+              "gym"
+            ]
+          },
+          "requires": {
+            "minCash": 15000
+          },
+          "disabledReason": "Kas belum cukup (Rp15.000)",
+          "next": "after_train",
+          "effects": [
+            {
+              "type": "ledger_expense",
+              "categoryId": "gym",
+              "amount": 15000,
+              "description": "Latihan beban di Gym Kampung"
+            },
+            {
+              "type": "start_activity",
+              "activityId": "gym_beban"
+            },
+            {
+              "type": "add_affinity",
+              "npcId": "npc_coach_tegar",
+              "points": 8
+            }
+          ]
+        },
+        {
+          "text": "Gimana cara atur stamina buat jadwal kuliah/kerja yang padat, Coach?",
+          "next": "stamina_tips",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_coach_tegar",
+              "points": 7
+            },
+            {
+              "type": "add_stats",
+              "gains": {
+                "kekuatan": 1
+              }
+            }
+          ]
+        },
+        {
+          "text": "Senang banget lihat Gym Kampung makin ramai sejak obrolan kita waktu itu!",
+          "showIf": {
+            "flag": "tegar_heart5_done"
+          },
+          "next": "heart5_followup",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_coach_tegar",
+              "points": 7
+            }
+          ]
+        },
+        {
+          "text": "Siap Coach, aku pemanasan sebentar lalu lanjut aktivitas!",
+          "next": "bye_atlet"
+        }
+      ]
+    },
+    "stamina_tips": {
+      "id": "stamina_tips",
+      "speaker": "npc",
+      "text": "Rumusnya simpel: tidur sebelum lewat jam sepuluh malam, makan bergizi tiga kali sehari, dan latihan rutin dua-tiga kali seminggu. Dijamin energi maksimalmu naik terus dan nggak gampang tumbang!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "heart5_followup": {
+      "id": "heart5_followup",
+      "speaker": "npc",
+      "text": "Haha bener banget! Sekarang banyak anak muda Kampung Halaman sampai mahasiswa Universitas Barox mampir latihan sore di sini. Mimpi Coach bikin kampung sehat beneran terwujud!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "trainer_career_tip": {
+      "id": "trainer_career_tip",
+      "speaker": "npc",
+      "text": "Kalau fisikmu udah benar-benar kuat terlatih dan ngobrolmu juga luwes, kamu bisa melamar jadi Personal Trainer Profesional di Pusat Kota—gajinya mantap banget, atau ambil Asisten Gym sambilan kalau sedang kuliah!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "bye_atlet": {
+      "id": "bye_atlet",
+      "speaker": "npc",
+      "text": "Mantap! Jaga postur, jaga napas, dan jangan lupa minum air putih. Gas terus, {player}!",
       "next": null,
       "expression": "happy",
       "playerExpression": "happy"

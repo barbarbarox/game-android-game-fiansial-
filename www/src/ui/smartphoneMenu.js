@@ -27,7 +27,8 @@ import {
 } from '../domain/investment.js';
 import { getWeatherForDate, getTomorrowForecast } from '../domain/weather.js';
 import { STAT_DEFINITIONS, normalizeStats, applyStatGain, getStatRank, getAverageStat, getEffectiveMaxEnergy } from '../domain/characterStats.js';
-import { NPC_REGISTRY, normalizeAffinity, getAffinityStageInfo, XP_PER_STAGE } from '../domain/affinity.js';
+import { NPC_REGISTRY, normalizeAffinity, getAffinityStageInfo, getNpcPerkSummary, getActiveFriendshipPerks, getHousingDiscountRate, XP_PER_STAGE } from '../domain/affinity.js';
+import { normalizeWardrobe, getOutfitById, setAutoOutfit } from '../domain/wardrobe.js';
 import { formatNpcWhereabouts, getNPCsAtMap } from '../domain/npcSchedule.js';
 import { getDayOfWeek, getMonthName, formatCalendarDate, isLocationOpen } from '../domain/clock.js';
 import { normalizeBlessing } from '../domain/blessing.js';
@@ -574,6 +575,62 @@ export function openSmartphoneMenu(container, store, options = {}) {
     card.append(avatar, info);
     bodyEl.appendChild(card);
 
+    // v23.0 Active Outfit & Auto-Outfit Quick Card
+    const wardrobe = normalizeWardrobe(state.wardrobe, ls);
+    const activeOutfit = getOutfitById(wardrobe.currentOutfit);
+    const wCard = document.createElement('div');
+    wCard.className = 'ph-card';
+    const wTop = document.createElement('div');
+    wTop.className = 'ph-row-between';
+    wTop.append(
+      Object.assign(document.createElement('strong'), { textContent: `Kostum: ${activeOutfit.shortName}` }),
+      Object.assign(document.createElement('span'), {
+        className: wardrobe.autoOutfit ? 'ph-pill-ok' : 'ph-stage-pill',
+        textContent: wardrobe.autoOutfit ? 'Auto-Outfit ON' : 'Manual'
+      })
+    );
+    const wHint = document.createElement('div');
+    wHint.className = 'ph-sub-hint';
+    wHint.textContent = `${activeOutfit.bonusLabel} · Ganti baju di Lemari Rumah/Kos/Apartemen.`;
+    const wBtn = document.createElement('button');
+    wBtn.type = 'button';
+    wBtn.className = 'ph-btn-sm secondary';
+    wBtn.style.marginTop = '4px';
+    wBtn.textContent = wardrobe.autoOutfit ? 'Matikan Auto-Outfit' : 'Aktifkan Auto-Outfit';
+    wBtn.addEventListener('click', () => {
+      const cur = store.getState();
+      const nextW = setAutoOutfit(cur.wardrobe, !wardrobe.autoOutfit, cur.lifeStage);
+      store.setState({ wardrobe: nextW });
+      saveGame(store.getState());
+      showPhoneToast(nextW.autoOutfit ? 'Auto-Outfit diaktifkan!' : 'Auto-Outfit dimatikan.');
+      navigateTo('profil', true);
+    });
+    wCard.append(wTop, wHint, wBtn);
+    bodyEl.appendChild(wCard);
+
+    // v23.0 Active Friendship Perks Summary
+    const activePerks = getActiveFriendshipPerks(state.affinity);
+    if (activePerks.length > 0) {
+      const pCard = document.createElement('div');
+      pCard.className = 'ph-card';
+      pCard.appendChild(Object.assign(document.createElement('strong'), {
+        textContent: `Perk Persahabatan Aktif (${activePerks.length})`
+      }));
+      activePerks.slice(0, 4).forEach(pk => {
+        const ln = document.createElement('div');
+        ln.className = 'ph-perk-line unlocked';
+        ln.textContent = `♥${pk.stage} ${pk.npcName}: ${pk.title}`;
+        pCard.appendChild(ln);
+      });
+      if (activePerks.length > 4) {
+        pCard.appendChild(Object.assign(document.createElement('div'), {
+          className: 'ph-sub-hint',
+          textContent: `+${activePerks.length - 4} perk lainnya di aplikasi Relasi.`
+        }));
+      }
+      bodyEl.appendChild(pCard);
+    }
+
     // Active Masjid Blessing card
     if (bless.statBoostCharges > 0 || bless.workBonusCharges > 0 || bless.pendingRezeki) {
       const bCard = document.createElement('div');
@@ -703,7 +760,23 @@ export function openSmartphoneMenu(container, store, options = {}) {
 
       right.append(top, track, favEl, locEl);
 
-      // v10.0 Stage 5 Heart Event trigger button / milestone badge!
+      // v23.0 Friendship Perk Milestone Preview (Stage 5 / 7 / 10)
+      const perkSummary = getNpcPerkSummary(state.affinity, npc.id);
+      if (perkSummary) {
+        const perkEl = document.createElement('div');
+        const nextStage = perkSummary.stage < 5 ? 'stage5' : (perkSummary.stage < 7 ? 'stage7' : (perkSummary.stage < 10 ? 'stage10' : 'stage10'));
+        const activePerkObj = perkSummary.stage >= 5 ? perkSummary.stage5 : null;
+        if (activePerkObj) {
+          perkEl.className = 'ph-perk-line unlocked';
+          perkEl.textContent = `♥${perkSummary.stage >= 10 ? 10 : (perkSummary.stage >= 7 ? 7 : 5)} Perk Aktif: ${activePerkObj.title} — ${activePerkObj.desc}`;
+        } else {
+          perkEl.className = 'ph-perk-line locked';
+          perkEl.textContent = `Target ♥5: ${perkSummary[nextStage].title} (${perkSummary[nextStage].desc})`;
+        }
+        right.appendChild(perkEl);
+      }
+
+      // v23.0 Stage 5 Heart Event trigger button (100% ALL 15 NPCs!)
       const heartCh = getHeartEventChapterForNpc(npc.id);
       if (heartCh) {
         const seenHeart = hasSeenChapter(state.story, heartCh.id);
@@ -1647,9 +1720,14 @@ export function openSmartphoneMenu(container, store, options = {}) {
 
     const hStack = document.createElement('div');
     hStack.className = 'ph-stack';
+    const rentDiscRate = getHousingDiscountRate(state.affinity);
+    const effectiveRentFor = (rawRent) => (rawRent > 0 && rentDiscRate > 0)
+      ? Math.round((rawRent * (1 - rentDiscRate)) / 5000) * 5000
+      : rawRent;
     const allHousing = [getHousingInfo('rumah_ortu'), ...getPostSmaHousingOptions()];
     allHousing.forEach(opt => {
       const isCur = housing.currentHousingId === opt.id;
+      const effRent = effectiveRentFor(opt.monthlyRent);
       const card = document.createElement('div');
       card.className = `ph-card ${isCur ? 'ph-card-active' : ''}`;
 
@@ -1658,7 +1736,9 @@ export function openSmartphoneMenu(container, store, options = {}) {
       top.appendChild(Object.assign(document.createElement('strong'), { textContent: opt.name }));
       top.appendChild(Object.assign(document.createElement('span'), {
         className: 'ph-stat-score',
-        textContent: opt.monthlyRent > 0 ? `${rp(opt.monthlyRent)}/bln` : 'Gratis'
+        textContent: effRent > 0
+          ? (rentDiscRate > 0 ? `${rp(effRent)}/bln (-${Math.round(rentDiscRate * 100)}%)` : `${rp(effRent)}/bln`)
+          : 'Gratis'
       }));
 
       const desc = document.createElement('div');

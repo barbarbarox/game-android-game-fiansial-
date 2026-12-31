@@ -4,9 +4,27 @@
   "npcName": "Rian",
   "portrait": "assets/portraits/portrait_kasir_minimarket.webp",
   "contextNodes": [
-    { "lifeStage": "post_sma", "nodeId": "start_post_sma" },
-    { "times": ["malam"], "nodeId": "start_malam" },
-    { "maps": ["minimarket"], "nodeId": "start" }
+    {
+      "lifeStage": "post_sma",
+      "minAffinityStage": 7,
+      "nodeId": "start_bestie_post"
+    },
+    {
+      "lifeStage": "post_sma",
+      "nodeId": "start_post_sma"
+    },
+    {
+      "times": [
+        "malam"
+      ],
+      "nodeId": "start_malam"
+    },
+    {
+      "maps": [
+        "minimarket"
+      ],
+      "nodeId": "start"
+    }
   ],
   "timeGreetings": {
     "pagi": "Selamat datang di Mini Mart Kampung~ eh elu lagi, {player}.",
@@ -34,6 +52,16 @@
       "text": "Kadang lihat orang naro botol dingin di rak sabun cuci karena berubah pikiran, gue pengen banget nanya: itu botol dinginnya lagi cari jodoh apa gimana?",
       "expression": "thinking",
       "playerExpression": "happy"
+    },
+    {
+      "text": "Tips belanja paling ampuh versi kasir: makan dulu sebelum masuk minimarket! Kalau masuk pas laper, niat beli air putih doang bisa pulang bawa lima bungkus keripik.",
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Sekarang makin banyak anak Universitas Barox pulang kampung sore-sore mampir beli kopi dingin di sini. Keren banget lihat generasi kita makin mandiri!",
+      "expression": "proud",
+      "playerExpression": "happy"
     }
   ],
   "nodes": {
@@ -52,52 +80,121 @@
         {
           "text": "Buka katalog belanja Mini Mart dong, Rian.",
           "badge": "Katalog",
-          "showIf": { "maps": ["minimarket"] },
+          "showIf": {
+            "maps": [
+              "minimarket"
+            ]
+          },
           "next": null,
-          "effects": [{ "type": "open_shop", "shopId": "minimarket" }]
+          "effects": [
+            {
+              "type": "open_shop",
+              "shopId": "minimarket"
+            }
+          ]
         },
         {
           "text": "Ambil Roti & Air Mineral paket hemat.",
           "badge": "Rp8.000",
-          "showIf": { "maps": ["minimarket"] },
-          "requires": { "minCash": 8000 },
+          "showIf": {
+            "maps": [
+              "minimarket"
+            ]
+          },
+          "requires": {
+            "minCash": 8000
+          },
           "disabledReason": "Kas belum cukup (Rp8.000)",
           "next": "buy_snack",
           "effects": [
-            { "type": "ledger_expense", "categoryId": "jajan", "amount": 8000, "description": "Beli roti dan air mineral di minimarket" },
-            { "type": "inventory_add", "itemId": "roti_isi", "count": 1 },
-            { "type": "inventory_add", "itemId": "air_mineral", "count": 1 },
-            { "type": "start_activity", "activityId": "beli_snack_mini" }
+            {
+              "type": "ledger_expense",
+              "categoryId": "jajan",
+              "amount": 8000,
+              "description": "Beli roti dan air mineral di minimarket"
+            },
+            {
+              "type": "inventory_add",
+              "itemId": "roti_isi",
+              "count": 1
+            },
+            {
+              "type": "inventory_add",
+              "itemId": "air_mineral",
+              "count": 1
+            },
+            {
+              "type": "start_activity",
+              "activityId": "beli_snack_mini"
+            }
           ]
         },
         {
           "text": "Beli Buku Tulis & Pulpen baru.",
           "badge": "Rp7.500 · Belajar",
-          "showIf": { "maps": ["minimarket"] },
-          "requires": { "minCash": 7500 },
+          "showIf": {
+            "maps": [
+              "minimarket"
+            ]
+          },
+          "requires": {
+            "minCash": 7500
+          },
           "disabledReason": "Kas belum cukup (Rp7.500)",
           "next": "buy_stationery",
           "effects": [
-            { "type": "ledger_expense", "categoryId": "pendidikan", "amount": 7500, "description": "Beli buku tulis & pulpen" },
-            { "type": "add_stats", "gains": { "kecerdasan": 2 } }
+            {
+              "type": "ledger_expense",
+              "categoryId": "pendidikan",
+              "amount": 7500,
+              "description": "Beli buku tulis & pulpen"
+            },
+            {
+              "type": "add_stats",
+              "gains": {
+                "kecerdasan": 2
+              }
+            }
           ]
         },
         {
           "text": "Fotokopi catatan pelajaran dong.",
           "badge": "Rp2.000 · Belajar",
-          "showIf": { "maps": ["minimarket"] },
-          "requires": { "minCash": 2000 },
+          "showIf": {
+            "maps": [
+              "minimarket"
+            ]
+          },
+          "requires": {
+            "minCash": 2000
+          },
           "disabledReason": "Kas belum cukup (Rp2.000)",
           "next": "photocopy",
           "effects": [
-            { "type": "ledger_expense", "categoryId": "pendidikan", "amount": 2000, "description": "Fotokopi catatan sekolah" },
-            { "type": "add_stats", "gains": { "kecerdasan": 1 } }
+            {
+              "type": "ledger_expense",
+              "categoryId": "pendidikan",
+              "amount": 2000,
+              "description": "Fotokopi catatan sekolah"
+            },
+            {
+              "type": "add_stats",
+              "gains": {
+                "kecerdasan": 1
+              }
+            }
           ]
         },
         {
           "text": "Hari libur nih, Rian—ada stok dus baru yang butuh dibantu susun nggak?",
           "badge": "+Rp35.000 · 90 Mnt · Akhir Pekan",
-          "showIf": { "maps": ["minimarket"], "weekend": true, "canWeekendHelp": true },
+          "showIf": {
+            "maps": [
+              "minimarket"
+            ],
+            "weekend": true,
+            "canWeekendHelp": true
+          },
           "next": "weekend_help_done",
           "effects": [
             {
@@ -106,7 +203,10 @@
               "minutes": 90,
               "title": "Bantu Rian Susun Stok Mini Mart",
               "description": "Kerja bantu akhir pekan di Mini Mart",
-              "stats": { "kerjaTim": 2, "finansial": 1 },
+              "stats": {
+                "kerjaTim": 2,
+                "finansial": 1
+              },
               "npcId": "npc_kasir_mini",
               "affinityPoints": 6
             }
@@ -114,9 +214,28 @@
         },
         {
           "text": "Capek nggak sih jaga kasir terus, Rian? Lu ada rencana lain nggak?",
-          "showIf": { "minAffinityStage": 5 },
+          "showIf": {
+            "minAffinityStage": 5
+          },
           "next": "stage5_dream",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_kasir_mini", "points": 8 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_kasir_mini",
+              "points": 8
+            }
+          ]
+        },
+        {
+          "text": "Barang apa yang paling hemat buat isi energi di tas, Rian?",
+          "next": "smart_shop_tips",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_kasir_mini",
+              "points": 6
+            }
+          ]
         },
         {
           "text": "Numpang ngadem sambil lihat-lihat dulu ya.",
@@ -135,14 +254,29 @@
         {
           "text": "Buka katalog belanja Mini Mart dong, Rian.",
           "badge": "Katalog",
-          "showIf": { "maps": ["minimarket"] },
+          "showIf": {
+            "maps": [
+              "minimarket"
+            ]
+          },
           "next": null,
-          "effects": [{ "type": "open_shop", "shopId": "minimarket" }]
+          "effects": [
+            {
+              "type": "open_shop",
+              "shopId": "minimarket"
+            }
+          ]
         },
         {
           "text": "Semangat shift malamnya ya Rian, jaga kesehatan juga.",
           "next": "night_shift_reply",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_kasir_mini", "points": 7 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_kasir_mini",
+              "points": 7
+            }
+          ]
         },
         {
           "text": "Cuma mampir sebentar, lanjut jaga ya!",
@@ -161,18 +295,56 @@
         {
           "text": "Buka katalog belanja Mini Mart dong, Rian.",
           "badge": "Katalog",
-          "showIf": { "maps": ["minimarket"] },
+          "showIf": {
+            "maps": [
+              "minimarket"
+            ]
+          },
           "next": null,
-          "effects": [{ "type": "open_shop", "shopId": "minimarket" }]
+          "effects": [
+            {
+              "type": "open_shop",
+              "shopId": "minimarket"
+            }
+          ]
         },
         {
           "text": "Parah sih, sekarang gue makin paham kenapa lu dulu sering menguap di kasir!",
           "next": "post_sma_worker_talk",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_kasir_mini", "points": 8 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_kasir_mini",
+              "points": 8
+            }
+          ]
+        },
+        {
+          "text": "Progres tabungan modal toko lo gimana nih, Rian?",
+          "showIf": {
+            "flag": "rian_heart5_done"
+          },
+          "next": "heart5_followup"
+        },
+        {
+          "text": "Gue lagi kuliah di Universitas Barox sekarang!",
+          "showIf": {
+            "pathway": "kuliah"
+          },
+          "next": "post_kuliah_rian",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_kasir_mini",
+              "points": 7
+            }
+          ]
         },
         {
           "text": "Gimana rencana buka usaha kecilmu, Rian?",
-          "showIf": { "minAffinityStage": 5 },
+          "showIf": {
+            "minAffinityStage": 5
+          },
           "next": "stage5_dream"
         }
       ]
@@ -239,6 +411,113 @@
       "text": "Santai aja, keliling dulu. Kalau mau bayar tinggal panggil di kasir.",
       "next": null,
       "expression": "neutral",
+      "playerExpression": "happy"
+    },
+    "start_bestie_post": {
+      "id": "start_bestie_post",
+      "speaker": "npc",
+      "prependTimeGreeting": true,
+      "text": "Yoo {player}, Member VIP Mini Mart Kampung! Gimana kabar hidup mandiri di Pusat Kota & Universitas Barox? Tenang, diskon sahabat 15% lo otomatis kepotong tiap belanja di sini!",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Buka katalog belanja pakai diskon Member VIP dong, Rian!",
+          "badge": "Katalog VIP",
+          "showIf": {
+            "maps": [
+              "minimarket"
+            ]
+          },
+          "next": null,
+          "effects": [
+            {
+              "type": "open_shop",
+              "shopId": "minimarket"
+            }
+          ]
+        },
+        {
+          "text": "Gimana progres buku rencana toko alat tulis & kopi lo kemarin?",
+          "showIf": {
+            "flag": "rian_heart5_done"
+          },
+          "next": "heart5_followup",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_kasir_mini",
+              "points": 8
+            }
+          ]
+        },
+        {
+          "text": "Gue lagi sibuk kuliah di Universitas Barox nih, butuh stok camilan belajar!",
+          "showIf": {
+            "pathway": "kuliah"
+          },
+          "next": "post_kuliah_rian",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_kasir_mini",
+              "points": 7
+            }
+          ]
+        },
+        {
+          "text": "Bagi tips belanja hemat buat anak kos & pekerja dong, Rian!",
+          "next": "smart_shop_tips",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_kasir_mini",
+              "points": 6
+            },
+            {
+              "type": "add_stats",
+              "gains": {
+                "finansial": 1
+              }
+            }
+          ]
+        },
+        {
+          "text": "Sip, semangat jaga shift-nya ya Rian!",
+          "next": "bye_bestie"
+        }
+      ]
+    },
+    "heart5_followup": {
+      "id": "heart5_followup",
+      "speaker": "npc",
+      "text": "Gokil bro, tabungan modal gue udah tembus 60% dari target tanpa nyentuh pinjaman sepeser pun! Catatan arus kas saran lo bener-bener bikin gue tenang dan terukur.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "post_kuliah_rian": {
+      "id": "post_kuliah_rian",
+      "speaker": "npc",
+      "text": "Mantap anak Universitas Barox! Ambil roti isi sama susu kotak buat bekal riset di Perpustakaan, jauh lebih hemat daripada jajan kafe tiap jam!",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    "smart_shop_tips": {
+      "id": "smart_shop_tips",
+      "speaker": "npc",
+      "text": "Bikin daftar belanja sebelum masuk pintu, bandingin energi per rupiahnya—roti isi, pisang, sama air mineral itu rasio kenyang-harganya paling juara buat stok di ransel!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "bye_bestie": {
+      "id": "bye_bestie",
+      "speaker": "npc",
+      "text": "Gas terus {player}! Jangan lupa mampir kalau stok camilan di kos menipis!",
+      "next": null,
+      "expression": "happy",
       "playerExpression": "happy"
     }
   }

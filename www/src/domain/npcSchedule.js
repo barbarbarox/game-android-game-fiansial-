@@ -277,6 +277,28 @@ export const POST_SMA_SCHEDULES = {
     { days: 'weekend', start: h(9, 0), end: h(13, 0), mapId: 'toko_kosmetik', x: 9.5, y: 6.5, activity: 'Cari skincare hemat di Toko Cantik' },
     { days: 'weekend', start: h(13, 0), end: h(16, 0), mapId: 'kota_pusat', x: 24.0, y: 39.8, activity: 'Jalan santai akhir pekan di Taman Danau & UMKM' },
     { days: 'weekend', start: h(16, 0), end: h(20, 0), mapId: 'game_center', x: 8.5, y: 6.0, activity: 'Mabar sore bareng sahabat di Pixel Arena' }
+  ],
+  // v23.0 Evolved Weekend & Evening Schedules for Kota & Kampung NPCs in Year 2+ (Zero Overlap!)
+  npc_bu_ratna: [
+    { days: 'weekday', start: h(6, 0), end: h(13, 0), mapId: 'hunian_kos', x: 9.5, y: 6.2, activity: 'Mengecek kebersihan & buku sewa Rumah Kos' },
+    { days: 'weekday', start: h(13, 0), end: h(15, 30), mapId: 'kota_pusat', x: 48.0, y: 49.4, activity: 'Menikmati angin siang di Taman Air Mancur Pusat Kota' },
+    { days: 'weekday', start: h(15, 30), end: h(21, 30), mapId: 'apartemen', x: 11.5, y: 9.5, activity: 'Mengelola lobi & kenyamanan Apartemen Studio' },
+    { days: 'weekend', start: h(7, 0), end: h(12, 0), mapId: 'hunian_kos', x: 9.5, y: 6.2, activity: 'Menyapa penghuni & cek fasilitas akhir pekan di Rumah Kos' },
+    { days: 'weekend', start: h(12, 0), end: h(16, 0), mapId: 'kota_pusat', x: 23.2, y: 40.4, activity: 'Belanja jajanan lokal & bersantai di UMKM Taman Danau' },
+    { days: 'weekend', start: h(16, 0), end: h(21, 30), mapId: 'apartemen', x: 11.5, y: 9.5, activity: 'Santai sore bersama penghuni di Apartemen Studio' }
+  ],
+  npc_pak_hendra: [
+    { days: 'weekday', start: h(7, 30), end: h(18, 0), mapId: 'kantor', x: 15.5, y: 6.2, activity: 'Memimpin HR & mentoring karyawan muda di PT Barox Jaya' },
+    { days: 'weekday', start: h(18, 0), end: h(20, 30), mapId: 'kota_pusat', x: 61.5, y: 17.8, activity: 'Santai sore lepas jam kantor di depan PT Barox Jaya' },
+    { days: 'weekend', start: h(8, 30), end: h(14, 0), mapId: 'kota_pusat', x: 24.0, y: 39.8, activity: 'Ngopi akhir pekan & mengamati UMKM di Taman Danau' },
+    { days: 'weekend', start: h(14, 0), end: h(17, 30), mapId: 'distrik_kampus', x: 40.5, y: 34.8, activity: 'Jalan santai akhir pekan melihat suasana Universitas Barox' }
+  ],
+  npc_coach_tegar: [
+    { days: 'weekday', start: h(6, 0), end: h(7, 30), mapId: 'town_hub', x: 30.4, y: 19.8, activity: 'Jogging pagi mengelilingi Lapangan Kampung Halaman' },
+    { days: 'weekday', start: h(7, 30), end: h(21, 0), mapId: 'gym', x: 11, y: 7.5, activity: 'Melatih kebugaran warga & mahasiswa di Gym Kampung' },
+    { days: 'weekend', start: h(6, 0), end: h(8, 30), mapId: 'town_hub', x: 30.4, y: 19.8, activity: 'Memimpin senam & lari pagi warga di Lapangan Kampung' },
+    { days: 'weekend', start: h(8, 30), end: h(17, 0), mapId: 'gym', x: 11, y: 7.5, activity: 'Melatih sesi akhir pekan di Gym Kampung' },
+    { days: 'weekend', start: h(17, 0), end: h(19, 30), mapId: 'town_hub', x: 26.8, y: 14.4, activity: 'Santai sore sambil minum isotonik di sekitar Alun-Alun' }
   ]
 };
 

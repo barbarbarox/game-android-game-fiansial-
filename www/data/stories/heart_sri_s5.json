@@ -1,0 +1,93 @@
+{
+  "id": "heart_sri_s5",
+  "number": "Side-Story · Ibu Sri ♥5",
+  "title": "Buku Utang Jajan & Kehangatan Dapur Bu Sri",
+  "bgm": "story_warm",
+  "completionRewards": {
+    "stats": {
+      "kekuatan": 4,
+      "komunikasi": 4
+    },
+    "affinity": {
+      "npc_sri": 25
+    },
+    "flag": {
+      "key": "sri_heart5_done",
+      "value": true
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "image": "assets/stories/ch1_scene1_corridor_{gender}.webp",
+      "camera": "zoom_in_slow",
+      "speaker": "Ibu Sri",
+      "speakerType": "npc",
+      "text": "Eh {player}, mampir sini sebentar sebelum pulang. Ibu mau kasih kamu gorengan hangat gratis satu — tadi ada kejadian yang bikin hati Ibu hangat banget."
+    },
+    {
+      "id": "b2",
+      "image": "assets/stories/ch1_scene1_corridor_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Wah ada kejadian apa nih, Bu Sri? Kelihatan senyum Ibu lebar banget hari ini!"
+    },
+    {
+      "id": "b3",
+      "image": "assets/stories/ch0_scene2_breakfast_{gender}.webp",
+      "camera": "pan_left",
+      "speaker": "Ibu Sri",
+      "speakerType": "npc",
+      "text": "Tadi ada alumni lulusan lima tahun lalu datang ke kantin buat melunasi catatan jajan lama yang dulu sempat belum terbayar waktu keluarganya lagi kesulitan. Katanya dia sekarang sudah kerja di kota dan nggak pernah lupa sama sepiring nasi kuning hangat dari Ibu waktu dia hampir pingsan upacara."
+    },
+    {
+      "id": "b4",
+      "image": "assets/stories/ch0_scene2_breakfast_{gender}.webp",
+      "speaker": "Ibu Sri",
+      "speakerType": "npc",
+      "text": "Dari situ Ibu makin percaya, Nak… jualan itu bukan cuma soal untung rugi hari ini. Menurut kamu sendiri gimana, {player}?",
+      "choices": [
+        {
+          "text": "\"Kebaikan Ibu Sri yang tulus bikin banyak siswa semangat belajar & selalu ingat jasa Ibu!\"",
+          "effects": {
+            "stats": {
+              "komunikasi": 4,
+              "kerjaTim": 2
+            },
+            "affinity": {
+              "npc_sri": 20
+            }
+          },
+          "reply": {
+            "speaker": "Ibu Sri",
+            "text": "Aduh kamu bisa aja bikin mata Ibu berkaca-kaca! Ibu cuma berharap anak-anak sini perutnya kenyang, pikirannya jernih, dan sukses semua nanti."
+          }
+        },
+        {
+          "text": "\"Tetap jaga pembukuan modal rapi supaya kantin Ibu sehat dan bisa bantu lebih banyak siswa lagi!\"",
+          "effects": {
+            "stats": {
+              "finansial": 4,
+              "kecerdasan": 2
+            },
+            "affinity": {
+              "npc_sri": 20
+            }
+          },
+          "reply": {
+            "speaker": "Ibu Sri",
+            "text": "Bener sekali, Nak! Niat baik harus dibarengi catatan belanja pasar yang rapi supaya dapur kantin tetap ngebul terus tiap tahun!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "image": "assets/stories/ch0_scene2_breakfast_{gender}.webp",
+      "camera": "zoom_out_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Ibu Sri menyodorkan segelas es teh segar dengan senyum keibuan. Sebagai Langganan Kantin Bu Sri, kamu kini resmi mendapat Diskon 10% di Kantin Sekolah plus bonus porsi (+5 Energi saat makan di tempat)!"
+    }
+  ]
+}

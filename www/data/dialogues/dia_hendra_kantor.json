@@ -4,9 +4,39 @@
   "npcName": "Pak Hendra",
   "portrait": "assets/portraits/portrait_pak_hendra.webp",
   "contextNodes": [
-    { "maps": ["kota_pusat"], "nodeId": "start_kota" },
-    { "maps": ["kantor"], "minAffinityStage": 5, "nodeId": "start_respected" },
-    { "maps": ["kantor"], "nodeId": "start" }
+    {
+      "maps": [
+        "kantor"
+      ],
+      "minAffinityStage": 7,
+      "nodeId": "start_exec_mentor"
+    },
+    {
+      "maps": [
+        "kota_pusat"
+      ],
+      "weekend": true,
+      "nodeId": "start_weekend_kota"
+    },
+    {
+      "maps": [
+        "kota_pusat"
+      ],
+      "nodeId": "start_kota"
+    },
+    {
+      "maps": [
+        "kantor"
+      ],
+      "minAffinityStage": 5,
+      "nodeId": "start_respected"
+    },
+    {
+      "maps": [
+        "kantor"
+      ],
+      "nodeId": "start"
+    }
   ],
   "timeGreetings": {
     "pagi": "Pagi, {player}.",
@@ -29,6 +59,16 @@
       "text": "Nilai rapor tinggi memang bikin berkasmu dilirik, tapi yang bikin kamu bertahan di meja kerja itu cara bicara yang jelas, catatan rapi, dan nggak panik saat tenggat mepet.",
       "expression": "proud",
       "playerExpression": "thinking"
+    },
+    {
+      "text": "Di ruang kerja PT Barox Jaya, penampilan rapi itu bukan soal jas mahal—tapi soal memberi sinyal bahwa kamu menghargai waktu rekan kerja dan klien.",
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Akhir pekan saya sengaja mematikan notifikasi email kerja dan ngopi santai di Taman Danau. Otak butuh jeda supaya hari Senin tajam lagi.",
+      "expression": "happy",
+      "playerExpression": "happy"
     }
   ],
   "nodes": {
@@ -47,21 +87,68 @@
           "text": "Saya mau cek daftar posisi & status karier di HP, Pak.",
           "badge": "Karier & Kos",
           "next": null,
-          "effects": [{ "type": "open_karier" }]
+          "effects": [
+            {
+              "type": "open_karier"
+            }
+          ]
         },
         {
           "text": "Apa sih yang biasanya bikin pelamar muda langsung gagal di sini, Pak?",
           "next": "career_advice",
           "effects": [
-            { "type": "add_affinity", "npcId": "npc_pak_hendra", "points": 7 },
-            { "type": "add_stats", "gains": { "komunikasi": 1, "finansial": 1 } }
+            {
+              "type": "add_affinity",
+              "npcId": "npc_pak_hendra",
+              "points": 7
+            },
+            {
+              "type": "add_stats",
+              "gains": {
+                "komunikasi": 1,
+                "finansial": 1
+              }
+            }
           ]
         },
         {
           "text": "Saya benar-benar ingin membuktikan pilihan saya untuk langsung meniti karier mandiri, Pak.",
-          "showIf": { "flagEquals": { "key": "post_sma_ambition", "value": "kerja" } },
+          "showIf": {
+            "flagEquals": {
+              "key": "post_sma_ambition",
+              "value": "kerja"
+            }
+          },
           "next": "ambition_kerja_reply",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_pak_hendra", "points": 6 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_pak_hendra",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "text": "Bagaimana sistem Gaji Pokok & Shift di PT Barox Jaya, Pak?",
+          "next": "salary_system_tip",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_pak_hendra",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "text": "Apa syarat buat melamar jadi Analis Keuangan Junior?",
+          "next": "analis_tips",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_pak_hendra",
+              "points": 6
+            }
+          ]
         },
         {
           "text": "Baik Pak, saya lanjut ke meja kerja dulu.",
@@ -93,12 +180,40 @@
           "text": "Buka portal posisi karier & shift di HP, Pak.",
           "badge": "Karier & Kos",
           "next": null,
-          "effects": [{ "type": "open_karier" }]
+          "effects": [
+            {
+              "type": "open_karier"
+            }
+          ]
         },
         {
           "text": "Dulu waktu Pak Hendra baru lulus, langsung mulus juga masuk kantor?",
           "next": "stage5_story",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_pak_hendra", "points": 8 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_pak_hendra",
+              "points": 8
+            }
+          ]
+        },
+        {
+          "text": "Bagaimana kelanjutan aturan seleksi transparan kemarin, Pak?",
+          "showIf": {
+            "flag": "hendra_heart5_done"
+          },
+          "next": "heart5_followup"
+        },
+        {
+          "text": "Menurut Bapak, gimana strategi kombinasi kerja & kuliah Universitas Barox?",
+          "next": "work_vs_study",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_pak_hendra",
+              "points": 7
+            }
+          ]
         },
         {
           "text": "Terima kasih apresiasinya Pak, saya lanjut shift dulu!",
@@ -125,7 +240,13 @@
         {
           "text": "Iya Pak, saya mau melatih diri dulu biar nanti siap kerja di sini.",
           "next": "kota_encourage",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_pak_hendra", "points": 7 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_pak_hendra",
+              "points": 7
+            }
+          ]
         },
         {
           "text": "Selamat beristirahat sore, Pak Hendra.",
@@ -164,6 +285,157 @@
       "next": null,
       "expression": "neutral",
       "playerExpression": "neutral"
+    },
+    "start_weekend_kota": {
+      "id": "start_weekend_kota",
+      "speaker": "npc",
+      "prependTimeGreeting": true,
+      "text": "Eh {player}, ketemu di luar jam kantor! Suasana UMKM Taman Danau akhir pekan enak sekali buat melepas penat sambil ngopi. Kamu sedang istirahat juga?",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Iya Pak Hendra, sekalian belajar lihat perputaran usaha UMKM di kota.",
+          "next": "weekend_umkm_chat",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_pak_hendra",
+              "points": 8
+            },
+            {
+              "type": "add_stats",
+              "gains": {
+                "finansial": 1
+              }
+            }
+          ]
+        },
+        {
+          "text": "Bagaimana tanggapan kantor soal sikap tegas Pak Hendra menolak titipan kemarin?",
+          "showIf": {
+            "flag": "hendra_heart5_done"
+          },
+          "next": "heart5_followup",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_pak_hendra",
+              "points": 8
+            }
+          ]
+        },
+        {
+          "text": "Selamat menikmati akhir pekannya ya, Pak Hendra!",
+          "next": "bye_respected"
+        }
+      ]
+    },
+    "start_exec_mentor": {
+      "id": "start_exec_mentor",
+      "speaker": "npc",
+      "prependTimeGreeting": true,
+      "text": "Selamat datang, {player}. Catatan kinerja dan kehadiranmu masuk jajaran terbaik divisi muda PT Barox Jaya. Bonus insentif 15% untuk talenta rekomendasi HR tetap berjalan otomatis di tiap shift-mu.",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Buka portal karier & ganti posisi kerja di HP, Pak.",
+          "badge": "Karier & Kos",
+          "next": null,
+          "effects": [
+            {
+              "type": "open_karier"
+            }
+          ]
+        },
+        {
+          "text": "Apa rahasia naik ke posisi Analis Keuangan Junior dengan gaji tertinggi, Pak?",
+          "next": "analis_tips",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_pak_hendra",
+              "points": 7
+            },
+            {
+              "type": "add_stats",
+              "gains": {
+                "finansial": 1
+              }
+            }
+          ]
+        },
+        {
+          "text": "Bagaimana sikap pimpinan soal prinsip integritas seleksi kemarin, Pak?",
+          "showIf": {
+            "flag": "hendra_heart5_done"
+          },
+          "next": "heart5_followup",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_pak_hendra",
+              "points": 8
+            }
+          ]
+        },
+        {
+          "text": "Menurut Bapak, lebih baik langsung kerja atau sambil kuliah di Universitas Barox?",
+          "next": "work_vs_study",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_pak_hendra",
+              "points": 7
+            }
+          ]
+        },
+        {
+          "text": "Terima kasih arahannya Pak, saya siap tuntaskan shift hari ini!",
+          "next": "bye_respected"
+        }
+      ]
+    },
+    "weekend_umkm_chat": {
+      "id": "weekend_umkm_chat",
+      "speaker": "npc",
+      "text": "Mata yang jeli! Banyak eksekutif hebat awalnya belajar arus kas justru dari mengamati kedai kopi dan pedagang UMKM—mereka tahu persis setiap rupiah modal yang berputar.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "heart5_followup": {
+      "id": "heart5_followup",
+      "speaker": "npc",
+      "text": "Direktur justru mengapresiasi ketegasan saya dan kini semua proses rekrutmen wajib lewat uji kompetensi transparan. Menjaga prinsip memang kadang tidak nyaman di awal, tapi selalu menang di jangka panjang.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "analis_tips": {
+      "id": "analis_tips",
+      "speaker": "npc",
+      "text": "Posisi Analis Keuangan Junior menuntut ketajaman berpikir dan disiplin literasi keuangan yang matang. Selain gajinya tertinggi, kemampuan analisis dan wawasan finansialmu akan terasah sangat cepat di meja itu!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "work_vs_study": {
+      "id": "work_vs_study",
+      "speaker": "npc",
+      "text": "Keduanya jalan yang hebat! Kalau kamu kuliah di Universitas Barox sambil kerja sambilan, kamu dapat ilmu dan pengalaman sekaligus. Kalau langsung penuh waktu di PT Barox Jaya, kamu bisa membangun dana darurat & portofolio investasi lebih awal.",
+      "next": null,
+      "expression": "thinking",
+      "playerExpression": "happy"
+    },
+    "salary_system_tip": {
+      "id": "salary_system_tip",
+      "speaker": "npc",
+      "text": "Di PT Barox Jaya berlaku sistem hibrida: setiap selesai shift langsung cair uang harian, lalu di awal bulan Gaji Pokok penuh cair bila kamu menuntaskan minimal 6 shift sebulan!",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
     }
   }
 }

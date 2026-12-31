@@ -145,7 +145,7 @@ export const STORY_CHAPTERS = [
     thumbnail: 'assets/stories/intro_arcade_{gender}.webp'
   },
 
-  // ── SIDE-STORY KEAKRABAN TAHAP 5 (HEART EVENTS!) ───────────────────────
+  // ── SIDE-STORY KEAKRABAN TAHAP 5 (HEART EVENTS — 100% ALL 15 NPC!) ────
   {
     id: 'heart_budi_s5',
     category: 'heart',
@@ -195,6 +195,126 @@ export const STORY_CHAPTERS = [
     trigger: 'affinity_stage_5',
     thumbnail: 'assets/stories/ch0_scene2_breakfast_{gender}.webp'
   },
+  {
+    id: 'heart_nadia_s5',
+    category: 'heart',
+    npcId: 'npc_kak_nadia',
+    requiredStage: 5,
+    number: 'Side-Story · Kak Nadia ♥5',
+    title: 'Dilema Riset, Beasiswa & Burnout Kak Nadia',
+    subtitle: 'Membantu Kak Nadia menyeimbangkan revisi riset beasiswa dan kolaborasi tim di Universitas Barox.',
+    file: 'data/stories/heart_nadia_s5.json',
+    trigger: 'affinity_stage_5',
+    thumbnail: 'assets/stories/ending_sarjana_{gender}.webp'
+  },
+  {
+    id: 'heart_hendra_s5',
+    category: 'heart',
+    npcId: 'npc_pak_hendra',
+    requiredStage: 5,
+    number: 'Side-Story · Pak Hendra ♥5',
+    title: 'Integritas Karier & Meja HR Pak Hendra',
+    subtitle: 'Kisah keteguhan Pak Hendra menjaga keadilan seleksi karier dan membuka peluang bagi pekerja jujur.',
+    file: 'data/stories/heart_hendra_s5.json',
+    trigger: 'affinity_stage_5',
+    thumbnail: 'assets/stories/ending_profesional_{gender}.webp'
+  },
+  {
+    id: 'heart_ratna_s5',
+    category: 'heart',
+    npcId: 'npc_bu_ratna',
+    requiredStage: 5,
+    number: 'Side-Story · Bu Ratna ♥5',
+    title: 'Tiga Kamar Pertama: Kisah Bu Ratna Merintis Kos',
+    subtitle: 'Perjalanan inspiratif Bu Ratna membangun hunian Pusat Kota dari tiga kamar papan berkat disiplin menabung.',
+    file: 'data/stories/heart_ratna_s5.json',
+    trigger: 'affinity_stage_5',
+    thumbnail: 'assets/stories/ch4_pusat_kota_{gender}.webp'
+  },
+  {
+    id: 'heart_ustadz_s5',
+    category: 'heart',
+    npcId: 'npc_ustadz_farhan',
+    requiredStage: 5,
+    number: 'Side-Story · Ustadz Farhan ♥5',
+    title: 'Amanah Kotak Sedekah & Solidaritas Kampung',
+    subtitle: 'Belajar makna transparansi pencatatan dana sosial dan keberkahan harta di Masjid Kampung.',
+    file: 'data/stories/heart_ustadz_s5.json',
+    trigger: 'affinity_stage_5',
+    thumbnail: 'assets/stories/ch2_scene2_ustadz_{gender}.webp'
+  },
+  {
+    id: 'heart_anto_s5',
+    category: 'heart',
+    npcId: 'npc_pak_anto',
+    requiredStage: 5,
+    number: 'Side-Story · Pak Anto ♥5',
+    title: 'Malam Hujan di Pos Kamling & Solidaritas Warga',
+    subtitle: 'Obrolan hangat teh jahe bersama Pak Anto tentang gotong royong dan kebanggaan Kampung Halaman.',
+    file: 'data/stories/heart_anto_s5.json',
+    trigger: 'affinity_stage_5',
+    thumbnail: 'assets/stories/ending_pejuang_{gender}.webp'
+  },
+  {
+    id: 'heart_maya_s5',
+    category: 'heart',
+    npcId: 'npc_mbak_maya',
+    requiredStage: 5,
+    number: 'Side-Story · Mbak Maya ♥5',
+    title: 'Mbak Maya & Jebakan Tren Skincare Overpriced',
+    subtitle: 'Prinsip jujur Mbak Maya menolak produk viral kemahalan demi kesehatan kulit dan kantong warga.',
+    file: 'data/stories/heart_maya_s5.json',
+    trigger: 'affinity_stage_5',
+    thumbnail: 'assets/stories/intro_kosmetik_{gender}.webp'
+  },
+  {
+    id: 'heart_rian_s5',
+    category: 'heart',
+    npcId: 'npc_kasir_mini',
+    requiredStage: 5,
+    number: 'Side-Story · Rian ♥5',
+    title: 'Catatan Shift Malam & Impian Toko Rian',
+    subtitle: 'Mengintip buku rencana bisnis Rian dan menyusun strategi modal usaha kecil tanpa utang.',
+    file: 'data/stories/heart_rian_s5.json',
+    trigger: 'affinity_stage_5',
+    thumbnail: 'assets/stories/intro_minimarket_{gender}.webp'
+  },
+  {
+    id: 'heart_dodi_s5',
+    category: 'heart',
+    npcId: 'npc_bang_dodi',
+    requiredStage: 5,
+    number: 'Side-Story · Bang Dodi ♥5',
+    title: 'Bang Dodi, Bensin Hemat & Bengkel Impiannya',
+    subtitle: 'Obrolan santai bersama Bang Dodi tentang kejujuran usaha bengkel dan mengelola modal bertahap.',
+    file: 'data/stories/heart_dodi_s5.json',
+    trigger: 'affinity_stage_5',
+    thumbnail: 'assets/stories/intro_spbu_{gender}.webp'
+  },
+  {
+    id: 'heart_riko_s5',
+    category: 'heart',
+    npcId: 'npc_operator_game',
+    requiredStage: 5,
+    number: 'Side-Story · Kak Riko ♥5',
+    title: 'Kak Riko & Turnamen Sehat Tanpa Candu',
+    subtitle: 'Misi Kak Riko menjaga Pixel Arena tetap menjadi wadah strategi dan kerja tim yang sehat bagi pelajar.',
+    file: 'data/stories/heart_riko_s5.json',
+    trigger: 'affinity_stage_5',
+    thumbnail: 'assets/stories/intro_arcade_{gender}.webp'
+  },
+  {
+    id: 'heart_sri_s5',
+    category: 'heart',
+    npcId: 'npc_sri',
+    requiredStage: 5,
+    number: 'Side-Story · Ibu Sri ♥5',
+    title: 'Buku Utang Jajan & Kehangatan Dapur Bu Sri',
+    subtitle: 'Kisah mengharukan alumni yang kembali melunasi nasi kuning lama dan ketulusan hati Ibu Sri.',
+    file: 'data/stories/heart_sri_s5.json',
+    trigger: 'affinity_stage_5',
+    thumbnail: 'assets/stories/ch0_scene2_breakfast_{gender}.webp'
+  },
 
   // ── 3 TONGGAK PENCAPAIAN PASCA-SMA (PERMAINAN TERUS BERLANJUT!) ───────
   {
@@ -229,13 +349,23 @@ export const STORY_CHAPTERS = [
   }
 ];
 
-/** Map canonical NPC ID -> dedicated Stage 5 Heart Event chapter ID (if available). */
+/** Map canonical NPC ID -> dedicated Stage 5 Heart Event chapter ID (100% ALL 15 NPCs!). */
 export const HEART_EVENT_BY_NPC = {
   npc_budi: 'heart_budi_s5',
   npc_rani: 'heart_rani_s5',
   npc_coach_tegar: 'heart_tegar_s5',
   npc_ibu: 'heart_keluarga_s5',
-  npc_ayah: 'heart_keluarga_s5'
+  npc_ayah: 'heart_keluarga_s5',
+  npc_kak_nadia: 'heart_nadia_s5',
+  npc_pak_hendra: 'heart_hendra_s5',
+  npc_bu_ratna: 'heart_ratna_s5',
+  npc_ustadz_farhan: 'heart_ustadz_s5',
+  npc_pak_anto: 'heart_anto_s5',
+  npc_mbak_maya: 'heart_maya_s5',
+  npc_kasir_mini: 'heart_rian_s5',
+  npc_bang_dodi: 'heart_dodi_s5',
+  npc_operator_game: 'heart_riko_s5',
+  npc_sri: 'heart_sri_s5'
 };
 
 export function createStoryState() {

@@ -15,6 +15,7 @@ import { createShopModal, closeShopModal } from '../../ui/shopPanel.js';
 import { openSmartphoneMenu, closeSmartphoneMenu, isSmartphoneOpen } from '../../ui/smartphoneMenu.js';
 import { openBusStopModal, closeBusStopModal } from '../../ui/busStopModal.js';
 import { createMasjidModal, closeMasjidModal } from '../../ui/masjidPanel.js';
+import { createWardrobeModal, closeWardrobeModal } from '../../ui/wardrobeModal.js';
 import { createDecisionModal, closeDecisionModal, isDecisionModalOpen } from '../../ui/decisionDialog.js';
 import { showActivityMomentModal, closeActivityMomentModal, isActivityMomentOpen } from '../../ui/activityMomentModal.js';
 import { showMonthlyReportModal, closeMonthlyReportModal } from '../../ui/monthlyReportModal.js';
@@ -45,7 +46,12 @@ import { hasSeenChapter, getChapterMeta, getHeartEventChapterForNpc } from '../.
 import { checkEndingEligibility, evaluateLifeEnding } from '../../domain/ending.js';
 import { evaluateBudgetAdherence } from '../../domain/evaluation.js';
 import { pickActivityMoment } from '../../domain/activityMoments.js';
-import { NPC_REGISTRY, addAffinityPoints } from '../../domain/affinity.js';
+import {
+  NPC_REGISTRY, addAffinityPoints, getNpcAffinity, getMilestoneRewardForStage,
+  getHousingDiscountRate, getWorkPayBonusRate, getHomeMealBonusEnergy,
+  getGymEnergyDiscount, getCollegeBonusIntel
+} from '../../domain/affinity.js';
+import { applyMapWardrobeContext } from '../../domain/wardrobe.js';
 import { MapManager } from '../mapManager.js';
 import { showTimeSkip } from '../../ui/timeSkip.js';
 import { startDialogue, chooseOption, getDialogueState, closeDialogue, showQuickDialogue } from '../../ui/dialogueBox.js';
@@ -334,7 +340,7 @@ export class World extends Phaser.Scene {
         }),
         subscribe(DOMAIN_EVENTS.AFFINITY_CHANGED, (payload) => {
           if (payload?.stageUp && payload?.newStage >= 5 && payload?.npcId) {
-            this._handleAffinityStage5(payload.npcId, payload.newStage);
+            this._handleAffinityMilestone(payload.npcId, payload.newStage);
           }
         })
       ];
@@ -759,14 +765,21 @@ export class World extends Phaser.Scene {
             notices.push(salRes.message);
           }
 
-          // 2. Post-SMA Monthly Housing Rent
+          // 2. Post-SMA Monthly Housing Rent (with Bu Ratna ♥5/♥7 Friendship Discount!)
           const hState = normalizeHousing(cur.housing);
           const hInfo = getHousingInfo(hState);
           if (hInfo.monthlyRent > 0 && hState.lastRentPaidMonth !== ev.newMonth) {
+            const rentDisc = getHousingDiscountRate(cur.affinity);
+            const finalRent = rentDisc > 0
+              ? Math.round((hInfo.monthlyRent * (1 - rentDisc)) / 5000) * 5000
+              : hInfo.monthlyRent;
+            const rentLabel = rentDisc > 0
+              ? `Sewa ${hInfo.name} (Diskon Bu Ratna ${Math.round(rentDisc * 100)}%)`
+              : `Sewa ${hInfo.name}`;
             const res = payMonthlyBill(
-              hInfo.monthlyRent,
-              () => createRentEntry(clk.day, ev.newMonth, hInfo.monthlyRent, hInfo.name, clk.timeOfDay || 360),
-              `Sewa ${hInfo.name}`
+              finalRent,
+              () => createRentEntry(clk.day, ev.newMonth, finalRent, rentLabel, clk.timeOfDay || 360),
+              rentLabel
             );
             updates.housing = {
               ...hState,
@@ -912,6 +925,35 @@ export class World extends Phaser.Scene {
       }
     }
 
+    // 1c. v23.0 Contextual Auto-Outfit & Daily Outfit Stat Bonus
+    const latestForOutfit = store.getState();
+    const wRes = applyMapWardrobeContext(
+      latestForOutfit.wardrobe,
+      mapId,
+      latestForOutfit.clock || {},
+      latestForOutfit.lifeStage
+    );
+    if (this._player?.applyOutfit) {
+      this._player.applyOutfit(wRes.wardrobe.currentOutfit);
+    }
+    const outfitUpdates = { wardrobe: wRes.wardrobe };
+    if (wRes.bonusGranted && Object.keys(wRes.statGains).length > 0) {
+      const statRes = applyStatGain(latestForOutfit.stats, wRes.statGains, null, 0);
+      outfitUpdates.stats = statRes.stats;
+    }
+    if (wRes.changed || wRes.bonusGranted) {
+      store.setState(outfitUpdates);
+      if (outfitUpdates.stats) {
+        emit(DOMAIN_EVENTS.STATS_CHANGED, outfitUpdates.stats);
+      }
+      if (wRes.message) {
+        this.showPromptFeedback(wRes.message, 3400);
+        if (wRes.bonusGranted) {
+          this._spawnFloatingBadge(wRes.message, '#93C5FD');
+        }
+      }
+    }
+
     // 2. Story Cutscene Auto-Triggers (v10.0 Main Arc + Building Intros for BOTH Male & Female!)
     const gender = (st.character?.gender === 'f' || st.gender === 'f') ? 'f' : 'm';
     const tutDone = !st.tutorial?.active || Boolean(st.tutorial?.completed);
@@ -993,22 +1035,48 @@ export class World extends Phaser.Scene {
   }
 
   /**
-   * v10.0 Stage 5 Affinity Milestone Handler — unlocks dedicated Heart Events OR awards universal milestone bonus!
+   * v23.0 Stage 5 / 7 / 10 Affinity Milestone Handler — unlocks dedicated Heart Events (ALL 15 NPCs),
+   * Friendship Perks, and permanent Stage 7 & Stage 10 stat milestone rewards!
    */
-  _handleAffinityStage5(npcId) {
+  _handleAffinityMilestone(npcId, newStage = 5) {
     const store = this.game.registry.get('store');
     if (!store) return;
     const st = store.getState();
     const npcName = NPC_REGISTRY[npcId]?.name || 'Teman';
-    const heartCh = getHeartEventChapterForNpc(npcId);
 
+    // Stage 7 & Stage 10 Permanent Milestone Stat Rewards
+    if (newStage === 7 || newStage === 10) {
+      const reward = getMilestoneRewardForStage(npcId, newStage);
+      const flagKey = `affinity_milestone_${npcId}_s${newStage}`;
+      if (reward && !st.flags?.[flagKey]) {
+        const updates = {
+          flags: { ...(st.flags || {}), [flagKey]: true }
+        };
+        if (reward.statGains && Object.keys(reward.statGains).length > 0) {
+          const statRes = applyStatGain(st.stats, reward.statGains, null, 0);
+          updates.stats = statRes.stats;
+        }
+        store.setState(updates);
+        if (updates.stats) emit(DOMAIN_EVENTS.STATS_CHANGED, updates.stats);
+        saveGame(store.getState());
+        this.showPromptFeedback(`♥ Tahap ${newStage} (${npcName}) — ${reward.title}! ${reward.desc}`, 5600);
+        this._spawnFloatingBadge(`♥${newStage} ${reward.title}!`, '#FFD700');
+        audioManager.playSfx('success');
+      }
+      return;
+    }
+
+    // Stage 5 Heart Event + Permanent Friendship Perk Unlock
+    const heartCh = getHeartEventChapterForNpc(npcId);
+    const perk5 = getMilestoneRewardForStage(npcId, 5);
     if (heartCh && !hasSeenChapter(st.story, heartCh.id)) {
-      this.showPromptFeedback(`Side-Story Tahap 5 "${heartCh.title}" TERBUKA! Cek aplikasi Kontak di HP untuk menontonnya!`, 5200);
+      const perkNote = perk5 ? ` · Perk Aktif: ${perk5.title}!` : '';
+      this.showPromptFeedback(`Side-Story Tahap 5 "${heartCh.title}" TERBUKA! Cek aplikasi Relasi di HP${perkNote}`, 5600);
+      this._spawnFloatingBadge(`♥5 Side-Story ${npcName}!`, '#F472B6');
       audioManager.playSfx('success');
       return;
     }
 
-    // Universal Stage 5 milestone bonus for all other 10 NPCs
     const flagKey = `heart5_bonus_${npcId}`;
     if (!st.flags?.[flagKey]) {
       const statRes = applyStatGain(st.stats, { komunikasi: 3, finansial: 2 }, null, 0);
@@ -1097,6 +1165,22 @@ export class World extends Phaser.Scene {
       for (const [k, v] of Object.entries(weatherBonus.extraGains)) {
         mergedGains[k] = (mergedGains[k] || 0) + v;
       }
+    }
+    // v23.0 Permanent Friendship Perks (Stage 5+) on matching activities
+    if (['kuliah_kelas', 'kuliah_sesi'].includes(activityId)) {
+      const nadiaBonus = getCollegeBonusIntel(st.affinity);
+      if (nadiaBonus > 0) mergedGains.kecerdasan = (mergedGains.kecerdasan || 0) + nadiaBonus;
+    }
+    if (['ikut_pelajaran', 'pelajaran_sekolah', 'baca_perpustakaan', 'baca_buku', 'baca_perpus'].includes(activityId)
+      && getNpcAffinity(st.affinity, 'npc_rani').stage >= 5) {
+      mergedGains.kecerdasan = (mergedGains.kecerdasan || 0) + 1;
+    }
+    if (['main_game', 'gym_kardio', 'gym_beban', 'gym_coach'].includes(activityId)
+      && getNpcAffinity(st.affinity, 'npc_budi').stage >= 5) {
+      mergedGains.kerjaTim = (mergedGains.kerjaTim || 0) + 1;
+    }
+    if (activityId === 'perawatan_kosmetik' && getNpcAffinity(st.affinity, 'npc_mbak_maya').stage >= 5) {
+      mergedGains.penampilan = (mergedGains.penampilan || 0) + 1;
     }
     // Only skill-training activities consume Masjid 2x boost charges
     const useMasjidCharge = !['setor_tabungan', 'susun_anggaran', 'mandi', 'ganti_baju'].includes(activityId);
@@ -1391,7 +1475,8 @@ export class World extends Phaser.Scene {
     }
 
     if (reason === 'makan_rumah' || reason === 'sarapan_rumah') {
-      const res = changeEnergy(energyState, 40);
+      const homeMealEnergy = 40 + getHomeMealBonusEnergy(state.affinity);
+      const res = changeEnergy(energyState, homeMealEnergy);
       store.setState({ energy: res.state });
       emit(DOMAIN_EVENTS.ENERGY_CHANGED, res.state);
       return;
@@ -1409,8 +1494,12 @@ export class World extends Phaser.Scene {
       return;
     }
 
-    // Activity drain (Rule 83)
-    const drain = calculateActivityDrain(reason, minutes);
+    // Activity drain (Rule 83 + v23.0 Coach Tegar ♥5 Gym Efficiency Perk)
+    let drain = calculateActivityDrain(reason, minutes);
+    if (drain > 0 && ['gym_kardio', 'gym_beban', 'gym_coach'].includes(reason)) {
+      const gymDisc = getGymEnergyDiscount(state.affinity);
+      if (gymDisc > 0) drain = Math.max(1, Math.round(drain * (1 - gymDisc)));
+    }
     if (drain > 0) {
       const res = changeEnergy(energyState, -drain);
       store.setState({ energy: res.state });
@@ -1898,6 +1987,20 @@ export class World extends Phaser.Scene {
       return;
     }
 
+    // 2f-wardrobe. v23.0 Lemari Pakaian & Kostum Modal (Rumah / Kos / Apartemen)
+    if (int.type === 'wardrobe' || int.action === 'open_wardrobe') {
+      const uiHost = document.getElementById('ui-container') || document.body;
+      createWardrobeModal(uiHost, store, {
+        onEquip: (outfit) => {
+          if (this._player?.applyOutfit) {
+            this._player.applyOutfit(outfit.id);
+          }
+          this.showPromptFeedback(`Kostum diganti: ${outfit.name}!`, 2800);
+        }
+      });
+      return;
+    }
+
     // 2g. Post-SMA Housing & Career Portal (inside Smartphone!)
     if (int.type === 'housing_manage' || int.type === 'career_manage' ||
       int.action === 'open_housing_panel' || int.action === 'open_career_panel') {
@@ -1931,9 +2034,14 @@ export class World extends Phaser.Scene {
           const cur = store.getState();
           const clk = cur.clock || { day: 1, month: 1, timeOfDay: 720 };
           const bonusRes = consumeWorkBonus(cur.blessing, job.shiftPay);
-          const totalPay = job.shiftPay + (bonusRes.bonusAmount || 0);
-          const payDesc = bonusRes.applied
-            ? `Gaji Shift: ${job.title} (+20% Berkah Kerja)`
+          const hendraRate = !isPartTime ? getWorkPayBonusRate(cur.affinity) : 0;
+          const hendraBonus = hendraRate > 0 ? Math.round(job.shiftPay * hendraRate) : 0;
+          const totalPay = job.shiftPay + (bonusRes.bonusAmount || 0) + hendraBonus;
+          const payTags = [];
+          if (bonusRes.applied) payTags.push('+20% Berkah Kerja');
+          if (hendraBonus > 0) payTags.push(`+${Math.round(hendraRate * 100)}% HR Pak Hendra`);
+          const payDesc = payTags.length > 0
+            ? `Gaji Shift: ${job.title} (${payTags.join(', ')})`
             : `Gaji Shift: ${job.title}`;
           const salEntry = createSalaryEntry(clk.day, clk.month, totalPay, payDesc, clk.timeOfDay, isPartTime);
           const lRes = addEntry(cur.ledger, salEntry);
@@ -2591,6 +2699,7 @@ export class World extends Phaser.Scene {
     closeBusStopModal();
     closeSmartphoneMenu();
     closeMasjidModal();
+    closeWardrobeModal();
     this.scene.stop('World');
     this.scene.start('MainMenu');
   }

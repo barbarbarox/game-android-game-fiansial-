@@ -1,0 +1,93 @@
+{
+  "id": "heart_nadia_s5",
+  "number": "Side-Story · Kak Nadia ♥5",
+  "title": "Dilema Riset, Beasiswa & Burnout Kak Nadia",
+  "bgm": "story_emotional",
+  "completionRewards": {
+    "stats": {
+      "kecerdasan": 5,
+      "komunikasi": 4
+    },
+    "affinity": {
+      "npc_kak_nadia": 25
+    },
+    "flag": {
+      "key": "nadia_heart5_done",
+      "value": true
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "image": "assets/stories/ending_sarjana_{gender}.webp",
+      "camera": "zoom_in_slow",
+      "speaker": "Kak Nadia",
+      "speakerType": "npc",
+      "text": "Eh {player}… maaf ya mejaku masih penuh catatan acak-acakan. Jujur, minggu ini kepalaku hampir pecah: dosen pembimbing minta revisi riset Jumat ini, sementara tawaran asisten proyek berbayar juga masuk barengan."
+    },
+    {
+      "id": "b2",
+      "image": "assets/stories/ending_sarjana_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Kak Nadia kelihatan capek banget… memangnya Kakak harus ambil dua-duanya sekaligus dalam minggu yang sama?"
+    },
+    {
+      "id": "b3",
+      "image": "assets/stories/ending_sarjana_{gender}.webp",
+      "camera": "pan_left",
+      "speaker": "Kak Nadia",
+      "speakerType": "npc",
+      "text": "Dulu aku takut banget nolak peluang, {player}. Waktu semester awal uang sakuku mepet, jadi setiap ada proyek berbayar aku langsung iya-iya aja sampai pernah demam tiga hari sebelum ujian. Kalau sekarang aku lepas proyek ini, aku takut dibilang nggak profesional… tapi kalau aku paksain, riset beasiswaku bisa berantakan."
+    },
+    {
+      "id": "b4",
+      "image": "assets/stories/ch4_pusat_kota_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Menurutku Kak Nadia nggak perlu memikul semuanya sendirian. Kalau aku di posisi Kakak, langkah paling bijak adalah…",
+      "choices": [
+        {
+          "text": "Prioritaskan riset beasiswa utama & negosiasikan jadwal proyek ke minggu depan secara jujur",
+          "effects": {
+            "stats": {
+              "kecerdasan": 3,
+              "finansial": 3
+            },
+            "affinity": {
+              "npc_kak_nadia": 20
+            }
+          },
+          "reply": {
+            "speaker": "Kak Nadia",
+            "text": "Kamu bener banget… beasiswa itu fondasi jangka panjangku, sedangkan proyek bisa dinegosiasi jadwalnya kalau kita komunikasikan dari awal. Makasih udah ingetin aku buat berhenti sejenak dan pakai logika, {player}!"
+          }
+        },
+        {
+          "text": "Bagi tugas teknis proyek ke tim asisten lain supaya tetap jalan tanpa mengorbankan kesehatan",
+          "effects": {
+            "stats": {
+              "kerjaTim": 4,
+              "komunikasi": 2
+            },
+            "affinity": {
+              "npc_kak_nadia": 20
+            }
+          },
+          "reply": {
+            "speaker": "Kak Nadia",
+            "text": "Ya ampun, kenapa aku lupa kalau di kampus ada teman-teman tim riset yang bisa diajak kolaborasi! Ternyata belajar percaya sama tim itu jauh lebih dewasa daripada maksa jadi pahlawan sendirian."
+          }
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "image": "assets/stories/ending_sarjana_{gender}.webp",
+      "camera": "zoom_out_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Kak Nadia menutup laptopnya sejenak dan tersenyum jauh lebih ringan. Sejak hari ini, ia berjanji membagi catatan riset terbaiknya — setiap sesi kuliahmu di Universitas Barox kini mendapat bonus bimbingan ekstra (+1 Kecerdasan)!"
+    }
+  ]
+}

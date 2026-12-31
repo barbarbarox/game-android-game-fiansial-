@@ -109,14 +109,18 @@ export function prayAtMasjid(blessingState, optionId, currentDayOrClock = 1, cur
   };
 
   if (optionId === 'boost_kemampuan') {
-    next.statBoostCharges = 3;
-    next.activeBlessingLabel = 'Berkah Ilmu 2×';
+    const extraCharges = Math.max(0, Math.min(2, Math.round(options?.extraCharges || 0)));
+    const totalCharges = 3 + extraCharges;
+    next.statBoostCharges = totalCharges;
+    next.activeBlessingLabel = `Berkah Ilmu 2× (${totalCharges}×)`;
     return {
       ok: true,
       blessing: next,
       energyRestore: 5,
       statGains: {},
-      message: 'Alhamdulillah! Hati terasa mantap. Peningkatan kemampuanmu naik 2× lipat untuk 3 aktivitas latihan berikutnya!'
+      message: extraCharges > 0
+        ? `Alhamdulillah! Berkat bimbingan Ustadz Farhan (♥5), peningkatan kemampuanmu naik 2× lipat untuk ${totalCharges} aktivitas latihan berikutnya!`
+        : 'Alhamdulillah! Hati terasa mantap. Peningkatan kemampuanmu naik 2× lipat untuk 3 aktivitas latihan berikutnya!'
     };
   }
 

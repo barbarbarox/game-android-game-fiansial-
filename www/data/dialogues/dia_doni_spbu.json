@@ -4,8 +4,30 @@
   "npcName": "Bang Dodi",
   "portrait": "assets/portraits/portrait_petugas_spbu.webp",
   "contextNodes": [
-    { "lifeStage": "post_sma", "nodeId": "start_post_sma" },
-    { "maps": ["spbu"], "nodeId": "start" }
+    {
+      "lifeStage": "post_sma",
+      "minAffinityStage": 7,
+      "nodeId": "start_bestie_post"
+    },
+    {
+      "maps": [
+        "spbu"
+      ],
+      "times": [
+        "malam"
+      ],
+      "nodeId": "start_malam"
+    },
+    {
+      "lifeStage": "post_sma",
+      "nodeId": "start_post_sma"
+    },
+    {
+      "maps": [
+        "spbu"
+      ],
+      "nodeId": "start"
+    }
   ],
   "timeGreetings": {
     "pagi": "Pagi bosku! Gas tipis-tipis tapi hati-hati di jalan!",
@@ -28,6 +50,16 @@
       "text": "Motor bebek tua Abang di belakang itu udah nemenin sepuluh tahun. Kuncinya cuma satu: rutin ganti oli sama jangan biarin tangki kering kerontang baru diisi.",
       "expression": "proud",
       "playerExpression": "happy"
+    },
+    {
+      "text": "Sekarang jalur bus dari Halte Kampung ke Pusat Kota sama Universitas Barox makin rame. Kalau lagi hemat bensin, naik bus Rp3.000 tuh pilihan paling jago!",
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Tekanan ban kempes itu diam-diam bikin bensin lebih boros 10% lho, bos! Makanya Abang selalu nyediain pompa angin gratis di sebelah.",
+      "expression": "happy",
+      "playerExpression": "happy"
     }
   ],
   "nodes": {
@@ -45,34 +77,76 @@
         {
           "text": "Pilih nominal isi bensin / layanan SPBU.",
           "badge": "Menu SPBU",
-          "showIf": { "maps": ["spbu"] },
+          "showIf": {
+            "maps": [
+              "spbu"
+            ]
+          },
           "next": null,
-          "effects": [{ "type": "open_shop", "shopId": "spbu" }]
+          "effects": [
+            {
+              "type": "open_shop",
+              "shopId": "spbu"
+            }
+          ]
         },
         {
           "text": "Isi bensin cepat 2 liter aja, Bang!",
           "badge": "Rp20.000",
-          "showIf": { "maps": ["spbu"] },
-          "requires": { "minCash": 20000 },
+          "showIf": {
+            "maps": [
+              "spbu"
+            ]
+          },
+          "requires": {
+            "minCash": 20000
+          },
           "disabledReason": "Kas belum cukup (Rp20.000)",
           "next": "fill_gas",
           "effects": [
-            { "type": "ledger_expense", "categoryId": "transportasi", "amount": 20000, "description": "Isi bensin motor 2 liter di SPBU" },
-            { "type": "refuel", "percent": 40, "amount": 20000 },
-            { "type": "start_activity", "activityId": "isi_bensin_motor" }
+            {
+              "type": "ledger_expense",
+              "categoryId": "transportasi",
+              "amount": 20000,
+              "description": "Isi bensin motor 2 liter di SPBU"
+            },
+            {
+              "type": "refuel",
+              "percent": 40,
+              "amount": 20000
+            },
+            {
+              "type": "start_activity",
+              "activityId": "isi_bensin_motor"
+            }
           ]
         },
         {
           "text": "Cek tekanan & tambah angin ban dong, Bang.",
           "badge": "Gratis",
-          "showIf": { "maps": ["spbu"] },
+          "showIf": {
+            "maps": [
+              "spbu"
+            ]
+          },
           "next": "pump_air",
-          "effects": [{ "type": "start_activity", "activityId": "pompa_angin_ban" }]
+          "effects": [
+            {
+              "type": "start_activity",
+              "activityId": "pompa_angin_ban"
+            }
+          ]
         },
         {
           "text": "Libur sekolah nih Bang—butuh tenaga tambahan buat rapihin area SPBU?",
           "badge": "+Rp35.000 · 90 Mnt · Akhir Pekan",
-          "showIf": { "maps": ["spbu"], "weekend": true, "canWeekendHelp": true },
+          "showIf": {
+            "maps": [
+              "spbu"
+            ],
+            "weekend": true,
+            "canWeekendHelp": true
+          },
           "next": "weekend_help_done",
           "effects": [
             {
@@ -81,7 +155,10 @@
               "minutes": 90,
               "title": "Bantu Bang Dodi Rapikan Area SPBU",
               "description": "Kerja bantu akhir pekan di SPBU",
-              "stats": { "kekuatan": 2, "finansial": 1 },
+              "stats": {
+                "kekuatan": 2,
+                "finansial": 1
+              },
               "npcId": "npc_bang_dodi",
               "affinityPoints": 6
             }
@@ -89,9 +166,28 @@
         },
         {
           "text": "Bang Dodi selalu semangat banget tiap pagi—rahasianya apa sih?",
-          "showIf": { "minAffinityStage": 5 },
+          "showIf": {
+            "minAffinityStage": 5
+          },
           "next": "stage5_story",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_bang_dodi", "points": 8 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_bang_dodi",
+              "points": 8
+            }
+          ]
+        },
+        {
+          "text": "Bagi trik bikin bensin motor irit dong, Bang!",
+          "next": "eco_ride_tips",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_bang_dodi",
+              "points": 6
+            }
+          ]
         },
         {
           "text": "Tangki masih aman Bang, cuma lewat nyapa!",
@@ -110,18 +206,56 @@
         {
           "text": "Pilih nominal isi bensin / layanan SPBU.",
           "badge": "Menu SPBU",
-          "showIf": { "maps": ["spbu"] },
+          "showIf": {
+            "maps": [
+              "spbu"
+            ]
+          },
           "next": null,
-          "effects": [{ "type": "open_shop", "shopId": "spbu" }]
+          "effects": [
+            {
+              "type": "open_shop",
+              "shopId": "spbu"
+            }
+          ]
         },
         {
           "text": "Doain lancar terus ya Bang, bolak-balik kota lumayan berasa juga capeknya.",
           "next": "post_sma_cheer",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_bang_dodi", "points": 7 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_bang_dodi",
+              "points": 7
+            }
+          ]
+        },
+        {
+          "text": "Aku lagi kuliah di Universitas Barox sekarang, Bang!",
+          "showIf": {
+            "pathway": "kuliah"
+          },
+          "next": "post_kuliah_dodi",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_bang_dodi",
+              "points": 7
+            }
+          ]
+        },
+        {
+          "text": "Tabungan bengkel impian Abang gimana kabarnya?",
+          "showIf": {
+            "flag": "dodi_heart5_done"
+          },
+          "next": "heart5_followup"
         },
         {
           "text": "Anak Bang Dodi kabarnya gimana sekarang?",
-          "showIf": { "minAffinityStage": 5 },
+          "showIf": {
+            "minAffinityStage": 5
+          },
           "next": "stage5_story"
         }
       ]
@@ -173,6 +307,179 @@
       "next": null,
       "expression": "happy",
       "playerExpression": "neutral"
+    },
+    "start_malam": {
+      "id": "start_malam",
+      "speaker": "npc",
+      "prependTimeGreeting": true,
+      "text": "Masih muter malam-malam, bos {player}? Lampu SPBU terang benderang sampai jam sebelas. Mau isi bensin buat persiapan besok pagi biar nggak telat?",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Buka menu isi bensin SPBU dong, Bang.",
+          "badge": "Menu SPBU",
+          "showIf": {
+            "maps": [
+              "spbu"
+            ]
+          },
+          "next": null,
+          "effects": [
+            {
+              "type": "open_shop",
+              "shopId": "spbu"
+            }
+          ]
+        },
+        {
+          "text": "Bagi trik bikin motor makin irit bensin dong, Bang Dodi!",
+          "next": "eco_ride_tips",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_bang_dodi",
+              "points": 7
+            },
+            {
+              "type": "add_stats",
+              "gains": {
+                "finansial": 1
+              }
+            }
+          ]
+        },
+        {
+          "text": "Tabungan bengkel impian Abang udah sampai mana nih?",
+          "showIf": {
+            "flag": "dodi_heart5_done"
+          },
+          "next": "heart5_followup",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_bang_dodi",
+              "points": 7
+            }
+          ]
+        },
+        {
+          "text": "Cuma lewat nyapa Bang, mau pulang istirahat!",
+          "next": "just_passing"
+        }
+      ]
+    },
+    "start_bestie_post": {
+      "id": "start_bestie_post",
+      "speaker": "npc",
+      "prependTimeGreeting": true,
+      "text": "Woi bos muda {player}, sobat aspal andalan Abang! Gimana perjuangan di Pusat Kota & Universitas Barox? Jangan lupa kupon diskon bensin 15% lu selalu siap di mesin pompa!",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Isi bensin pakai diskon sobat SPBU dong, Bang!",
+          "badge": "SPBU VIP",
+          "showIf": {
+            "maps": [
+              "spbu"
+            ]
+          },
+          "next": null,
+          "effects": [
+            {
+              "type": "open_shop",
+              "shopId": "spbu"
+            }
+          ]
+        },
+        {
+          "text": "Kabar bengkel garasi impian Bang Dodi gimana sekarang?",
+          "showIf": {
+            "flag": "dodi_heart5_done"
+          },
+          "next": "heart5_followup",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_bang_dodi",
+              "points": 8
+            }
+          ]
+        },
+        {
+          "text": "Aku lagi sibuk kuliah di Universitas Barox nih, Bang!",
+          "showIf": {
+            "pathway": "kuliah"
+          },
+          "next": "post_kuliah_dodi",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_bang_dodi",
+              "points": 7
+            }
+          ]
+        },
+        {
+          "text": "Lagi rutin kejar shift kerja di kota nih, Bang!",
+          "showIf": {
+            "pathway": "kerja"
+          },
+          "next": "post_kerja_dodi",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_bang_dodi",
+              "points": 7
+            }
+          ]
+        },
+        {
+          "text": "Aman Bang Dodi, semangat terus shift-nya!",
+          "next": "bye_bestie"
+        }
+      ]
+    },
+    "eco_ride_tips": {
+      "id": "eco_ride_tips",
+      "speaker": "npc",
+      "text": "Tarik gas pelan jangan langsung geber, cek angin ban seminggu sekali, sama isi bensin sebelum jarum merah. Kalau jarak deket, jalan kaki malah bikin badan sehat dan bensin utuh!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "heart5_followup": {
+      "id": "heart5_followup",
+      "speaker": "npc",
+      "text": "Alhamdulillah bos, kunci pas set lengkap sama kompresor kecil udah kebeli tunai dari tabungan! Dua tetangga kemarin udah servis di garasi Abang, pada senang lihat papan harga transparan usulanmu!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "post_kuliah_dodi": {
+      "id": "post_kuliah_dodi",
+      "speaker": "npc",
+      "text": "Keren banget anak kampung tembus Universitas Barox! Nanti kalau udah jadi sarjana jangan lupa mampir isi bensin di sini ya, haha!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "post_kerja_dodi": {
+      "id": "post_kerja_dodi",
+      "speaker": "npc",
+      "text": "Mantap bos muda udah gajian sendiri! Jangan lupa pos transportasi masuk catatan anggaran bulanan biar nggak kaget pas akhir bulan.",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    "bye_bestie": {
+      "id": "bye_bestie",
+      "speaker": "npc",
+      "text": "Gas pelan-pelan, hati-hati di jalan ya bos {player}! Sukses selalu!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
     }
   }
 }

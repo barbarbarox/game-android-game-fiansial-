@@ -4,11 +4,49 @@
   "npcName": "Ayah",
   "portrait": "assets/portraits/portrait_ayah.webp",
   "contextNodes": [
-    { "maps": ["kantor"], "nodeId": "start_kantor" },
-    { "maps": ["masjid"], "nodeId": "start_masjid" },
-    { "maps": ["home"], "lifeStage": "post_sma", "nodeId": "start_post_sma" },
-    { "maps": ["home"], "times": ["sore", "malam"], "nodeId": "start_home_sore" },
-    { "maps": ["home"], "nodeId": "start" }
+    {
+      "lifeStage": "post_sma",
+      "minAffinityStage": 7,
+      "maps": [
+        "home"
+      ],
+      "nodeId": "start_ayah_bangga"
+    },
+    {
+      "maps": [
+        "kantor"
+      ],
+      "nodeId": "start_kantor"
+    },
+    {
+      "maps": [
+        "masjid"
+      ],
+      "nodeId": "start_masjid"
+    },
+    {
+      "maps": [
+        "home"
+      ],
+      "lifeStage": "post_sma",
+      "nodeId": "start_post_sma"
+    },
+    {
+      "maps": [
+        "home"
+      ],
+      "times": [
+        "sore",
+        "malam"
+      ],
+      "nodeId": "start_home_sore"
+    },
+    {
+      "maps": [
+        "home"
+      ],
+      "nodeId": "start"
+    }
   ],
   "timeGreetings": {
     "pagi": "Pagi, {player}.",
@@ -36,6 +74,11 @@
       "text": "Kopi hitam tanpa gula itu pahit, tapi kalau udah terbiasa malah bikin melek. Sama kayak nyatet pengeluaran harian — awalnya males, lama-lama malah lega sendiri.",
       "expression": "thinking",
       "playerExpression": "happy"
+    },
+    {
+      "text": "Ayah masih menyimpan buku catatan gaji pertama Ayah di laci lemari. Melihatmu sekarang mencatat anggaran jauh lebih rapi dari Ayah dulu bikin Ayah tersenyum sendiri.",
+      "expression": "proud",
+      "playerExpression": "happy"
     }
   ],
   "nodes": {
@@ -57,9 +100,17 @@
         },
         {
           "text": "Yah, sebenarnya Ayah capek nggak sih kerja bolak-balik tiap hari?",
-          "showIf": { "minAffinityStage": 5 },
+          "showIf": {
+            "minAffinityStage": 5
+          },
           "next": "stage5_talk",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_ayah", "points": 8 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ayah",
+              "points": 8
+            }
+          ]
         },
         {
           "text": "Aku berangkat dulu ya Yah.",
@@ -82,7 +133,13 @@
         {
           "text": "Lumayan sibuk Yah, tapi rasanya makin terbiasa ngatur waktu.",
           "next": "proud_reply",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_ayah", "points": 7 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ayah",
+              "points": 7
+            }
+          ]
         },
         {
           "text": "Menurut Ayah, habis SMA nanti enaknya kuliah atau langsung kerja?",
@@ -90,9 +147,17 @@
         },
         {
           "text": "Yah, Ayah pernah punya cita-cita lain waktu seumuran aku nggak?",
-          "showIf": { "minAffinityStage": 5 },
+          "showIf": {
+            "minAffinityStage": 5
+          },
           "next": "stage5_talk",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_ayah", "points": 8 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ayah",
+              "points": 8
+            }
+          ]
         },
         {
           "text": "Aku mau istirahat dulu ya Yah.",
@@ -115,12 +180,48 @@
         {
           "text": "Capek sih Yah, tapi ternyata seru juga pegang penghasilan sendiri!",
           "next": "post_sma_adult_talk",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_ayah", "points": 8 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ayah",
+              "points": 8
+            }
+          ]
         },
         {
           "text": "Dulu waktu Ayah pertama kali cari nafkah sendiri gimana rasanya?",
-          "showIf": { "minAffinityStage": 5 },
+          "showIf": {
+            "minAffinityStage": 5
+          },
           "next": "stage5_talk"
+        },
+        {
+          "text": "Kuliah di Universitas Barox seru dan menantang banget, Yah!",
+          "showIf": {
+            "pathway": "kuliah"
+          },
+          "next": "ayah_kuliah_pride",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ayah",
+              "points": 7
+            }
+          ]
+        },
+        {
+          "text": "Kerja di PT Barox Jaya bikin aku makin paham kerja keras Ayah dulu!",
+          "showIf": {
+            "pathway": "kerja"
+          },
+          "next": "ayah_kerja_pride",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ayah",
+              "points": 7
+            }
+          ]
         },
         {
           "text": "Lancar Yah, aku mampir nengok Ayah sama Ibu sebentar.",
@@ -156,8 +257,17 @@
           "text": "Seru juga lihat suasana kantor langsung, Yah!",
           "next": "career_tip",
           "effects": [
-            { "type": "add_affinity", "npcId": "npc_ayah", "points": 7 },
-            { "type": "add_stats", "gains": { "finansial": 1 } }
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ayah",
+              "points": 7
+            },
+            {
+              "type": "add_stats",
+              "gains": {
+                "finansial": 1
+              }
+            }
           ]
         },
         {
@@ -177,7 +287,13 @@
         {
           "text": "Wa'alaikumussalam Yah! Doain langkahku ke depan lancar ya.",
           "next": "masjid_blessing_reply",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_ayah", "points": 8 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ayah",
+              "points": 8
+            }
+          ]
         },
         {
           "text": "Nanti pulang bareng ya Yah.",
@@ -239,6 +355,89 @@
       "text": "Sip, nanti sore ketemu di rumah ya, {player}.",
       "next": null,
       "expression": "happy",
+      "playerExpression": "happy"
+    },
+    "start_ayah_bangga": {
+      "id": "start_ayah_bangga",
+      "speaker": "npc",
+      "prependTimeGreeting": true,
+      "text": "Pulang juga anak hebat Ayah! Duduk sini sebentar, {player} — Ibu baru masak enak di dapur. Ayah bangga sekali melihat cara kamu menata hidup, tabungan, dan langkah mandirimu di luar sana.",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Alhamdulillah kuliah di Universitas Barox berjalan lancar, Yah!",
+          "showIf": {
+            "pathway": "kuliah"
+          },
+          "next": "ayah_kuliah_pride",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ayah",
+              "points": 8
+            }
+          ]
+        },
+        {
+          "text": "Alhamdulillah kerja di PT Barox Jaya lancar dan tabungan terus bertambah, Yah!",
+          "showIf": {
+            "pathway": "kerja"
+          },
+          "next": "ayah_kerja_pride",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ayah",
+              "points": 8
+            }
+          ]
+        },
+        {
+          "text": "Ayah ada pesan buat menjaga keseimbangan karier, investasi & keluarga?",
+          "next": "ayah_legacy_advice",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_ayah",
+              "points": 7
+            },
+            {
+              "type": "add_stats",
+              "gains": {
+                "finansial": 1
+              }
+            }
+          ]
+        },
+        {
+          "text": "Aku mau makan masakan Ibu sama istirahat sebentar dulu ya, Yah.",
+          "next": "goodbye_home"
+        }
+      ]
+    },
+    "ayah_kuliah_pride": {
+      "id": "ayah_kuliah_pride",
+      "speaker": "npc",
+      "text": "Luar biasa, {player}! Menempuh ilmu di Universitas Barox sembari menjaga disiplin keuangan itu bekal terbaik untuk puluhan tahun ke depan. Kalau lelah, ingat rumah ini selalu tempatmu pulang.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "ayah_kerja_pride": {
+      "id": "ayah_kerja_pride",
+      "speaker": "npc",
+      "text": "Hebat sekali, Nak! Ayah tahu persis ritme PT Barox Jaya itu tidak ringan. Melihatmu berdiri di atas kaki sendiri tanpa lupa menabung membuat seluruh kerja keras Ayah selama ini terbayar lunas.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "ayah_legacy_advice": {
+      "id": "ayah_legacy_advice",
+      "speaker": "npc",
+      "text": "Jangan pernah mengorbankan kesehatan demi mengejar angka cepat, dan jangan lupa merawat hubungan dengan orang-orang baik di sekitarmu. Uang bisa dicari lagi, tapi waktu bersama keluarga dan sahabat tak tergantikan.",
+      "next": null,
+      "expression": "proud",
       "playerExpression": "happy"
     }
   }

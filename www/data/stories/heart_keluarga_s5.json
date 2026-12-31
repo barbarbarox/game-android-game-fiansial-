@@ -50,7 +50,31 @@
       "image": "assets/stories/ch0_scene2_breakfast_{gender}.webp",
       "speaker": "Ibu",
       "speakerType": "npc",
-      "text": "Ini ada sedikit tambahan Rp150.000 dari Ibu sama Ayah buat bekal tabunganmu, Nak. Jangan lupa: sejauh apa pun kamu melangkah nanti, rumah ini akan selalu jadi tempatmu pulang."
+      "text": "Ini ada sedikit tambahan Rp150.000 dari Ibu sama Ayah buat bekal tabunganmu, Nak. Jangan lupa: sejauh apa pun kamu melangkah nanti, rumah ini akan selalu jadi tempatmu pulang.",
+      "choices": [
+        {
+          "text": "\"Terima kasih banyak Yah, Bu — uang ini langsung aku simpan ke dana darurat & tabungan masa depan!\"",
+          "effects": {
+            "stats": { "finansial": 3, "komunikasi": 2 },
+            "affinity": { "npc_ibu": 15, "npc_ayah": 15 }
+          },
+          "reply": {
+            "speaker": "Ayah",
+            "text": "Haha, dengar sendiri kan Bu? Buku kas kita beneran ada penerusnya! Ayah bangga sekali sama kamu, {player}!"
+          }
+        },
+        {
+          "text": "\"Makasih banyak Yah, Bu — aku janji akan terus jaga amanah dan bikin Ayah Ibu bangga!\"",
+          "effects": {
+            "stats": { "komunikasi": 3, "kerjaTim": 2 },
+            "affinity": { "npc_ibu": 15, "npc_ayah": 15 }
+          },
+          "reply": {
+            "speaker": "Ibu",
+            "text": "Aamiin Nak… melihat kamu tumbuh jadi anak yang bijak dan penuh perhatian sudah jadi hadiah terindah buat Ayah dan Ibu."
+          }
+        }
+      ]
     },
     {
       "id": "b5",

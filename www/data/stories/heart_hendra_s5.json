@@ -1,0 +1,93 @@
+{
+  "id": "heart_hendra_s5",
+  "number": "Side-Story · Pak Hendra ♥5",
+  "title": "Integritas Karier & Meja HR Pak Hendra",
+  "bgm": "story_emotional",
+  "completionRewards": {
+    "stats": {
+      "finansial": 5,
+      "komunikasi": 4
+    },
+    "affinity": {
+      "npc_pak_hendra": 25
+    },
+    "flag": {
+      "key": "hendra_heart5_done",
+      "value": true
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "image": "assets/stories/ending_profesional_{gender}.webp",
+      "camera": "zoom_in_slow",
+      "speaker": "Pak Hendra",
+      "speakerType": "npc",
+      "text": "Duduk sebentar, {player}. Ruang rapat sudah kosong, jadi saya mau bicara jujur di luar urusan absen shift. Hari ini saya baru saja menolak permintaan titipan kerabat seorang rekan lama untuk lolos seleksi tanpa tes."
+    },
+    {
+      "id": "b2",
+      "image": "assets/stories/ending_profesional_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Pasti berat ya, Pak, menolak orang yang sudah lama dikenal demi menjaga aturan perusahaan…"
+    },
+    {
+      "id": "b3",
+      "image": "assets/stories/ending_profesional_{gender}.webp",
+      "camera": "pan_left",
+      "speaker": "Pak Hendra",
+      "speakerType": "npc",
+      "text": "Berat sekali, {player}. Saya ingat persis rasanya dulu tujuh kali gagal wawancara bukan karena malas, tapi karena kalah koneksi. Kalau saya membiarkan jalan pintas terjadi di meja saya sendiri, saya mengkhianati semua anak muda jujur yang bangun pagi mengejar bus seperti kamu."
+    },
+    {
+      "id": "b4",
+      "image": "assets/stories/ch4_pusat_kota_{gender}.webp",
+      "speaker": "Pak Hendra",
+      "speakerType": "npc",
+      "text": "Menurutmu sendiri, {player}, hal apa yang paling kamu pegang erat kalau suatu hari nanti kamu duduk di kursi pimpinan?",
+      "choices": [
+        {
+          "text": "\"Transparansi dan hasil kerja nyata — setiap orang berhak dinilai adil dari usahanya.\"",
+          "effects": {
+            "stats": {
+              "finansial": 3,
+              "komunikasi": 3
+            },
+            "affinity": {
+              "npc_pak_hendra": 20
+            }
+          },
+          "reply": {
+            "speaker": "Pak Hendra",
+            "text": "Jawaban yang tegas. Simpan prinsip itu baik-baik, karena gaji tinggi bisa dicari, tapi nama baik sekali rusak hampir mustahil dibeli kembali."
+          }
+        },
+        {
+          "text": "\"Memberi kesempatan & bimbingan yang jelas bagi pemula agar mereka bisa bertumbuh.\"",
+          "effects": {
+            "stats": {
+              "kerjaTim": 4,
+              "komunikasi": 2
+            },
+            "affinity": {
+              "npc_pak_hendra": 20
+            }
+          },
+          "reply": {
+            "speaker": "Pak Hendra",
+            "text": "Haha, pemikiran calon manajer yang hangat. Pemimpin hebat memang bukan yang sekadar memerintah, tapi yang melahirkan talenta baru yang lebih hebat darinya."
+          }
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "image": "assets/stories/ending_profesional_{gender}.webp",
+      "camera": "zoom_out_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Pak Hendra menepuk bahumu penuh rasa hormat dan menandatangani catatan rekomendasi khusus. Sebagai Karyawan Rekomendasi HR, kamu kini menerima bonus insentif +10% setiap shift kerja di PT Barox Jaya!"
+    }
+  ]
+}

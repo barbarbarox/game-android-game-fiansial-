@@ -4,9 +4,39 @@
   "npcName": "Kak Nadia",
   "portrait": "assets/portraits/portrait_kak_nadia.webp",
   "contextNodes": [
-    { "maps": ["kota_pusat", "distrik_kampus"], "nodeId": "start_kota" },
-    { "maps": ["kampus"], "minAffinityStage": 5, "nodeId": "start_close" },
-    { "maps": ["kampus"], "nodeId": "start" }
+    {
+      "maps": [
+        "distrik_kampus"
+      ],
+      "nodeId": "start_taman_kampus"
+    },
+    {
+      "maps": [
+        "kampus"
+      ],
+      "minAffinityStage": 7,
+      "nodeId": "start_mentor_close"
+    },
+    {
+      "maps": [
+        "kota_pusat",
+        "distrik_kampus"
+      ],
+      "nodeId": "start_kota"
+    },
+    {
+      "maps": [
+        "kampus"
+      ],
+      "minAffinityStage": 5,
+      "nodeId": "start_close"
+    },
+    {
+      "maps": [
+        "kampus"
+      ],
+      "nodeId": "start"
+    }
   ],
   "timeGreetings": {
     "pagi": "Pagiii {player}! Maaf agak belepotan, barusan lari dari ruang printer!",
@@ -29,6 +59,16 @@
       "text": "Semalam aku makan mie rebus pakai telur setengah matang jam sebelas malam sambil ngedit bab tiga. Jangan ditiru ya, tapi entah kenapa rasanya enak banget pas lagi dikejar revisi.",
       "expression": "happy",
       "playerExpression": "happy"
+    },
+    {
+      "text": "Taman Sungai Berbatu di Universitas Barox tuh spot favoritku kalau otak lagi buntu. Lihat angsa berenang pelan lima menit aja, ide riset langsung balik lagi!",
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Jangan kaget ya kalau lihat papan pengumuman kampus penuh poster UKM—ikut satu kegiatan kampus sambil jaga nilai tuh seru banget buat nambah relasi.",
+      "expression": "proud",
+      "playerExpression": "happy"
     }
   ],
   "nodes": {
@@ -47,21 +87,68 @@
           "text": "Saya mau buka Portal Kuliah, Beasiswa & Sambilan di HP, Kak.",
           "badge": "Karier & Kos",
           "next": null,
-          "effects": [{ "type": "open_karier" }]
+          "effects": [
+            {
+              "type": "open_karier"
+            }
+          ]
         },
         {
           "text": "Gimana sih cara bertahan kuliah sambil kerja sambilan tanpa tumbang, Kak?",
           "next": "campus_tips",
           "effects": [
-            { "type": "add_affinity", "npcId": "npc_kak_nadia", "points": 7 },
-            { "type": "add_stats", "gains": { "kecerdasan": 1, "komunikasi": 1 } }
+            {
+              "type": "add_affinity",
+              "npcId": "npc_kak_nadia",
+              "points": 7
+            },
+            {
+              "type": "add_stats",
+              "gains": {
+                "kecerdasan": 1,
+                "komunikasi": 1
+              }
+            }
           ]
         },
         {
           "text": "Sesuai niatku waktu pertama tiba di Pusat Kota, aku mau fokus kejar prestasi kuliah, Kak!",
-          "showIf": { "flagEquals": { "key": "post_sma_ambition", "value": "kuliah" } },
+          "showIf": {
+            "flagEquals": {
+              "key": "post_sma_ambition",
+              "value": "kuliah"
+            }
+          },
           "next": "ambition_kuliah_reply",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_kak_nadia", "points": 6 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_kak_nadia",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "text": "Apa saja syarat buat dapat Beasiswa Penuh Gratis UKT, Kak?",
+          "next": "scholarship_strategy",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_kak_nadia",
+              "points": 6
+            }
+          ]
+        },
+        {
+          "text": "Bagaimana tips mengatur keuangan anak kos & mahasiswa?",
+          "next": "student_finance_tips",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_kak_nadia",
+              "points": 6
+            }
+          ]
         },
         {
           "text": "Makasih Kak Nadia, aku lanjut ikut kelas dulu!",
@@ -89,12 +176,43 @@
           "text": "Buka Portal Kuliah & Beasiswa di HP dong, Kak.",
           "badge": "Karier & Kos",
           "next": null,
-          "effects": [{ "type": "open_karier" }]
+          "effects": [
+            {
+              "type": "open_karier"
+            }
+          ]
         },
         {
           "text": "Kak Nadia kelihatan capek banget minggu ini… pernah ngerasa burnout nggak sih?",
           "next": "stage5_story",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_kak_nadia", "points": 8 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_kak_nadia",
+              "points": 8
+            }
+          ]
+        },
+        {
+          "text": "Gimana kabar riset beasiswa Kak Nadia setelah obrolan kemarin?",
+          "showIf": {
+            "flag": "nadia_heart5_done"
+          },
+          "next": "heart5_followup"
+        },
+        {
+          "text": "Jas almamater Universitas Barox keren banget ya dipakai di kampus!",
+          "showIf": {
+            "lifeStage": "post_sma"
+          },
+          "next": "outfit_almamater_praise",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_kak_nadia",
+              "points": 5
+            }
+          ]
         },
         {
           "text": "Aman Kak! Jangan lupa istirahat sebentar ya, aku lanjut dulu.",
@@ -121,7 +239,13 @@
         {
           "text": "Iya Kak, aku lagi menyiapkan diri supaya bisa lanjut kuliah dengan beasiswa nanti!",
           "next": "kota_cheer",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_kak_nadia", "points": 7 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_kak_nadia",
+              "points": 7
+            }
+          ]
         },
         {
           "text": "Semangat ngurus berkasnya ya Kak Nadia!",
@@ -149,6 +273,175 @@
       "id": "bye_nadia",
       "speaker": "npc",
       "text": "Semangat terus, {player}! Kalau bingung soal mata kuliah atau beasiswa, tinggal samperin aku di ruang dosen.",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    "start_taman_kampus": {
+      "id": "start_taman_kampus",
+      "speaker": "npc",
+      "prependTimeGreeting": true,
+      "text": "Eh {player}! Enak banget ya angin sore di tepi Sungai Berbatu Universitas Barox! Aku barusan keluar dari Gedung Rektorat buat istirahatin mata sebentar.",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Buka Portal Kuliah & Beasiswa di HP dong, Kak!",
+          "badge": "Karier & Kos",
+          "next": null,
+          "effects": [
+            {
+              "type": "open_karier"
+            }
+          ]
+        },
+        {
+          "text": "Kampus Universitas Barox luas banget ya, gedung mana yang paling sering Kakak kunjungi?",
+          "next": "campus_tour_guide",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_kak_nadia",
+              "points": 7
+            }
+          ]
+        },
+        {
+          "text": "Gimana perkembangan riset beasiswa Kak Nadia setelah obrolan kita kemarin?",
+          "showIf": {
+            "flag": "nadia_heart5_done"
+          },
+          "next": "heart5_followup",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_kak_nadia",
+              "points": 8
+            }
+          ]
+        },
+        {
+          "text": "Lanjut santainya ya Kak Nadia, aku keliling kampus dulu!",
+          "next": "bye_nadia"
+        }
+      ]
+    },
+    "start_mentor_close": {
+      "id": "start_mentor_close",
+      "speaker": "npc",
+      "prependTimeGreeting": true,
+      "text": "Hey {player}, partner riset andalanku! Catatan kuliah edisi terbaru udah aku siapin buat kamu — setiap kamu ikut kelas di sini, bonus bimbingan +1 Kecerdasan dariku langsung jalan ya!",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Buka Portal Kuliah, Beasiswa & Sambilan di HP, Kak.",
+          "badge": "Karier & Kos",
+          "next": null,
+          "effects": [
+            {
+              "type": "open_karier"
+            }
+          ]
+        },
+        {
+          "text": "Kasih strategi biar bisa tembus Beasiswa Penuh (Gratis UKT) dong, Kak!",
+          "next": "scholarship_strategy",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_kak_nadia",
+              "points": 7
+            },
+            {
+              "type": "add_stats",
+              "gains": {
+                "kecerdasan": 1
+              }
+            }
+          ]
+        },
+        {
+          "text": "Riset & jadwal Kakak minggu ini aman kan, nggak begadang lagi?",
+          "showIf": {
+            "flag": "nadia_heart5_done"
+          },
+          "next": "heart5_followup",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_kak_nadia",
+              "points": 8
+            }
+          ]
+        },
+        {
+          "text": "Bagaimana tips mengatur keuangan anak kos & mahasiswa biar nggak boncos?",
+          "next": "student_finance_tips",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_kak_nadia",
+              "points": 6
+            },
+            {
+              "type": "add_stats",
+              "gains": {
+                "finansial": 1
+              }
+            }
+          ]
+        },
+        {
+          "text": "Makasih banyak bimbingannya Kak Nadia, aku lanjut kelas dulu!",
+          "next": "bye_close"
+        }
+      ]
+    },
+    "campus_tour_guide": {
+      "id": "campus_tour_guide",
+      "speaker": "npc",
+      "text": "Di tengah ada Gedung Rektorat tempat kita kuliah & daftar beasiswa. Sebelah kirinya Perpustakaan Pusat & Fakultas Sains, sebelah kanannya Student Center & Auditorium. Dan paling bawah tuh Taman Sungai Angsa buat healing gratis!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "scholarship_strategy": {
+      "id": "scholarship_strategy",
+      "speaker": "npc",
+      "text": "Kuncinya dua: naikkan Kecerdasan sampai minimal 55 dan Finansial minimal 35! Rajin baca buku, ikuti kelas, catat anggaran dengan rapi, dan kalau sudah lulus SMA bisa langsung upgrade jalur ke Beasiswa Penuh Gratis UKT!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "student_finance_tips": {
+      "id": "student_finance_tips",
+      "speaker": "npc",
+      "text": "Kalau kuliah sambil kerja sambilan, pastikan uang UKT & sewa kos langsung diamankan di hari pertama gajian. Sisanya baru dibagi untuk makan hemat, transportasi bus, dan dana darurat!",
+      "next": null,
+      "expression": "thinking",
+      "playerExpression": "happy"
+    },
+    "heart5_followup": {
+      "id": "heart5_followup",
+      "speaker": "npc",
+      "text": "Alhamdulillah revisiku diterima dosen pembimbing dengan pujian, dan proyek timnya juga jalan mulus karena aku berani berbagi tugas! Beneran makasih banget udah nyadarin aku waktu itu, {player}.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "outfit_almamater_praise": {
+      "id": "outfit_almamater_praise",
+      "speaker": "npc",
+      "text": "Wih, jas almamater Universitas Barox pas banget di kamu! Kelihatan makin berwibawa dan siap jadi sarjana berprestasi nih!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "proud"
+    },
+    "bye_close": {
+      "id": "bye_close",
+      "speaker": "npc",
+      "text": "Semangat terus ya, {player}! Jangan sungkan telepon atau samperin aku kapan pun butuh teman diskusi.",
       "next": null,
       "expression": "happy",
       "playerExpression": "happy"

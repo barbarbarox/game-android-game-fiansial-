@@ -831,6 +831,16 @@
       "action": "sleep"
     },
     {
+      "id": "int_lemari_pakaian",
+      "type": "wardrobe",
+      "action": "open_wardrobe",
+      "x": 2,
+      "y": 5,
+      "w": 2,
+      "h": 1.4,
+      "prompt": "Tekan [E] Buka Lemari Pakaian & Kostum (Auto-Outfit)"
+    },
+    {
       "id": "int_meja_belajar",
       "type": "activity",
       "activityId": "belajar_mandiri",

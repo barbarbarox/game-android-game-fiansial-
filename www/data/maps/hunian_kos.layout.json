@@ -330,12 +330,22 @@
       "prompt": "Tekan [E] Belajar / Kerjakan Tugas (+2 🧠 Kecerdasan)"
     },
     {
+      "id": "int_kos_lemari",
+      "type": "wardrobe",
+      "action": "open_wardrobe",
+      "x": 6,
+      "y": 4.8,
+      "w": 2.2,
+      "h": 1.4,
+      "prompt": "Tekan [E] Buka Lemari Pakaian & Kostum (Almamater / Kantor)"
+    },
+    {
       "id": "int_kos_sewa",
       "type": "housing_manage",
       "action": "open_housing_panel",
-      "x": 6,
+      "x": 9.2,
       "y": 4.8,
-      "w": 2.5,
+      "w": 2.4,
       "h": 1.5,
       "prompt": "Tekan [E] Kelola Sewa Kos / Pindah Apartemen"
     },

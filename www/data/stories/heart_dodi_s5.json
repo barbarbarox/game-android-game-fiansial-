@@ -1,0 +1,93 @@
+{
+  "id": "heart_dodi_s5",
+  "number": "Side-Story · Bang Dodi ♥5",
+  "title": "Bang Dodi, Bensin Hemat & Bengkel Impiannya",
+  "bgm": "story_warm",
+  "completionRewards": {
+    "stats": {
+      "finansial": 4,
+      "kekuatan": 4
+    },
+    "affinity": {
+      "npc_bang_dodi": 25
+    },
+    "flag": {
+      "key": "dodi_heart5_done",
+      "value": true
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "image": "assets/stories/intro_spbu_{gender}.webp",
+      "camera": "zoom_in_slow",
+      "speaker": "Bang Dodi",
+      "speakerType": "npc",
+      "text": "Woi bos muda {player}! Kebetulan antrean lagi lengang nih. Sini duduk bentar di bangku tunggu, Abang mau cerita dikit — soalnya cuma lu yang selalu sopan tiap mampir isi bensin."
+    },
+    {
+      "id": "b2",
+      "image": "assets/stories/intro_spbu_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Ada kabar seru apa nih, Bang Dodi? Tumben kelihatan lagi mikir serius sambil pegang kunci pas!"
+    },
+    {
+      "id": "b3",
+      "image": "assets/stories/intro_spbu_{gender}.webp",
+      "camera": "pan_left",
+      "speaker": "Bang Dodi",
+      "speakerType": "npc",
+      "text": "Abang lagi nabung buat beli peralatan servis motor lengkap biar sore-sore lepas shift SPBU bisa buka layanan servis jujur di garasi rumah. Banyak warga kampung sering kena biaya servis mahal padahal cuma butuh ganti busi atau setel angin ban doang."
+    },
+    {
+      "id": "b4",
+      "image": "assets/stories/intro_spbu_{gender}.webp",
+      "speaker": "Bang Dodi",
+      "speakerType": "npc",
+      "text": "Menurut bos muda, strategi apa yang paling pas biar bengkel kecil Abang nanti dipercaya warga?",
+      "choices": [
+        {
+          "text": "\"Kasih daftar harga jasa yang transparan di papan depan & selalu tunjukkan suku cadang lama!\"",
+          "effects": {
+            "stats": {
+              "finansial": 4,
+              "komunikasi": 2
+            },
+            "affinity": {
+              "npc_bang_dodi": 20
+            }
+          },
+          "reply": {
+            "speaker": "Bang Dodi",
+            "text": "Mantap jiwa!! Kejujuran bengkel itu mahal harganya — sekali warga percaya nggak diketok harga, pasti mereka balik terus sama ajak tetangga!"
+          }
+        },
+        {
+          "text": "\"Beli alat yang paling sering dipakai dulu dari tabungan, baru tambah alat besar dari untung bengkel!\"",
+          "effects": {
+            "stats": {
+              "finansial": 3,
+              "kecerdasan": 3
+            },
+            "affinity": {
+              "npc_bang_dodi": 20
+            }
+          },
+          "reply": {
+            "speaker": "Bang Dodi",
+            "text": "Nah bener banget tuh! Nggak usah langsung beli semua sekaligus sampai kehabisan dana darurat. Mulai dari yang paling esensial dulu!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "image": "assets/stories/intro_spbu_{gender}.webp",
+      "camera": "zoom_out_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Bang Dodi tertawa mantap sambil menyerahkan kupon langganan khusus. Sebagai Sobat SPBU Kampung, setiap pengisian bensin motormu kini otomatis mendapat Diskon 10% (naik ke 15% di Tahap 7)!"
+    }
+  ]
+}

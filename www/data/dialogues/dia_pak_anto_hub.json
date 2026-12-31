@@ -4,10 +4,36 @@
   "npcName": "Pak Anto",
   "portrait": "assets/portraits/portrait_pak_anto.webp",
   "contextNodes": [
-    { "maps": ["masjid"], "nodeId": "start_masjid" },
-    { "lifeStage": "post_sma", "nodeId": "start_post_sma" },
-    { "maps": ["town_hub"], "times": ["malam"], "nodeId": "start_ronda_malam" },
-    { "maps": ["town_hub"], "nodeId": "start" }
+    {
+      "lifeStage": "post_sma",
+      "minAffinityStage": 7,
+      "nodeId": "start_warga_teladan"
+    },
+    {
+      "maps": [
+        "masjid"
+      ],
+      "nodeId": "start_masjid"
+    },
+    {
+      "lifeStage": "post_sma",
+      "nodeId": "start_post_sma"
+    },
+    {
+      "maps": [
+        "town_hub"
+      ],
+      "times": [
+        "malam"
+      ],
+      "nodeId": "start_ronda_malam"
+    },
+    {
+      "maps": [
+        "town_hub"
+      ],
+      "nodeId": "start"
+    }
   ],
   "timeGreetings": {
     "pagi": "Pagi, {player}.",
@@ -35,6 +61,16 @@
       "text": "Halte Bus di ujung timur itu sekarang makin ramai, banyak anak muda Kampung Halaman yang mulai kuliah atau kerja ke Pusat Kota.",
       "expression": "thinking",
       "playerExpression": "thinking"
+    },
+    {
+      "text": "Sekarang dari Halte Bus timur kamu bisa langsung ke Pusat Kota maupun Distrik Kampus Universitas Barox. Kampung Halaman kita makin terhubung tapi tetap adem!",
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Kalau malam kunang-kunang di pinggir Sungai Kampung bermunculan, itu tandanya air kampung kita masih bersih terjaga.",
+      "expression": "happy",
+      "playerExpression": "happy"
     }
   ],
   "nodes": {
@@ -52,7 +88,13 @@
         {
           "text": "Mumpung libur akhir pekan, ada kerja bakti atau area yang bisa kubantu, Pak Anto?",
           "badge": "+Rp25.000 · 90 Mnt · Akhir Pekan",
-          "showIf": { "maps": ["town_hub"], "weekend": true, "canWeekendHelp": true },
+          "showIf": {
+            "maps": [
+              "town_hub"
+            ],
+            "weekend": true,
+            "canWeekendHelp": true
+          },
           "next": "weekend_help_done",
           "effects": [
             {
@@ -61,7 +103,10 @@
               "minutes": 90,
               "title": "Bantu Pak Anto Kerja Bakti & Atur Parkir Kampung",
               "description": "Kerja bantu akhir pekan bersama Pak Anto",
-              "stats": { "komunikasi": 2, "kerjaTim": 2 },
+              "stats": {
+                "komunikasi": 2,
+                "kerjaTim": 2
+              },
               "npcId": "npc_pak_anto",
               "affinityPoints": 8
             }
@@ -73,9 +118,17 @@
         },
         {
           "text": "Pak Anto anaknya sekarang masih merantau di luar kota?",
-          "showIf": { "minAffinityStage": 5 },
+          "showIf": {
+            "minAffinityStage": 5
+          },
           "next": "stage5_story",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_pak_anto", "points": 8 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_pak_anto",
+              "points": 8
+            }
+          ]
         },
         {
           "text": "Lanjut patrolinya ya Pak, aku jalan dulu.",
@@ -94,12 +147,48 @@
         {
           "text": "Iya Pak, lumayan beda jauh suasananya, tapi tiap balik kampung rasanya langsung adem.",
           "next": "post_sma_reply",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_pak_anto", "points": 8 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_pak_anto",
+              "points": 8
+            }
+          ]
         },
         {
           "text": "Anak Pak Anto di perantauan kabarnya gimana sekarang?",
-          "showIf": { "minAffinityStage": 5 },
+          "showIf": {
+            "minAffinityStage": 5
+          },
           "next": "stage5_story"
+        },
+        {
+          "text": "Aku lagi kuliah di Universitas Barox sekarang, Pak Anto!",
+          "showIf": {
+            "pathway": "kuliah"
+          },
+          "next": "post_kuliah_anto",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_pak_anto",
+              "points": 7
+            }
+          ]
+        },
+        {
+          "text": "Aku lagi kerja di PT Barox Jaya sekarang, Pak Anto!",
+          "showIf": {
+            "pathway": "kerja"
+          },
+          "next": "post_kerja_anto",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_pak_anto",
+              "points": 7
+            }
+          ]
         },
         {
           "text": "Makasih pesannya Pak Anto, aku lanjut dulu ya.",
@@ -134,7 +223,13 @@
         {
           "text": "Makasih ya Pak Anto udah jagain kampung tiap malam!",
           "next": "ronda_reply",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_pak_anto", "points": 8 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_pak_anto",
+              "points": 8
+            }
+          ]
         },
         {
           "text": "Siap Pak, sebentar lagi aku langsung pulang istirahat.",
@@ -153,7 +248,13 @@
         {
           "text": "Wa'alaikumussalam Pak Anto! Enak memang adem banget di sini.",
           "next": "masjid_reply",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_pak_anto", "points": 8 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_pak_anto",
+              "points": 8
+            }
+          ]
         },
         {
           "text": "Lanjut istirahatnya ya Pak, aku mau berdoa dulu.",
@@ -208,6 +309,86 @@
       "next": null,
       "expression": "happy",
       "playerExpression": "neutral"
+    },
+    "start_warga_teladan": {
+      "id": "start_warga_teladan",
+      "speaker": "npc",
+      "prependTimeGreeting": true,
+      "text": "Wah, Warga Teladan RT 01 kita pulang kampung! Pak Anto bangga banget lihat anak Kampung Halaman sukses merintis jalan di Pusat Kota & Universitas Barox tapi tetap rendah hati!",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Kabar gotong royong & Pos Kamling aman semua kan, Pak Anto?",
+          "showIf": {
+            "flag": "anto_heart5_done"
+          },
+          "next": "heart5_followup",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_pak_anto",
+              "points": 8
+            }
+          ]
+        },
+        {
+          "text": "Sekarang aku lagi kuliah di Universitas Barox, Pak!",
+          "showIf": {
+            "pathway": "kuliah"
+          },
+          "next": "post_kuliah_anto",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_pak_anto",
+              "points": 8
+            }
+          ]
+        },
+        {
+          "text": "Sekarang aku lagi kerja mandiri di PT Barox Jaya, Pak!",
+          "showIf": {
+            "pathway": "kerja"
+          },
+          "next": "post_kerja_anto",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_pak_anto",
+              "points": 8
+            }
+          ]
+        },
+        {
+          "text": "Sehat-sehat terus ya Pak Anto, aku lanjut keliling kampung dulu!",
+          "next": "farewell"
+        }
+      ]
+    },
+    "heart5_followup": {
+      "id": "heart5_followup",
+      "speaker": "npc",
+      "text": "Aman terkendali, {player}! Kemarin malam anak-anak muda kampung pada ikut ronda sambil minum teh jahe bareng. Semangat solidaritas RT 01 makin kuat!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "post_kuliah_anto": {
+      "id": "post_kuliah_anto",
+      "speaker": "npc",
+      "text": "Wih, mahasiswa Universitas Barox! Bapak dengar kampus itu megah banget lengkap sama sungai angsa dan perpustakaan besar. Belajar yang tekun ya, Nak, harumkan nama Kampung Halaman!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "post_kerja_anto": {
+      "id": "post_kerja_anto",
+      "speaker": "npc",
+      "text": "Hebat banget udah kerja di PT Barox Jaya! Ingat pesan orang tua dulu: kerja jujur, jaga kesehatan, dan selalu sisihkan dana darurat.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
     }
   }
 }

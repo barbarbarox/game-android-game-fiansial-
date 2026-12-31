@@ -4,9 +4,27 @@
   "npcName": "Ibu Sri",
   "portrait": "assets/portraits/portrait_penjual_kantin.webp",
   "contextNodes": [
-    { "lifeStage": "post_sma", "nodeId": "start_post_sma" },
-    { "maps": ["minimarket"], "nodeId": "start_minimarket" },
-    { "maps": ["school"], "nodeId": "start" }
+    {
+      "lifeStage": "post_sma",
+      "minAffinityStage": 7,
+      "nodeId": "start_kesayangan_post"
+    },
+    {
+      "lifeStage": "post_sma",
+      "nodeId": "start_post_sma"
+    },
+    {
+      "maps": [
+        "minimarket"
+      ],
+      "nodeId": "start_minimarket"
+    },
+    {
+      "maps": [
+        "school"
+      ],
+      "nodeId": "start"
+    }
   ],
   "timeGreetings": {
     "pagi": "Pagi, {player}!",
@@ -29,6 +47,16 @@
       "text": "Tolong ya nanti kalau selesai makan, piringnya ditaruh ke bak belakang. Kantin bersih tuh bikin selera makan juga enak.",
       "expression": "thinking",
       "playerExpression": "neutral"
+    },
+    {
+      "text": "Jangan suka nunda sarapan ya, {player}. Perut kosong bikin pelajaran sama hitungan uang gampang meleset!",
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Anak-anak kelas 12 tahun ini sering banget nanyain kabar alumni yang udah tembus Universitas Barox—Ibu selalu ceritain semangat kamu!",
+      "expression": "proud",
+      "playerExpression": "happy"
     }
   ],
   "nodes": {
@@ -47,40 +75,90 @@
         {
           "text": "Lihat semua menu kantin dong, Bu Sri.",
           "badge": "Katalog",
-          "showIf": { "maps": ["school"] },
+          "showIf": {
+            "maps": [
+              "school"
+            ]
+          },
           "next": null,
-          "effects": [{ "type": "open_shop", "shopId": "kantin_sekolah" }]
+          "effects": [
+            {
+              "type": "open_shop",
+              "shopId": "kantin_sekolah"
+            }
+          ]
         },
         {
           "text": "Nasi Kuning Komplit satu porsi, Bu!",
           "badge": "Rp12.000",
-          "showIf": { "maps": ["school"] },
-          "requires": { "minCash": 12000 },
+          "showIf": {
+            "maps": [
+              "school"
+            ]
+          },
+          "requires": {
+            "minCash": 12000
+          },
           "disabledReason": "Kas belum cukup (Rp12.000)",
           "next": "buy_food",
           "effects": [
-            { "type": "ledger_expense", "categoryId": "jajan", "amount": 12000, "description": "Makan siang nasi kuning kantin" },
-            { "type": "inventory_add", "itemId": "nasi_kuning", "count": 1 },
-            { "type": "start_activity", "activityId": "makan_kantin" }
+            {
+              "type": "ledger_expense",
+              "categoryId": "jajan",
+              "amount": 12000,
+              "description": "Makan siang nasi kuning kantin"
+            },
+            {
+              "type": "inventory_add",
+              "itemId": "nasi_kuning",
+              "count": 1
+            },
+            {
+              "type": "start_activity",
+              "activityId": "makan_kantin"
+            }
           ]
         },
         {
           "text": "Es Teh Manis satu gelas, Bu.",
           "badge": "Rp3.000",
-          "showIf": { "maps": ["school"] },
-          "requires": { "minCash": 3000 },
+          "showIf": {
+            "maps": [
+              "school"
+            ]
+          },
+          "requires": {
+            "minCash": 3000
+          },
           "disabledReason": "Kas belum cukup (Rp3.000)",
           "next": "buy_drink",
           "effects": [
-            { "type": "ledger_expense", "categoryId": "jajan", "amount": 3000, "description": "Minum teh manis kantin" },
-            { "type": "inventory_add", "itemId": "es_teh", "count": 1 }
+            {
+              "type": "ledger_expense",
+              "categoryId": "jajan",
+              "amount": 3000,
+              "description": "Minum teh manis kantin"
+            },
+            {
+              "type": "inventory_add",
+              "itemId": "es_teh",
+              "count": 1
+            }
           ]
         },
         {
           "text": "Bu Sri udah berapa lama sih jualan di kantin sekolah ini?",
-          "showIf": { "minAffinityStage": 5 },
+          "showIf": {
+            "minAffinityStage": 5
+          },
           "next": "stage5_story",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_sri", "points": 8 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_sri",
+              "points": 8
+            }
+          ]
         },
         {
           "text": "Lagi lihat-lihat dulu ya Bu, nanti aku balik.",
@@ -99,18 +177,63 @@
         {
           "text": "Beneran nggak ada yang ngalahin sambalnya Bu Sri! Boleh lihat menu?",
           "badge": "Katalog",
-          "showIf": { "maps": ["school"] },
+          "showIf": {
+            "maps": [
+              "school"
+            ]
+          },
           "next": null,
-          "effects": [{ "type": "open_shop", "shopId": "kantin_sekolah" }]
+          "effects": [
+            {
+              "type": "open_shop",
+              "shopId": "kantin_sekolah"
+            }
+          ]
         },
         {
           "text": "Alhamdulillah lancar Bu, kangen banget sama suasana kantin sini.",
           "next": "post_sma_reply",
-          "effects": [{ "type": "add_affinity", "npcId": "npc_sri", "points": 8 }]
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_sri",
+              "points": 8
+            }
+          ]
+        },
+        {
+          "text": "Aku sekarang kuliah di Universitas Barox, Bu Sri!",
+          "showIf": {
+            "pathway": "kuliah"
+          },
+          "next": "post_kuliah_sri",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_sri",
+              "points": 7
+            }
+          ]
+        },
+        {
+          "text": "Aku sekarang kerja mandiri di Pusat Kota, Bu Sri!",
+          "showIf": {
+            "pathway": "kerja"
+          },
+          "next": "post_kerja_sri",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_sri",
+              "points": 7
+            }
+          ]
         },
         {
           "text": "Cerita awal mula Ibu buka kantin dulu dong, Bu.",
-          "showIf": { "minAffinityStage": 5 },
+          "showIf": {
+            "minAffinityStage": 5
+          },
           "next": "stage5_story"
         }
       ]
@@ -143,8 +266,17 @@
           "text": "Sini Bu aku bantu bawain keranjangnya ke kasir.",
           "next": "help_sri",
           "effects": [
-            { "type": "add_affinity", "npcId": "npc_sri", "points": 8 },
-            { "type": "add_stats", "gains": { "kekuatan": 1 } }
+            {
+              "type": "add_affinity",
+              "npcId": "npc_sri",
+              "points": 8
+            },
+            {
+              "type": "add_stats",
+              "gains": {
+                "kekuatan": 1
+              }
+            }
           ]
         },
         {
@@ -196,6 +328,110 @@
       "next": null,
       "expression": "happy",
       "playerExpression": "neutral"
+    },
+    "start_kesayangan_post": {
+      "id": "start_kesayangan_post",
+      "speaker": "npc",
+      "prependTimeGreeting": true,
+      "text": "Aduh anak kesayangan Kantin Bu Sri datang lagi! Gimana kabar kehidupan mandirimu sekarang, {player}? Di sini diskon langganan spesial plus porsi ekstra hangat biar makin bertenaga selalu siap buat kamu!",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "choices": [
+        {
+          "text": "Pesan menu kantin pakai diskon langganan dong, Bu Sri!",
+          "badge": "Kantin VIP",
+          "showIf": {
+            "maps": [
+              "school"
+            ]
+          },
+          "next": null,
+          "effects": [
+            {
+              "type": "open_shop",
+              "shopId": "kantin_sekolah"
+            }
+          ]
+        },
+        {
+          "text": "Aku lagi sibuk kuliah di Universitas Barox, kangen banget nasi kuning Ibu!",
+          "showIf": {
+            "pathway": "kuliah"
+          },
+          "next": "post_kuliah_sri",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_sri",
+              "points": 8
+            }
+          ]
+        },
+        {
+          "text": "Aku lagi kerja mandiri di Pusat Kota, mampir cari masakan rumahan nih Bu!",
+          "showIf": {
+            "pathway": "kerja"
+          },
+          "next": "post_kerja_sri",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_sri",
+              "points": 8
+            }
+          ]
+        },
+        {
+          "text": "Alumni yang kemarin mampir melunasi catatan kantin masih sering kontak, Bu?",
+          "showIf": {
+            "flag": "sri_heart5_done"
+          },
+          "next": "heart5_followup",
+          "effects": [
+            {
+              "type": "add_affinity",
+              "npcId": "npc_sri",
+              "points": 7
+            }
+          ]
+        },
+        {
+          "text": "Sehat-sehat terus ya Bu Sri, aku pamit dulu!",
+          "next": "bye_kesayangan"
+        }
+      ]
+    },
+    "post_kuliah_sri": {
+      "id": "post_kuliah_sri",
+      "speaker": "npc",
+      "text": "MasyaAllah, bangga banget Ibu denger kamu kuliah di Universitas Barox! Jangan sampai keasyikan ngerjain tugas terus lupa makan siang ya, Nak!",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "post_kerja_sri": {
+      "id": "post_kerja_sri",
+      "speaker": "npc",
+      "text": "Hebat banget sudah cari nafkah sendiri! Sisihkan buat makan bergizi ya Nak—hemat itu bagus, tapi kesehatan badan nomor satu.",
+      "next": null,
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    "heart5_followup": {
+      "id": "heart5_followup",
+      "speaker": "npc",
+      "text": "Iya dong, Nak! Kemarin malah ngirim buah tangan buat adik-adik kelas di sini. Bener kata kamu dulu, kebaikan tulus plus catatan modal rapi bikin kantin Ibu berkah terus.",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    "bye_kesayangan": {
+      "id": "bye_kesayangan",
+      "speaker": "npc",
+      "text": "Hati-hati di jalan ya, {player}! Kapan pun kangen gorengan hangat atau nasi kuning, pintu kantin Ibu selalu terbuka.",
+      "next": null,
+      "expression": "happy",
+      "playerExpression": "happy"
     }
   }
 }

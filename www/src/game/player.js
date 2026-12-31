@@ -5,6 +5,7 @@
  */
 
 import { changeEnergy } from '../domain/energy.js';
+import { getOutfitTextureKey, normalizeWardrobe } from '../domain/wardrobe.js';
 import { emit, DOMAIN_EVENTS } from '../domain/events.js';
 
 export class PlayerController {
@@ -18,7 +19,12 @@ export class PlayerController {
     const rawGender = state?.character?.gender || state?.gender || 'm';
     const gender = (rawGender === 'f' || rawGender === 'female') ? 'f' : 'm';
     const playerName = state?.character?.name || state?.playerName || 'Pemain';
-    this.textureKey = gender === 'f' ? 'char_player_f_casual' : 'char_player_m_casual';
+    this.gender = gender;
+    const initWardrobe = normalizeWardrobe(state?.wardrobe, state?.lifeStage);
+    const desiredKey = getOutfitTextureKey(gender, initWardrobe.currentOutfit);
+    const fallbackCasual = gender === 'f' ? 'char_player_f_casual' : 'char_player_m_casual';
+    this.textureKey = scene.textures.exists(desiredKey) ? desiredKey : fallbackCasual;
+    this.currentOutfitId = initWardrobe.currentOutfit || 'casual';
     this.sitTextureKey = gender === 'f' ? 'char_player_f_sit' : 'char_player_m_sit';
 
     // Grounded 2-tone drop shadow at feet (visible on both dark asphalt & bright interior tiles)
@@ -124,6 +130,23 @@ export class PlayerController {
 
     const dayDurSec = this.config.dayDurationSeconds || 12;
     this.gasolineDrainRate = (this.config.gasolineDrainPerDay || 5) / (dayDurSec * 1000);
+  }
+
+  /**
+   * Switch player outfit dynamically (v23.0 Wardrobe & Auto-Outfit).
+   * Uses dedicated outfit spritesheet if preloaded, otherwise smoothly keeps casual sprite.
+   */
+  applyOutfit(outfitId = 'casual') {
+    this.currentOutfitId = outfitId || 'casual';
+    const desiredKey = getOutfitTextureKey(this.gender || 'm', this.currentOutfitId);
+    const fallbackCasual = this.gender === 'f' ? 'char_player_f_casual' : 'char_player_m_casual';
+    const resolvedKey = this.scene?.textures?.exists(desiredKey)
+      ? desiredKey
+      : (this.scene?.textures?.exists(fallbackCasual) ? fallbackCasual : this.textureKey);
+    this.textureKey = resolvedKey;
+    if (this.hasTexture && !this.isMounted && !this.isSitting && this.sprite && this.sprite.setTexture && resolvedKey) {
+      this.sprite.setTexture(resolvedKey, this.sprite.frame?.name ?? 0);
+    }
   }
 
   setPath(path, targetInteractable = null) {
