@@ -15,6 +15,7 @@ export const MAP_LABELS = {
   home: 'Rumah',
   town_hub: 'Kampung Halaman',
   kota_pusat: 'Pusat Kota',
+  distrik_kampus: 'Universitas Barox',
   school: 'SMA Negeri 1',
   minimarket: 'Mini Mart Kampung',
   toko_kosmetik: 'Toko Cantik Kosmetik',
@@ -22,7 +23,7 @@ export const MAP_LABELS = {
   game_center: 'Pixel Arena Game Center',
   gym: 'Gym Kebugaran',
   masjid: 'Masjid Kampung',
-  kampus: 'Universitas Harmoni',
+  kampus: 'Gedung Utama Universitas Barox',
   kantor: 'Gedung Perkantoran',
   hunian_kos: 'Rumah Kos Pusat Kota',
   apartemen: 'Apartemen Studio'
@@ -247,9 +248,11 @@ export const NPC_SCHEDULES = {
   ],
 
   npc_kak_nadia: [
-    { days: 'weekday', start: h(7, 0), end: h(17, 30), mapId: 'kampus', x: 15.5, y: 6.0, activity: 'Membimbing mahasiswa & asistensi di Kampus' },
-    { days: 'weekday', start: h(17, 30), end: h(20, 0), mapId: 'kota_pusat', x: 24.8, y: 40.0, activity: 'Diskusi komunitas mahasiswa di Taman Danau & UMKM' },
-    { days: 'weekend', start: h(8, 30), end: h(16, 0), mapId: 'kampus', x: 15.5, y: 6.0, activity: 'Menyiapkan materi riset & beasiswa di Kampus' }
+    { days: 'weekday', start: h(7, 0), end: h(16, 0), mapId: 'kampus', x: 15.5, y: 6.0, activity: 'Membimbing mahasiswa & asistensi di Gedung Utama Universitas Barox' },
+    { days: 'weekday', start: h(16, 0), end: h(18, 0), mapId: 'distrik_kampus', x: 40.5, y: 34.8, activity: 'Santai sore menikmati taman sungai angsa di Universitas Barox' },
+    { days: 'weekday', start: h(18, 0), end: h(20, 0), mapId: 'kota_pusat', x: 24.8, y: 40.0, activity: 'Diskusi komunitas mahasiswa di Taman Danau & UMKM' },
+    { days: 'weekend', start: h(8, 30), end: h(13, 0), mapId: 'kampus', x: 15.5, y: 6.0, activity: 'Menyiapkan materi riset & beasiswa di Universitas Barox' },
+    { days: 'weekend', start: h(13, 0), end: h(16, 30), mapId: 'distrik_kampus', x: 54.5, y: 34.8, activity: 'Membaca & bersantai di tepi Sungai Berbatu Universitas Barox' }
   ]
 };
 
@@ -261,15 +264,15 @@ export const NPC_SCHEDULES = {
 export const POST_SMA_SCHEDULES = {
   npc_budi: [
     { days: 'weekday', start: h(8, 0), end: h(12, 30), mapId: 'kota_pusat', x: 16.0, y: 17.6, activity: 'Kerja paruh waktu & antar perlengkapan event di Mall Ling' },
-    { days: 'weekday', start: h(12, 30), end: h(15, 30), mapId: 'town_hub', x: 25.4, y: 14.4, activity: 'Jajan siang & santai di tenda PKL Kampung Halaman' },
+    { days: 'weekday', start: h(12, 30), end: h(15, 30), mapId: 'distrik_kampus', x: 68.0, y: 25.4, activity: 'Nongkrong & jajan siang di Student Center Universitas Barox' },
     { days: 'weekday', start: h(15, 30), end: h(21, 30), mapId: 'game_center', x: 10.5, y: 6.0, activity: 'Bantu Kak Riko jadi kru turnamen di Pixel Arena' },
     { days: 'weekend', start: h(8, 0), end: h(12, 0), mapId: 'gym', x: 11, y: 11, activity: 'Latihan kebugaran akhir pekan di Gym Kampung' },
     { days: 'weekend', start: h(12, 0), end: h(14, 30), mapId: 'town_hub', x: 30.4, y: 21.5, activity: 'Main bola bareng anak kampung di Lapangan' },
     { days: 'weekend', start: h(14, 30), end: h(21, 0), mapId: 'game_center', x: 10.5, y: 6.0, activity: 'Nongkrong & mabar akhir pekan di Pixel Arena' }
   ],
   npc_rani: [
-    { days: 'weekday', start: h(7, 30), end: h(14, 30), mapId: 'kampus', x: 11.5, y: 8.5, activity: 'Mengikuti perkuliahan & diskusi di Universitas' },
-    { days: 'weekday', start: h(14, 30), end: h(17, 30), mapId: 'kota_pusat', x: 48.0, y: 49.8, activity: 'Mengerjakan tugas kuliah & santai di Taman Air Mancur' },
+    { days: 'weekday', start: h(7, 30), end: h(14, 30), mapId: 'kampus', x: 11.5, y: 8.5, activity: 'Mengikuti perkuliahan & diskusi di Universitas Barox' },
+    { days: 'weekday', start: h(14, 30), end: h(17, 30), mapId: 'distrik_kampus', x: 26.2, y: 34.8, activity: 'Mengerjakan tugas kuliah & lihat angsa di Taman Sungai Universitas Barox' },
     { days: 'weekday', start: h(17, 30), end: h(20, 30), mapId: 'game_center', x: 8.5, y: 6.0, activity: 'Refreshing main rhythm habis kuliah di Pixel Arena' },
     { days: 'weekend', start: h(9, 0), end: h(13, 0), mapId: 'toko_kosmetik', x: 9.5, y: 6.5, activity: 'Cari skincare hemat di Toko Cantik' },
     { days: 'weekend', start: h(13, 0), end: h(16, 0), mapId: 'kota_pusat', x: 24.0, y: 39.8, activity: 'Jalan santai akhir pekan di Taman Danau & UMKM' },

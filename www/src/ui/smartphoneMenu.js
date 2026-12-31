@@ -1140,7 +1140,8 @@ export function openSmartphoneMenu(container, store, options = {}) {
 
     const MAP_IMAGE_SRC = {
       town_hub: 'assets/maps/worldmap_town_hub.webp',
-      kota_pusat: 'assets/maps/worldmap_kota_pusat.webp'
+      kota_pusat: 'assets/maps/worldmap_kota_pusat.webp',
+      distrik_kampus: 'assets/maps/worldmap_distrik_kampus.webp'
     };
 
     let selectedAreaId = playerArea;
@@ -1192,7 +1193,7 @@ export function openSmartphoneMenu(container, store, options = {}) {
 
       const areaTabs = document.createElement('div');
       areaTabs.className = 'ph-realmap-tabs';
-      ['town_hub', 'kota_pusat'].forEach(aid => {
+      ['town_hub', 'kota_pusat', 'distrik_kampus'].forEach(aid => {
         const a = WORLD_AREAS[aid];
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -1330,7 +1331,7 @@ export function openSmartphoneMenu(container, store, options = {}) {
         ttl.textContent = bld.name;
         row1.appendChild(ttl);
 
-        if (!bld.decorative && bld.id !== 'halte_awal' && bld.id !== 'halte_kota' && bld.id !== 'home') {
+        if (!bld.decorative && bld.id !== 'halte_awal' && bld.id !== 'halte_kota' && bld.id !== 'halte_kampus' && bld.id !== 'home') {
           const openCheck = isLocationOpen(bld.id, clock);
           const pill = document.createElement('span');
           const isHoliday = !openCheck.open && /libur/i.test(openCheck.reason || '');

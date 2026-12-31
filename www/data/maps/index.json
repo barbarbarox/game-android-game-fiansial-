@@ -18,6 +18,13 @@
       "openingHoursId": null
     },
     {
+      "id": "distrik_kampus",
+      "displayName": "Universitas Barox",
+      "type": "exterior",
+      "file": "data/maps/distrik_kampus.layout.json",
+      "openingHoursId": null
+    },
+    {
       "id": "home",
       "displayName": "Rumah Pemain",
       "type": "interior",
@@ -75,7 +82,7 @@
     },
     {
       "id": "kampus",
-      "displayName": "Universitas Harmoni",
+      "displayName": "Universitas Barox (Gedung Utama)",
       "type": "interior",
       "file": "data/maps/kampus.layout.json",
       "openingHoursId": "kampus",

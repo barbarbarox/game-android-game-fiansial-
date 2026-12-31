@@ -170,7 +170,7 @@ class AudioManager {
   playForLocation(mapId, timePhase = 'siang') {
     const isNight = timePhase === 'malam';
     if (!this.config) {
-      const fallbackKey = (mapId === 'town_hub' || mapId === 'kota_pusat')
+      const fallbackKey = (mapId === 'town_hub' || mapId === 'kota_pusat' || mapId === 'distrik_kampus')
         ? `${mapId}_${isNight ? 'night' : 'day'}`
         : mapId;
       this._pendingTrackId = fallbackKey;

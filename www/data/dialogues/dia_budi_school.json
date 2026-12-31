@@ -5,7 +5,7 @@
   "portrait": "assets/portraits/portrait_teman_l.webp",
   "contextNodes": [
     { "flag": "fomo_save_awkward", "nodeId": "start_fomo_awkward" },
-    { "lifeStage": "post_sma", "maps": ["kota_pusat"], "nodeId": "start_post_sma_kota" },
+    { "lifeStage": "post_sma", "maps": ["kota_pusat", "distrik_kampus"], "nodeId": "start_post_sma_kota" },
     { "lifeStage": "post_sma", "maps": ["game_center"], "nodeId": "start_post_sma_arcade" },
     { "lifeStage": "post_sma", "nodeId": "start_post_sma_hub" },
     { "maps": ["game_center"], "nodeId": "start_arcade" },

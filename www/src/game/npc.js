@@ -134,6 +134,20 @@ const EXTERIOR_PORTALS = {
     { x: 72.2, y: 48.2, kind: 'door' },
     { x: 88.2, y: 48.2, kind: 'door' },
     { x: 4.5, y: 39.8, kind: 'park_gate' }
+  ],
+  distrik_kampus: [
+    { x: 2.0, y: 62.5, kind: 'edge' },
+    { x: 94.0, y: 62.5, kind: 'edge' },
+    { x: 20.5, y: 62.5, kind: 'bus' },
+    { x: 48.0, y: 62.5, kind: 'gate' },
+    { x: 10.5, y: 23.4, kind: 'door' },
+    { x: 27.5, y: 23.4, kind: 'door' },
+    { x: 48.0, y: 23.4, kind: 'door' },
+    { x: 68.5, y: 23.4, kind: 'door' },
+    { x: 85.5, y: 23.4, kind: 'door' },
+    { x: 20.5, y: 35.4, kind: 'bridge' },
+    { x: 48.0, y: 35.4, kind: 'bridge' },
+    { x: 75.5, y: 35.4, kind: 'bridge' }
   ]
 };
 
@@ -287,7 +301,7 @@ export class NPCManager {
 
   _isExteriorMap() {
     const id = this._currentLayout?.id || this.scene?._mapManager?.currentMapId || '';
-    return this._currentLayout?.type !== 'interior' && (id === 'town_hub' || id === 'kota_pusat');
+    return this._currentLayout?.type !== 'interior' && (id === 'town_hub' || id === 'kota_pusat' || id === 'distrik_kampus');
   }
 
   _pickLogicalPortal(refX, refY) {

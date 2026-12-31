@@ -205,7 +205,7 @@ export class MapManager {
     const clock = state.clock || {};
     const checkId = openingHoursId || targetMapId;
 
-    if (targetMapId !== 'town_hub' && targetMapId !== 'kota_pusat' && targetMapId !== 'home' &&
+    if (targetMapId !== 'town_hub' && targetMapId !== 'kota_pusat' && targetMapId !== 'distrik_kampus' && targetMapId !== 'home' &&
       targetMapId !== 'hunian_kos' && targetMapId !== 'apartemen' &&
       DEFAULT_OPENING_HOURS[checkId]) {
       const status = isLocationOpen(checkId, clock);
@@ -1103,22 +1103,39 @@ export class MapManager {
     const y = p.y * tileSize + tileSize;
     if (this.scene.textures.exists(p.assetId)) {
       const img = this.scene.add.image(x, y, p.assetId);
+      const isBridgeFloor = (
+        p.assetId === 'prop_jembatan_kampus_utama' ||
+        p.assetId === 'prop_jembatan_kayu_batu'
+      );
       const isWalkableFloor = Boolean(
         p.floorLayer ||
+        isBridgeFloor ||
         p.assetId === 'prop_tangga_trotoar' ||
         p.assetId === 'prop_dermaga_danau' ||
-        p.assetId === 'prop_teratai_danau'
+        p.assetId === 'prop_teratai_danau' ||
+        p.assetId === 'prop_batu_sungai_1' ||
+        p.assetId === 'prop_batu_sungai_2' ||
+        p.assetId === 'prop_batu_alang_danau'
       );
       const isHorizFence = (
         p.assetId === 'prop_pagar_parkir_h' ||
         p.assetId === 'prop_pagar_sambung' ||
         p.assetId === 'prop_pagar_taman_kota' ||
         p.assetId === 'prop_pagar_danau' ||
-        p.assetId === 'prop_pagar_kayu_panjang'
+        p.assetId === 'prop_pagar_kayu_panjang' ||
+        p.assetId === 'prop_pagar_batu_h' ||
+        p.assetId === 'prop_pagar_sungai_batu'
       );
-      // Stairs/piers always sit below feet (-150); horizontal fences anchor depth slightly higher (y-14)
-      // matching their solid collider center so fences block player cleanly without drawing over them!
-      const depth = isWalkableFloor ? -150 : (isHorizFence ? y - 14 : y);
+      const isOverheadArch = (
+        p.assetId === 'prop_gerbang_unibarox' ||
+        p.assetId === 'prop_kanopi_parkir'
+      );
+      // Bridges sit at -120 (ABOVE river swans/ducks at -135 so birds swim cleanly UNDER bridges,
+      // yet well BELOW walking characters!). River rocks/stairs/piers sit at -150.
+      // Overhead arches/canopies sort slightly above ground (+28) so players & vehicles pass cleanly underneath!
+      const depth = isBridgeFloor
+        ? -120
+        : (isWalkableFloor ? -150 : (isOverheadArch ? y + 28 : (isHorizFence ? y - 14 : y)));
       img.setOrigin(0.5, 1.0).setDepth(depth);
       this._mapObjects.push(img);
 
@@ -1188,6 +1205,11 @@ export class MapManager {
         p.assetId?.startsWith('prop_umkm_') ||
         p.assetId === 'prop_gazebo_danau' ||
         p.assetId === 'prop_gerbang_taman' ||
+        p.assetId === 'prop_gerbang_unibarox' ||
+        p.assetId === 'prop_kanopi_parkir' ||
+        p.assetId === 'prop_pergola_kayu' ||
+        p.assetId === 'prop_tugu_unibarox' ||
+        p.assetId === 'prop_pos_satpam_kampus' ||
         p.assetId === 'prop_bus_kota' ||
         p.assetId === 'prop_papan_iklan_kota'
       )) {

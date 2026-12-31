@@ -77,6 +77,27 @@ const KOTA_PUSAT_CAT_ROUTES = [
   }
 ];
 
+const DISTRIK_KAMPUS_CAT_ROUTES = [
+  // Campus Oren: Academic Plaza & Perpustakaan <-> Tugu Universitas Barox
+  {
+    key: 'critter_cat_oren',
+    speed: 27,
+    points: [
+      [14.5, 24.0], [26.0, 24.0], [38.5, 24.2], [44.0, 25.0],
+      [44.0, 31.2], [32.0, 32.0], [20.5, 31.8], [12.0, 29.0]
+    ]
+  },
+  // Campus Calico: Student Center <-> North Riverside Cobblestone Promenade & Gazebo!
+  {
+    key: 'critter_cat_calico',
+    speed: 26,
+    points: [
+      [56.5, 24.0], [68.5, 24.0], [82.0, 24.0], [84.0, 31.0],
+      [71.0, 34.8], [58.0, 34.8], [52.0, 31.5]
+    ]
+  }
+];
+
 // v18.2 Sidewalk Passersby: 12 AI-upgraded citizens with TRUE 4-direction side/back/front walk sprites!
 const PASSERBY_CITIZEN_POOL = [
   'npc_warga_pemuda_trendy',
@@ -119,6 +140,21 @@ const KOTA_PUSAT_PASSERBY_ROUTES = [
   { points: [[61.8, 38.4], [48.0, 38.4], [34.5, 38.4], [34.5, 52.6], [58.0, 52.6]] }
 ];
 
+const DISTRIK_KAMPUS_PASSERBY_ROUTES = [
+  // 1. South Campus Front Sidewalk (past Halte Bus & Main Gate "UNIVERSITAS BAROX")
+  { points: [[2.0, 62.5], [20.5, 62.5], [48.0, 62.5], [72.0, 62.5], [94.0, 62.5]] },
+  // 2. Main Gate -> Grand Herringbone Boulevard -> Main Bridge -> Tugu Plaza -> Rektorat!
+  { points: [[20.5, 62.6], [47.2, 62.6], [47.2, 52.0], [47.2, 41.0], [47.2, 32.0], [43.5, 28.0], [48.0, 23.6]] },
+  // 3. North Riverside Cobblestone Promenade (West Bridge -> Gazebos -> Main Bridge -> East Bridge)
+  { points: [[6.0, 35.4], [20.5, 35.4], [38.0, 35.4], [48.0, 35.4], [66.0, 35.4], [75.5, 35.4], [90.0, 35.4]] },
+  // 4. South Riverside Promenade overlooking Swans & Ducks!
+  { points: [[90.0, 43.2], [75.5, 43.2], [58.0, 43.2], [48.0, 43.2], [30.0, 43.2], [20.5, 43.2], [6.0, 43.2]] },
+  // 5. Grand Academic Plaza (Fakultas Sains <-> Perpustakaan <-> Student Center <-> Auditorium)
+  { points: [[10.5, 23.8], [27.5, 23.8], [43.5, 24.4], [52.5, 24.4], [68.5, 23.8], [85.5, 23.8]] },
+  // 6. East Parking Walkway -> East Bridge -> Student Center
+  { points: [[86.0, 50.6], [75.5, 50.6], [75.5, 43.0], [75.5, 35.0], [68.5, 24.2]] }
+];
+
 export class AmbientLifeSystem {
   constructor(scene) {
     this.scene = scene;
@@ -130,6 +166,12 @@ export class AmbientLifeSystem {
     this._lakeRipples = [];
     this._lakeRippleGfx = null;
     this._nextRippleCooldownMs = 600;
+    this._riverZones = [];
+    this._riverRipples = [];
+    this._riverRippleGfx = null;
+    this._riverGlints = [];
+    this._waterfowl = [];
+    this._nextRiverRippleMs = 450;
     this._passersby = [];
     this._iceCreamVendor = null;
     this._isExterior = false;
@@ -148,6 +190,7 @@ export class AmbientLifeSystem {
     this._spawnCats(layout, ts);
     this._spawnButterflies(layout, ts);
     this._spawnLakeGlints(layout, ts);
+    this._spawnRiverLife(layout, ts);
     this._spawnIceCreamVendor(layout, ts);
     this._spawnPassersby(layout, ts);
   }
@@ -155,7 +198,9 @@ export class AmbientLifeSystem {
   _spawnCats(layout, ts) {
     const routes = layout.id === 'kota_pusat'
       ? KOTA_PUSAT_CAT_ROUTES
-      : (layout.id === 'town_hub' ? TOWN_HUB_CAT_ROUTES : []);
+      : (layout.id === 'distrik_kampus'
+        ? DISTRIK_KAMPUS_CAT_ROUTES
+        : (layout.id === 'town_hub' ? TOWN_HUB_CAT_ROUTES : []));
 
     for (let i = 0; i < routes.length; i++) {
       const cfg = routes[i];
@@ -212,7 +257,7 @@ export class AmbientLifeSystem {
     }
     if (perches.length === 0) return;
 
-    const count = layout.id === 'kota_pusat' ? 12 : 12;
+    const count = layout.id === 'distrik_kampus' ? 14 : 12;
     for (let i = 0; i < count; i++) {
       // Pick flowers/blossom trees preferentially, with natural variety across map
       const startPerch = perches[(i * 7 + Math.floor(Math.random() * 5)) % perches.length];
@@ -409,6 +454,310 @@ export class AmbientLifeSystem {
     gfx.setVisible(drawn > 0);
   }
 
+  /**
+   * v20.0 Horizontal Rocky Campus River Life ("Sungai Berbatu Universitas Barox"):
+   *  - Gentle horizontal drifting water shimmer glints
+   *  - Natural concentric random river ripples (skipping directly under solid bridge decks)
+   *  - Animated White Swans (`critter_angsa`) & Mallard Ducks (`critter_itik`) that glide
+   *    back and forth along the river, pass cleanly UNDER the 3 bridges (depth -135 < -120),
+   *    occasionally pause & bob calmly at one spot emitting soft rings, then continue swimming!
+   */
+  _spawnRiverLife(layout, ts) {
+    const zones = layout.riverZones || [];
+    this._riverZones = [];
+    this._riverRipples = [];
+    this._riverGlints = [];
+    this._waterfowl = [];
+    if (zones.length === 0) return;
+
+    this._riverRippleGfx = this.scene.add.graphics();
+    this._riverRippleGfx.setDepth(-142);
+    this._nextRiverRippleMs = 300;
+
+    for (const z of zones) {
+      const rz = {
+        x0: z.x0 * ts,
+        x1: z.x1 * ts,
+        y0: z.y0 * ts,
+        y1: z.y1 * ts,
+        bridges: (z.bridges || []).map(bx => bx * ts)
+      };
+      this._riverZones.push(rz);
+
+      // 1. Seed subtle horizontal flowing water glints
+      const glintCount = 34;
+      const spanX = rz.x1 - rz.x0;
+      const spanY = rz.y1 - rz.y0;
+      for (let i = 0; i < glintCount; i++) {
+        const gx = rz.x0 + ((i + 0.5) / glintCount) * spanX + (Math.random() - 0.5) * 28;
+        const gy = rz.y0 + 12 + ((i * 37) % Math.max(20, Math.floor(spanY - 24)));
+        const gw = 8 + (i % 3) * 5;
+        const rect = this.scene.add.rectangle(gx, gy, gw, 2, 0xE6FAFF, 0.45);
+        rect.setDepth(-145);
+        this._riverGlints.push({
+          obj: rect,
+          rz,
+          x: gx,
+          y: gy,
+          driftSpeed: 10 + (i % 4) * 3.5,
+          phase: i * 1.17
+        });
+      }
+
+      // 2. Seed initial gentle natural river ripples
+      for (let r = 0; r < 5; r++) {
+        this._spawnSingleRiverRipple(rz, null, null, r * 0.2);
+      }
+
+      // 3. Spawn Elegant White Swans (`critter_angsa`) & Cute Mallard Ducks (`critter_itik`)!
+      const swanCount = z.swans ?? 4;
+      const duckCount = z.ducks ?? 5;
+      const spawnBird = (species, key, idx, total) => {
+        if (!this.scene.textures.exists(key)) return;
+        const frac = (idx + 0.5) / Math.max(1, total);
+        let bx = rz.x0 + 48 + frac * (spanX - 96);
+        // Avoid spawning directly hidden underneath a bridge
+        for (const brX of rz.bridges) {
+          if (Math.abs(bx - brX) < 110) bx += 135;
+        }
+        bx = Math.max(rz.x0 + 36, Math.min(rz.x1 - 36, bx));
+        const by = rz.y0 + 22 + ((idx * 29 + (species === 'swan' ? 11 : 47)) % Math.max(20, Math.floor(spanY - 40)));
+
+        const sp = this.scene.add.sprite(bx, by, key, 0);
+        sp.setOrigin(0.5, 0.72);
+        sp.setDepth(-135); // Above ripples (-142) & BELOW bridges (-120) so they glide right under bridges!
+
+        const dirRight = (idx % 2) === 0;
+        const startRest = (idx % 3) === 1;
+        const targetX = this._pickRiverWaypointX(rz, bx, dirRight);
+        const targetY = rz.y0 + 20 + Math.random() * Math.max(18, spanY - 40);
+
+        this._waterfowl.push({
+          species,
+          sprite: sp,
+          rz,
+          x: bx,
+          y: by,
+          tx: targetX,
+          ty: targetY,
+          speed: species === 'swan' ? (18 + Math.random() * 6) : (22 + Math.random() * 8),
+          facingRight: dirRight,
+          state: startRest ? 'rest' : 'swim',
+          stateTimer: startRest ? (2800 + Math.random() * 3500) : (4800 + Math.random() * 5200),
+          animTimer: Math.random() * 350,
+          animStep: 0,
+          rippleTimer: 550 + Math.random() * 800,
+          bobPhase: Math.random() * Math.PI * 2
+        });
+      };
+
+      for (let i = 0; i < swanCount; i++) spawnBird('swan', 'critter_angsa', i, swanCount);
+      for (let i = 0; i < duckCount; i++) spawnBird('duck', 'critter_itik', i, duckCount);
+    }
+  }
+
+  _pickRiverWaypointX(rz, curX, preferRight) {
+    const travel = 190 + Math.random() * 440;
+    let nextX = preferRight ? curX + travel : curX - travel;
+    if (nextX > rz.x1 - 48) nextX = Math.max(rz.x0 + 48, curX - travel);
+    if (nextX < rz.x0 + 48) nextX = Math.min(rz.x1 - 48, curX + travel);
+    // Avoid picking a resting destination hidden strictly underneath a bridge!
+    for (const brX of rz.bridges) {
+      if (Math.abs(nextX - brX) < 105) {
+        nextX = nextX < brX ? Math.max(rz.x0 + 48, brX - 120) : Math.min(rz.x1 - 48, brX + 120);
+      }
+    }
+    return nextX;
+  }
+
+  _spawnSingleRiverRipple(rz, forceX = null, forceY = null, initialAgeRatio = 0, wakeSmall = false) {
+    if (!rz) return;
+    let x = forceX;
+    let y = forceY;
+    if (x == null || y == null) {
+      for (let tries = 0; tries < 6; tries++) {
+        x = rz.x0 + 24 + Math.random() * Math.max(32, rz.x1 - rz.x0 - 48);
+        y = rz.y0 + 10 + Math.random() * Math.max(16, rz.y1 - rz.y0 - 20);
+        const underBridge = rz.bridges.some(bx => Math.abs(x - bx) < 92);
+        if (!underBridge) break;
+      }
+    }
+    const maxLife = wakeSmall ? (1350 + Math.random() * 650) : (1700 + Math.random() * 1300);
+    this._riverRipples.push({
+      x,
+      y,
+      age: initialAgeRatio * maxLife,
+      maxLife,
+      maxRx: wakeSmall ? (12 + Math.random() * 8) : (15 + Math.random() * 14),
+      driftX: 4.5, // Slight natural downstream drift!
+      hasInnerRing: !wakeSmall && Math.random() < 0.7,
+      hasSplashDrop: !wakeSmall && Math.random() < 0.32
+    });
+  }
+
+  _updateRiverLife(dt, dtSec, elapsedMs, isNight, scrollX, scrollY, camW, camH) {
+    if (this._riverZones.length === 0) return;
+    const sec = (elapsedMs || performance.now()) * 0.001;
+
+    // 1. Update drifting river flow shimmer glints (gentle west -> east current)
+    for (const g of this._riverGlints) {
+      g.x += g.driftSpeed * dtSec;
+      if (g.x > g.rz.x1 - 12) g.x = g.rz.x0 + 12;
+      const underBridge = g.rz.bridges.some(bx => Math.abs(g.x - bx) < 88);
+      const onScreen = !underBridge &&
+        g.x >= scrollX - 32 && g.x <= scrollX + camW + 32 &&
+        g.y >= scrollY - 32 && g.y <= scrollY + camH + 32;
+      g.obj.setVisible(onScreen);
+      if (onScreen) {
+        const pulse = 0.45 + 0.55 * Math.sin(sec * 1.9 + g.phase);
+        g.obj.setPosition(g.x, g.y + Math.sin(sec * 1.3 + g.phase) * 1.2);
+        g.obj.setAlpha((isNight ? 0.16 : 0.44) * pulse);
+      }
+    }
+
+    // 2. Update Swimming White Swans & Mallard Ducks (glide, pause calmly at one spot, resume!)
+    for (const b of this._waterfowl) {
+      b.stateTimer -= dt;
+      b.rippleTimer -= dt;
+
+      if (b.state === 'swim') {
+        const dx = b.tx - b.x;
+        const dy = b.ty - b.y;
+        const dist = Math.hypot(dx, dy);
+
+        if (dist <= 6 || b.stateTimer <= 0) {
+          // Pause peacefully at a scenic spot (never directly under a bridge!)
+          const underBridge = b.rz.bridges.some(bx => Math.abs(b.x - bx) < 105);
+          if (!underBridge && Math.random() < 0.78) {
+            b.state = 'rest';
+            b.stateTimer = 3200 + Math.random() * 4300; // 3.2s - 7.5s serene floating pause!
+            b.animTimer = 0;
+            b.sprite.setFrame(2); // calm resting float frame
+          } else {
+            // Continue gliding to a new waypoint
+            const goRight = Math.random() < 0.65 ? b.facingRight : !b.facingRight;
+            b.tx = this._pickRiverWaypointX(b.rz, b.x, goRight);
+            b.ty = b.rz.y0 + 20 + Math.random() * Math.max(18, b.rz.y1 - b.rz.y0 - 40);
+            b.stateTimer = 5000 + Math.random() * 5500;
+          }
+        } else {
+          const step = b.speed * dtSec;
+          b.x += (dx / dist) * step;
+          b.y += (dy / dist) * step;
+          if (Math.abs(dx) > 1.2) {
+            b.facingRight = dx > 0;
+            b.sprite.setFlipX(!b.facingRight);
+          }
+
+          // Smooth gentle 2-frame swimming paddle (frames 0 <-> 1)
+          b.animTimer += dt;
+          if (b.animTimer >= 310) {
+            b.animTimer = 0;
+            b.animStep = (b.animStep + 1) % 2;
+            b.sprite.setFrame(b.animStep);
+          }
+
+          // Gentle trailing wake ripple behind swimming bird
+          if (b.rippleTimer <= 0 && this._riverRipples.length < 18) {
+            const wakeX = b.x + (b.facingRight ? -10 : 10);
+            this._spawnSingleRiverRipple(b.rz, wakeX, b.y + 4, 0, true);
+            b.rippleTimer = 680 + Math.random() * 520;
+          }
+        }
+      } else {
+        // Serene floating rest in place — gently alternates calm float (frame 2) & graceful neck dip/quack (frame 3)
+        b.animTimer += dt;
+        if (b.animTimer >= 1250) {
+          b.animTimer = 0;
+          b.animStep = (b.animStep + 1) % 3;
+          b.sprite.setFrame(b.animStep === 1 ? 3 : 2);
+        }
+        // Soft water ring around resting swan/duck
+        if (b.rippleTimer <= 0 && this._riverRipples.length < 18) {
+          this._spawnSingleRiverRipple(b.rz, b.x, b.y + 5, 0, true);
+          b.rippleTimer = 1550 + Math.random() * 1100;
+        }
+        if (b.stateTimer <= 0) {
+          const goRight = Math.random() < 0.55 ? b.facingRight : !b.facingRight;
+          b.tx = this._pickRiverWaypointX(b.rz, b.x, goRight);
+          b.ty = b.rz.y0 + 20 + Math.random() * Math.max(18, b.rz.y1 - b.rz.y0 - 40);
+          b.state = 'swim';
+          b.stateTimer = 5200 + Math.random() * 5400;
+          b.animTimer = 0;
+          b.sprite.setFrame(0);
+        }
+      }
+
+      const bobY = Math.sin(sec * 2.4 + b.bobPhase) * 1.4;
+      const drawX = b.x;
+      const drawY = b.y + bobY;
+      const onScreen = drawX >= scrollX - 64 && drawX <= scrollX + camW + 64 &&
+                       drawY >= scrollY - 64 && drawY <= scrollY + camH + 64;
+      b.sprite.setVisible(onScreen);
+      if (onScreen) {
+        b.sprite.setPosition(drawX, drawY);
+      }
+    }
+
+    // 3. Spawn & render natural random concentric river ripples!
+    this._nextRiverRippleMs -= dt;
+    if (this._nextRiverRippleMs <= 0 && this._riverRipples.length < 16) {
+      const rz = this._riverZones[Math.floor(Math.random() * this._riverZones.length)];
+      this._spawnSingleRiverRipple(rz, null, null, 0, false);
+      this._nextRiverRippleMs = 420 + Math.random() * 780;
+    }
+
+    const gfx = this._riverRippleGfx;
+    if (!gfx) return;
+    gfx.clear();
+    let drawn = 0;
+    for (let i = this._riverRipples.length - 1; i >= 0; i--) {
+      const rp = this._riverRipples[i];
+      rp.age += dt;
+      rp.x += (rp.driftX || 0) * dtSec;
+      if (rp.age >= rp.maxLife) {
+        this._riverRipples.splice(i, 1);
+        continue;
+      }
+      const onScreen = rp.x >= scrollX - 48 && rp.x <= scrollX + camW + 48 &&
+                       rp.y >= scrollY - 48 && rp.y <= scrollY + camH + 48;
+      if (!onScreen) continue;
+
+      const t = rp.age / rp.maxLife;
+      const easeOut = 1 - Math.pow(1 - t, 1.8);
+      const alphaEnv = t < 0.14 ? (t / 0.14) : Math.max(0, 1 - (t - 0.14) / 0.86);
+      const baseAlpha = (isNight ? 0.30 : 0.62) * alphaEnv;
+      if (baseAlpha <= 0.02) continue;
+
+      const rx1 = 3 + easeOut * rp.maxRx;
+      const ry1 = rx1 * 0.44;
+      gfx.lineStyle(1.5, isNight ? 0xA8DCFF : 0xEEFBFF, baseAlpha);
+      gfx.strokeEllipse(Math.round(rp.x), Math.round(rp.y), Math.round(rx1 * 2), Math.round(ry1 * 2));
+
+      gfx.lineStyle(1, 0x1E6A96, baseAlpha * 0.35);
+      gfx.strokeEllipse(Math.round(rp.x), Math.round(rp.y + 1), Math.round((rx1 + 1.5) * 2), Math.round((ry1 + 0.8) * 2));
+
+      if (rp.hasInnerRing && t > 0.22) {
+        const t2 = Math.min(1, (t - 0.22) / 0.78);
+        const rx2 = 2 + (1 - Math.pow(1 - t2, 1.7)) * (rp.maxRx * 0.64);
+        const ry2 = rx2 * 0.44;
+        const a2 = (1 - t2) * (isNight ? 0.24 : 0.48);
+        if (a2 > 0.02) {
+          gfx.lineStyle(1, 0xFFFFFF, a2);
+          gfx.strokeEllipse(Math.round(rp.x), Math.round(rp.y), Math.round(rx2 * 2), Math.round(ry2 * 2));
+        }
+      }
+      if (rp.hasSplashDrop && t < 0.24) {
+        const spAlpha = (1 - t / 0.24) * (isNight ? 0.42 : 0.82);
+        const lift = Math.sin((t / 0.24) * Math.PI) * 3.5;
+        gfx.fillStyle(0xFFFFFF, spAlpha);
+        gfx.fillRect(Math.round(rp.x - 1), Math.round(rp.y - 1 - lift), 2, 2);
+      }
+      drawn++;
+    }
+    gfx.setVisible(drawn > 0);
+  }
+
   _spawnIceCreamVendor(layout, ts) {
     const ptsRaw = layout.iceCreamVendorPath;
     if (!Array.isArray(ptsRaw) || ptsRaw.length < 2) return;
@@ -448,7 +797,9 @@ export class AmbientLifeSystem {
   _spawnPassersby(layout, ts) {
     const routes = layout.id === 'kota_pusat'
       ? KOTA_PUSAT_PASSERBY_ROUTES
-      : (layout.id === 'town_hub' ? TOWN_HUB_PASSERBY_ROUTES : []);
+      : (layout.id === 'distrik_kampus'
+        ? DISTRIK_KAMPUS_PASSERBY_ROUTES
+        : (layout.id === 'town_hub' ? TOWN_HUB_PASSERBY_ROUTES : []));
     if (routes.length === 0) return;
 
     const availableKeys = PASSERBY_CITIZEN_POOL.filter(k => this.scene.textures.exists(k));
@@ -906,9 +1257,10 @@ export class AmbientLifeSystem {
       }
     }
 
-    // 4. Update Organic Lake Water Shimmer Glints, Random Water Ripples, Ice-Cream Vendor & Sidewalk Passersby!
+    // 4. Update Organic Lake Water Shimmer Glints, Random Water Ripples, River Swans/Ducks & Ripples, Ice-Cream Vendor & Sidewalk Passersby!
     this._updateLakeGlints(elapsedMs, isNight, scrollX, scrollY, camW, camH);
     this._updateLakeRipples(dt, isNight, scrollX, scrollY, camW, camH);
+    this._updateRiverLife(dt, dtSec, elapsedMs, isNight, scrollX, scrollY, camW, camH);
     this._updateIceCreamVendor(dt, dtSec, hours, meta, scrollX, scrollY, camW, camH);
     this._updatePassersby(dt, dtSec, hours, scrollX, scrollY, camW, camH);
   }
@@ -920,6 +1272,20 @@ export class AmbientLifeSystem {
     this._lakeRippleGfx = null;
     this._lakeRipples = [];
     this._lakeZones = [];
+    if (this._riverRippleGfx && !this._riverRippleGfx.destroyed) {
+      this._riverRippleGfx.destroy();
+    }
+    this._riverRippleGfx = null;
+    this._riverRipples = [];
+    this._riverZones = [];
+    for (const rg of this._riverGlints || []) {
+      if (rg.obj && !rg.obj.destroyed) rg.obj.destroy();
+    }
+    this._riverGlints = [];
+    for (const wf of this._waterfowl || []) {
+      if (wf.sprite && !wf.sprite.destroyed) wf.sprite.destroy();
+    }
+    this._waterfowl = [];
     for (const pb of this._passersby || []) {
       if (pb.sprite && !pb.sprite.destroyed) pb.sprite.destroy();
       if (pb.shadow && !pb.shadow.destroyed) pb.shadow.destroy();

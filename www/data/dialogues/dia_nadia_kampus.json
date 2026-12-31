@@ -4,7 +4,7 @@
   "npcName": "Kak Nadia",
   "portrait": "assets/portraits/portrait_kak_nadia.webp",
   "contextNodes": [
-    { "maps": ["kota_pusat"], "nodeId": "start_kota" },
+    { "maps": ["kota_pusat", "distrik_kampus"], "nodeId": "start_kota" },
     { "maps": ["kampus"], "minAffinityStage": 5, "nodeId": "start_close" },
     { "maps": ["kampus"], "nodeId": "start" }
   ],
@@ -35,7 +35,7 @@
     "start": {
       "id": "start",
       "speaker": "npc",
-      "text": "Hai {player}! Selamat datang di Universitas Harmoni! Aku Nadia, asisten dosen di sini—maaf mejaku agak penuh tumpukan berkas. Mau cek pendaftaran beasiswa atau ngobrol soal kuliah sambil kerja sambilan?",
+      "text": "Hai {player}! Selamat datang di Universitas Barox! Aku Nadia, asisten dosen di sini—maaf mejaku agak penuh tumpukan berkas. Mau cek pendaftaran beasiswa atau ngobrol soal kuliah sambil kerja sambilan?",
       "textVariants": [
         "Hai {player}! Baru selesai bimbingan nih, kepalaku masih agak ngebul. Kamu mau cek jalur kuliah atau diskusi jadwal kelas?",
         "Halo {player}! Ruang kuliah hari ini sejuk banget. Mau cek portal pendaftaran beasiswa atau cari info kerja sambilan mahasiswa?"

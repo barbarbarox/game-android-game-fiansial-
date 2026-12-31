@@ -5,7 +5,7 @@
   "portrait": "assets/portraits/portrait_teman_p.webp",
   "contextNodes": [
     { "flag": "fomo_spend_note", "nodeId": "start_fomo_spend" },
-    { "lifeStage": "post_sma", "maps": ["kampus"], "nodeId": "start_post_sma_kampus" },
+    { "lifeStage": "post_sma", "maps": ["kampus", "distrik_kampus"], "nodeId": "start_post_sma_kampus" },
     { "lifeStage": "post_sma", "maps": ["kota_pusat"], "nodeId": "start_post_sma_kota" },
     { "lifeStage": "post_sma", "nodeId": "start_post_sma_other" },
     { "maps": ["school"], "nodeId": "start_school" },

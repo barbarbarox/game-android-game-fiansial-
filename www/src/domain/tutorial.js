@@ -21,14 +21,20 @@ export const TUTORIAL_MAP_GRAPH = {
     spbu: { x: 53.0, y: 23.0 },
     gym: { x: 45.6, y: 37.8 },
     game_center: { x: 54.4, y: 37.8 },
-    kota_pusat: { x: 55.0, y: 13.0 }
+    kota_pusat: { x: 55.0, y: 13.0 },
+    distrik_kampus: { x: 55.0, y: 13.0 }
   },
   kota_pusat: {
-    town_hub: { x: 4.2, y: 12.8 },
-    kampus: { x: 8, y: 9.4 },
-    kantor: { x: 40, y: 9.4 },
-    hunian_kos: { x: 8, y: 26.2 },
-    apartemen: { x: 40, y: 26.2 }
+    town_hub: { x: 10.5, y: 30.6 },
+    distrik_kampus: { x: 10.5, y: 30.6 },
+    kantor: { x: 63.0, y: 17.8 },
+    hunian_kos: { x: 39.2, y: 52.8 },
+    apartemen: { x: 56.8, y: 52.8 }
+  },
+  distrik_kampus: {
+    town_hub: { x: 20.5, y: 62.6 },
+    kota_pusat: { x: 20.5, y: 62.6 },
+    kampus: { x: 48.0, y: 23.0 }
   },
   school: { town_hub: { x: 16, y: 19 } },
   minimarket: { town_hub: { x: 12, y: 16 } },
@@ -37,7 +43,7 @@ export const TUTORIAL_MAP_GRAPH = {
   game_center: { town_hub: { x: 10, y: 14 } },
   masjid: { town_hub: { x: 10, y: 14 } },
   gym: { town_hub: { x: 10, y: 14 } },
-  kampus: { kota_pusat: { x: 10, y: 14 } },
+  kampus: { distrik_kampus: { x: 10, y: 14 } },
   kantor: { kota_pusat: { x: 10, y: 14 } },
   hunian_kos: { kota_pusat: { x: 8, y: 12 } },
   apartemen: { kota_pusat: { x: 10, y: 14 } }

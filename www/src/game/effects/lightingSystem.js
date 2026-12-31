@@ -117,9 +117,12 @@ export class LightingSystem {
         const ly = p.y * ts - 18;
         this._addLightSource(cx, ly, 130, 0xFFD97D, 0.45, 'lamp', null, { cutout: true });
         this._addLightSource(cx, ly + 30, 105, 0xFFBE55, 0.25, 'lamp_ground', null, { cutout: false });
-      } else if (p.assetId === 'prop_lampu_taman_hias') {
-        this._addLightSource(cx, by - 37, 74, 0xFFCC5C, 0.22, 'decor_lamp', null, { dotR: 4.0, twinkle: 1.8, cutout: true });
-        this._addLightSource(cx, by - 10, 52, 0xE89B38, 0.10, 'lamp_ground', null, { cutout: false });
+      } else if (p.assetId === 'prop_lampu_taman_hias' || p.assetId === 'prop_lampu_taman_klasik' || p.assetId === 'prop_lampu_taman_ganda') {
+        const isTall = p.assetId === 'prop_lampu_taman_klasik' || p.assetId === 'prop_lampu_taman_ganda';
+        this._addLightSource(cx, by - (isTall ? 92 : 37), isTall ? 105 : 74, 0xFFD26A, isTall ? 0.30 : 0.22, 'decor_lamp', null, { dotR: 4.0, twinkle: 1.6, cutout: true });
+        this._addLightSource(cx, by - 12, isTall ? 78 : 52, 0xE89B38, 0.12, 'lamp_ground', null, { cutout: false });
+      } else if (p.assetId === 'prop_pagar_batu_sudut') {
+        this._addLightSource(cx, by - 118, 86, 0xFFD678, 0.26, 'decor_lamp', null, { dotR: 3.6, twinkle: 1.4, cutout: true });
       } else if (p.assetId === 'prop_lampu_pilar_masjid') {
         this._addLightSource(cx, by - 42, 78, 0xFFD266, 0.22, 'decor_lamp', null, { dotR: 4.2, twinkle: 1.5, cutout: true });
         this._addLightSource(cx, by - 12, 54, 0x62C996, 0.08, 'lamp_ground', null, { cutout: false });
@@ -263,9 +266,19 @@ export class LightingSystem {
         anchors.push({ x: lx * ts, y: ly * ts });
       }
     }
+    // Add lush rocky river park & garden firefly hotspots in Universitas Barox v20!
+    if (layout.id === 'distrik_kampus') {
+      for (const [kx, ky] of [
+        [10, 35], [17, 36], [28, 35], [36, 36], [44, 35], [52, 35],
+        [62, 35], [71, 36], [82, 35], [88, 36], [12, 43], [33, 43],
+        [63, 43], [84, 43], [18, 22], [36, 22], [58, 22], [77, 22]
+      ]) {
+        anchors.push({ x: kx * ts, y: ky * ts });
+      }
+    }
 
     const tints = [0xF6FF92, 0xFFE97D, 0xD2FF85, 0xFFF3A8];
-    const count = layout.id === 'town_hub' ? 40 : (layout.id === 'kota_pusat' ? 36 : 22);
+    const count = layout.id === 'town_hub' ? 40 : ((layout.id === 'kota_pusat' || layout.id === 'distrik_kampus') ? 38 : 22);
     for (let i = 0; i < count; i++) {
       let bx, by;
       if (anchors.length > 0) {

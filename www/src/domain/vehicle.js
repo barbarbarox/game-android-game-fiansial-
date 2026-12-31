@@ -36,11 +36,11 @@ export function canMountVehicle(state, currentMapId, config = DEFAULT_VEHICLE_CO
     };
   }
 
-  // 2. Check map allowed (exterior areas: Kawasan Awal & Pusat Kota)
-  if (currentMapId !== 'town_hub' && currentMapId !== 'kota_pusat') {
+  // 2. Check map allowed (exterior areas: Kampung Halaman, Pusat Kota & Universitas Barox)
+  if (currentMapId !== 'town_hub' && currentMapId !== 'kota_pusat' && currentMapId !== 'distrik_kampus') {
     return {
       canMount: false,
-      reason: 'Motor hanya dapat dikendarai di luar ruangan (Kawasan Awal / Pusat Kota)!'
+      reason: 'Motor hanya dapat dikendarai di luar ruangan (Kampung Halaman, Pusat Kota, atau Universitas Barox)!'
     };
   }
 

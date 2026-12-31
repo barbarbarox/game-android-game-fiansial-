@@ -171,6 +171,7 @@ export class World extends Phaser.Scene {
       maps: [
         { id: 'town_hub', file: 'data/maps/town_hub.layout.json' },
         { id: 'kota_pusat', file: 'data/maps/kota_pusat.layout.json' },
+        { id: 'distrik_kampus', file: 'data/maps/distrik_kampus.layout.json' },
         { id: 'home', file: 'data/maps/home.layout.json' },
         { id: 'school', file: 'data/maps/school.layout.json' },
         { id: 'minimarket', file: 'data/maps/minimarket.layout.json' },
@@ -468,7 +469,8 @@ export class World extends Phaser.Scene {
     if (this._weatherSystem) {
       const isExt = this._mapManager?.currentLayout?.type === 'exterior'
         || this._mapManager?.currentMapId === 'town_hub'
-        || this._mapManager?.currentMapId === 'kota_pusat';
+        || this._mapManager?.currentMapId === 'kota_pusat'
+        || this._mapManager?.currentMapId === 'distrik_kampus';
       this._weatherSystem.update(curWeather, isExt, safeDelta, time);
     }
     if (this._ambientLife) {
@@ -861,9 +863,9 @@ export class World extends Phaser.Scene {
     if (this._lightingSystem) {
       this._lightingSystem.update(resolvedTime, 16);
     }
-    // Dynamic Day <-> Night BGM crossfade while walking outdoors (town_hub & kota_pusat)
+    // Dynamic Day <-> Night BGM crossfade while walking outdoors (town_hub, kota_pusat & distrik_kampus)
     const mapId = this._mapManager?.currentMapId;
-    if ((mapId === 'town_hub' || mapId === 'kota_pusat') && !isStoryCutsceneOpen()) {
+    if ((mapId === 'town_hub' || mapId === 'kota_pusat' || mapId === 'distrik_kampus') && !isStoryCutsceneOpen()) {
       const phase = getTimeOfDay({ timeOfDay: resolvedTime });
       const nightKey = phase === 'malam' ? 'malam' : 'siang';
       if (this._lastBgmPhase !== `${mapId}:${nightKey}`) {
@@ -1540,7 +1542,7 @@ export class World extends Phaser.Scene {
     if (this._player.isMounted) {
       this._player.dismount(null, () => {
         const currentMap = this._mapManager?.currentMapId || 'town_hub';
-        if (currentMap === 'town_hub' || currentMap === 'kota_pusat') {
+        if (currentMap === 'town_hub' || currentMap === 'kota_pusat' || currentMap === 'distrik_kampus') {
           const spawnX = this._player.x + (this._player.facing === 'left' ? 24 : -24);
           this._spawnParkedMotor(spawnX, this._player.y, currentMap);
         } else {
@@ -1798,7 +1800,7 @@ export class World extends Phaser.Scene {
       return;
     }
 
-    // 2d. Halte Bus Trans-Harmoni (Antar Kawasan Awal <-> Pusat Kota Harmoni)
+    // 2d. Halte Bus Trans-Harmoni (Antar Kampung Halaman <-> Pusat Kota <-> Universitas Barox)
     if (int.type === 'bus_stop') {
       const origin = int.originArea || this._mapManager?.currentMapId || 'town_hub';
       openBusStopModal(
@@ -1813,6 +1815,13 @@ export class World extends Phaser.Scene {
         },
         (msg, dur) => this.showPromptFeedback(msg, dur || 3200)
       );
+      return;
+    }
+
+    // 2d-1. Exterior Info Plaque / Building Preview Sign (v20.0 Campus District)
+    if (int.type === 'info_sign') {
+      audioManager.playSfx('ui_click');
+      this.showPromptFeedback(int.message || int.label || 'Papan Informasi Kampus', 4200);
       return;
     }
 

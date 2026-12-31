@@ -313,28 +313,156 @@ export const WORLD_AREAS = {
         hours: 'Pajangan Kota',
         access: 'Landmark',
         desc: 'Bioskop megah Pusat Kota di ujung tenggara dengan papan neon NOW SHOWING dan halaman parkir khusus.'
+      }
+    ]
+  },
+
+  distrik_kampus: {
+    id: 'distrik_kampus',
+    name: 'Universitas Barox',
+    subtitle: 'Distrik Kampus · Gerbang Universitas Barox, Sungai Berbatu Angsa, Parkir Luas & Plaza Akademik',
+    busInfo: 'Halte Bus Universitas Barox di jalan depan selatan menghubungkan langsung ke Kampung Halaman & Pusat Kota.',
+    widthTiles: 96,
+    heightTiles: 72,
+    roads: [
+      { x: 0, y: 63.2, w: 96, h: 3.4 },
+      { x: 44.0, y: 43.4, w: 8.0, h: 19.9 }
+    ],
+    parks: [
+      { x: 2.5, y: 33.0, w: 91.0, h: 12.0 }
+    ],
+    buildings: [
+      {
+        id: 'halte_kampus',
+        name: 'Halte Bus Universitas Barox',
+        short: 'Halte',
+        category: 'Transit Bus',
+        color: '#2563EB',
+        x: 20.5, y: 62.6,
+        hours: '24 Jam',
+        access: 'Transit',
+        desc: 'Halte Bus Trans-Harmoni tepat di depan gerbang selatan Universitas Barox. Naik bus untuk menuju Kampung Halaman atau Pusat Kota.'
+      },
+      {
+        id: 'gerbang_unibarox',
+        name: 'Gerbang Utama & Pos Satpam',
+        short: 'Gerbang',
+        category: 'Akses Utama',
+        color: '#D97706',
+        decorative: true,
+        x: 48.0, y: 60.6,
+        hours: '24 Jam',
+        access: 'Terbuka',
+        desc: 'Gerbang megah bertuliskan UNIVERSITAS BAROX dengan Pos Satpam aktif dan deretan ruko mahasiswa (Fotokopi, Kafe Kampus, Laundry) di seberang jalan.'
+      },
+      {
+        id: 'parkir_kampus',
+        name: 'Lahan Parkir Luas & Berkanopi',
+        short: 'Parkir',
+        category: 'Parkir Kampus',
+        color: '#475569',
+        decorative: true,
+        x: 24.0, y: 52.5,
+        hours: '24 Jam',
+        access: 'Terbuka',
+        desc: 'Lahan parkir kampus luas berkanopi teduh dengan median hijau: Parkir Mobil Dosen & Sepeda di sisi Barat, serta Parkir Motor Mahasiswa & VIP di sisi Timur.'
+      },
+      {
+        id: 'taman_sungai_barox',
+        name: 'Taman Sungai Berbatu & Angsa',
+        short: 'Sungai',
+        category: 'Taman Kampus',
+        color: '#0EA5E9',
+        decorative: true,
+        x: 48.0, y: 39.0,
+        hours: '24 Jam',
+        access: 'Ruang Terbuka',
+        desc: 'Sungai horizontal berbatu jernih yang melintasi taman kampus lengkap dengan 3 jembatan indah, trotoar berbatu, dek kayu, pergola bunga, gazebo belajar, riak alami, serta kawanan angsa & itik yang berenang santai.'
+      },
+      {
+        id: 'tugu_unibarox',
+        name: 'Tugu & Plaza Akademik',
+        short: 'Tugu',
+        category: 'Plaza Utama',
+        color: '#EAB308',
+        decorative: true,
+        x: 48.0, y: 27.6,
+        hours: '24 Jam',
+        access: 'Landmark',
+        desc: 'Bundaran mozaik batu di jantung Plaza Akademik Universitas Barox dengan Monumen Obor & Buku Emas serta tiang bendera.'
       },
       {
         id: 'kampus',
-        name: 'Shuttle Universitas Harmoni',
-        short: 'Kampus',
+        name: 'Gedung Rektorat Universitas Barox',
+        short: 'Rektorat',
         category: 'Kuliah (Pasca-SMA)',
         color: '#3B82F6',
         postSmaOnly: true,
-        x: 10.5, y: 30.6,
+        x: 48.0, y: 22.0,
         hours: '07:00 – 20:00',
-        access: 'Via Bus Halte',
-        desc: 'Universitas berada di distrik khusus terpisah! Gunakan Shuttle Bus dari Halte Bus Pusat Kota (atau Kampung Halaman) untuk menuju kampus setelah lulus SMA.'
+        access: 'Pasca-SMA',
+        desc: 'Gedung kuliah & rektorat utama Universitas Barox bersama Kak Nadia. Ikuti perkuliahan, riset, dan kelola beasiswa setelah lulus SMA.'
+      },
+      {
+        id: 'obj_kampus_fakultas',
+        name: 'Fakultas Sains & Teknologi',
+        short: 'Sains',
+        category: 'Gedung Kampus',
+        color: '#0284C7',
+        decorative: true,
+        x: 10.5, y: 22.0,
+        hours: 'Pajangan Kampus',
+        access: 'Landmark',
+        desc: 'Gedung perkuliahan 3 lantai berpanel surya untuk Fakultas Sains & Teknologi di sayap barat laut Plaza Akademik.'
+      },
+      {
+        id: 'obj_kampus_perpus',
+        name: 'Perpustakaan Pusat',
+        short: 'Perpus',
+        category: 'Gedung Kampus',
+        color: '#10B981',
+        decorative: true,
+        x: 27.5, y: 22.0,
+        hours: 'Pajangan Kampus',
+        access: 'Landmark',
+        desc: 'Perpustakaan Pusat Universitas Barox 3 lantai bergaya bata hangat dengan rak sepeda & taman baca di depannya.'
+      },
+      {
+        id: 'obj_kampus_kantin',
+        name: 'Student Center & Kantin',
+        short: 'Kantin',
+        category: 'Gedung Kampus',
+        color: '#F59E0B',
+        decorative: true,
+        x: 68.5, y: 22.0,
+        hours: 'Pajangan Kampus',
+        access: 'Landmark',
+        desc: 'Student Center & Kantin Kampus dengan kanopi hijau-krem, dek makan kayu, dan mesin minuman otomatis.'
+      },
+      {
+        id: 'obj_kampus_auditorium',
+        name: 'Auditorium Universitas Barox',
+        short: 'Aula',
+        category: 'Gedung Kampus',
+        color: '#8B5CF6',
+        decorative: true,
+        x: 85.5, y: 22.0,
+        hours: 'Pajangan Kampus',
+        access: 'Landmark',
+        desc: 'Gedung Auditorium berkubah kaca dan pilar klasik untuk seminar nasional, kegiatan seni mahasiswa, dan prosesi wisuda.'
       }
     ]
   }
 };
 
 /**
- * Determine which exterior area ('town_hub' | 'kota_pusat') a given mapId belongs to.
+ * Determine which exterior area ('town_hub' | 'kota_pusat' | 'distrik_kampus') a given mapId belongs to.
  */
 export function resolveAreaForMap(mapId) {
-  if (['kota_pusat', 'kampus', 'kantor', 'hunian_kos', 'apartemen'].includes(mapId)) {
+  if (mapId === 'distrik_kampus' || mapId === 'kampus') {
+    return 'distrik_kampus';
+  }
+  if (['kota_pusat', 'kantor', 'hunian_kos', 'apartemen'].includes(mapId)) {
     return 'kota_pusat';
   }
   return 'town_hub';

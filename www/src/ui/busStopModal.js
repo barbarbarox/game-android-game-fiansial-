@@ -26,7 +26,7 @@ const TRAVEL_MINUTES = 15;
  * Open Bus Stop Destination Selector.
  * @param {HTMLElement} container
  * @param {object} store
- * @param {'town_hub'|'kota_pusat'} originArea
+ * @param {'town_hub'|'kota_pusat'|'distrik_kampus'} originArea
  * @param {function} onTravelComplete - (targetMapId, targetSpawn) => void
  * @param {function} [onFeedback]
  */
@@ -36,7 +36,9 @@ export function openBusStopModal(container, store, originArea, onTravelComplete,
   const state = store?.getState?.() || {};
   const cash = getCash(state.ledger);
   const isPostSma = state.lifeStage?.stage === 'post_sma';
-  const isFromHub = originArea !== 'kota_pusat';
+  const origin = originArea === 'kota_pusat'
+    ? 'kota_pusat'
+    : (originArea === 'distrik_kampus' ? 'distrik_kampus' : 'town_hub');
 
   const backdrop = document.createElement('div');
   backdrop.className = 'lj-modal-backdrop lj-bus-backdrop';
@@ -62,11 +64,15 @@ export function openBusStopModal(container, store, originArea, onTravelComplete,
   badge.appendChild(createSvgIcon('bus', 18));
   const titleText = document.createElement('div');
   const h2 = document.createElement('h3');
-  h2.textContent = isFromHub ? 'Halte Bus Kampung Halaman' : 'Halte Bus Pusat Kota';
+  h2.textContent = origin === 'town_hub'
+    ? 'Halte Bus Kampung Halaman'
+    : (origin === 'kota_pusat' ? 'Halte Bus Pusat Kota' : 'Halte Bus Universitas Barox');
   const sub = document.createElement('span');
-  sub.textContent = isFromHub
+  sub.textContent = origin === 'town_hub'
     ? 'Lokasi saat ini: Kampung Halaman (Suasana Kabupaten)'
-    : 'Lokasi saat ini: Pusat Kota (Distrik Kampus, Karier & Hunian)';
+    : (origin === 'kota_pusat'
+      ? 'Lokasi saat ini: Pusat Kota (Metropolis, Karier & Hunian)'
+      : 'Lokasi saat ini: Distrik Kampus Universitas Barox');
   titleText.appendChild(h2);
   titleText.appendChild(sub);
   titleWrap.appendChild(badge);
@@ -85,57 +91,44 @@ export function openBusStopModal(container, store, originArea, onTravelComplete,
   body.className = 'lj-bus-body';
 
   const fareFree = cash < BUS_FARE;
-  const routes = isFromHub
-    ? [
-        {
-          id: 'kota_pusat',
-          name: 'Pusat Kota',
-          tag: 'Rute Aktif · 15 Menit',
-          desc: 'Distrik metropolitan: Mall Ling, PT Barox Jaya, Menara Jaya, Hotel YTTA, Bioskop Barox, Bank Kota, Rumah Kos, Apartemen Studio, Deretan Ruko, & Taman Danau UMKM.',
-          note: isPostSma
-            ? 'Gedung Perkantoran PT Barox Jaya, Rumah Kos & Apartemen sudah terbuka!'
-            : 'Bebas jalan-jalan menikmati kota & Taman Danau UMKM (pintu masuk kantor & hunian terbuka setelah lulus SMA).',
-          available: true,
-          targetMap: 'kota_pusat',
-          targetSpawn: 'from_bus'
-        },
-        {
-          id: 'kampus_shuttle',
-          name: 'Universitas Harmoni (Distrik Kampus)',
-          tag: isPostSma ? 'Shuttle Aktif · 15 Menit' : 'Terkunci · Pasca-SMA',
-          desc: 'Kawasan kampus terpisah dari Pusat Kota. Bus mengantar langsung ke gedung Universitas Harmoni untuk kuliah & beasiswa (peta jalanan Kawasan Kampus hadir di update berikutnya).',
-          note: isPostSma
-            ? 'Kamu sudah lulus SMA — siap naik Shuttle Bus langsung ke Universitas Harmoni!'
-            : 'Tempat ini bisa diakses setelah kamu lulus SMA.',
-          available: isPostSma,
-          targetMap: 'kampus',
-          targetSpawn: 'from_town'
-        }
-      ]
-    : [
-        {
-          id: 'town_hub',
-          name: 'Kampung Halaman',
-          tag: 'Rute Aktif · 15 Menit',
-          desc: 'Suasana kabupaten yang asri: Rumah Orang Tua, SMA Negeri 1, Masjid Kampung, Alun-Alun & Lapangan Bermain, Sungai, PKL, Mini Mart, Toko Kosmetik, SPBU, Gym & Game Center.',
-          note: 'Pulang ke Kampung Halaman untuk bertemu keluarga, berdoa di Masjid, atau nostalgia bareng warga.',
-          available: true,
-          targetMap: 'town_hub',
-          targetSpawn: 'from_bus'
-        },
-        {
-          id: 'kampus_shuttle',
-          name: 'Universitas Harmoni (Distrik Kampus)',
-          tag: isPostSma ? 'Shuttle Aktif · 15 Menit' : 'Terkunci · Pasca-SMA',
-          desc: 'Kawasan kampus terpisah dari Pusat Kota. Bus mengantar langsung ke gedung Universitas Harmoni untuk kuliah & beasiswa (peta jalanan Kawasan Kampus hadir di update berikutnya).',
-          note: isPostSma
-            ? 'Kamu sudah lulus SMA — siap naik Shuttle Bus langsung ke Universitas Harmoni!'
-            : 'Tempat ini bisa diakses setelah kamu lulus SMA.',
-          available: isPostSma,
-          targetMap: 'kampus',
-          targetSpawn: 'from_town'
-        }
-      ];
+  const ALL_DESTINATIONS = {
+    town_hub: {
+      id: 'town_hub',
+      name: 'Kampung Halaman',
+      tag: 'Rute Aktif · 15 Menit',
+      desc: 'Suasana kabupaten yang asri: Rumah Orang Tua, SMA Negeri 1, Masjid Kampung, Alun-Alun & Lapangan Bermain, Sungai, PKL, Mini Mart, Toko Kosmetik, SPBU, Gym & Game Center.',
+      note: 'Pulang ke Kampung Halaman untuk bertemu keluarga, berdoa di Masjid, atau nostalgia bareng warga.',
+      available: true,
+      targetMap: 'town_hub',
+      targetSpawn: 'from_bus'
+    },
+    kota_pusat: {
+      id: 'kota_pusat',
+      name: 'Pusat Kota',
+      tag: 'Rute Aktif · 15 Menit',
+      desc: 'Distrik metropolitan: Mall Ling, PT Barox Jaya, Menara Jaya, Hotel YTTA, Bioskop Barox, Bank Kota, Rumah Kos, Apartemen Studio, Deretan Ruko, & Taman Danau UMKM.',
+      note: isPostSma
+        ? 'Gedung Perkantoran PT Barox Jaya, Rumah Kos & Apartemen sudah terbuka!'
+        : 'Bebas jalan-jalan menikmati kota & Taman Danau UMKM (pintu masuk kantor & hunian terbuka setelah lulus SMA).',
+      available: true,
+      targetMap: 'kota_pusat',
+      targetSpawn: 'from_bus'
+    },
+    distrik_kampus: {
+      id: 'distrik_kampus',
+      name: 'Universitas Barox (Distrik Kampus)',
+      tag: 'Rute Aktif · 15 Menit',
+      desc: 'Kawasan kampus megah dengan gerbang UNIVERSITAS BAROX, Pos Satpam, Lahan Parkir Luas berkanopi, Taman Sungai Berbatu dengan 3 Jembatan & kawanan Angsa/Itik, Tugu Plaza Akademik, Perpustakaan, Fakultas Sains, Student Center & Auditorium!',
+      note: isPostSma
+        ? 'Kamu sudah lulus SMA — siap kuliah & jelajahi seluruh kawasan Universitas Barox!'
+        : 'Bebas berkunjung jalan-jalan menikmati taman sungai angsa & lingkungan kampus (pintu kuliah Gedung Utama terbuka setelah lulus SMA).',
+      available: true,
+      targetMap: 'distrik_kampus',
+      targetSpawn: 'from_bus'
+    }
+  };
+
+  const routes = Object.values(ALL_DESTINATIONS).filter(r => r.id !== origin);
 
   routes.forEach(r => {
     const card = document.createElement('div');

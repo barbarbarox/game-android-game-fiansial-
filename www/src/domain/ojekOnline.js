@@ -38,7 +38,6 @@ export const OJEK_DROPOFF_COORDS = {
 
   // ── Pusat Kota (kota_pusat, 96x60 Compact Citampi Orthographic Metropolis + Danau UMKM v17.1) ──
   halte_kota:           [10.5, 30.6],
-  kampus:               [10.5, 30.6],
   kantor:               [63.0, 17.8],
   hunian_kos:           [39.2, 52.8],
   apartemen:            [56.8, 52.8],
@@ -49,7 +48,19 @@ export const OJEK_DROPOFF_COORDS = {
   obj_dekor_bank:       [48.0, 36.2],
   obj_dekor_menara:     [91.5, 18.2],
   obj_dekor_bioskop:    [92.2, 48.0],
-  obj_dekor_hotel:      [76.2, 48.0]
+  obj_dekor_hotel:      [76.2, 48.0],
+
+  // ── Distrik Kampus — Universitas Barox (distrik_kampus, 96x72 v20.0) ──
+  halte_kampus:          [20.5, 62.6],
+  gerbang_unibarox:      [48.0, 62.6],
+  parkir_kampus:         [26.0, 50.6],
+  taman_sungai_barox:    [48.0, 35.4],
+  tugu_unibarox:         [48.0, 31.6],
+  kampus:                [48.0, 23.6],
+  obj_kampus_fakultas:   [10.5, 23.6],
+  obj_kampus_perpus:     [27.5, 23.6],
+  obj_kampus_kantin:     [68.5, 23.6],
+  obj_kampus_auditorium: [85.5, 23.6]
 };
 
 export const OJEK_DRIVERS = [
@@ -81,7 +92,7 @@ export function getOjekAreaContext(currentMapId = 'home') {
   const mapId = currentMapId || 'home';
   const areaId = resolveAreaForMap(mapId);
   const area = WORLD_AREAS[areaId] || WORLD_AREAS.town_hub;
-  const isIndoor = mapId !== 'town_hub' && mapId !== 'kota_pusat';
+  const isIndoor = mapId !== 'town_hub' && mapId !== 'kota_pusat' && mapId !== 'distrik_kampus';
 
   const currentBuilding = isIndoor
     ? area.buildings.find(b => b.id === mapId)

@@ -224,6 +224,108 @@ export const AMBIENT_CITIZEN_SCHEDULES = [
       { start: h(18, 0),  end: h(20, 30), mapId: 'toko_kosmetik', x: 11.8, y: 11.4 },
       { start: h(20, 30), end: h(22, 30), mapId: 'apartemen',     x: 6.5,  y: 10.5 }
     ]
+  },
+
+  // ══════════════════════════════════════════════════════════════════════
+  // v20.0 DISTRIK KAMPUS — UNIVERSITAS BAROX (Satpam, Mahasiswa, Dosen & Ojol!)
+  // ══════════════════════════════════════════════════════════════════════
+
+  // ── 19. Satpam Kampus (Jaga Pos Satpam & Gerbang UNIVERSITAS BAROX 24 Jam!) ──
+  {
+    id: 'warga_satpam_kampus',
+    assetId: 'npc_satpam_kampus',
+    slots: [
+      { start: h(5, 0),  end: h(14, 0), mapId: 'distrik_kampus', x: 43.4, y: 61.8 },
+      { start: h(14, 0), end: h(21, 0), mapId: 'distrik_kampus', x: 52.4, y: 61.8, flipX: true },
+      { start: h(21, 0), end: h(24, 0), mapId: 'distrik_kampus', x: 43.4, y: 61.8 },
+      { start: h(0, 0),  end: h(5, 0),  mapId: 'distrik_kampus', x: 43.4, y: 61.8 }
+    ]
+  },
+
+  // ── 20. Mahasiswi Fakultas Sains (Santai di bangku taman sungai & Perpustakaan) ──
+  {
+    id: 'kampus_mahasiswi_1',
+    assetId: 'npc_warga_mahasiswi',
+    slots: [
+      { start: h(7, 0),  end: h(11, 30), mapId: 'distrik_kampus', x: 27.0, y: 25.4 },
+      { start: h(11, 30), end: h(15, 0), mapId: 'distrik_kampus', x: 16.5, y: 34.4 },
+      { start: h(15, 0), end: h(19, 30), mapId: 'distrik_kampus', x: 69.0, y: 34.4 }
+    ]
+  },
+
+  // ── 21. Mahasiswi Berhijab Pastel (Diskusi dekat Tugu & melihat angsa tepi sungai) ──
+  {
+    id: 'kampus_hijab_1',
+    assetId: 'npc_warga_hijab_pastel',
+    slots: [
+      { start: h(7, 30), end: h(12, 0),  mapId: 'distrik_kampus', x: 42.4, y: 28.4 },
+      { start: h(12, 0), end: h(16, 0),  mapId: 'distrik_kampus', x: 40.2, y: 43.8 },
+      { start: h(16, 0), end: h(20, 0),  mapId: 'distrik_kampus', x: 68.0, y: 25.4 }
+    ]
+  },
+
+  // ── 22. Mahasiswa Trendy (Depan Fakultas Sains, Mading Kampus & Taman Sungai) ──
+  {
+    id: 'kampus_pemuda_1',
+    assetId: 'npc_warga_pemuda_trendy',
+    slots: [
+      { start: h(7, 0),  end: h(11, 0),  mapId: 'distrik_kampus', x: 10.0, y: 25.4 },
+      { start: h(11, 0), end: h(14, 30), mapId: 'distrik_kampus', x: 54.8, y: 43.8 },
+      { start: h(14, 30), end: h(19, 0), mapId: 'distrik_kampus', x: 43.4, y: 48.2 }
+    ]
+  },
+
+  // ── 23. Mahasiswa Musisi Indie (Nongkrong Student Center & tepi Sungai Berbatu) ──
+  {
+    id: 'kampus_musisi_1',
+    assetId: 'npc_warga_musisi_indie',
+    slots: [
+      { start: h(8, 30), end: h(13, 0),  mapId: 'distrik_kampus', x: 68.0, y: 25.4 },
+      { start: h(13, 0), end: h(17, 30), mapId: 'distrik_kampus', x: 79.2, y: 34.4 },
+      { start: h(17, 30), end: h(21, 0), mapId: 'distrik_kampus', x: 25.8, y: 43.8 }
+    ]
+  },
+
+  // ── 24. Mahasiswi Sporty (Jogging pagi Sungai Berbatu & santai Auditorium) ──
+  {
+    id: 'kampus_sporty_1',
+    assetId: 'npc_warga_cewek_sporty',
+    slots: [
+      { start: h(6, 0),  end: h(9, 30),  mapId: 'distrik_kampus', x: 11.5, y: 43.8 },
+      { start: h(10, 0), end: h(15, 0),  mapId: 'distrik_kampus', x: 85.0, y: 25.4 },
+      { start: h(15, 30), end: h(19, 0), mapId: 'distrik_kampus', x: 7.0,  y: 34.4 }
+    ]
+  },
+
+  // ── 25. Dosen Muda Pria (Cek jadwal Plaza Rektorat & jalan di Jembatan Utama) ──
+  {
+    id: 'kampus_dosen_pria',
+    assetId: 'npc_warga_pekerja',
+    slots: [
+      { start: h(7, 0),  end: h(12, 0),  mapId: 'distrik_kampus', x: 52.6, y: 28.4 },
+      { start: h(12, 0), end: h(16, 0),  mapId: 'distrik_kampus', x: 15.2, y: 62.1 },
+      { start: h(16, 0), end: h(18, 30), mapId: 'distrik_kampus', x: 71.5, y: 52.9 }
+    ]
+  },
+
+  // ── 26. Dosen Wanita (Plaza Perpustakaan & bangku timur Sungai Berbatu) ──
+  {
+    id: 'kampus_dosen_wanita',
+    assetId: 'npc_warga_wanita_karier',
+    slots: [
+      { start: h(8, 0),  end: h(13, 0),  mapId: 'distrik_kampus', x: 26.2, y: 34.4 },
+      { start: h(13, 30), end: h(17, 30), mapId: 'distrik_kampus', x: 83.8, y: 43.8 }
+    ]
+  },
+
+  // ── 27. Abang Ojol Kampus (Mangkal dekat Halte Bus & Gerbang Universitas Barox!) ──
+  {
+    id: 'kampus_ojol_1',
+    assetId: 'npc_warga_ojol',
+    slots: [
+      { start: h(6, 30), end: h(13, 30), mapId: 'distrik_kampus', x: 25.8, y: 62.4 },
+      { start: h(13, 30), end: h(21, 0), mapId: 'distrik_kampus', x: 54.5, y: 62.4, flipX: true }
+    ]
   }
 ];
 

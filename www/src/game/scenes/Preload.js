@@ -42,6 +42,7 @@ export class Preload extends Phaser.Scene {
     this.load.json('townLayout', 'data/maps/town_hub.layout.json');
     this.load.json('layout_town_hub', 'data/maps/town_hub.layout.json');
     this.load.json('layout_kota_pusat', 'data/maps/kota_pusat.layout.json');
+    this.load.json('layout_distrik_kampus', 'data/maps/distrik_kampus.layout.json');
     this.load.json('layout_home', 'data/maps/home.layout.json');
     this.load.json('layout_school', 'data/maps/school.layout.json');
     this.load.json('layout_minimarket', 'data/maps/minimarket.layout.json');
@@ -217,6 +218,27 @@ export class Preload extends Phaser.Scene {
     this.load.image('prop_tiang_bendera', 'assets/props/prop_tiang_bendera.png');
     this.load.image('prop_papan_sekolah', 'assets/props/prop_papan_sekolah.png');
     this.load.image('prop_pagar_sekolah', 'assets/props/prop_pagar_sekolah.png');
+    // v20.0 Distrik Kampus — Universitas Barox Terrain, Buildings, Gate, Stone Walls, Bridges & River Wildlife
+    this.load.image('terrain_plate_kampus_v20', 'assets/terrain/terrain_plate_kampus_v20.png');
+    this.load.image('bld_kampus_fakultas', 'assets/buildings/bld_kampus_fakultas.png');
+    this.load.image('bld_kampus_auditorium', 'assets/buildings/bld_kampus_auditorium.png');
+    this.load.image('prop_gerbang_unibarox', 'assets/props/prop_gerbang_unibarox.png');
+    this.load.image('prop_pos_satpam_kampus', 'assets/props/prop_pos_satpam_kampus.png');
+    this.load.image('prop_pagar_batu_h', 'assets/props/prop_pagar_batu_h.png');
+    this.load.image('prop_pagar_batu_v', 'assets/props/prop_pagar_batu_v.png');
+    this.load.image('prop_pagar_batu_sudut', 'assets/props/prop_pagar_batu_sudut.png');
+    this.load.image('prop_pagar_sungai_batu', 'assets/props/prop_pagar_sungai_batu.png');
+    this.load.image('prop_jembatan_kampus_utama', 'assets/props/prop_jembatan_kampus_utama.png');
+    this.load.image('prop_jembatan_kayu_batu', 'assets/props/prop_jembatan_kayu_batu.png');
+    this.load.image('prop_pergola_kayu', 'assets/props/prop_pergola_kayu.png');
+    this.load.image('prop_tugu_unibarox', 'assets/props/prop_tugu_unibarox.png');
+    this.load.image('prop_kanopi_parkir', 'assets/props/prop_kanopi_parkir.png');
+    this.load.image('prop_mading_kampus', 'assets/props/prop_mading_kampus.png');
+    this.load.image('prop_batu_sungai_1', 'assets/props/prop_batu_sungai_1.png');
+    this.load.image('prop_batu_sungai_2', 'assets/props/prop_batu_sungai_2.png');
+    this.load.image('prop_planter_kampus', 'assets/props/prop_planter_kampus.png');
+    this.load.spritesheet('critter_angsa', 'assets/props/critter_angsa.png', { frameWidth: 40, frameHeight: 36 });
+    this.load.spritesheet('critter_itik', 'assets/props/critter_itik.png', { frameWidth: 32, frameHeight: 28 });
     // v12.9 Living World Ambient Critters (Kampung Cats & Multi-Color Butterflies)
     this.load.spritesheet('critter_cat_oren', 'assets/props/critter_cat_oren.png', { frameWidth: 32, frameHeight: 32 });
     this.load.spritesheet('critter_cat_calico', 'assets/props/critter_cat_calico.png', { frameWidth: 32, frameHeight: 32 });
@@ -530,8 +552,9 @@ export class Preload extends Phaser.Scene {
     this.load.spritesheet('npc_warga_ojol', 'assets/npcs/npc_warga_ojol.png', npcChibiCfg);
     this.load.spritesheet('npc_warga_musisi_indie', 'assets/npcs/npc_warga_musisi_indie.png', npcChibiCfg);
     this.load.spritesheet('npc_warga_wanita_karier', 'assets/npcs/npc_warga_wanita_karier.png', npcChibiCfg);
+    this.load.spritesheet('npc_satpam_kampus', 'assets/npcs/npc_satpam_kampus.png', npcChibiCfg);
 
-    // v18.0 Companion 3-Frame NPC Action Sheets (Walk Left, Walk Right, Seated Pose — 144x64)
+    // v18.0 Companion NPC Action Sheets (4-direction Walk + 3-angle Sit — 480x64)
     const npcActionKeys = [
       'npc_ibu', 'npc_ayah', 'npc_budi', 'npc_budi_v6', 'npc_siti',
       'npc_penjual_kantin', 'npc_kasir_minimarket', 'npc_penjaga_kosmetik',
@@ -543,7 +566,8 @@ export class Preload extends Phaser.Scene {
       'npc_warga_gym_wanita', 'npc_warga_remaja_gamer', 'npc_warga_mahasiswi',
       'npc_warga_pekerja', 'npc_warga_pemuda_trendy', 'npc_warga_hijab_pastel',
       'npc_warga_anak_kampung', 'npc_warga_cewek_sporty', 'npc_warga_nenek',
-      'npc_warga_ojol', 'npc_warga_musisi_indie', 'npc_warga_wanita_karier'
+      'npc_warga_ojol', 'npc_warga_musisi_indie', 'npc_warga_wanita_karier',
+      'npc_satpam_kampus'
     ];
     for (const nk of npcActionKeys) {
       this.load.spritesheet(`${nk}_act`, `assets/npcs/actions/${nk}_act.png`, npcChibiCfg);
