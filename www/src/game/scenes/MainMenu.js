@@ -75,7 +75,7 @@ export class MainMenu extends Phaser.Scene {
     const verBg = this.add.rectangle(width - 12, height - 10, 212, 20, 0x4E3018, 0.72)
       .setOrigin(1, 1).setStrokeStyle(1, 0xD8B074, 0.8).setDepth(19);
     verBg.setVisible(true);
-    this.add.text(width - 20, height - 14, 'v24.0 · Life Journey — Kampung Halaman, Pusat Kota & Universitas Barox', {
+    this.add.text(width - 20, height - 14, 'v25.0 · Life Journey — Kampung Halaman, Pusat Kota & Universitas Barox', {
       font: 'bold 10px "Silkscreen", monospace',
       fill: '#FFF5DC',
     }).setOrigin(1, 1).setDepth(20);

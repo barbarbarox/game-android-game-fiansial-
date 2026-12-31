@@ -17,7 +17,11 @@ import { openBusStopModal, closeBusStopModal } from '../../ui/busStopModal.js';
 import { createMasjidModal, closeMasjidModal } from '../../ui/masjidPanel.js';
 import { createWardrobeModal, closeWardrobeModal } from '../../ui/wardrobeModal.js';
 import { createAcademicsModal, closeAcademicsModal } from '../../ui/academicsModal.js';
+import { openServiceModal, closeServiceModal } from '../../ui/equipmentShopModal.js';
+import { openMiniGame, closeMiniGameModal } from '../../ui/miniGames.js';
 import { recordAcademicActivity, canAttendSeminar, recordSeminarAttended } from '../../domain/academics.js';
+import { getEquipmentStatMultipliers } from '../../domain/equipment.js';
+import { settleMonthlyBank, repayLoan } from '../../domain/bank.js';
 import { createDecisionModal, closeDecisionModal, isDecisionModalOpen } from '../../ui/decisionDialog.js';
 import { showActivityMomentModal, closeActivityMomentModal, isActivityMomentOpen } from '../../ui/activityMomentModal.js';
 import { showMonthlyReportModal, closeMonthlyReportModal } from '../../ui/monthlyReportModal.js';
@@ -254,6 +258,12 @@ export class World extends Phaser.Scene {
           const tab = p === 'academics' ? 'overview' : p;
           createAcademicsModal(uiHost, store, {
             initialTab: tab,
+            onFeedback: (msg, dur) => this.showPromptFeedback(msg, dur)
+          });
+        } else if (['equipment', 'bengkel', 'klinik', 'warung', 'umkm_booth', 'bank_kota'].includes(p)) {
+          const uiHost = document.getElementById('ui-container') || document.body;
+          openServiceModal(p, store, {
+            container: uiHost,
             onFeedback: (msg, dur) => this.showPromptFeedback(msg, dur)
           });
         }
@@ -735,6 +745,27 @@ export class World extends Phaser.Scene {
         };
 
         const ls = normalizeLifeStage(cur.lifeStage, clk);
+        // 1a-bank. v25.0 Monthly Bank Kota Deposit Interest & Loan Installments
+        const bankRes = settleMonthlyBank(cur.bank, ev.newMonth, clk.year || 1);
+        if (bankRes.settled) {
+          let nextBank = bankRes.bank;
+          if (bankRes.totalInterestEarned > 0) {
+            notices.push(`Bunga Deposito Bank Kota +Rp${bankRes.totalInterestEarned.toLocaleString('id-ID')}`);
+          }
+          for (const due of bankRes.dueInstallments) {
+            const pRes = payMonthlyBill(
+              due.amount,
+              () => createExpenseEntry(clk.day, ev.newMonth, 'lainLain', due.amount, `Cicilan ${due.label}`, 360),
+              `Cicilan ${due.label}`
+            );
+            if (pRes.paid) {
+              nextBank = repayLoan(nextBank, due.loanId, due.amount).bank;
+            } else {
+              nextBank = { ...nextBank, creditScore: Math.max(20, (nextBank.creditScore || 100) - 5) };
+            }
+          }
+          updates.bank = nextBank;
+        }
         // 1a. v15.0 Monthly Investment Compounding & Market Settlement (runs for both SMA & Post-SMA!)
         if (getTotalPortfolioValue(cur.investment) > 0) {
           const invRes = settleMonthlyInvestments(cur.investment, ev.newMonth, clk.year || 1, cur.seed || 42);
@@ -1196,6 +1227,14 @@ export class World extends Phaser.Scene {
     if (activityId === 'perawatan_kosmetik' && getNpcAffinity(st.affinity, 'npc_mbak_maya').stage >= 5) {
       mergedGains.penampilan = (mergedGains.penampilan || 0) + 1;
     }
+    // v25.0 Permanent Equipment Multipliers (Laptop Pelajar -> +20% Kecerdasan, Buku Ekonomi -> +25% Finansial)
+    const eqMult = getEquipmentStatMultipliers(st.equipment);
+    if (mergedGains.kecerdasan && eqMult.kecerdasan > 1) {
+      mergedGains.kecerdasan = Math.ceil(mergedGains.kecerdasan * eqMult.kecerdasan - 1e-9);
+    }
+    if (mergedGains.finansial && eqMult.finansial > 1) {
+      mergedGains.finansial = Math.ceil(mergedGains.finansial * eqMult.finansial - 1e-9);
+    }
     // Only skill-training activities consume Masjid 2x boost charges
     const useMasjidCharge = !['setor_tabungan', 'susun_anggaran', 'mandi', 'ganti_baju'].includes(activityId);
     const res = applyStatGain(st.stats, mergedGains, useMasjidCharge ? st.blessing : null, effectiveHousingStatBonus);
@@ -1508,11 +1547,13 @@ export class World extends Phaser.Scene {
       return;
     }
 
-    // Activity drain (Rule 83 + v23.0 Coach Tegar ♥5 Gym Efficiency Perk)
+    // Activity drain (Rule 83 + v23.0 Coach Tegar ♥5 Gym Efficiency Perk + v25.0 Sepatu Lari Equipment!)
     let drain = calculateActivityDrain(reason, minutes);
     if (drain > 0 && ['gym_kardio', 'gym_beban', 'gym_coach'].includes(reason)) {
       const gymDisc = getGymEnergyDiscount(state.affinity);
       if (gymDisc > 0) drain = Math.max(1, Math.round(drain * (1 - gymDisc)));
+      const eqMult = getEquipmentStatMultipliers(state.equipment);
+      if (eqMult.gymEnergyMult < 1) drain = Math.max(1, Math.round(drain * eqMult.gymEnergyMult));
     }
     if (drain > 0) {
       const res = changeEnergy(energyState, -drain);
@@ -2015,6 +2056,24 @@ export class World extends Phaser.Scene {
       return;
     }
 
+    // 2f-fase4. v25.0 Bengkel Motor, Klinik Kampung, Warung Yanti, Equipment, UMKM Taman Danau & Bank Kota!
+    if (['open_bengkel', 'open_klinik', 'open_warung', 'open_equipment', 'open_umkm_booth', 'open_bank_kota'].includes(int.action)) {
+      const modeMap = {
+        open_bengkel: 'bengkel',
+        open_klinik: 'klinik',
+        open_warung: 'warung',
+        open_equipment: 'equipment',
+        open_umkm_booth: 'umkm_booth',
+        open_bank_kota: 'bank_kota'
+      };
+      openServiceModal(modeMap[int.action], store, {
+        container: uiContainer,
+        boothId: int.boothId || 'kopi',
+        onFeedback: (msg, dur) => this.showPromptFeedback(msg, dur)
+      });
+      return;
+    }
+
     // 2f-academics. v24.0 Universitas Barox Academics, UKM, Exam, Skripsi, Seminar & Wisuda Portals!
     if (['open_academic_modal', 'open_ukm_panel', 'open_exam_panel', 'work_skripsi', 'trigger_wisuda'].includes(int.action)) {
       const uiHost = document.getElementById('ui-container') || document.body;
@@ -2121,36 +2180,54 @@ export class World extends Phaser.Scene {
           const bonusRes = consumeWorkBonus(cur.blessing, job.shiftPay);
           const hendraRate = !isPartTime ? getWorkPayBonusRate(cur.affinity) : 0;
           const hendraBonus = hendraRate > 0 ? Math.round(job.shiftPay * hendraRate) : 0;
-          const totalPay = job.shiftPay + (bonusRes.bonusAmount || 0) + hendraBonus;
-          const payTags = [];
-          if (bonusRes.applied) payTags.push('+20% Berkah Kerja');
-          if (hendraBonus > 0) payTags.push(`+${Math.round(hendraRate * 100)}% HR Pak Hendra`);
-          const payDesc = payTags.length > 0
-            ? `Gaji Shift: ${job.title} (${payTags.join(', ')})`
-            : `Gaji Shift: ${job.title}`;
-          const salEntry = createSalaryEntry(clk.day, clk.month, totalPay, payDesc, clk.timeOfDay, isPartTime);
-          const lRes = addEntry(cur.ledger, salEntry);
-          if (!lRes.error) {
-            const nextShifts = (cur.career?.shiftsCompleted || 0) + 1;
-            const nextShiftsMonth = (cur.career?.shiftsThisMonth || 0) + 1;
-            const nextCareer = { ...cur.career, shiftsCompleted: nextShifts, shiftsThisMonth: nextShiftsMonth };
-            const totalUnits = nextShifts + (cur.career?.classesAttended || 0);
-            let nextMissions = cur.missions;
-            if (totalUnits >= 6 && cur.missions?.some(m => m.id === 'M10' && !m.completed)) {
-              nextMissions = cur.missions.map(m => m.id === 'M10' ? { ...m, completed: true } : m);
+          const eqMult = getEquipmentStatMultipliers(cur.equipment);
+          const laptopBonus = (job.id.includes('analis') && eqMult.remoteShiftBonus > 0) ? eqMult.remoteShiftBonus : 0;
+          const finishShift = (mgRes = null) => {
+            const latest = store.getState();
+            const clkNow = latest.clock || clk;
+            const mgTip = mgRes?.bonusCash || 0;
+            const totalPay = job.shiftPay + (bonusRes.bonusAmount || 0) + hendraBonus + laptopBonus + mgTip;
+            const payTags = [];
+            if (bonusRes.applied) payTags.push('+20% Berkah Kerja');
+            if (hendraBonus > 0) payTags.push(`+${Math.round(hendraRate * 100)}% HR Pak Hendra`);
+            if (laptopBonus > 0) payTags.push('Laptop Pro');
+            if (mgTip > 0) payTags.push(`Tip Kasir +Rp${mgTip.toLocaleString('id-ID')}`);
+            const payDesc = payTags.length > 0
+              ? `Gaji Shift: ${job.title} (${payTags.join(', ')})`
+              : `Gaji Shift: ${job.title}`;
+            const salEntry = createSalaryEntry(clkNow.day, clkNow.month, totalPay, payDesc, clkNow.timeOfDay, isPartTime);
+            const lRes = addEntry(latest.ledger, salEntry);
+            if (!lRes.error) {
+              const nextShifts = (latest.career?.shiftsCompleted || 0) + 1;
+              const nextShiftsMonth = (latest.career?.shiftsThisMonth || 0) + 1;
+              const nextCareer = { ...latest.career, shiftsCompleted: nextShifts, shiftsThisMonth: nextShiftsMonth };
+              const totalUnits = nextShifts + (latest.career?.classesAttended || 0);
+              let nextMissions = latest.missions;
+              if (totalUnits >= 6 && latest.missions?.some(m => m.id === 'M10' && !m.completed)) {
+                nextMissions = latest.missions.map(m => m.id === 'M10' ? { ...m, completed: true } : m);
+              }
+              store.setState({
+                ledger: lRes.ledger,
+                career: nextCareer,
+                blessing: bonusRes.blessing,
+                missions: nextMissions
+              });
+              emit(DOMAIN_EVENTS.CASH_CHANGED, { cash: getCash(lRes.ledger) });
+              if (nextMissions !== latest.missions) emit(DOMAIN_EVENTS.MISSION_CHANGED, { missions: nextMissions });
+              this._spawnFloatingBadge(`+Rp${totalPay.toLocaleString('id-ID')} Gaji!`, '#FFD700');
             }
-            store.setState({
-              ledger: lRes.ledger,
-              career: nextCareer,
-              blessing: bonusRes.blessing,
-              missions: nextMissions
-            });
-            emit(DOMAIN_EVENTS.CASH_CHANGED, { cash: getCash(lRes.ledger) });
-            if (nextMissions !== cur.missions) emit(DOMAIN_EVENTS.MISSION_CHANGED, { missions: nextMissions });
-            this._spawnFloatingBadge(`+Rp${totalPay.toLocaleString('id-ID')} Gaji!`, '#FFD700');
-          }
-          this._grantActivityStats(job.id, job.statGains);
-          setTimeout(() => this._maybeShowActivityMoment(actType), 650);
+            const combinedGains = { ...(job.statGains || {}) };
+            for (const [k, v] of Object.entries(mgRes?.bonusStats || {})) {
+              combinedGains[k] = (combinedGains[k] || 0) + v;
+            }
+            this._grantActivityStats(job.id, combinedGains);
+            setTimeout(() => this._maybeShowActivityMoment(actType), 650);
+          };
+          openMiniGame('kasir', {
+            container: uiContainer,
+            subtitle: `Bonus shift ${job.title} — atau tekan Selesaikan Cepat!`,
+            onFinish: finishShift
+          });
         }
       });
       return;
@@ -2388,6 +2465,39 @@ export class World extends Phaser.Scene {
           }
           if (window.__LJ__) window.__LJ__.advanceTime(actMinutes, int.activityId);
           emit(DOMAIN_EVENTS.ACTIVITY_COMPLETED, { activityId: int.activityId, action: int.action });
+
+          // v25.0 Optional Interactive Mini-Games (always skippable with Selesaikan Cepat!)
+          const mgMode = ['gym_kardio', 'gym_beban', 'gym_coach'].includes(int.activityId) ? 'stamina'
+            : (int.activityId === 'main_game' ? 'reflex'
+              : (['pelajaran_sekolah', 'ikut_pelajaran', 'praktikum_lab', 'kuliah_kelas', 'kuliah_sesi'].includes(int.activityId) ? 'kuis' : null));
+          if (mgMode && store) {
+            setTimeout(() => {
+              openMiniGame(mgMode, {
+                container: uiContainer,
+                onFinish: (mgRes) => {
+                  if (!mgRes || mgRes.skipped) return;
+                  const latest = store.getState();
+                  if (mgRes.bonusCash > 0) {
+                    const clkNow = latest.clock || { day: 1, month: 1, timeOfDay: 720 };
+                    const inc = addEntry(latest.ledger, createIncomeEntry(clkNow.day, clkNow.month, mgRes.bonusCash, `Hadiah Mini-Game ${mgMode}`, clkNow.timeOfDay));
+                    if (!inc.error) {
+                      store.setState({ ledger: inc.ledger });
+                      emit(DOMAIN_EVENTS.CASH_CHANGED, { cash: getCash(inc.ledger) });
+                    }
+                  }
+                  if (mgRes.energyRefundRate > 0 && latest.energy) {
+                    const refund = Math.max(2, Math.round(calculateActivityDrain(int.activityId, actMinutes) * mgRes.energyRefundRate));
+                    const eRes = changeEnergy(latest.energy, refund);
+                    store.setState({ energy: eRes.state });
+                    emit(DOMAIN_EVENTS.ENERGY_CHANGED, eRes.state);
+                  }
+                  if (mgRes.bonusStats && Object.keys(mgRes.bonusStats).length > 0) {
+                    this._grantActivityStats(int.activityId, mgRes.bonusStats);
+                  }
+                }
+              });
+            }, 350);
+          }
         }
       });
       return;
@@ -2795,6 +2905,8 @@ export class World extends Phaser.Scene {
     closeMasjidModal();
     closeWardrobeModal();
     closeAcademicsModal();
+    closeServiceModal();
+    closeMiniGameModal();
     this.scene.stop('World');
     this.scene.start('MainMenu');
   }

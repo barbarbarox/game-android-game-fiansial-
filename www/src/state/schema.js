@@ -15,8 +15,11 @@ import { normalizeInventory } from '../domain/inventory.js';
 import { normalizeInvestment } from '../domain/investment.js';
 import { normalizeWardrobe } from '../domain/wardrobe.js';
 import { normalizeAcademics } from '../domain/academics.js';
+import { normalizeEquipment } from '../domain/equipment.js';
+import { normalizeUmkm } from '../domain/umkm.js';
+import { normalizeBank } from '../domain/bank.js';
 
-export const SCHEMA_VERSION = 7;
+export const SCHEMA_VERSION = 8;
 
 /** Whitelist of allowed top-level keys and their types. */
 export const SAVE_SCHEMA = {
@@ -57,7 +60,11 @@ export const SAVE_SCHEMA = {
   investment: { type: 'object', required: false },
   // v22–v23 / Schema v7 fields (Wardrobe & University Academics)
   wardrobe: { type: 'object', required: false },
-  academics: { type: 'object', required: false }
+  academics: { type: 'object', required: false },
+  // v25.0 / Schema v8 fields (Equipment, UMKM Taman Danau & Bank Kota)
+  equipment: { type: 'object', required: false },
+  umkm: { type: 'object', required: false },
+  bank: { type: 'object', required: false }
 };
 
 const FORBIDDEN_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
@@ -236,6 +243,9 @@ export function migrateSave(data) {
   clean.investment = normalizeInvestment(clean.investment);
   clean.wardrobe = normalizeWardrobe(clean.wardrobe, clean.lifeStage);
   clean.academics = normalizeAcademics(clean.academics, clean.career);
+  clean.equipment = normalizeEquipment(clean.equipment);
+  clean.umkm = normalizeUmkm(clean.umkm);
+  clean.bank = normalizeBank(clean.bank);
 
   // v14.0 Ensure Post-SMA saves automatically have missions M8-M13 available
   if (clean.lifeStage.stage === 'post_sma' && Array.isArray(clean.missions)) {

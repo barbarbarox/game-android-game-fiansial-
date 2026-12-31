@@ -1891,6 +1891,26 @@ export function openSmartphoneMenu(container, store, options = {}) {
     });
     cCard.appendChild(portalBtn);
 
+    // v25.0 Fase 4 Quick Access Row (Equipment, Bank Kota, UMKM Mandiri)
+    const f4Row = document.createElement('div');
+    f4Row.style.cssText = 'display:flex;gap:5px;flex-wrap:wrap;margin-top:6px;';
+    for (const [panel, lbl] of [
+      ['equipment', '🛒 Peralatan'],
+      ['bank_kota', '🏦 Bank Kota'],
+      ['umkm_booth', '🏪 UMKM Mandiri']
+    ]) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'ph-btn-sm secondary';
+      b.textContent = lbl;
+      b.addEventListener('click', () => {
+        closeSmartphoneMenu();
+        document.dispatchEvent(new CustomEvent('lj:openPanel', { detail: { panel } }));
+      });
+      f4Row.appendChild(b);
+    }
+    cCard.appendChild(f4Row);
+
     // 1-tap Overdue UKT Payment Button (v14.0)
     if (career.tuitionOverdue && curCollegeTier && curCollegeTier.monthlyTuition > 0) {
       const payUktBtn = document.createElement('button');

@@ -1719,25 +1719,25 @@
     },
     {
       "id": "info_warung_yanti",
-      "type": "info_sign",
+      "type": "service",
+      "action": "open_warung",
       "label": "Warung Mbak Yanti",
-      "prompt": "Tekan [E] Sapa Warung Mbak Yanti",
+      "prompt": "Tekan [E] Belanja di Warung Mbak Yanti",
       "x": 15.8,
       "y": 10.6,
       "w": 2.8,
-      "h": 1.4,
-      "message": "Warung Mbak Yanti: Aroma gorengan hangat & teh manis tercium dari etalase — langganan pelajar SMA sebelum masuk kelas!"
+      "h": 1.4
     },
     {
       "id": "info_klinik_kampung",
-      "type": "info_sign",
+      "type": "service",
+      "action": "open_klinik",
       "label": "Klinik Kampung",
-      "prompt": "Tekan [E] Info Klinik Kampung",
+      "prompt": "Tekan [E] Layanan Klinik Kampung",
       "x": 23.9,
       "y": 10.6,
       "w": 2.8,
-      "h": 1.4,
-      "message": "Klinik Kesehatan Kampung: \"Jaga energi & istirahat cukup ya! Layanan vitamin & cek kesehatan siap hadir di update mendatang.\""
+      "h": 1.4
     },
     {
       "id": "info_laundry_kilat",
@@ -1752,14 +1752,14 @@
     },
     {
       "id": "info_bengkel_jaya",
-      "type": "info_sign",
+      "type": "service",
+      "action": "open_bengkel",
       "label": "Bengkel Motor Jaya",
-      "prompt": "Tekan [E] Info Bengkel Motor",
+      "prompt": "Tekan [E] Servis & Upgrade Motor di Bengkel Jaya",
       "x": 54.0,
       "y": 27.6,
       "w": 3.0,
-      "h": 1.5,
-      "message": "Bengkel Motor Jaya: \"Ban kurang angin atau mau servis hemat? Pastikan bensin aman di SPBU sebelah ya, Mas/Mbak!\""
+      "h": 1.5
     },
     {
       "id": "info_pos_kamling",

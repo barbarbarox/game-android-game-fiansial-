@@ -8198,3 +8198,174 @@ body.lj-story-active .tutorial-banner {
   background: #F4E6C5;
   border-top: 2px solid #C8A772;
 }
+
+.acad-banner.err {
+  background: #FEE2E2;
+  border-color: #DC2626;
+  color: #7F1D1D;
+}
+
+.acad-major-item.warn {
+  border-color: #D97706;
+  background: #FFFBEB;
+}
+
+.acad-btn.amber {
+  background: #F59E0B;
+  border-color: #B45309;
+  color: #FFFFFF;
+}
+
+/* ── v25.0 Fase 4 Optional Mini-Games (Citampi Cream & Wood Style) ── */
+.mg-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9900;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(24, 16, 10, 0.68);
+  backdrop-filter: blur(2px);
+}
+
+.mg-modal {
+  width: min(500px, 95vw);
+  background: #FFF9EB;
+  border: 3px solid #6B4423;
+  border-radius: 14px;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42);
+  color: #3B2414;
+  font-family: 'Pixelify Sans', system-ui, sans-serif;
+  overflow: hidden;
+}
+
+.mg-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, #EED6A5 0%, #DFC085 100%);
+  border-bottom: 2px solid #8A5A30;
+}
+
+.mg-title { font-size: 15px; font-weight: 700; }
+.mg-subtitle { font-size: 11px; color: #6B4423; margin-top: 2px; }
+
+.mg-skip-btn {
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 2px solid #8A5A30;
+  background: #FFF8E6;
+  color: #4A2C16;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.mg-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.mg-pill {
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: #F4E6C5;
+  border: 1.5px solid #8A5A30;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mg-kasir-desk {
+  width: 100%;
+  background: #FFFFFF;
+  border: 2px solid #C8A772;
+  border-radius: 10px;
+  padding: 12px;
+  text-align: center;
+}
+
+.mg-kasir-row { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+.mg-kasir-ask { font-size: 13px; color: #6B4423; margin-top: 6px; }
+.mg-question { font-size: 14px; font-weight: 700; text-align: center; line-height: 1.4; }
+.mg-choice-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; width: 100%; }
+.mg-choice-col { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+
+.mg-btn {
+  padding: 10px 14px;
+  border-radius: 9px;
+  border: 2px solid #6B4423;
+  background: #FFF3D6;
+  color: #3B2414;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.mg-btn.primary { background: #4E8B57; border-color: #2E5934; color: #FFFFFF; }
+.mg-btn.choice { background: #FFFFFF; border-color: #8A5A30; }
+.mg-btn.choice:hover { background: #DCFCE7; border-color: #4E8B57; }
+.mg-btn.left { text-align: left; }
+
+.mg-reflex-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 74px);
+  gap: 8px;
+}
+
+.mg-reflex-cell {
+  width: 74px;
+  height: 74px;
+  border-radius: 10px;
+  border: 2px solid #8A5A30;
+  background: #EFE4CD;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.mg-reflex-cell.lit {
+  background: #4E8B57;
+  border-color: #2E5934;
+  color: #FEF08A;
+  transform: scale(1.04);
+}
+
+.mg-barbell-track {
+  position: relative;
+  width: 100%;
+  height: 30px;
+  border-radius: 999px;
+  background: #E7D9BC;
+  border: 2px solid #6B4423;
+  overflow: hidden;
+}
+
+.mg-barbell-zone {
+  position: absolute;
+  left: 36%;
+  width: 28%;
+  top: 0;
+  bottom: 0;
+  background: #4ADE80;
+  border-left: 2px solid #15803D;
+  border-right: 2px solid #15803D;
+}
+
+.mg-barbell-needle {
+  position: absolute;
+  top: -2px;
+  bottom: -2px;
+  width: 8px;
+  margin-left: -4px;
+  background: #B91C1C;
+  border: 1.5px solid #FFFFFF;
+  border-radius: 4px;
+}
+
+.mg-result-big { font-size: 20px; font-weight: 700; color: #2E5934; }
+.mg-result-sub { font-size: 13px; text-align: center; color: #5C3D24; }

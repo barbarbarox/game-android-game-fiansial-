@@ -1,0 +1,27 @@
+{
+  "version": 2,
+  "note": "Katalog Ekspansi Fase 4 (v25.0): Equipment Permanen, Layanan Bengkel Motor, Klinik Kampung, Paket Warung & Produk UMKM Taman Danau.",
+  "equipment": [
+    { "id": "laptop_pelajar", "name": "Laptop Pelajar Pro", "price": 850000, "perk": "+20% XP Kecerdasan/Skripsi & +Rp15.000/shift Analis" },
+    { "id": "sepatu_lari", "name": "Sepatu Lari Sport", "price": 220000, "perk": "-20% Energi Olahraga & Gym" },
+    { "id": "payung_lipat", "name": "Payung Lipat Anti-Badai", "price": 75000, "perk": "Kebal Penalti Energi Saat Hujan" },
+    { "id": "buku_ekonomi", "name": "Buku Referensi Ekonomi", "price": 140000, "perk": "+25% Bonus XP Finansial" },
+    { "id": "helm_sni_hemat", "name": "Helm SNI & Sarung Tangan", "price": 180000, "perk": "-15% Konsumsi BBM Motor" }
+  ],
+  "bengkelServices": [
+    { "id": "servis_rutin", "name": "Servis Rutin & Cek Rem", "price": 35000 },
+    { "id": "tune_up_1", "name": "Tune-Up Hemat BBM Lv.1", "price": 120000, "fuelReduction": 0.20 },
+    { "id": "tune_up_2", "name": "Tune-Up Injeksi Pro Lv.2", "price": 260000, "fuelReduction": 0.35 },
+    { "id": "isi_angin_nitro", "name": "Isi Angin Nitrogen", "price": 10000 }
+  ],
+  "klinikServices": [
+    { "id": "vitamin_harian", "name": "Paket Vitamin & Imunitas", "price": 25000 },
+    { "id": "infus_segar", "name": "Istirahat & Terapi Pemulihan", "price": 55000 },
+    { "id": "cek_kesehatan", "name": "Cek Kesehatan Ringan", "price": 30000 }
+  ],
+  "umkmBooths": [
+    { "id": "kopi", "name": "Booth Kopi Danau", "baseCapital": 60000, "baseRevenue": 115000 },
+    { "id": "kuliner", "name": "Booth Kuliner Lokal", "baseCapital": 75000, "baseRevenue": 140000 },
+    { "id": "kriya", "name": "Booth Kriya & Suvenir", "baseCapital": 90000, "baseRevenue": 165000 }
+  ]
+}

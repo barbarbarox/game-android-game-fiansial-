@@ -2017,47 +2017,50 @@
     },
     {
       "id": "info_umkm_kopi",
-      "type": "info_sign",
+      "type": "service",
+      "action": "open_umkm_booth",
+      "boothId": "kopi",
       "label": "Booth UMKM Kopi Danau",
-      "prompt": "Tekan [E] Cek Booth Kopi UMKM",
+      "prompt": "Tekan [E] Booth Kopi UMKM Danau",
       "x": 8.4,
       "y": 39.0,
       "w": 2.6,
-      "h": 1.4,
-      "message": "Booth Kopi Danau UMKM: Aroma kopi robusta lokal diseduh manual sambil menikmati riak Danau Harmoni yang sejuk!"
+      "h": 1.4
     },
     {
       "id": "info_umkm_kuliner",
-      "type": "info_sign",
+      "type": "service",
+      "action": "open_umkm_booth",
+      "boothId": "kuliner",
       "label": "Booth UMKM Kuliner",
-      "prompt": "Tekan [E] Cek Booth Kuliner UMKM",
+      "prompt": "Tekan [E] Booth Kuliner UMKM Danau",
       "x": 13.8,
       "y": 39.0,
       "w": 2.6,
-      "h": 1.4,
-      "message": "Booth Kuliner UMKM: Jajanan kaki lima kreatif buatan pelaku usaha muda kota — inspirasi bagus buat usaha mandiri nanti!"
+      "h": 1.4
     },
     {
       "id": "info_umkm_kriya",
-      "type": "info_sign",
+      "type": "service",
+      "action": "open_umkm_booth",
+      "boothId": "kriya",
       "label": "Booth UMKM Kriya",
-      "prompt": "Tekan [E] Cek Booth Kriya UMKM",
+      "prompt": "Tekan [E] Booth Kriya UMKM Danau",
       "x": 19.2,
       "y": 39.0,
       "w": 2.6,
-      "h": 1.4,
-      "message": "Booth Kriya & Suvenir UMKM: Kerajinan tangan khas daerah yang laris setiap akhir pekan di tepi Danau."
+      "h": 1.4
     },
     {
       "id": "info_bank_kota",
-      "type": "info_sign",
+      "type": "service",
+      "action": "open_bank_kota",
       "label": "Bank Kota",
-      "prompt": "Tekan [E] Info Bank Kota",
+      "prompt": "Tekan [E] Layanan Bank Kota (Deposito & Kredit)",
       "x": 46.5,
       "y": 35.8,
       "w": 3.0,
-      "h": 1.5,
-      "message": "Bank Kota: Layanan Deposito, Reksa Dana & Investasi bisa langsung kamu pantau real-time dari Menu HP -> Tabungan -> Investasi!"
+      "h": 1.5
     },
     {
       "id": "info_mall_ling",

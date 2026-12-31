@@ -6,6 +6,7 @@
 
 import { changeEnergy } from '../domain/energy.js';
 import { getOutfitTextureKey, normalizeWardrobe } from '../domain/wardrobe.js';
+import { getMotorFuelEfficiencyMultiplier } from '../domain/equipment.js';
 import { emit, DOMAIN_EVENTS } from '../domain/events.js';
 
 export class PlayerController {
@@ -756,7 +757,9 @@ export class PlayerController {
       this._motorFuelAccumulatorMs %= 5000;
       const state = this._store.getState();
       const gasoline = state.gasoline ?? 100;
-      const newGas = Math.max(0, gasoline - (ticks * 2));
+      const fuelMult = getMotorFuelEfficiencyMultiplier(state.equipment);
+      const drainAmt = Math.max(1, Math.round(ticks * 2 * fuelMult * 10) / 10);
+      const newGas = Math.max(0, Math.round((gasoline - drainAmt) * 10) / 10);
       this._store.setState({ gasoline: newGas });
       if (newGas <= 0) {
         this.dismount('Bensin habis! Dorong atau isi bensin di SPBU.');
