@@ -108,7 +108,15 @@ export class WeatherSystem {
     }
     this._gfx.strokePath();
 
-    // 3. Subtle ground raindrop splash ripples
+    // 3. Subtle ground raindrop splash ripples & wet pavement shimmer bands
+    const shimmerAlpha = intensity > 0.7 ? 0.09 : 0.05;
+    this._gfx.fillStyle(0xBFDFFF, shimmerAlpha);
+    const shift = Math.sin(timeMs / 900) * 18;
+    for (let b = 0; b < 3; b++) {
+      const bandY = Math.round(viewH * (0.28 + b * 0.24));
+      this._gfx.fillRect(Math.round(shift + b * 90), bandY, Math.round(viewW * 0.55), 5);
+    }
+
     const rippleCount = intensity > 0.7 ? 14 : 7;
     for (let i = 0; i < rippleCount; i++) {
       const rp = this._ripples[i];

@@ -193,6 +193,46 @@ export class AmbientLifeSystem {
     this._spawnRiverLife(layout, ts);
     this._spawnIceCreamVendor(layout, ts);
     this._spawnPassersby(layout, ts);
+    this._spawnTraffic(layout, ts);
+  }
+
+  _spawnTraffic(layout, ts) {
+    this._traffic = [];
+    const lanesByMap = {
+      town_hub: [
+        { y: 13.7, dir: 1, speed: 58, asset: 'prop_mobil_putih', startX: 8 },
+        { y: 12.9, dir: -1, speed: 62, asset: 'prop_mobil_sedan_merah', startX: 46 }
+      ],
+      kota_pusat: [
+        { y: 25.4, dir: 1, speed: 66, asset: 'prop_mobil_putih', startX: 12 },
+        { y: 26.5, dir: -1, speed: 70, asset: 'prop_mobil_suv_biru', startX: 78 },
+        { y: 54.6, dir: 1, speed: 56, asset: 'prop_mobil_sedan_merah', startX: 52 }
+      ]
+    };
+    const lanes = lanesByMap[layout.id] || [];
+    const mapW = (layout.world?.widthTiles || 60) * ts;
+    for (const lane of lanes) {
+      if (!this.scene.textures.exists(lane.asset)) continue;
+      const sp = this.scene.add.image(lane.startX * ts, lane.y * ts, lane.asset);
+      sp.setOrigin(0.5, 0.85);
+      sp.setFlipX(lane.dir < 0);
+      sp.setScale(0.92);
+      sp.setAlpha(0.94);
+      sp.setDepth(lane.y * ts + 4);
+      this._traffic.push({ sprite: sp, dir: lane.dir, speed: lane.speed, minX: -90, maxX: mapW + 90 });
+    }
+  }
+
+  _updateTraffic(dtSec, scrollX, scrollY, camW, camH) {
+    if (!this._traffic || this._traffic.length === 0) return;
+    for (const car of this._traffic) {
+      car.sprite.x += car.dir * car.speed * dtSec;
+      if (car.dir > 0 && car.sprite.x > car.maxX) car.sprite.x = car.minX;
+      if (car.dir < 0 && car.sprite.x < car.minX) car.sprite.x = car.maxX;
+      const onScreen = car.sprite.x >= scrollX - 110 && car.sprite.x <= scrollX + camW + 110 &&
+        car.sprite.y >= scrollY - 80 && car.sprite.y <= scrollY + camH + 80;
+      car.sprite.setVisible(onScreen);
+    }
   }
 
   _spawnCats(layout, ts) {
@@ -1263,6 +1303,7 @@ export class AmbientLifeSystem {
     this._updateRiverLife(dt, dtSec, elapsedMs, isNight, scrollX, scrollY, camW, camH);
     this._updateIceCreamVendor(dt, dtSec, hours, meta, scrollX, scrollY, camW, camH);
     this._updatePassersby(dt, dtSec, hours, scrollX, scrollY, camW, camH);
+    this._updateTraffic(dtSec, scrollX, scrollY, camW, camH);
   }
 
   _clear() {
@@ -1318,6 +1359,10 @@ export class AmbientLifeSystem {
       if (this._iceCreamVendor.shadow && !this._iceCreamVendor.shadow.destroyed) this._iceCreamVendor.shadow.destroy();
       this._iceCreamVendor = null;
     }
+    for (const car of this._traffic || []) {
+      if (car.sprite && !car.sprite.destroyed) car.sprite.destroy();
+    }
+    this._traffic = [];
   }
 
   destroy() {

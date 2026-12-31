@@ -31,6 +31,13 @@ class AudioManager {
     this._sfxLoading = new Set();
     this._fallbackSfxAudio = null;
 
+    // v27.0 Procedural Zero-Asset Ambient Soundscape (rain + river babble)
+    this._rainNode = null;
+    this._rainGain = null;
+    this._rainFilter = null;
+    this._waterNode = null;
+    this._waterGain = null;
+
     this._bindUnlockGesture();
   }
 
@@ -294,11 +301,99 @@ class AudioManager {
     } catch (_) {}
   }
 
+  _ensureAmbientNodes() {
+    if (this._rainNode && this._waterNode) return true;
+    const ctx = this._ensureSfxContext();
+    if (!ctx) return false;
+    try {
+      const len = ctx.sampleRate * 2;
+      const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      let last = 0;
+      for (let i = 0; i < len; i++) {
+        const white = Math.random() * 2 - 1;
+        last = (last + 0.03 * white) / 1.03;
+        data[i] = last * 3.0;
+      }
+
+      if (!this._rainNode) {
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'lowpass';
+        filter.frequency.value = 1100;
+        const gain = ctx.createGain();
+        gain.gain.value = 0;
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        src.start();
+        this._rainNode = src;
+        this._rainFilter = filter;
+        this._rainGain = gain;
+      }
+
+      if (!this._waterNode) {
+        const src = ctx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.value = 520;
+        filter.Q.value = 1.4;
+        const gain = ctx.createGain();
+        gain.gain.value = 0;
+        src.connect(filter);
+        filter.connect(gain);
+        gain.connect(ctx.destination);
+        src.start();
+        this._waterNode = src;
+        this._waterGain = gain;
+      }
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /**
+   * Update procedural ambient soundscape smoothly (rain fades in/out & muffles indoors;
+   * river/lake babble gently swells near Kampung river, Danau Harmoni, or Sungai Universitas Barox).
+   */
+  updateAmbientSoundscape({ isExterior = false, weatherId = 'cerah', nearWater = false } = {}) {
+    if (!this._unlocked || !this.prefs.sfxEnabled) {
+      if (this._rainGain && this._sfxCtx) this._rainGain.gain.setTargetAtTime(0, this._sfxCtx.currentTime, 0.25);
+      if (this._waterGain && this._sfxCtx) this._waterGain.gain.setTargetAtTime(0, this._sfxCtx.currentTime, 0.25);
+      return;
+    }
+    const isRain = weatherId === 'gerimis' || weatherId === 'hujan_deras';
+    if (!isRain && !nearWater && !this._rainNode) return;
+    if (!this._ensureAmbientNodes() || !this._sfxCtx) return;
+
+    const now = this._sfxCtx.currentTime;
+    const volScale = Math.max(0.05, Math.min(1, this.prefs.sfxVolume));
+    const rainBase = weatherId === 'hujan_deras' ? 0.14 : (weatherId === 'gerimis' ? 0.065 : 0);
+    const rainTarget = rainBase * (isExterior ? 1.0 : 0.24) * volScale;
+    const rainCutoff = isExterior ? (weatherId === 'hujan_deras' ? 1450 : 1050) : 420;
+    this._rainFilter.frequency.setTargetAtTime(rainCutoff, now, 0.3);
+    this._rainGain.gain.setTargetAtTime(rainTarget, now, 0.35);
+
+    const waterTarget = (isExterior && nearWater ? 0.055 : 0) * volScale;
+    this._waterGain.gain.setTargetAtTime(waterTarget, now, 0.4);
+  }
+
   stopAll() {
     this._fadeOutAndStop(this._currentAudio, 250);
     this._currentAudio = null;
     this._currentTrackId = null;
     this._pendingTrackId = null;
+    if (this._rainGain && this._sfxCtx) {
+      try { this._rainGain.gain.setTargetAtTime(0, this._sfxCtx.currentTime, 0.15); } catch (_) {}
+    }
+    if (this._waterGain && this._sfxCtx) {
+      try { this._waterGain.gain.setTargetAtTime(0, this._sfxCtx.currentTime, 0.15); } catch (_) {}
+    }
   }
 
   _cancelFade(audio) {

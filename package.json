@@ -1,6 +1,6 @@
 {
   "name": "life-journey-android",
-  "version": "26.0.0",
+  "version": "27.0.0",
   "description": "Life Journey — Versi Android Offline (Lanskap Fullscreen) berbasis Capacitor",
   "private": true,
   "scripts": {

@@ -175,6 +175,7 @@ export class NPCManager {
     if (!npc) return;
     if (npc.shadow && npc.shadow.destroy) npc.shadow.destroy();
     if (npc.body && npc.body.destroy) npc.body.destroy();
+    if (npc.umbrella && npc.umbrella.destroy) npc.umbrella.destroy();
     if (npc.label && npc.label.destroy) npc.label.destroy();
     if (npc.bubble && npc.bubble.destroy) npc.bubble.destroy();
     if (npc.promptBubble && npc.promptBubble.destroy) npc.promptBubble.destroy();
@@ -981,15 +982,50 @@ export class NPCManager {
     }
   }
 
+  _updateNpcUmbrella(npc, showUmbrella) {
+    if (!npc || npc.sleeping || !this._isExteriorMap()) {
+      if (npc?.umbrella) npc.umbrella.setVisible(false);
+      return;
+    }
+    if (!showUmbrella) {
+      if (npc.umbrella) npc.umbrella.setVisible(false);
+      return;
+    }
+    if (!npc.umbrella && this.scene?.add) {
+      const palette = [0x3B82F6, 0xEC4899, 0x10B981, 0xF59E0B, 0x8B5CF6, 0x0EA5E9];
+      const seedStr = String(npc.def?.id || '');
+      let hash = 0;
+      for (let i = 0; i < seedStr.length; i++) hash = (hash + seedStr.charCodeAt(i)) % palette.length;
+      const color = palette[hash];
+      const g = this.scene.add.graphics();
+      g.fillStyle(0x4A2C16, 1);
+      g.fillRect(-1, -18, 2, 19);
+      g.fillStyle(color, 0.96);
+      g.fillEllipse(0, -16, 30, 12);
+      g.fillStyle(0xFFFFFF, 0.28);
+      g.fillEllipse(-4, -19, 10, 4);
+      g.lineStyle(1.5, 0x1F2937, 0.72);
+      g.strokeEllipse(0, -16, 30, 12);
+      npc.umbrella = g;
+    }
+    if (npc.umbrella) {
+      npc.umbrella.setVisible(true);
+      npc.umbrella.setPosition(npc.x, npc.y - (npc.seatedBench ? 24 : 30));
+      npc.umbrella.setDepth(npc.y + 22);
+    }
+  }
+
   /**
    * Called every frame in World.update
    * @param {number} time
    * @param {object} player - PlayerController
    * @param {number} [delta=16]
+   * @param {object} [weather=null]
    */
-  update(time, player, delta = 16) {
+  update(time, player, delta = 16, weather = null) {
     if (!player) return;
     const dtMs = Math.min(Math.max(delta || 16, 0), 100);
+    const showUmbrella = Boolean(weather?.isRainy && this._isExteriorMap());
 
     if (this._sharedParentBedSprite && this._sharedParentBedSprite.active) {
       const sleepWave = 0.5 - 0.5 * Math.cos((time / 2400) * Math.PI * 2);
@@ -1012,6 +1048,8 @@ export class NPCManager {
       } else {
         this._updateNpcIdle(npc, time);
       }
+
+      this._updateNpcUmbrella(npc, showUmbrella);
 
       if (npc.decorative) continue;
       const dx = px - npc.x;

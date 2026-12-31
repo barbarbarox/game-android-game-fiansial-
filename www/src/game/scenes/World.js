@@ -498,16 +498,38 @@ export class World extends Phaser.Scene {
       this._lightingSystem.update(timeOfDay, safeDelta, time);
     }
     const curWeather = getWeatherForDate(stNow?.clock || {}, stNow?.seed || 77);
+    const isExtNow = this._mapManager?.currentLayout?.type === 'exterior'
+      || this._mapManager?.currentMapId === 'town_hub'
+      || this._mapManager?.currentMapId === 'kota_pusat'
+      || this._mapManager?.currentMapId === 'distrik_kampus';
     if (this._weatherSystem) {
-      const isExt = this._mapManager?.currentLayout?.type === 'exterior'
-        || this._mapManager?.currentMapId === 'town_hub'
-        || this._mapManager?.currentMapId === 'kota_pusat'
-        || this._mapManager?.currentMapId === 'distrik_kampus';
-      this._weatherSystem.update(curWeather, isExt, safeDelta, time);
+      this._weatherSystem.update(curWeather, isExtNow, safeDelta, time);
     }
     if (this._ambientLife) {
       const weatherId = curWeather?.id || 'cerah';
       this._ambientLife.update(timeOfDay, safeDelta, time, { clock: stNow?.clock || {}, weatherId });
+    }
+    // v27.0 Procedural Ambient Soundscape (rain patter & river/lake babble, throttled ~4Hz!)
+    if (time - (this._lastAmbAudioMs || 0) >= 250) {
+      this._lastAmbAudioMs = time;
+      const mId = this._mapManager?.currentMapId || '';
+      const px = this._player?.x || 0;
+      const py = this._player?.y || 0;
+      const nearWater = (mId === 'distrik_kampus' && py >= 1050 && py <= 1520)
+        || (mId === 'kota_pusat' && px <= 920 && py >= 1200)
+        || (mId === 'town_hub' && px >= 1250 && py >= 500 && py <= 950);
+      audioManager.updateAmbientSoundscape({ isExterior: isExtNow, weatherId: curWeather?.id || 'cerah', nearWater });
+    }
+    // v27.0 Gentle outdoor rain fatigue if player walks without Payung Lipat equipment
+    if (isExtNow && curWeather?.isRainy && this._player?.moving && !getEquipmentStatMultipliers(stNow?.equipment).rainProtected) {
+      this._rainDrainAccMs = (this._rainDrainAccMs || 0) + safeDelta;
+      if (this._rainDrainAccMs >= 55000) {
+        this._rainDrainAccMs = 0;
+        const curE = stNow?.energy || { current: 100, max: 100 };
+        const eRes = changeEnergy(curE, -1);
+        store?.setState({ energy: eRes.state });
+        emit(DOMAIN_EVENTS.ENERGY_CHANGED, eRes.state);
+      }
     }
 
     // Cached/lightweight overlay check (avoids 240 DOM tree querySelector scans per second!)
@@ -573,7 +595,7 @@ export class World extends Phaser.Scene {
         this._checkInteractables();
       }
       if (this._npcManager) {
-        this._npcManager.update(time, this._player, safeDelta);
+        this._npcManager.update(time, this._player, safeDelta, curWeather);
       }
       if (this._guidanceArrow && (time - (this._lastGuidanceMs || 0) >= 120)) {
         this._lastGuidanceMs = time;
