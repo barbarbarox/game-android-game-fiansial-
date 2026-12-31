@@ -181,11 +181,41 @@ export const NPC_REGISTRY = {
     id: 'npc_kak_nadia',
     name: 'Kak Nadia',
     role: 'Asisten Dosen & Senior',
-    location: 'Universitas · Pusat Kota',
+    location: 'Universitas Barox',
     portrait: 'assets/portraits/portrait_kak_nadia.webp',
     favorites: ['coklat_batang', 'jus_kotak', 'susu_kotak', 'mie_cup'],
     favReply: 'Yeay! {item} penyelamat lembur riset kampus nih! Makasih banyak ya, kamu peka banget deh!',
     normalReply: 'Wah makasih ya buat {item}-nya! Semangat terus kuliah dan nabungnya!'
+  },
+  npc_prof_darmawan: {
+    id: 'npc_prof_darmawan',
+    name: 'Prof. Darmawan',
+    role: 'Dosen Pembimbing & Ketua Jurusan',
+    location: 'Fakultas Sains · Universitas Barox',
+    portrait: 'assets/portraits/portrait_prof_darmawan.webp',
+    favorites: ['teh_kemasan', 'pisang', 'roti_isi', 'air_mineral'],
+    favReply: 'Wah, terima kasih banyak, {player}! {item} ini cocok sekali menemani saya memeriksa jurnal dan laporan skripsi sore ini.',
+    normalReply: 'Terima kasih atas {item}-nya, {player}. Perhatian dan sopan santun seperti ini sangat saya hargai.'
+  },
+  npc_alya: {
+    id: 'npc_alya',
+    name: 'Alya',
+    role: 'Ketua UKM & Mahasiswi Kampus',
+    location: 'Student Center · Universitas Barox',
+    portrait: 'assets/portraits/portrait_alya.webp',
+    favorites: ['coklat_batang', 'es_teh', 'jus_kotak', 'keripik'],
+    favReply: 'WAAAH! {item}!! Kamu tahu banget sih mood booster favorit aku buat rapat UKM! Makasih banyak, {player}!',
+    normalReply: 'Ih makasih banget buat {item}-nya, {player}! Asyik banget nih buat ngemil bareng di Student Center!'
+  },
+  npc_pak_slamet: {
+    id: 'npc_pak_slamet',
+    name: 'Pak Slamet',
+    role: 'Satpam Gerbang Universitas Barox',
+    location: 'Pos Satpam · Universitas Barox',
+    portrait: 'assets/portraits/portrait_pak_slamet.webp',
+    favorites: ['gorengan', 'es_teh', 'teh_kemasan', 'bakso'],
+    favReply: 'Wahaha mantap betul, {player}! {item} pas banget buat temen jaga gerbang panas-panas gini. Terima kasih banyak ya, Nak!',
+    normalReply: 'Alhamdulillah terima kasih banyak ya, {player}, sudah repot bawain {item} ke pos Bapak!'
   }
 };
 
@@ -206,7 +236,10 @@ export function resolveCanonicalNpcId(npcId) {
     npc_penjaga_game: 'npc_operator_game',
     npc_ratna: 'npc_bu_ratna',
     npc_hendra: 'npc_pak_hendra',
-    npc_nadia: 'npc_kak_nadia'
+    npc_nadia: 'npc_kak_nadia',
+    npc_darmawan: 'npc_prof_darmawan',
+    npc_slamet: 'npc_pak_slamet',
+    npc_satpam_kampus: 'npc_pak_slamet'
   };
   return aliases[npcId] || npcId;
 }
@@ -561,12 +594,28 @@ export const FRIENDSHIP_PERKS = {
     stage5: { title: 'Bimbingan Riset Senior', desc: '+1 Kecerdasan ekstra pada setiap sesi kuliah di Universitas Barox!' },
     stage7: { title: 'Asisten Riset Andalan', statGains: { kecerdasan: 3, komunikasi: 2 }, desc: 'Bonus permanen +3 Kecerdasan & +2 Komunikasi.' },
     stage10: { title: 'Rekan Akademik Sejati', statGains: { kecerdasan: 5, komunikasi: 3, finansial: 2 }, desc: 'Bonus puncak +5 Kecerdasan, +3 Komunikasi & +2 Finansial.' }
+  },
+  npc_prof_darmawan: {
+    stage5: { title: 'Mahasiswa Bimbingan Emas', desc: '+1 Kecerdasan ekstra saat Praktikum Lab & Riset Perpustakaan Universitas Barox!' },
+    stage7: { title: 'Kepercayaan Akademik Penuh', statGains: { kecerdasan: 3, finansial: 2 }, desc: 'Bonus permanen +3 Kecerdasan & +2 Finansial.' },
+    stage10: { title: 'Cendekiawan Muda Barox', statGains: { kecerdasan: 5, komunikasi: 3, finansial: 2 }, desc: 'Bonus puncak +5 Kecerdasan, +3 Komunikasi & +2 Finansial.' }
+  },
+  npc_alya: {
+    stage5: { title: 'Sahabat Inti UKM Barox', desc: 'Diskon 10% di Kantin & Koperasi Mahasiswa plus +1 Kerja Tim saat aktivitas UKM!' },
+    stage7: { title: 'Duet Penggerak Kampus', statGains: { komunikasi: 3, kerjaTim: 2 }, desc: 'Diskon Kantin Kampus 15% + bonus permanen +3 Komunikasi & +2 Kerja Tim!' },
+    stage10: { title: 'Bintang Universitas Barox', statGains: { komunikasi: 4, kerjaTim: 4, penampilan: 2 }, desc: 'Bonus puncak +4 Komunikasi, +4 Kerja Tim & +2 Penampilan.' }
+  },
+  npc_pak_slamet: {
+    stage5: { title: 'Kartu Akses Prioritas Barox', desc: 'Hemat 10% ongkos jajan & bonus +2 Penampilan/Semangat pagi saat lewat gerbang kampus!' },
+    stage7: { title: 'Anak Emas Pos Satpam', statGains: { kekuatan: 2, komunikasi: 3 }, desc: 'Bonus permanen +2 Kekuatan & +3 Komunikasi.' },
+    stage10: { title: 'Sahabat Sejati Gerbang Barox', statGains: { kekuatan: 3, komunikasi: 4, kerjaTim: 3 }, desc: 'Bonus puncak +3 Kekuatan, +4 Komunikasi & +3 Kerja Tim.' }
   }
 };
 
 const SHOP_VENDOR_NPC_MAP = {
   kantin_sekolah: 'npc_sri',
   kantin: 'npc_sri',
+  kantin_kampus: 'npc_alya',
   minimarket: 'npc_kasir_mini',
   toko_kosmetik: 'npc_mbak_maya',
   kosmetik: 'npc_mbak_maya',

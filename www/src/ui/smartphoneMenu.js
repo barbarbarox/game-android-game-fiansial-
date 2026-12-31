@@ -1879,6 +1879,18 @@ export function openSmartphoneMenu(container, store, options = {}) {
     }
     cCard.appendChild(enrollBtn);
 
+    // Quick button to open full Portal Akademik Universitas Barox (SKS / IPK / UTS-UAS / UKM / Skripsi / Wisuda)
+    const portalBtn = document.createElement('button');
+    portalBtn.type = 'button';
+    portalBtn.className = 'ph-btn-sm secondary';
+    portalBtn.style.marginTop = '5px';
+    portalBtn.textContent = '🎓 Portal Akademik (SKS, IPK, UKM & Wisuda)';
+    portalBtn.addEventListener('click', () => {
+      closeSmartphoneMenu();
+      document.dispatchEvent(new CustomEvent('lj:openPanel', { detail: { panel: 'academics' } }));
+    });
+    cCard.appendChild(portalBtn);
+
     // 1-tap Overdue UKT Payment Button (v14.0)
     if (career.tuitionOverdue && curCollegeTier && curCollegeTier.monthlyTuition > 0) {
       const payUktBtn = document.createElement('button');

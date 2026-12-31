@@ -1,0 +1,93 @@
+{
+  "id": "heart_prof_s5",
+  "number": "Side-Story · Prof. Darmawan ♥5",
+  "title": "Surat Lama di Laci Laboratorium Prof. Darmawan",
+  "bgm": "story_emotional",
+  "completionRewards": {
+    "stats": {
+      "kecerdasan": 5,
+      "finansial": 3
+    },
+    "affinity": {
+      "npc_prof_darmawan": 25
+    },
+    "flag": {
+      "key": "prof_heart5_done",
+      "value": true
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "image": "assets/stories/intro_kampus_{gender}.webp",
+      "camera": "zoom_in_slow",
+      "speaker": "Prof. Darmawan",
+      "speakerType": "npc",
+      "text": "Terima kasih sudah menemani saya membereskan arsip lab sore ini, {player}. Lihat amplop lusuh ini—ini surat penolakan beasiswa pertama saya tiga puluh tahun lalu."
+    },
+    {
+      "id": "b2",
+      "image": "assets/stories/intro_kampus_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Wah… saya nggak nyangka Prof. Darmawan pernah gagal beasiswa juga. Apa yang bikin Prof tetap bertahan waktu itu?"
+    },
+    {
+      "id": "b3",
+      "image": "assets/stories/ending_sarjana_{gender}.webp",
+      "camera": "pan_left",
+      "speaker": "Prof. Darmawan",
+      "speakerType": "npc",
+      "text": "Saya sempat hampir berhenti kuliah untuk langsung kerja tetap. Namun ayah saya mengingatkan: satu pintu tertutup bukan berarti jalan berakhir. Saya lalu mencatat setiap pengeluaran, kerja paruh waktu di perpustakaan, dan belajar lebih terstruktur sampai akhirnya lulus dengan predikat terbaik."
+    },
+    {
+      "id": "b4",
+      "image": "assets/stories/ending_sarjana_{gender}.webp",
+      "speaker": "Prof. Darmawan",
+      "speakerType": "npc",
+      "text": "Kalau kelak kamu berada di titik ragu saat menyusun riset atau mengatur biaya hidup, prinsip mana yang ingin kamu pegang?",
+      "choices": [
+        {
+          "text": "Jadikan kegagalan sebagai data evaluasi, perbaiki metode belajar & tetap disiplin menabung",
+          "effects": {
+            "stats": {
+              "kecerdasan": 3,
+              "finansial": 3
+            },
+            "affinity": {
+              "npc_prof_darmawan": 20
+            }
+          },
+          "reply": {
+            "speaker": "Prof. Darmawan",
+            "text": "Tepat sekali! Pikiran ilmiah yang tenang dan perencanaan keuangan yang jujur adalah kombinasi paling tangguh di masa depan."
+          }
+        },
+        {
+          "text": "Berani meminta bimbingan mentor & saling menguatkan bersama rekan riset kampus",
+          "effects": {
+            "stats": {
+              "komunikasi": 3,
+              "kerjaTim": 3
+            },
+            "affinity": {
+              "npc_prof_darmawan": 20
+            }
+          },
+          "reply": {
+            "speaker": "Prof. Darmawan",
+            "text": "Kemandirian tidak berarti berjalan sendirian. Kerendahan hati untuk bertanya adalah ciri ilmuwan sejati."
+          }
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "image": "assets/stories/intro_kampus_{gender}.webp",
+      "camera": "zoom_out_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Prof. Darmawan tersenyum bangga dan menyimpan kembali surat itu. Sejak hari ini, setiap sesi praktikum lab dan riset perpustakaanmu mendapat bimbingan ekstra (+1 Kecerdasan)!"
+    }
+  ]
+}

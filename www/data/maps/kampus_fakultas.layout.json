@@ -1,0 +1,121 @@
+{
+  "version": 2,
+  "id": "kampus_fakultas",
+  "displayName": "Fakultas Sains & Teknologi Universitas Barox",
+  "type": "interior",
+  "world": {
+    "widthTiles": 24,
+    "heightTiles": 16,
+    "tileSize": 32,
+    "spawns": {
+      "default": { "x": 12, "y": 13 },
+      "from_hub": { "x": 12, "y": 13 }
+    }
+  },
+  "floors": [
+    { "type": "lantai_lab_kampus", "x": 2, "y": 2, "w": 11, "h": 13 },
+    { "type": "lantai_kampus", "x": 13, "y": 2, "w": 9, "h": 13 }
+  ],
+  "walls": [
+    { "x": 1, "y": 0, "w": 22, "h": 2, "role": "back_wall" },
+    { "x": 1, "y": 0, "w": 1, "h": 15 },
+    { "x": 22, "y": 0, "w": 1, "h": 15 },
+    { "x": 1, "y": 15, "w": 10, "h": 1 },
+    { "x": 13, "y": 15, "w": 10, "h": 1 }
+  ],
+  "doorways": [
+    { "id": "door_exit_fakultas", "type": "entrance", "orientation": "horizontal", "x": 11, "y": 15, "w": 2, "h": 1, "label": "Plaza" }
+  ],
+  "colliders": [
+    { "name": "batas_atas", "x": 0, "y": 0, "w": 24, "h": 2 },
+    { "name": "batas_kiri", "x": 0, "y": 0, "w": 2, "h": 16 },
+    { "name": "batas_kanan", "x": 22, "y": 0, "w": 2, "h": 16 },
+    { "name": "batas_bawah_kiri", "x": 0, "y": 15, "w": 11, "h": 1 },
+    { "name": "batas_bawah_kanan", "x": 13, "y": 15, "w": 11, "h": 1 }
+  ],
+  "furniture": [
+    { "id": "fak_win_1", "assetId": "furn_jendela_kantor", "label": "Jendela Lab Kiri", "class_": "wall_decor", "x": 2.8, "y": 0.18, "w": 3.0, "h": 1.65, "collidable": false },
+    { "id": "fak_papan", "assetId": "furn_papan_tulis", "label": "Papan Rumus & Praktikum", "class_": "wall_decor", "x": 6.4, "y": 0.22, "w": 4.2, "h": 1.55, "collidable": false },
+    { "id": "fak_proyektor", "assetId": "furn_proyektor_kampus", "label": "Layar Kuliah & Ujian", "class_": "wall_decor", "x": 13.8, "y": 0.18, "w": 4.6, "h": 1.68, "collidable": false },
+    { "id": "fak_win_2", "assetId": "furn_jendela_kantor", "label": "Jendela Fakultas Kanan", "class_": "wall_decor", "x": 18.8, "y": 0.18, "w": 2.8, "h": 1.65, "collidable": false },
+    { "id": "fak_server_1", "assetId": "furn_server_rak_lab", "label": "Server Komputasi 1", "x": 2.3, "y": 2.1, "w": 2.1, "h": 2.9, "collidable": true },
+    { "id": "fak_server_2", "assetId": "furn_server_rak_lab", "label": "Server Komputasi 2", "x": 4.6, "y": 2.1, "w": 2.1, "h": 2.9, "collidable": true },
+    { "id": "fak_lab_1", "assetId": "furn_meja_lab_sains", "label": "Meja Lab Sains 1", "x": 2.6, "y": 6.6, "w": 3.8, "h": 2.8, "collidable": true },
+    { "id": "fak_lab_2", "assetId": "furn_meja_lab_sains", "label": "Meja Lab Sains 2", "x": 7.6, "y": 6.6, "w": 3.8, "h": 2.8, "collidable": true },
+    { "id": "fak_podium", "assetId": "furn_podium_kuliah", "label": "Podium Dosen & Pengawas Ujian", "x": 15.2, "y": 2.3, "w": 2.0, "h": 2.4, "collidable": true },
+    { "id": "fak_piala", "assetId": "furn_rak_piala", "label": "Etalase Riset & Olimpiade", "x": 19.6, "y": 2.2, "w": 1.8, "h": 2.6, "collidable": true },
+    { "id": "fak_ujian_1", "assetId": "furn_meja_riset_laptop", "label": "Meja Ujian & Komputasi 1", "x": 13.8, "y": 6.6, "w": 3.2, "h": 2.8, "collidable": true },
+    { "id": "fak_ujian_2", "assetId": "furn_meja_riset_laptop", "label": "Meja Ujian & Komputasi 2", "x": 17.8, "y": 6.6, "w": 3.2, "h": 2.8, "collidable": true },
+    { "id": "fak_pc_asisten", "assetId": "furn_komputer_meja", "label": "Stasiun Asisten Lab", "x": 8.0, "y": 2.4, "w": 2.6, "h": 2.0, "collidable": true },
+    { "id": "fak_tanaman_1", "assetId": "furn_tanaman_kantor", "label": "Tanaman Lab Kiri", "x": 2.2, "y": 12.9, "w": 1.2, "h": 1.9, "collidable": true },
+    { "id": "fak_tanaman_2", "assetId": "furn_tanaman_kantor", "label": "Tanaman Fakultas Kanan", "x": 20.5, "y": 12.9, "w": 1.2, "h": 1.9, "collidable": true },
+    { "id": "fak_dispenser", "assetId": "furn_dispenser_galon", "label": "Dispenser Fakultas", "x": 19.4, "y": 11.2, "w": 1.1, "h": 1.9, "collidable": true },
+    { "id": "fak_sampah", "assetId": "furn_tempat_sampah", "label": "Tempat Sampah Lab", "x": 8.6, "y": 13.5, "w": 1.0, "h": 1.1, "collidable": true },
+    { "id": "fak_keset", "assetId": "furn_keset_dapur", "label": "Keset Fakultas Sains", "class_": "floor_decal", "x": 11.0, "y": 13.8, "w": 2.0, "h": 1.0, "collidable": false }
+  ],
+  "interactables": [
+    {
+      "id": "int_fakultas_praktikum",
+      "type": "activity",
+      "activityId": "praktikum_lab",
+      "x": 2.8,
+      "y": 9.2,
+      "w": 4.2,
+      "h": 1.8,
+      "prompt": "Tekan [E] Praktikum Lab Sains & Komputasi (+6 🧠 Kecerdasan, +3 🤝 Kerja Tim · +4 SKS)"
+    },
+    {
+      "id": "int_fakultas_ujian",
+      "type": "academic_exam",
+      "action": "open_exam_panel",
+      "x": 14.0,
+      "y": 9.2,
+      "w": 4.2,
+      "h": 1.8,
+      "prompt": "Tekan [E] Meja Ujian Semester (UTS / UAS) & Kartu Hasil Studi (IPK)"
+    },
+    {
+      "id": "int_fakultas_asisten",
+      "type": "campus_lab_assistant",
+      "action": "work_asisten_lab",
+      "x": 7.8,
+      "y": 4.2,
+      "w": 3.2,
+      "h": 1.6,
+      "prompt": "Tekan [E] Shift Asisten Lab Fakultas Sains (Rp95.000/shift)"
+    },
+    {
+      "id": "int_exit_fakultas",
+      "type": "exit",
+      "targetMap": "distrik_kampus",
+      "targetSpawn": "from_fakultas",
+      "x": 11,
+      "y": 14,
+      "w": 2,
+      "h": 1,
+      "prompt": "Tekan [E] Keluar ke Plaza Universitas Barox"
+    }
+  ],
+  "npcs": [],
+  "interiorTheme": {
+    "brightInterior": true,
+    "voidColor": "#25303C",
+    "wallCrown": "#3B658E",
+    "wallUpper": "#F4F8FC",
+    "wallStripe": "#3A86C8",
+    "wallLower": "#D5E2EE",
+    "wallBase": "#39526B",
+    "wallSide": "#A9BDD2"
+  },
+  "indoorLights": [
+    { "x": 6.5, "y": 5.5, "radius": 240, "color": "#EEF7FF", "intensity": 0.16 },
+    { "x": 17.0, "y": 5.5, "radius": 240, "color": "#FFF9EC", "intensity": 0.16 },
+    { "x": 12.0, "y": 11.5, "radius": 230, "color": "#F5FAFF", "intensity": 0.14 }
+  ],
+  "floorDetails": [
+    { "kind": "sunbeam", "x": 3.0, "y": 2.0, "w": 3.0, "h": 4.5, "color": "#EBF7FF", "alpha": 0.24, "slantTiles": 0.9 },
+    { "kind": "sunbeam", "x": 18.4, "y": 2.0, "w": 3.0, "h": 4.5, "color": "#FFFBE4", "alpha": 0.24, "slantTiles": 0.9 },
+    { "kind": "text", "x": 7.0, "y": 11.6, "label": "LAB SAINS & KOMPUTASI", "fontSize": 8, "color": "#2E5880", "stroke": "#F2F8FF", "strokeThickness": 2 },
+    { "kind": "text", "x": 17.4, "y": 11.6, "label": "RUANG UJIAN UTS / UAS", "fontSize": 8, "color": "#6E4C30", "stroke": "#FAF5EB", "strokeThickness": 2 }
+  ]
+}

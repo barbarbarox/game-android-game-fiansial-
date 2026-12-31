@@ -1,0 +1,129 @@
+{
+  "version": 2,
+  "id": "kampus_perpus",
+  "displayName": "Perpustakaan Pusat Universitas Barox",
+  "type": "interior",
+  "world": {
+    "widthTiles": 24,
+    "heightTiles": 16,
+    "tileSize": 32,
+    "spawns": {
+      "default": { "x": 12, "y": 13 },
+      "from_hub": { "x": 12, "y": 13 }
+    }
+  },
+  "floors": [
+    { "type": "lantai_perpus_kampus", "x": 2, "y": 2, "w": 20, "h": 13 },
+    { "type": "lantai_karpet_perpus", "x": 6, "y": 6, "w": 12, "h": 6 }
+  ],
+  "walls": [
+    { "x": 1, "y": 0, "w": 22, "h": 2, "role": "back_wall" },
+    { "x": 1, "y": 0, "w": 1, "h": 15 },
+    { "x": 22, "y": 0, "w": 1, "h": 15 },
+    { "x": 1, "y": 15, "w": 10, "h": 1 },
+    { "x": 13, "y": 15, "w": 10, "h": 1 }
+  ],
+  "doorways": [
+    { "id": "door_exit_perpus", "type": "entrance", "orientation": "horizontal", "x": 11, "y": 15, "w": 2, "h": 1, "label": "Plaza" }
+  ],
+  "colliders": [
+    { "name": "batas_atas", "x": 0, "y": 0, "w": 24, "h": 2 },
+    { "name": "batas_kiri", "x": 0, "y": 0, "w": 2, "h": 16 },
+    { "name": "batas_kanan", "x": 22, "y": 0, "w": 2, "h": 16 },
+    { "name": "batas_bawah_kiri", "x": 0, "y": 15, "w": 11, "h": 1 },
+    { "name": "batas_bawah_kanan", "x": 13, "y": 15, "w": 11, "h": 1 }
+  ],
+  "furniture": [
+    { "id": "prp_win_1", "assetId": "furn_jendela_kantor", "label": "Jendela Perpustakaan 1", "class_": "wall_decor", "x": 3.0, "y": 0.18, "w": 3.0, "h": 1.65, "collidable": false },
+    { "id": "prp_win_2", "assetId": "furn_jendela_kantor", "label": "Jendela Perpustakaan 2", "class_": "wall_decor", "x": 10.5, "y": 0.18, "w": 3.0, "h": 1.65, "collidable": false },
+    { "id": "prp_win_3", "assetId": "furn_jendela_kantor", "label": "Jendela Perpustakaan 3", "class_": "wall_decor", "x": 18.0, "y": 0.18, "w": 3.0, "h": 1.65, "collidable": false },
+    { "id": "prp_jam", "assetId": "furn_jam_dinding", "label": "Jam Perpustakaan", "class_": "wall_decor", "x": 7.8, "y": 0.4, "w": 1.1, "h": 1.1, "collidable": false },
+    { "id": "prp_info", "assetId": "furn_papan_pengumuman", "label": "Papan Katalog & Skripsi", "class_": "wall_decor", "x": 14.5, "y": 0.25, "w": 2.6, "h": 1.4, "collidable": false },
+    { "id": "prp_rak_1", "assetId": "furn_rak_buku_tinggi_kampus", "label": "Rak Ekonomi & Bisnis", "x": 2.3, "y": 2.0, "w": 2.6, "h": 3.2, "collidable": true },
+    { "id": "prp_rak_2", "assetId": "furn_rak_buku_tinggi_kampus", "label": "Rak Sains & Teknologi", "x": 5.3, "y": 2.0, "w": 2.6, "h": 3.2, "collidable": true },
+    { "id": "prp_rak_3", "assetId": "furn_rak_buku_tinggi_kampus", "label": "Rak Jurnal Internasional", "x": 16.1, "y": 2.0, "w": 2.6, "h": 3.2, "collidable": true },
+    { "id": "prp_rak_4", "assetId": "furn_rak_buku_tinggi_kampus", "label": "Rak Arsip Skripsi", "x": 19.1, "y": 2.0, "w": 2.6, "h": 3.2, "collidable": true },
+    { "id": "prp_counter", "assetId": "furn_counter_pustakawan", "label": "Meja Layanan Pustakawan", "x": 9.8, "y": 2.4, "w": 4.4, "h": 2.0, "collidable": true },
+    { "id": "prp_laptop_1", "assetId": "furn_meja_riset_laptop", "label": "Meja Riset & Skripsi 1", "x": 6.4, "y": 6.4, "w": 3.2, "h": 2.8, "collidable": true },
+    { "id": "prp_laptop_2", "assetId": "furn_meja_riset_laptop", "label": "Meja Riset & Skripsi 2", "x": 10.4, "y": 6.4, "w": 3.2, "h": 2.8, "collidable": true },
+    { "id": "prp_laptop_3", "assetId": "furn_meja_riset_laptop", "label": "Meja Riset & Skripsi 3", "x": 14.4, "y": 6.4, "w": 3.2, "h": 2.8, "collidable": true },
+    { "id": "prp_baca_l", "assetId": "furn_meja_baca", "label": "Meja Baca Tenang Kiri", "x": 2.8, "y": 10.2, "w": 3.2, "h": 1.8, "collidable": true },
+    { "id": "prp_kursi_l1", "assetId": "furn_kursi_baca", "label": "Kursi Baca 1", "x": 3.3, "y": 12.0, "w": 1.0, "h": 1.0, "collidable": false },
+    { "id": "prp_kursi_l2", "assetId": "furn_kursi_baca", "label": "Kursi Baca 2", "x": 4.6, "y": 12.0, "w": 1.0, "h": 1.0, "collidable": false },
+    { "id": "prp_baca_r", "assetId": "furn_meja_baca", "label": "Meja Baca Tenang Kanan", "x": 18.0, "y": 10.2, "w": 3.2, "h": 1.8, "collidable": true },
+    { "id": "prp_kursi_r1", "assetId": "furn_kursi_baca", "label": "Kursi Baca 3", "x": 18.5, "y": 12.0, "w": 1.0, "h": 1.0, "collidable": false },
+    { "id": "prp_kursi_r2", "assetId": "furn_kursi_baca", "label": "Kursi Baca 4", "x": 19.8, "y": 12.0, "w": 1.0, "h": 1.0, "collidable": false },
+    { "id": "prp_tanaman_1", "assetId": "furn_tanaman_kantor", "label": "Tanaman Sudut Kiri", "x": 2.2, "y": 12.9, "w": 1.2, "h": 1.9, "collidable": true },
+    { "id": "prp_tanaman_2", "assetId": "furn_tanaman_kantor", "label": "Tanaman Sudut Kanan", "x": 20.5, "y": 12.9, "w": 1.2, "h": 1.9, "collidable": true },
+    { "id": "prp_dispenser", "assetId": "furn_dispenser_galon", "label": "Dispenser Air Perpustakaan", "x": 2.4, "y": 6.4, "w": 1.1, "h": 1.9, "collidable": true },
+    { "id": "prp_sampah", "assetId": "furn_tempat_sampah", "label": "Tempat Sampah", "x": 8.6, "y": 13.5, "w": 1.0, "h": 1.1, "collidable": true },
+    { "id": "prp_keset", "assetId": "furn_keset_dapur", "label": "Keset Pintu Perpus", "class_": "floor_decal", "x": 11.0, "y": 13.8, "w": 2.0, "h": 1.0, "collidable": false }
+  ],
+  "interactables": [
+    {
+      "id": "int_perpus_riset",
+      "type": "activity",
+      "activityId": "riset_perpus",
+      "x": 2.6,
+      "y": 9.8,
+      "w": 3.8,
+      "h": 2.4,
+      "prompt": "Tekan [E] Belajar & Riset Referensi (+7 🧠 Kecerdasan · +2 SKS)"
+    },
+    {
+      "id": "int_perpus_skripsi",
+      "type": "academic_skripsi",
+      "action": "work_skripsi",
+      "x": 10.0,
+      "y": 8.4,
+      "w": 4.0,
+      "h": 2.0,
+      "prompt": "Tekan [E] Meja Riset Laptop & Penulisan Skripsi (Sem 7–8)"
+    },
+    {
+      "id": "int_perpus_asisten",
+      "type": "work_shift",
+      "action": "run_work_shift",
+      "x": 9.8,
+      "y": 4.2,
+      "w": 4.4,
+      "h": 1.5,
+      "prompt": "Tekan [E] Shift Asisten Perpustakaan / Portal Sambilan"
+    },
+    {
+      "id": "int_exit_perpus",
+      "type": "exit",
+      "targetMap": "distrik_kampus",
+      "targetSpawn": "from_perpus",
+      "x": 11,
+      "y": 14,
+      "w": 2,
+      "h": 1,
+      "prompt": "Tekan [E] Keluar ke Plaza Universitas Barox"
+    }
+  ],
+  "npcs": [],
+  "interiorTheme": {
+    "brightInterior": true,
+    "voidColor": "#2C251E",
+    "wallCrown": "#7A5230",
+    "wallUpper": "#FAF3E4",
+    "wallStripe": "#3A7D5C",
+    "wallLower": "#DEC49E",
+    "wallBase": "#5F3E21",
+    "wallSide": "#C39E72"
+  },
+  "indoorLights": [
+    { "x": 6, "y": 5.5, "radius": 230, "color": "#FFF8E4", "intensity": 0.16 },
+    { "x": 12, "y": 7.5, "radius": 250, "color": "#FFF6DC", "intensity": 0.18 },
+    { "x": 18, "y": 5.5, "radius": 230, "color": "#FFF8E4", "intensity": 0.16 },
+    { "x": 12, "y": 12.5, "radius": 210, "color": "#FFF8E8", "intensity": 0.14 }
+  ],
+  "floorDetails": [
+    { "kind": "sunbeam", "x": 3.2, "y": 2.0, "w": 3.0, "h": 4.5, "color": "#FFFBE0", "alpha": 0.24, "slantTiles": 0.9 },
+    { "kind": "sunbeam", "x": 10.6, "y": 2.0, "w": 3.0, "h": 4.5, "color": "#FFFBE0", "alpha": 0.24, "slantTiles": 0.9 },
+    { "kind": "sunbeam", "x": 18.0, "y": 2.0, "w": 3.0, "h": 4.5, "color": "#FFFBE0", "alpha": 0.24, "slantTiles": 0.9 },
+    { "kind": "text", "x": 12.0, "y": 11.4, "label": "ZONA RISET LAPTOP & SKRIPSI", "fontSize": 8, "color": "#2C5E44", "stroke": "#EFF7F1", "strokeThickness": 2 },
+    { "kind": "text", "x": 4.4, "y": 13.5, "label": "RUANG BACA TENANG", "fontSize": 8, "color": "#6E4C30", "stroke": "#FAF3E4", "strokeThickness": 2 }
+  ]
+}

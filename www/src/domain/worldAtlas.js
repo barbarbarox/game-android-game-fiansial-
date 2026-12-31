@@ -407,49 +407,49 @@ export const WORLD_AREAS = {
         id: 'obj_kampus_fakultas',
         name: 'Fakultas Sains & Teknologi',
         short: 'Sains',
-        category: 'Gedung Kampus',
+        category: 'Kuliah & Ujian (Pasca-SMA)',
         color: '#0284C7',
-        decorative: true,
+        postSmaOnly: true,
         x: 10.5, y: 22.0,
-        hours: 'Pajangan Kampus',
-        access: 'Landmark',
-        desc: 'Gedung perkuliahan 3 lantai berpanel surya untuk Fakultas Sains & Teknologi di sayap barat laut Plaza Akademik.'
+        hours: '07:00 – 18:00 (Sen–Sab)',
+        access: 'Pasca-SMA',
+        desc: 'Ruang kuliah, Lab Sains & Komputasi, shift Asisten Lab (Rp95.000), serta Ruang Ujian UTS/UAS bersama Prof. Darmawan.'
       },
       {
         id: 'obj_kampus_perpus',
         name: 'Perpustakaan Pusat',
         short: 'Perpus',
-        category: 'Gedung Kampus',
+        category: 'Riset & Skripsi (Pasca-SMA)',
         color: '#10B981',
-        decorative: true,
+        postSmaOnly: true,
         x: 27.5, y: 22.0,
-        hours: 'Pajangan Kampus',
-        access: 'Landmark',
-        desc: 'Perpustakaan Pusat Universitas Barox 3 lantai bergaya bata hangat dengan rak sepeda & taman baca di depannya.'
+        hours: '07:00 – 20:00 (Sen–Sab)',
+        access: 'Pasca-SMA',
+        desc: 'Perpustakaan Pusat Universitas Barox: meja baca sunyi (bonus Kecerdasan tertinggi!), meja riset laptop, dan pengerjaan Skripsi Semester 7–8.'
       },
       {
         id: 'obj_kampus_kantin',
         name: 'Student Center & Kantin',
         short: 'Kantin',
-        category: 'Gedung Kampus',
+        category: 'UKM & Kantin (Pasca-SMA)',
         color: '#F59E0B',
-        decorative: true,
+        postSmaOnly: true,
         x: 68.5, y: 22.0,
-        hours: 'Pajangan Kampus',
-        access: 'Landmark',
-        desc: 'Student Center & Kantin Kampus dengan kanopi hijau-krem, dek makan kayu, dan mesin minuman otomatis.'
+        hours: '07:00 – 20:00',
+        access: 'Pasca-SMA',
+        desc: 'Student Center & Kantin Kampus bersama Alya! Beli makanan harga mahasiswa, nongkrong di lounge, dan gabung salah satu dari 3 UKM Kampus.'
       },
       {
         id: 'obj_kampus_auditorium',
         name: 'Auditorium Universitas Barox',
         short: 'Aula',
-        category: 'Gedung Kampus',
+        category: 'Seminar & Wisuda (Pasca-SMA)',
         color: '#8B5CF6',
-        decorative: true,
+        postSmaOnly: true,
         x: 85.5, y: 22.0,
-        hours: 'Pajangan Kampus',
-        access: 'Landmark',
-        desc: 'Gedung Auditorium berkubah kaca dan pilar klasik untuk seminar nasional, kegiatan seni mahasiswa, dan prosesi wisuda.'
+        hours: '08:00 – 21:00',
+        access: 'Pasca-SMA',
+        desc: 'Gedung Auditorium megah untuk Seminar Tamu mingguan dan panggung resmi Prosesi Wisuda Sarjana Universitas Barox!'
       }
     ]
   }
@@ -459,7 +459,7 @@ export const WORLD_AREAS = {
  * Determine which exterior area ('town_hub' | 'kota_pusat' | 'distrik_kampus') a given mapId belongs to.
  */
 export function resolveAreaForMap(mapId) {
-  if (mapId === 'distrik_kampus' || mapId === 'kampus') {
+  if (['distrik_kampus', 'kampus', 'kampus_perpus', 'kampus_kantin', 'kampus_fakultas', 'kampus_auditorium'].includes(mapId)) {
     return 'distrik_kampus';
   }
   if (['kota_pusat', 'kantor', 'hunian_kos', 'apartemen'].includes(mapId)) {

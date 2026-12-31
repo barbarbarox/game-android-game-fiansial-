@@ -89,6 +89,38 @@
       "postSmaOnly": true
     },
     {
+      "id": "kampus_perpus",
+      "displayName": "Perpustakaan Pusat Universitas Barox",
+      "type": "interior",
+      "file": "data/maps/kampus_perpus.layout.json",
+      "openingHoursId": "kampus_perpus",
+      "postSmaOnly": true
+    },
+    {
+      "id": "kampus_kantin",
+      "displayName": "Student Center & Kantin Universitas Barox",
+      "type": "interior",
+      "file": "data/maps/kampus_kantin.layout.json",
+      "openingHoursId": "kampus_kantin",
+      "postSmaOnly": true
+    },
+    {
+      "id": "kampus_fakultas",
+      "displayName": "Fakultas Sains & Teknologi Universitas Barox",
+      "type": "interior",
+      "file": "data/maps/kampus_fakultas.layout.json",
+      "openingHoursId": "kampus_fakultas",
+      "postSmaOnly": true
+    },
+    {
+      "id": "kampus_auditorium",
+      "displayName": "Auditorium Universitas Barox",
+      "type": "interior",
+      "file": "data/maps/kampus_auditorium.layout.json",
+      "openingHoursId": "kampus_auditorium",
+      "postSmaOnly": true
+    },
+    {
       "id": "kantor",
       "displayName": "Gedung Perkantoran Harmoni",
       "type": "interior",

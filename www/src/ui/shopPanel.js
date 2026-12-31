@@ -63,6 +63,15 @@ const VENDOR_PROFILES = {
     bought: 'Bensin sudah terisi mantap. Hati-hati di jalan ya!',
     noCash: 'Uang kasnya belum cukup untuk nominal ini bosku.',
     tankFull: 'Tangki motor sudah penuh 100%!'
+  },
+  kantin_kampus: {
+    name: 'Alya',
+    role: 'Koordinator Kantin & UKM',
+    portrait: 'assets/portraits/portrait_alya.webp',
+    greeting: 'Hai! Selamat datang di Kantin Universitas Barox! Harga ramah mahasiswa semua lho!',
+    bought: 'Sip, makasih sudah jajan di Student Center! Semangat kuliahnya ya!',
+    noCash: 'Yah, uang kasmu belum cukup buat menu ini nih.',
+    bagFull: 'Wah, ranselmu sudah penuh! Rapikan dulu yuk!'
   }
 };
 

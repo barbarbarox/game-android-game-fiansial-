@@ -13,6 +13,10 @@ export const INITIAL_AGE = 17;
 
 export const POST_SMA_GATED_MAPS = new Set([
   'kampus',
+  'kampus_perpus',
+  'kampus_kantin',
+  'kampus_fakultas',
+  'kampus_auditorium',
   'kantor',
   'hunian_kos',
   'apartemen'

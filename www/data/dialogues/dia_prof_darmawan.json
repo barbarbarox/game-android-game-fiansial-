@@ -1,0 +1,221 @@
+{
+  "id": "dia_prof_darmawan",
+  "npcId": "npc_prof_darmawan",
+  "npcName": "Prof. Darmawan",
+  "portrait": "assets/portraits/portrait_prof_darmawan.webp",
+  "contextNodes": [
+    {
+      "maps": ["distrik_kampus"],
+      "nodeId": "start_taman"
+    },
+    {
+      "maps": ["kampus_fakultas", "kampus_perpus", "kampus_auditorium", "kampus"],
+      "minAffinityStage": 5,
+      "nodeId": "start_close"
+    },
+    {
+      "maps": ["kampus_fakultas"],
+      "nodeId": "start_lab"
+    },
+    {
+      "maps": ["kampus_perpus"],
+      "nodeId": "start_perpus"
+    },
+    {
+      "maps": ["kampus_auditorium"],
+      "nodeId": "start_auditorium"
+    },
+    {
+      "maps": ["kampus", "kota_pusat"],
+      "lifeStage": "post_sma",
+      "nodeId": "start"
+    }
+  ],
+  "timeGreetings": {
+    "pagi": "Selamat pagi, {player}. Pikiran pagi hari itu paling jernih untuk meneliti hal baru.",
+    "siang": "Selamat siang, {player}. Sudah sempat makan siang di Student Center belum?",
+    "sore": "Selamat sore, {player}. Suasana kampus menjelang senja memang selalu menenangkan.",
+    "malam": "Selamat malam, {player}. Jangan lupa istirahat cukup supaya otak tetap tajam besok."
+  },
+  "variedChats": [
+    {
+      "text": "Banyak mahasiswa mengira nilai tinggi itu cuma soal menghafal semalam. Padahal yang paling menentukan justru kebiasaan hadir di lab, mencatat dengan jujur, dan berani bertanya ketika bingung.",
+      "expression": "thinking",
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Saya selalu senang melihat mahasiswa dari kampung halaman yang gigih merintis masa depan. Pengalaman hidup mandiri sering kali membuat cara berpikir mereka jauh lebih matang.",
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Kalau kamu sedang buntu memikirkan tugas akhir atau praktikum, cobalah berjalan sebentar menyeberangi jembatan taman sungai. Angin dan suara air sering memunculkan gagasan yang tak terduga.",
+      "expression": "happy",
+      "playerExpression": "happy"
+    }
+  ],
+  "nodes": {
+    "start": {
+      "id": "start",
+      "speaker": "npc",
+      "text": "Halo {player}. Ada hal seputar perkuliahan, praktikum, atau rencana skripsi yang ingin kita diskusikan hari ini?",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        { "text": "Buka Portal Akademik Universitas Barox (SKS, IPK, Ujian & Skripsi).", "badge": "Akademik", "next": null, "effects": [{ "type": "open_academic_modal" }] },
+        { "text": "Bagaimana tips menjaga IPK tinggi supaya beasiswa lancar, Prof?", "next": "tips_ipk", "effects": [{ "type": "add_affinity", "npcId": "npc_prof_darmawan", "points": 4 }] },
+        { "text": "Kapan sebaiknya mulai mempersiapkan topik skripsi?", "next": "skripsi_intro", "effects": [{ "type": "add_affinity", "npcId": "npc_prof_darmawan", "points": 4 }] },
+        { "text": "Pamit dulu, Prof. Terima kasih waktunya.", "next": "farewell" }
+      ]
+    },
+    "start_lab": {
+      "id": "start_lab",
+      "speaker": "npc",
+      "text": "Selamat datang di Fakultas Sains & Teknologi, {player}. Alat praktikum dan jadwal UTS maupun UAS sudah siap hari ini.",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "choices": [
+        { "text": "Saya mau cek jadwal UTS / UAS atau Portal Akademik, Prof.", "badge": "Ujian", "next": null, "effects": [{ "type": "open_academic_modal" }] },
+        { "text": "Kenapa praktikum lab itu penting banget buat mahasiswa?", "next": "lab_value", "effects": [{ "type": "add_affinity", "npcId": "npc_prof_darmawan", "points": 4 }] },
+        { "text": "Nanti saya mulai praktikumnya, Prof.", "next": "farewell" }
+      ]
+    },
+    "start_perpus": {
+      "id": "start_perpus",
+      "speaker": "npc",
+      "text": "Suasana Perpustakaan Pusat tenang sekali hari ini. Kalau sedang menyusun riset atau bimbingan skripsi, silakan duduk dan diskusikan di sini, {player}.",
+      "expression": "thinking",
+      "playerExpression": "happy",
+      "choices": [
+        { "text": "Cek progres Skripsi & riwayat KHS saya di Portal Akademik.", "badge": "Skripsi", "next": null, "effects": [{ "type": "open_academic_modal" }] },
+        { "text": "Ada saran memilih referensi buku yang terpercaya, Prof?", "next": "library_tips", "effects": [{ "type": "add_affinity", "npcId": "npc_prof_darmawan", "points": 4 }] },
+        { "text": "Saya lanjut baca dulu ya, Prof.", "next": "farewell" }
+      ]
+    },
+    "start_auditorium": {
+      "id": "start_auditorium",
+      "speaker": "npc",
+      "text": "Auditorium ini menyimpan banyak kenangan besar—mulai dari seminar tamu sampai prosesi Wisuda Sarjana. Suatu hari nanti giliran namamu yang dipanggil di panggung itu, {player}.",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "choices": [
+        { "text": "Lihat syarat Wisuda & status kelulusan saya.", "badge": "Wisuda", "next": null, "effects": [{ "type": "open_academic_modal" }] },
+        { "text": "Apa makna wisuda menurut Prof. Darmawan?", "next": "wisuda_meaning", "effects": [{ "type": "add_affinity", "npcId": "npc_prof_darmawan", "points": 5 }] },
+        { "text": "Aamiin, terima kasih doanya Prof!", "next": "farewell" }
+      ]
+    },
+    "start_taman": {
+      "id": "start_taman",
+      "speaker": "npc",
+      "text": "Sore yang sejuk di Taman Sungai Berbatu. Senang melihat mahasiswa menyempatkan diri menghirup udara segar di luar ruang kelas, {player}.",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        { "text": "Prof, apa cerita di balik berdirinya Universitas Barox?", "next": "campus_story", "effects": [{ "type": "add_affinity", "npcId": "npc_prof_darmawan", "points": 5 }] },
+        { "text": "Saya mau cek progres akademik saya sebentar, Prof.", "next": null, "effects": [{ "type": "open_academic_modal" }] },
+        { "text": "Saya lanjut jalan-jalan taman dulu ya, Prof.", "next": "farewell" }
+      ]
+    },
+    "start_close": {
+      "id": "start_close",
+      "speaker": "npc",
+      "text": "Ah, {player}, mahasiswa bimbingan andalan saya! Setiap sesi riset dan praktikum kamu sudah terlihat makin tajam. Ada yang bisa saya bantu hari ini?",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "choices": [
+        { "text": "Buka Portal Akademik (IPK, Ujian, Skripsi & Wisuda).", "badge": "Portal", "next": null, "effects": [{ "type": "open_academic_modal" }] },
+        { "text": "Minta saran menyeimbangkan kuliah dan keuangan mandiri.", "next": "mentor_balance", "effects": [{ "type": "add_affinity", "npcId": "npc_prof_darmawan", "points": 5 }] },
+        { "text": "Kenapa Prof masih semangat mengajar sampai sekarang?", "next": "teacher_passion", "effects": [{ "type": "add_affinity", "npcId": "npc_prof_darmawan", "points": 5 }] },
+        { "text": "Terima kasih atas bimbingannya selalu, Prof!", "next": "farewell" }
+      ]
+    },
+    "tips_ipk": {
+      "id": "tips_ipk",
+      "speaker": "npc",
+      "text": "Kuncinya ada tiga: disiplin memenuhi SKS lewat kuliah dan praktikum, aktif riset di perpustakaan sebelum ujian, serta jangan lupa ikut satu UKM agar pikiran tetap seimbang. Jika IPK menembus angka memuaskan, kampus otomatis membuka jalur beasiswa prestasi.",
+      "expression": "thinking",
+      "playerExpression": "happy",
+      "next": "tips_ipk_2"
+    },
+    "tips_ipk_2": {
+      "id": "tips_ipk_2",
+      "speaker": "npc",
+      "text": "Beasiswa itu bukan sekadar kebanggaan di atas kertas—bebas biaya UKT berarti ruang tabungan dan kemandirianmu melonjak jauh lebih cepat.",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "next": null
+    },
+    "skripsi_intro": {
+      "id": "skripsi_intro",
+      "speaker": "npc",
+      "text": "Di Universitas Barox, pengerjaan skripsi resmi dibuka sejak semester tujuh. Tapi kebiasaan mencatat masalah nyata di sekitarmu sudah bisa dimulai dari sekarang.",
+      "expression": "thinking",
+      "playerExpression": "happy",
+      "next": "skripsi_detail"
+    },
+    "skripsi_detail": {
+      "id": "skripsi_detail",
+      "speaker": "npc",
+      "text": "Skripsi yang baik tidak harus rumit—yang penting jujur, berbasis data, dan membawa manfaat nyata bagi masyarakat.",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "next": null
+    },
+    "lab_value": {
+      "id": "lab_value",
+      "speaker": "npc",
+      "text": "Di kelas kita belajar teori, tetapi di laboratorium kita belajar bagaimana teori bekerja—dan kadang gagal—di dunia nyata. Itu melatih ketelitian dan kesabaran yang tak tergantikan.",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "next": null
+    },
+    "library_tips": {
+      "id": "library_tips",
+      "speaker": "npc",
+      "text": "Biasakan membandingkan minimal dua sumber berbeda dan menulis ringkasan dengan bahasamu sendiri. Itu cara paling efektif memahami konsep secara mendalam.",
+      "expression": "thinking",
+      "playerExpression": "happy",
+      "next": null
+    },
+    "wisuda_meaning": {
+      "id": "wisuda_meaning",
+      "speaker": "npc",
+      "text": "Wisuda bukanlah garis finis, {player}. Ia adalah bukti bahwa kamu sanggup menuntaskan komitmen jangka panjang. Setelah hari itu, seluruh pintu dunia kerja dan pengabdian terbuka lebar.",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "next": null
+    },
+    "campus_story": {
+      "id": "campus_story",
+      "speaker": "npc",
+      "text": "Universitas Barox dibangun di tepi sungai berbatu ini agar ilmu pengetahuan selalu berdampingan dengan ketenangan alam. Kami ingin lulusannya cerdas secara logika, sekaligus hangat hatinya.",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "next": null
+    },
+    "mentor_balance": {
+      "id": "mentor_balance",
+      "speaker": "npc",
+      "text": "Uang memang penting untuk hidup tenang, tapi jangan korbankan jam tidur demi mengejar lembur terus-menerus. Atur anggaran sederhana, sisihkan dana darurat, dan pertahankan prestasi agar biaya kuliah tetap ringan.",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "next": null
+    },
+    "teacher_passion": {
+      "id": "teacher_passion",
+      "speaker": "npc",
+      "text": "Tidak ada kebahagiaan yang lebih besar bagi seorang dosen selain melihat mahasiswanya berdiri tegak di panggung wisuda, lalu kembali membawa kabar baik tentang kehidupannya yang mandiri.",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "next": null
+    },
+    "farewell": {
+      "id": "farewell",
+      "speaker": "npc",
+      "text": "Silakan lanjutkan aktivitasmu, {player}. Pintu bimbingan saya selalu terbuka.",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "next": null
+    }
+  }
+}

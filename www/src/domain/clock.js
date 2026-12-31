@@ -120,6 +120,10 @@ export const DEFAULT_OPENING_HOURS = {
   gym: { openMinute: 6 * 60, closeMinute: 21 * 60, days: [1, 2, 3, 4, 5, 6, 7] },
   masjid: { openMinute: 4 * 60, closeMinute: 22 * 60, days: [1, 2, 3, 4, 5, 6, 7] },
   kampus: { openMinute: 7 * 60, closeMinute: 18 * 60, days: [1, 2, 3, 4, 5, 6] },
+  kampus_perpus: { openMinute: 7 * 60, closeMinute: 20 * 60, days: [1, 2, 3, 4, 5, 6] },
+  kampus_kantin: { openMinute: 7 * 60, closeMinute: 20 * 60, days: [1, 2, 3, 4, 5, 6, 7] },
+  kampus_fakultas: { openMinute: 7 * 60, closeMinute: 18 * 60, days: [1, 2, 3, 4, 5, 6] },
+  kampus_auditorium: { openMinute: 8 * 60, closeMinute: 21 * 60, days: [1, 2, 3, 4, 5, 6, 7] },
   kantor: { openMinute: 8 * 60, closeMinute: 18 * 60, days: [1, 2, 3, 4, 5] },
   hunian_kos: { openMinute: 0, closeMinute: 24 * 60, days: [1, 2, 3, 4, 5, 6, 7] },
   apartemen: { openMinute: 0, closeMinute: 24 * 60, days: [1, 2, 3, 4, 5, 6, 7] }

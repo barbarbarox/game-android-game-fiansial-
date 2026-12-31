@@ -1,0 +1,125 @@
+{
+  "version": 2,
+  "id": "kampus_kantin",
+  "displayName": "Student Center & Kantin Universitas Barox",
+  "type": "interior",
+  "world": {
+    "widthTiles": 24,
+    "heightTiles": 16,
+    "tileSize": 32,
+    "spawns": {
+      "default": { "x": 12, "y": 13 },
+      "from_hub": { "x": 12, "y": 13 }
+    }
+  },
+  "floors": [
+    { "type": "lantai_kantin_kampus", "x": 2, "y": 2, "w": 13, "h": 13 },
+    { "type": "lantai_lounge_kampus", "x": 15, "y": 2, "w": 7, "h": 13 }
+  ],
+  "walls": [
+    { "x": 1, "y": 0, "w": 22, "h": 2, "role": "back_wall" },
+    { "x": 1, "y": 0, "w": 1, "h": 15 },
+    { "x": 22, "y": 0, "w": 1, "h": 15 },
+    { "x": 1, "y": 15, "w": 10, "h": 1 },
+    { "x": 13, "y": 15, "w": 10, "h": 1 }
+  ],
+  "doorways": [
+    { "id": "door_exit_kantin", "type": "entrance", "orientation": "horizontal", "x": 11, "y": 15, "w": 2, "h": 1, "label": "Plaza" }
+  ],
+  "colliders": [
+    { "name": "batas_atas", "x": 0, "y": 0, "w": 24, "h": 2 },
+    { "name": "batas_kiri", "x": 0, "y": 0, "w": 2, "h": 16 },
+    { "name": "batas_kanan", "x": 22, "y": 0, "w": 2, "h": 16 },
+    { "name": "batas_bawah_kiri", "x": 0, "y": 15, "w": 11, "h": 1 },
+    { "name": "batas_bawah_kanan", "x": 13, "y": 15, "w": 11, "h": 1 }
+  ],
+  "furniture": [
+    { "id": "ktn_win_1", "assetId": "furn_jendela_kantor", "label": "Jendela Student Center 1", "class_": "wall_decor", "x": 2.8, "y": 0.18, "w": 3.0, "h": 1.65, "collidable": false },
+    { "id": "ktn_menu_sign", "assetId": "furn_papan_menu_kosong", "label": "Menu Harga Mahasiswa", "class_": "wall_decor", "x": 6.4, "y": 0.28, "w": 2.6, "h": 1.4, "collidable": false },
+    { "id": "ktn_win_2", "assetId": "furn_jendela_kantor", "label": "Jendela Student Center 2", "class_": "wall_decor", "x": 11.4, "y": 0.18, "w": 3.0, "h": 1.65, "collidable": false },
+    { "id": "ktn_win_3", "assetId": "furn_jendela_kantor", "label": "Jendela Lounge UKM", "class_": "wall_decor", "x": 17.5, "y": 0.18, "w": 3.2, "h": 1.65, "collidable": false },
+    { "id": "ktn_booth_1", "assetId": "furn_booth_kantin_kampus", "label": "Booth Kantin Mahasiswa", "x": 2.4, "y": 2.2, "w": 4.2, "h": 2.8, "collidable": true },
+    { "id": "ktn_kulkas", "assetId": "furn_kulkas_minuman", "label": "Kulkas Minuman Dingin", "x": 6.9, "y": 2.2, "w": 1.5, "h": 2.6, "collidable": true },
+    { "id": "ktn_kopi", "assetId": "furn_mesin_kopi_kantor", "label": "Sudut Kopi Mahasiswa", "x": 8.7, "y": 2.3, "w": 1.6, "h": 2.3, "collidable": true },
+    { "id": "ktn_koperasi", "assetId": "furn_koperasi_buku", "label": "Koperasi & Merch Universitas Barox", "x": 10.7, "y": 2.1, "w": 3.8, "h": 3.0, "collidable": true },
+    { "id": "ktn_papan_ukm", "assetId": "furn_papan_ukm_kampus", "label": "Papan Pendaftaran 3 UKM Kampus", "x": 16.4, "y": 2.1, "w": 3.6, "h": 3.0, "collidable": true },
+    { "id": "ktn_meja_1", "assetId": "furn_meja_kantin_panjang", "label": "Meja Makan Mahasiswa 1", "x": 3.2, "y": 7.6, "w": 4.2, "h": 1.8, "collidable": true },
+    { "id": "ktn_bku_1a", "assetId": "furn_bangku_kantin", "label": "Bangku 1A", "x": 3.5, "y": 9.5, "w": 1.6, "h": 0.9, "collidable": false },
+    { "id": "ktn_bku_1b", "assetId": "furn_bangku_kantin", "label": "Bangku 1B", "x": 5.5, "y": 9.5, "w": 1.6, "h": 0.9, "collidable": false },
+    { "id": "ktn_meja_2", "assetId": "furn_meja_kantin_panjang", "label": "Meja Makan Mahasiswa 2", "x": 9.0, "y": 7.6, "w": 4.2, "h": 1.8, "collidable": true },
+    { "id": "ktn_bku_2a", "assetId": "furn_bangku_kantin", "label": "Bangku 2A", "x": 9.3, "y": 9.5, "w": 1.6, "h": 0.9, "collidable": false },
+    { "id": "ktn_bku_2b", "assetId": "furn_bangku_kantin", "label": "Bangku 2B", "x": 11.3, "y": 9.5, "w": 1.6, "h": 0.9, "collidable": false },
+    { "id": "ktn_sofa_1", "assetId": "furn_sofa_lounge_kampus", "label": "Sofa Lounge Student Center", "x": 16.5, "y": 7.4, "w": 4.4, "h": 3.4, "collidable": true },
+    { "id": "ktn_dispenser", "assetId": "furn_dispenser_galon", "label": "Dispenser Air Gratis", "x": 2.3, "y": 11.2, "w": 1.1, "h": 1.9, "collidable": true },
+    { "id": "ktn_wastafel", "assetId": "furn_wastafel_cuci_tangan", "label": "Wastafel Cuci Tangan", "x": 3.8, "y": 12.6, "w": 1.6, "h": 1.8, "collidable": true },
+    { "id": "ktn_tanaman_1", "assetId": "furn_tanaman_kantor", "label": "Tanaman Student Center 1", "x": 15.2, "y": 12.8, "w": 1.2, "h": 1.9, "collidable": true },
+    { "id": "ktn_tanaman_2", "assetId": "furn_tanaman_kantor", "label": "Tanaman Student Center 2", "x": 20.5, "y": 12.8, "w": 1.2, "h": 1.9, "collidable": true },
+    { "id": "ktn_sampah", "assetId": "furn_tempat_sampah", "label": "Tempat Sampah Kantin", "x": 8.6, "y": 13.5, "w": 1.0, "h": 1.1, "collidable": true },
+    { "id": "ktn_keset", "assetId": "furn_keset_dapur", "label": "Keset Student Center", "class_": "floor_decal", "x": 11.0, "y": 13.8, "w": 2.0, "h": 1.0, "collidable": false }
+  ],
+  "interactables": [
+    {
+      "id": "int_kantin_kampus_shop",
+      "type": "shop",
+      "shopId": "kantin_kampus",
+      "x": 2.4,
+      "y": 4.8,
+      "w": 4.5,
+      "h": 1.6,
+      "prompt": "Tekan [E] Beli Makanan & Minuman di Kantin Mahasiswa"
+    },
+    {
+      "id": "int_papan_ukm",
+      "type": "campus_ukm",
+      "action": "open_ukm_panel",
+      "x": 16.0,
+      "y": 4.9,
+      "w": 4.4,
+      "h": 1.6,
+      "prompt": "Tekan [E] Papan Pendaftaran & Kegiatan 3 UKM Kampus"
+    },
+    {
+      "id": "int_lounge_diskusi",
+      "type": "activity",
+      "activityId": "nongkrong_mahasiswa",
+      "x": 16.2,
+      "y": 10.6,
+      "w": 4.6,
+      "h": 1.8,
+      "prompt": "Tekan [E] Diskusi & Nongkrong Mahasiswa (+3 🗣️ Komunikasi, +3 🤝 Kerja Tim)"
+    },
+    {
+      "id": "int_exit_kantin",
+      "type": "exit",
+      "targetMap": "distrik_kampus",
+      "targetSpawn": "from_kantin",
+      "x": 11,
+      "y": 14,
+      "w": 2,
+      "h": 1,
+      "prompt": "Tekan [E] Keluar ke Plaza Universitas Barox"
+    }
+  ],
+  "npcs": [],
+  "interiorTheme": {
+    "brightInterior": true,
+    "voidColor": "#2D2620",
+    "wallCrown": "#8F5A32",
+    "wallUpper": "#FFF6E8",
+    "wallStripe": "#E28B44",
+    "wallLower": "#E8CEAA",
+    "wallBase": "#6C4324",
+    "wallSide": "#C9A173"
+  },
+  "indoorLights": [
+    { "x": 6, "y": 5.5, "radius": 240, "color": "#FFF6DC", "intensity": 0.16 },
+    { "x": 12, "y": 8.0, "radius": 230, "color": "#FFF7E2", "intensity": 0.15 },
+    { "x": 18.5, "y": 6.5, "radius": 240, "color": "#F0FFF6", "intensity": 0.15 }
+  ],
+  "floorDetails": [
+    { "kind": "sunbeam", "x": 3.0, "y": 2.0, "w": 3.0, "h": 4.4, "color": "#FFFBE0", "alpha": 0.24, "slantTiles": 0.9 },
+    { "kind": "sunbeam", "x": 17.6, "y": 2.0, "w": 3.2, "h": 4.6, "color": "#F2FFF6", "alpha": 0.22, "slantTiles": 0.9 },
+    { "kind": "text", "x": 8.0, "y": 11.4, "label": "KANTIN & KOPERASI MAHASISWA", "fontSize": 8, "color": "#7C4C24", "stroke": "#FFF6E8", "strokeThickness": 2 },
+    { "kind": "text", "x": 18.5, "y": 13.0, "label": "LOUNGE UKM KAMPUS", "fontSize": 8, "color": "#266149", "stroke": "#ECFAF2", "strokeThickness": 2 }
+  ]
+}

@@ -193,6 +193,22 @@
     "minutesPerRefuel": 10,
     "ledgerCategory": "Beban Transportasi"
    }
+  },
+  {
+   "id": "kantin_kampus",
+   "label": "Kantin & Koperasi Universitas Barox",
+   "map": "kampus_kantin",
+   "hoursRef": "kampus_kantin",
+   "vendorNpcHints": [
+    "alya",
+    "mahasiswa"
+   ],
+   "modes": [
+    "makan_di_tempat",
+    "bungkus"
+   ],
+   "sellAt": "kantin_kampus",
+   "minConsumables": 6
   }
  ]
 }

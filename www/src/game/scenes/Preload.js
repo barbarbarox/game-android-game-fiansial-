@@ -55,6 +55,10 @@ export class Preload extends Phaser.Scene {
     this.load.json('layout_hunian_kos', 'data/maps/hunian_kos.layout.json');
     this.load.json('layout_apartemen', 'data/maps/apartemen.layout.json');
     this.load.json('layout_kampus', 'data/maps/kampus.layout.json');
+    this.load.json('layout_kampus_perpus', 'data/maps/kampus_perpus.layout.json');
+    this.load.json('layout_kampus_kantin', 'data/maps/kampus_kantin.layout.json');
+    this.load.json('layout_kampus_fakultas', 'data/maps/kampus_fakultas.layout.json');
+    this.load.json('layout_kampus_auditorium', 'data/maps/kampus_auditorium.layout.json');
     this.load.json('layout_kantor', 'data/maps/kantor.layout.json');
     this.load.json('credits', 'assets/credits.json');
     this.load.json('palette', 'assets/palette.json');
@@ -449,6 +453,19 @@ export class Preload extends Phaser.Scene {
       ['furn_papan_aturan_kos', 'assets/furniture/hunian/furn_papan_aturan_kos.png'],
       ['furn_podium_kuliah', 'assets/furniture/kampus/furn_podium_kuliah.png'],
       ['furn_proyektor_kampus', 'assets/furniture/kampus/furn_proyektor_kampus.png'],
+      // v24.0 Universitas Barox Expanded Interiors (Perpus, Kantin, Fakultas & Auditorium)
+      ['furn_rak_buku_tinggi_kampus', 'assets/furniture/kampus/furn_rak_buku_tinggi_kampus.png'],
+      ['furn_meja_riset_laptop', 'assets/furniture/kampus/furn_meja_riset_laptop.png'],
+      ['furn_meja_lab_sains', 'assets/furniture/kampus/furn_meja_lab_sains.png'],
+      ['furn_server_rak_lab', 'assets/furniture/kampus/furn_server_rak_lab.png'],
+      ['furn_booth_kantin_kampus', 'assets/furniture/kampus/furn_booth_kantin_kampus.png'],
+      ['furn_papan_ukm_kampus', 'assets/furniture/kampus/furn_papan_ukm_kampus.png'],
+      ['furn_sofa_lounge_kampus', 'assets/furniture/kampus/furn_sofa_lounge_kampus.png'],
+      ['furn_koperasi_buku', 'assets/furniture/kampus/furn_koperasi_buku.png'],
+      ['furn_panggung_auditorium', 'assets/furniture/kampus/furn_panggung_auditorium.png'],
+      ['furn_kursi_auditorium_row', 'assets/furniture/kampus/furn_kursi_auditorium_row.png'],
+      ['furn_layar_auditorium', 'assets/furniture/kampus/furn_layar_auditorium.png'],
+      ['furn_spanduk_wisuda', 'assets/furniture/kampus/furn_spanduk_wisuda.png'],
       ['furn_meja_kantor_pc', 'assets/furniture/kantor/furn_meja_kantor_pc.png'],
       ['furn_jendela_kantor', 'assets/furniture/kantor/furn_jendela_kantor.png'],
       ['furn_rak_arsip_kantor', 'assets/furniture/kantor/furn_rak_arsip_kantor.png'],
@@ -535,8 +552,17 @@ export class Preload extends Phaser.Scene {
     this.load.spritesheet('npc_warga_musisi_indie', 'assets/npcs/npc_warga_musisi_indie.png', npcChibiCfg);
     this.load.spritesheet('npc_warga_wanita_karier', 'assets/npcs/npc_warga_wanita_karier.png', npcChibiCfg);
     this.load.spritesheet('npc_satpam_kampus', 'assets/npcs/npc_satpam_kampus.png', npcChibiCfg);
+    // v24.0 Universitas Barox Interactive NPCs (Prof. Darmawan, Alya Pink Hair & 6 Colorful/Hijab Students!)
+    this.load.spritesheet('npc_prof_darmawan', 'assets/npcs/npc_prof_darmawan.png', npcChibiCfg);
+    this.load.spritesheet('npc_alya', 'assets/npcs/npc_alya.png', npcChibiCfg);
+    this.load.spritesheet('npc_mhs_blonde', 'assets/npcs/npc_mhs_blonde.png', npcChibiCfg);
+    this.load.spritesheet('npc_mhs_silver', 'assets/npcs/npc_mhs_silver.png', npcChibiCfg);
+    this.load.spritesheet('npc_mhs_hijab_mint', 'assets/npcs/npc_mhs_hijab_mint.png', npcChibiCfg);
+    this.load.spritesheet('npc_mhs_hijab_rose', 'assets/npcs/npc_mhs_hijab_rose.png', npcChibiCfg);
+    this.load.spritesheet('npc_mhs_redhead', 'assets/npcs/npc_mhs_redhead.png', npcChibiCfg);
+    this.load.spritesheet('npc_mhs_blueboy', 'assets/npcs/npc_mhs_blueboy.png', npcChibiCfg);
 
-    // v18.0 Companion NPC Action Sheets (4-direction Walk + 3-angle Sit — 480x64)
+    // v18.0/v24.0 Companion NPC Action Sheets (4-direction Walk + 3-angle Sit — 480x64)
     const npcActionKeys = [
       'npc_ibu', 'npc_ayah', 'npc_budi', 'npc_budi_v6', 'npc_siti',
       'npc_penjual_kantin', 'npc_kasir_minimarket', 'npc_penjaga_kosmetik',
@@ -549,7 +575,9 @@ export class Preload extends Phaser.Scene {
       'npc_warga_pekerja', 'npc_warga_pemuda_trendy', 'npc_warga_hijab_pastel',
       'npc_warga_anak_kampung', 'npc_warga_cewek_sporty', 'npc_warga_nenek',
       'npc_warga_ojol', 'npc_warga_musisi_indie', 'npc_warga_wanita_karier',
-      'npc_satpam_kampus'
+      'npc_satpam_kampus', 'npc_prof_darmawan', 'npc_alya',
+      'npc_mhs_blonde', 'npc_mhs_silver', 'npc_mhs_hijab_mint',
+      'npc_mhs_hijab_rose', 'npc_mhs_redhead', 'npc_mhs_blueboy'
     ];
     for (const nk of npcActionKeys) {
       this.load.spritesheet(`${nk}_act`, `assets/npcs/actions/${nk}_act.png`, npcChibiCfg);

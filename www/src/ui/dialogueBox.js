@@ -994,6 +994,18 @@ function executeEffects(effects = []) {
         break;
       }
 
+      case 'open_academic_modal': {
+        closeDialogue();
+        document.dispatchEvent(new CustomEvent('lj:openPanel', { detail: { panel: 'academics' } }));
+        break;
+      }
+
+      case 'open_ukm_panel': {
+        closeDialogue();
+        document.dispatchEvent(new CustomEvent('lj:openPanel', { detail: { panel: 'ukm' } }));
+        break;
+      }
+
       case 'weekend_side_hustle': {
         const pay = Math.max(0, Math.round(Number(eff.amount) || 25000));
         const minutes = Math.max(30, Math.round(Number(eff.minutes) || 90));

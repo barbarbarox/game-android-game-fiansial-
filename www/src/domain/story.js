@@ -144,6 +144,16 @@ export const STORY_CHAPTERS = [
     trigger: 'first_enter_game_center',
     thumbnail: 'assets/stories/intro_arcade_{gender}.webp'
   },
+  {
+    id: 'ch_intro_kampus',
+    category: 'intro',
+    number: 'Perkenalan · Universitas Barox',
+    title: 'Langkah Pertama di Gerbang Universitas Barox',
+    subtitle: 'Disambut Pak Slamet & Kak Nadia di gerbang kampus tepi sungai berbatu.',
+    file: 'data/stories/ch_intro_kampus.json',
+    trigger: 'first_enter_distrik_kampus',
+    thumbnail: 'assets/stories/intro_kampus_{gender}.webp'
+  },
 
   // ── SIDE-STORY KEAKRABAN TAHAP 5 (HEART EVENTS — 100% ALL 15 NPC!) ────
   {
@@ -315,6 +325,42 @@ export const STORY_CHAPTERS = [
     trigger: 'affinity_stage_5',
     thumbnail: 'assets/stories/ch0_scene2_breakfast_{gender}.webp'
   },
+  {
+    id: 'heart_prof_s5',
+    category: 'heart',
+    npcId: 'npc_prof_darmawan',
+    requiredStage: 5,
+    number: 'Side-Story · Prof. Darmawan ♥5',
+    title: 'Surat Lama di Laci Laboratorium Prof. Darmawan',
+    subtitle: 'Kisah keteguhan Prof. Darmawan melewati penolakan beasiswa hingga lulus terbaik.',
+    file: 'data/stories/heart_prof_s5.json',
+    trigger: 'affinity_stage_5',
+    thumbnail: 'assets/stories/intro_kampus_{gender}.webp'
+  },
+  {
+    id: 'heart_alya_s5',
+    category: 'heart',
+    npcId: 'npc_alya',
+    requiredStage: 5,
+    number: 'Side-Story · Alya ♥5',
+    title: 'Di Balik Senyum Ceria Alya & Festival UKM',
+    subtitle: 'Momen jujur bersama Alya menyelamatkan panggung festival kampus saat dana sponsor dipangkas.',
+    file: 'data/stories/heart_alya_s5.json',
+    trigger: 'affinity_stage_5',
+    thumbnail: 'assets/stories/intro_kampus_{gender}.webp'
+  },
+  {
+    id: 'heart_slamet_s5',
+    category: 'heart',
+    npcId: 'npc_pak_slamet',
+    requiredStage: 5,
+    number: 'Side-Story · Pak Slamet ♥5',
+    title: 'Secangkir Kopi Sore di Pos Gerbang Pak Slamet',
+    subtitle: 'Cerita dua belas tahun Pak Slamet menabung dari pos gerbang demi wisuda anaknya.',
+    file: 'data/stories/heart_slamet_s5.json',
+    trigger: 'affinity_stage_5',
+    thumbnail: 'assets/stories/intro_kampus_{gender}.webp'
+  },
 
   // ── 3 TONGGAK PENCAPAIAN PASCA-SMA (PERMAINAN TERUS BERLANJUT!) ───────
   {
@@ -365,7 +411,10 @@ export const HEART_EVENT_BY_NPC = {
   npc_kasir_mini: 'heart_rian_s5',
   npc_bang_dodi: 'heart_dodi_s5',
   npc_operator_game: 'heart_riko_s5',
-  npc_sri: 'heart_sri_s5'
+  npc_sri: 'heart_sri_s5',
+  npc_prof_darmawan: 'heart_prof_s5',
+  npc_alya: 'heart_alya_s5',
+  npc_pak_slamet: 'heart_slamet_s5'
 };
 
 export function createStoryState() {

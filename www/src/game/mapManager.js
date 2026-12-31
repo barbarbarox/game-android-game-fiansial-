@@ -49,6 +49,13 @@ const FLOOR_COLORS = {
   lantai_kos: { base: 0xDEC49E, line: 0xC2A378, plank: true },
   lantai_apartemen: { base: 0xDFBE94, line: 0xC49E70, plank: true },
   lantai_kampus: { base: 0xEFEAE0, alt: 0xE4DDD0, line: 0xCFC5B4, checker: true },
+  lantai_perpus_kampus: { base: 0xE5CCA8, line: 0xCAAE86, plank: true },
+  lantai_karpet_perpus: { base: 0x4A7C6F, line: 0x3A655A },
+  lantai_kantin_kampus: { base: 0xF7EFE2, alt: 0xEDE2D0, line: 0xD8C9B0, checker: true },
+  lantai_lounge_kampus: { base: 0xE8D4B8, line: 0xCEB696, plank: true },
+  lantai_lab_kampus: { base: 0xE6EEF4, alt: 0xD9E4EE, line: 0xC1D0DF, checker: true },
+  lantai_auditorium: { base: 0xEADAC2, line: 0xD0BC9E, plank: true },
+  lantai_karpet_merah: { base: 0xA83A4B, line: 0x8A2C3B },
   lantai_kantor: { base: 0xE4EBF3, alt: 0xD8E2EE, line: 0xBFCBDA, checker: true },
 };
 

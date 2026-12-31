@@ -227,77 +227,151 @@ export const AMBIENT_CITIZEN_SCHEDULES = [
   },
 
   // ══════════════════════════════════════════════════════════════════════
-  // v20.0 DISTRIK KAMPUS — UNIVERSITAS BAROX (Satpam, Mahasiswa, Dosen & Ojol!)
+  // v24.0 DISTRIK KAMPUS — UNIVERSITAS BAROX (Colorful Anime Students, Hijabers, Lecturers & Ojol!)
+  // NOTE: Pak Slamet (`npc_pak_slamet`) is now a full canonical interactive NPC in npcSchedule.js!
   // ══════════════════════════════════════════════════════════════════════
 
-  // ── 19. Satpam Kampus (Jaga Pos Satpam & Gerbang UNIVERSITAS BAROX 24 Jam!) ──
+  // ── 19. Clara (Mahasiswi Rambut Blonde Emas — Perpustakaan & Taman Sungai) ──
   {
-    id: 'warga_satpam_kampus',
-    assetId: 'npc_satpam_kampus',
+    id: 'kampus_clara_blonde',
+    assetId: 'npc_mhs_blonde',
+    displayName: 'Clara',
+    role: 'Mahasiswi Ekonomi',
+    interactivePeer: true,
     slots: [
-      { start: h(5, 0),  end: h(14, 0), mapId: 'distrik_kampus', x: 43.4, y: 61.8 },
-      { start: h(14, 0), end: h(21, 0), mapId: 'distrik_kampus', x: 52.4, y: 61.8, flipX: true },
-      { start: h(21, 0), end: h(24, 0), mapId: 'distrik_kampus', x: 43.4, y: 61.8 },
-      { start: h(0, 0),  end: h(5, 0),  mapId: 'distrik_kampus', x: 43.4, y: 61.8 }
+      { start: h(7, 30), end: h(12, 0),  mapId: 'kampus_perpus', x: 4.5, y: 12.2 },
+      { start: h(12, 0), end: h(15, 30), mapId: 'kampus_kantin', x: 4.8, y: 9.8 },
+      { start: h(15, 30), end: h(19, 30), mapId: 'distrik_kampus', x: 26.2, y: 34.4 }
     ]
   },
 
-  // ── 20. Mahasiswi Fakultas Sains (Santai di bangku taman sungai & Perpustakaan) ──
+  // ── 20. Hana (Mahasiswi Rambut Silver/Putih — Lab Sains & Auditorium) ──
+  {
+    id: 'kampus_hana_silver',
+    assetId: 'npc_mhs_silver',
+    displayName: 'Hana',
+    role: 'Mahasiswi Informatika',
+    interactivePeer: true,
+    slots: [
+      { start: h(7, 0),  end: h(12, 30), mapId: 'kampus_fakultas', x: 5.5, y: 10.6 },
+      { start: h(12, 30), end: h(16, 0), mapId: 'distrik_kampus', x: 16.5, y: 34.4 },
+      { start: h(16, 0), end: h(20, 0),  mapId: 'kampus_auditorium', x: 6.2, y: 11.2 }
+    ]
+  },
+
+  // ── 21. Salsabila (Mahasiswi Hijab Mint — Perpustakaan, Student Center & Tugu) ──
+  {
+    id: 'kampus_salsabila_hijab',
+    assetId: 'npc_mhs_hijab_mint',
+    displayName: 'Salsabila',
+    role: 'Mahasiswi Bisnis & UKM',
+    interactivePeer: true,
+    slots: [
+      { start: h(7, 30), end: h(11, 30), mapId: 'distrik_kampus', x: 42.4, y: 28.4 },
+      { start: h(11, 30), end: h(15, 30), mapId: 'kampus_kantin', x: 10.4, y: 9.8 },
+      { start: h(15, 30), end: h(19, 30), mapId: 'kampus_perpus', x: 19.2, y: 12.2 }
+    ]
+  },
+
+  // ── 22. Nisa (Mahasiswi Hijab Dusty Rose — Taman Sungai & Auditorium) ──
+  {
+    id: 'kampus_nisa_hijab',
+    assetId: 'npc_mhs_hijab_rose',
+    displayName: 'Nisa',
+    role: 'Mahasiswi Komunikasi',
+    interactivePeer: true,
+    slots: [
+      { start: h(8, 0),  end: h(12, 30), mapId: 'distrik_kampus', x: 40.2, y: 43.8 },
+      { start: h(12, 30), end: h(16, 30), mapId: 'kampus_auditorium', x: 17.6, y: 11.2 },
+      { start: h(16, 30), end: h(20, 0),  mapId: 'distrik_kampus', x: 68.0, y: 25.4 }
+    ]
+  },
+
+  // ── 23. Rika (Mahasiswi Auburn/Redhead Sporty — Jogging Sungai & Student Center) ──
+  {
+    id: 'kampus_rika_redhead',
+    assetId: 'npc_mhs_redhead',
+    displayName: 'Rika',
+    role: 'Kapten UKM Olahraga',
+    interactivePeer: true,
+    slots: [
+      { start: h(6, 0),  end: h(9, 30),  mapId: 'distrik_kampus', x: 11.5, y: 43.8 },
+      { start: h(10, 0), end: h(14, 30), mapId: 'kampus_kantin', x: 18.0, y: 12.0 },
+      { start: h(15, 0), end: h(19, 30), mapId: 'distrik_kampus', x: 7.0, y: 34.4 }
+    ]
+  },
+
+  // ── 24. Fajar (Mahasiswa Rambut Biru Safir — Fakultas Sains & Plaza) ──
+  {
+    id: 'kampus_fajar_blue',
+    assetId: 'npc_mhs_blueboy',
+    displayName: 'Fajar',
+    role: 'Asisten Lab Informatika',
+    interactivePeer: true,
+    slots: [
+      { start: h(7, 30), end: h(12, 0),  mapId: 'kampus_fakultas', x: 9.2, y: 10.6 },
+      { start: h(12, 0), end: h(15, 30), mapId: 'distrik_kampus', x: 54.8, y: 43.8 },
+      { start: h(15, 30), end: h(19, 30), mapId: 'distrik_kampus', x: 43.4, y: 48.2 }
+    ]
+  },
+
+  // ── 25. Mahasiswi Fakultas Sains (Santai di bangku taman sungai & Perpustakaan) ──
   {
     id: 'kampus_mahasiswi_1',
     assetId: 'npc_warga_mahasiswi',
+    displayName: 'Laras',
+    role: 'Mahasiswi Sastra',
+    interactivePeer: true,
     slots: [
       { start: h(7, 0),  end: h(11, 30), mapId: 'distrik_kampus', x: 27.0, y: 25.4 },
       { start: h(11, 30), end: h(15, 0), mapId: 'distrik_kampus', x: 16.5, y: 34.4 },
-      { start: h(15, 0), end: h(19, 30), mapId: 'distrik_kampus', x: 69.0, y: 34.4 }
+      { start: h(15, 0), end: h(19, 30), mapId: 'kampus_perpus', x: 7.8, y: 10.6 }
     ]
   },
 
-  // ── 21. Mahasiswi Berhijab Pastel (Diskusi dekat Tugu & melihat angsa tepi sungai) ──
-  {
-    id: 'kampus_hijab_1',
-    assetId: 'npc_warga_hijab_pastel',
-    slots: [
-      { start: h(7, 30), end: h(12, 0),  mapId: 'distrik_kampus', x: 42.4, y: 28.4 },
-      { start: h(12, 0), end: h(16, 0),  mapId: 'distrik_kampus', x: 40.2, y: 43.8 },
-      { start: h(16, 0), end: h(20, 0),  mapId: 'distrik_kampus', x: 68.0, y: 25.4 }
-    ]
-  },
-
-  // ── 22. Mahasiswa Trendy (Depan Fakultas Sains, Mading Kampus & Taman Sungai) ──
+  // ── 26. Mahasiswa Trendy (Depan Fakultas Sains & Student Center) ──
   {
     id: 'kampus_pemuda_1',
     assetId: 'npc_warga_pemuda_trendy',
+    displayName: 'Dimas',
+    role: 'Mahasiswa Bisnis',
+    interactivePeer: true,
     slots: [
       { start: h(7, 0),  end: h(11, 0),  mapId: 'distrik_kampus', x: 10.0, y: 25.4 },
-      { start: h(11, 0), end: h(14, 30), mapId: 'distrik_kampus', x: 54.8, y: 43.8 },
-      { start: h(14, 30), end: h(19, 0), mapId: 'distrik_kampus', x: 43.4, y: 48.2 }
+      { start: h(11, 0), end: h(15, 30), mapId: 'kampus_kantin', x: 7.8, y: 12.2 },
+      { start: h(15, 30), end: h(19, 30), mapId: 'distrik_kampus', x: 79.2, y: 34.4 }
     ]
   },
 
-  // ── 23. Mahasiswa Musisi Indie (Nongkrong Student Center & tepi Sungai Berbatu) ──
+  // ── 27. Mahasiswi Berhijab Pastel (Tepi Sungai & Plaza Auditorium) ──
+  {
+    id: 'kampus_hijab_1',
+    assetId: 'npc_warga_hijab_pastel',
+    displayName: 'Aisyah',
+    role: 'Mahasiswi Manajemen',
+    interactivePeer: true,
+    slots: [
+      { start: h(7, 30), end: h(12, 30), mapId: 'distrik_kampus', x: 85.0, y: 25.4 },
+      { start: h(12, 30), end: h(16, 30), mapId: 'kampus_perpus', x: 12.0, y: 11.8 },
+      { start: h(16, 30), end: h(20, 0), mapId: 'distrik_kampus', x: 25.8, y: 43.8 }
+    ]
+  },
+
+  // ── 28. Mahasiswa Musisi Indie (Nongkrong Student Center & tepi Sungai) ──
   {
     id: 'kampus_musisi_1',
     assetId: 'npc_warga_musisi_indie',
+    displayName: 'Bimo',
+    role: 'Pengurus UKM Seni',
+    interactivePeer: true,
     slots: [
       { start: h(8, 30), end: h(13, 0),  mapId: 'distrik_kampus', x: 68.0, y: 25.4 },
-      { start: h(13, 0), end: h(17, 30), mapId: 'distrik_kampus', x: 79.2, y: 34.4 },
-      { start: h(17, 30), end: h(21, 0), mapId: 'distrik_kampus', x: 25.8, y: 43.8 }
+      { start: h(13, 0), end: h(17, 30), mapId: 'kampus_auditorium', x: 8.6, y: 14.0 },
+      { start: h(17, 30), end: h(21, 0), mapId: 'distrik_kampus', x: 54.5, y: 34.4 }
     ]
   },
 
-  // ── 24. Mahasiswi Sporty (Jogging pagi Sungai Berbatu & santai Auditorium) ──
-  {
-    id: 'kampus_sporty_1',
-    assetId: 'npc_warga_cewek_sporty',
-    slots: [
-      { start: h(6, 0),  end: h(9, 30),  mapId: 'distrik_kampus', x: 11.5, y: 43.8 },
-      { start: h(10, 0), end: h(15, 0),  mapId: 'distrik_kampus', x: 85.0, y: 25.4 },
-      { start: h(15, 30), end: h(19, 0), mapId: 'distrik_kampus', x: 7.0,  y: 34.4 }
-    ]
-  },
-
-  // ── 25. Dosen Muda Pria (Cek jadwal Plaza Rektorat & jalan di Jembatan Utama) ──
+  // ── 29. Dosen Muda Pria (Cek jadwal Plaza Rektorat & parkir) ──
   {
     id: 'kampus_dosen_pria',
     assetId: 'npc_warga_pekerja',
@@ -308,7 +382,7 @@ export const AMBIENT_CITIZEN_SCHEDULES = [
     ]
   },
 
-  // ── 26. Dosen Wanita (Plaza Perpustakaan & bangku timur Sungai Berbatu) ──
+  // ── 30. Dosen Wanita (Plaza Perpustakaan & bangku timur Sungai Berbatu) ──
   {
     id: 'kampus_dosen_wanita',
     assetId: 'npc_warga_wanita_karier',
@@ -318,7 +392,7 @@ export const AMBIENT_CITIZEN_SCHEDULES = [
     ]
   },
 
-  // ── 27. Abang Ojol Kampus (Mangkal dekat Halte Bus & Gerbang Universitas Barox!) ──
+  // ── 31. Abang Ojol Kampus (Mangkal dekat Halte Bus & Gerbang Universitas Barox!) ──
   {
     id: 'kampus_ojol_1',
     assetId: 'npc_warga_ojol',
@@ -330,7 +404,7 @@ export const AMBIENT_CITIZEN_SCHEDULES = [
 ];
 
 /**
- * Return decorative (non-interactive) ambient citizens currently present on `mapId` at `clock`.
+ * Return decorative (or interactive campus peer) citizens currently present on `mapId` at `clock`.
  */
 export function getAmbientCitizensAtMap(mapId, clock = {}) {
   const rawMin = clock.timeOfDay ?? (clock.gameMinutes ?? 360);
@@ -343,9 +417,12 @@ export function getAmbientCitizensAtMap(mapId, clock = {}) {
         active.push({
           id: citizen.id,
           assetId: citizen.assetId,
+          displayName: citizen.displayName || null,
+          role: citizen.role || null,
+          interactivePeer: Boolean(citizen.interactivePeer),
           x: slot.x,
           y: slot.y,
-          decorative: true,
+          decorative: !citizen.interactivePeer,
           flipX: Boolean(slot.flipX)
         });
         break;

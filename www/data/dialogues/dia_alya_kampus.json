@@ -1,0 +1,198 @@
+{
+  "id": "dia_alya_kampus",
+  "npcId": "npc_alya",
+  "npcName": "Alya",
+  "portrait": "assets/portraits/portrait_alya.webp",
+  "contextNodes": [
+    {
+      "maps": ["kampus_kantin", "kampus_auditorium", "distrik_kampus", "kampus"],
+      "minAffinityStage": 5,
+      "nodeId": "start_close"
+    },
+    {
+      "maps": ["kampus_kantin"],
+      "nodeId": "start_kantin"
+    },
+    {
+      "maps": ["kampus_auditorium"],
+      "nodeId": "start_auditorium"
+    },
+    {
+      "maps": ["distrik_kampus"],
+      "nodeId": "start_taman"
+    },
+    {
+      "maps": ["kampus", "kota_pusat"],
+      "lifeStage": "post_sma",
+      "nodeId": "start"
+    }
+  ],
+  "timeGreetings": {
+    "pagi": "Pagiii {player}! Semangat banget nih, rambut pinkku udah siap tempur buat urusan UKM hari ini!",
+    "siang": "Siang, {player}! Pas banget jam makan siang—jangan lupa jajan yang bergizi ya!",
+    "sore": "Sore, {player}! Angin kampus lagi adem-ademnya buat nongkrong santai di Student Center!",
+    "malam": "Malam, {player}! Masih ada urusan rapat UKM nih, kamu jangan lupa istirahat ya."
+  },
+  "variedChats": [
+    {
+      "text": "Banyak yang kaget waktu pertama kali lihat rambut sama mataku serba pink! Padahal menurutku tampil beda tuh bikin semangat kuliah naik berkali-kali lipat.",
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Papan mading UKM di Student Center minggu ini penuh banget—ada pendaftaran bisnis mahasiswa, turnamen olahraga, sampai podcast kampus!",
+      "expression": "proud",
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Menu nasi goreng di Kantin Universitas Barox tuh penyelamat mahasiswa banget waktu akhir bulan. Porsinya mantap dan ramah di kantong!",
+      "expression": "happy",
+      "playerExpression": "happy"
+    }
+  ],
+  "nodes": {
+    "start": {
+      "id": "start",
+      "speaker": "npc",
+      "text": "Hai {player}! Aku Alya, ketua UKM & koordinator kegiatan mahasiswa Universitas Barox! Mau gabung kegiatan seru bareng teman-teman atau sekadar ngobrol santai?",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        { "text": "Lihat & pilih UKM Kampus (Bisnis, Olahraga, Media).", "badge": "UKM", "next": null, "effects": [{ "type": "open_ukm_panel" }] },
+        { "text": "Cerita dong kenapa rambutmu warnanya unik banget, Alya!", "next": "pink_style", "effects": [{ "type": "add_affinity", "npcId": "npc_alya", "points": 5 }] },
+        { "text": "Kenapa ikut UKM itu seru banget saat kuliah?", "next": "ukm_benefit", "effects": [{ "type": "add_affinity", "npcId": "npc_alya", "points": 4 }] },
+        { "text": "Oke Alya, aku keliling kampus dulu ya!", "next": "farewell" }
+      ]
+    },
+    "start_kantin": {
+      "id": "start_kantin",
+      "speaker": "npc",
+      "text": "Welcome to Student Center & Kantin Kampus, {player}! Mau jajan pengisi energi atau cek papan pendaftaran UKM di sebelah?",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        { "text": "Mau beli makanan & minuman mahasiswa di Kantin.", "badge": "Kantin", "next": null, "effects": [{ "type": "open_shop", "shopId": "kantin_kampus" }] },
+        { "text": "Cek Papan UKM & ikut kegiatan bareng hari ini.", "badge": "UKM", "next": null, "effects": [{ "type": "open_ukm_panel" }] },
+        { "text": "Menu favorit kamu di kantin ini apa, Alya?", "next": "kantin_fav", "effects": [{ "type": "add_affinity", "npcId": "npc_alya", "points": 4 }] },
+        { "text": "Lanjut dulu ya, Alya!", "next": "farewell" }
+      ]
+    },
+    "start_auditorium": {
+      "id": "start_auditorium",
+      "speaker": "npc",
+      "text": "Lagi bantu cek sound system & spanduk acara di Auditorium nih! Keren banget ya panggungnya kalau udah penuh mahasiswa!",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "choices": [
+        { "text": "Buka Portal Akademik & cek info Seminar Tamu.", "badge": "Akademik", "next": null, "effects": [{ "type": "open_academic_modal" }] },
+        { "text": "Seru nggak sih jadi panitia acara kampus?", "next": "event_crew", "effects": [{ "type": "add_affinity", "npcId": "npc_alya", "points": 4 }] },
+        { "text": "Semangat persiapan acaranya ya, Alya!", "next": "farewell" }
+      ]
+    },
+    "start_taman": {
+      "id": "start_taman",
+      "speaker": "npc",
+      "text": "Eh {player}! Lihat deh jembatan taman sungai sore ini, estetik banget buat foto konten mading UKM Media!",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        { "text": "Siapa aja teman unik di kampus ini yang harus kukenal?", "next": "diverse_friends", "effects": [{ "type": "add_affinity", "npcId": "npc_alya", "points": 5 }] },
+        { "text": "Mau cek info UKM Kampus sebentar.", "next": null, "effects": [{ "type": "open_ukm_panel" }] },
+        { "text": "Selamat berburu foto, Alya!", "next": "farewell" }
+      ]
+    },
+    "start_close": {
+      "id": "start_close",
+      "speaker": "npc",
+      "text": "Yaaay, {player} sahabat andalanku datang! Sejak kamu aktif bareng di kampus, suasana UKM jadi makin kompak dan seru banget lho!",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "choices": [
+        { "text": "Buka Papan UKM Kampus.", "badge": "UKM", "next": null, "effects": [{ "type": "open_ukm_panel" }] },
+        { "text": "Mau jajan bareng di Kantin Kampus.", "badge": "Kantin", "next": null, "effects": [{ "type": "open_shop", "shopId": "kantin_kampus" }] },
+        { "text": "Ngobrol soal mimpi Alya setelah lulus nanti.", "next": "alya_dream", "effects": [{ "type": "add_affinity", "npcId": "npc_alya", "points": 6 }] },
+        { "text": "Gimana caramu tetap ceria meski tugas menumpuk?", "next": "stay_cheerful", "effects": [{ "type": "add_affinity", "npcId": "npc_alya", "points": 5 }] }
+      ]
+    },
+    "pink_style": {
+      "id": "pink_style",
+      "speaker": "npc",
+      "text": "Hehe, warna pink tuh bikin hariku nggak pernah terasa membosankan! Di kampus ini semua mahasiswa bebas mengekspresikan gaya uniknya masing-masing asal tetap sopan dan rajin belajar.",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "next": "pink_style_2"
+    },
+    "pink_style_2": {
+      "id": "pink_style_2",
+      "speaker": "npc",
+      "text": "Justru kalau teman-teman sekelas warna rambut dan gayanya beragam, suasananya hidup banget kayak tokoh-tokoh komik!",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "next": null
+    },
+    "ukm_benefit": {
+      "id": "ukm_benefit",
+      "speaker": "npc",
+      "text": "Lewat UKM kamu bukan cuma nambah skill komunikasi, kerja tim, atau olahraga—tapi juga punya teman nongkrong yang suportif waktu nilai lagi seret atau dompet lagi tipis!",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "next": null
+    },
+    "kantin_fav": {
+      "id": "kantin_fav",
+      "speaker": "npc",
+      "text": "Nasi goreng hangat plus es teh manis! Simpel, bikin kenyang sampai sore, dan nggak bikin rencana tabungan bulanan goyah.",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "next": null
+    },
+    "event_crew": {
+      "id": "event_crew",
+      "speaker": "npc",
+      "text": "Capeknya kerasa banget pas persiapan, tapi begitu dengar tepuk tangan ratusan mahasiswa di auditorium, rasanya langsung plong dan bangga luar biasa!",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "next": null
+    },
+    "diverse_friends": {
+      "id": "diverse_friends",
+      "speaker": "npc",
+      "text": "Banyak banget! Ada Clara yang pirang dari Komunikasi, Hana si rambut perak yang jago ngoding di Lab, Salsabila dan Nisa yang ramah banget di kegiatan sosial, Rika si atlet lari, sampai Fajar yang rambut biru di Informatika!",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "next": "diverse_friends_2"
+    },
+    "diverse_friends_2": {
+      "id": "diverse_friends_2",
+      "speaker": "npc",
+      "text": "Coba aja sapa mereka kalau ketemu di jembatan sungai atau kantin—anak-anak Universitas Barox ramah-ramah semua kok!",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "next": null
+    },
+    "alya_dream": {
+      "id": "alya_dream",
+      "speaker": "npc",
+      "text": "Aku pengin bangun agensi kreatif sendiri yang bantu UMKM lokal di kampung dan pusat kota supaya brand mereka tampil keren dan punya manajemen sehat!",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "next": null
+    },
+    "stay_cheerful": {
+      "id": "stay_cheerful",
+      "speaker": "npc",
+      "text": "Kuncinya jangan dipendam sendirian. Kalau capek, tarik napas, jajan es teh, ngobrol bareng teman yang satu frekuensi—abis itu gas lagi pelan-pelan!",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "next": null
+    },
+    "farewell": {
+      "id": "farewell",
+      "speaker": "npc",
+      "text": "Daaah {player}! Jangan sungkan mampir ke Student Center kalau mau ngobrol lagi ya!",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "next": null
+    }
+  }
+}

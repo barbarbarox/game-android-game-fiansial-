@@ -1,0 +1,92 @@
+{
+  "id": "ch_intro_kampus",
+  "number": "Perkenalan · Universitas Barox",
+  "title": "Langkah Pertama di Gerbang Universitas Barox",
+  "bgm": "story_warm",
+  "completionRewards": {
+    "stats": {
+      "kecerdasan": 3,
+      "komunikasi": 2
+    },
+    "affinity": {
+      "npc_kak_nadia": 10,
+      "npc_pak_slamet": 10
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "image": "assets/stories/intro_kampus_{gender}.webp",
+      "camera": "zoom_in_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Pagi cerah menyambut kedatanganmu di bawah gerbang batu megah Universitas Barox. Di seberang taman sungai berbatu, deretan gedung fakultas dan perpustakaan berdiri gagah."
+    },
+    {
+      "id": "b2",
+      "image": "assets/stories/intro_kampus_{gender}.webp",
+      "speaker": "Pak Slamet",
+      "speakerType": "npc",
+      "text": "Selamat datang di Universitas Barox, {player}! Parkiran kanopi ada di sisi kiri, dan seluruh gedung utama bisa kamu jangkau lewat jembatan taman sungai di depan."
+    },
+    {
+      "id": "b3",
+      "image": "assets/stories/intro_kampus_{gender}.webp",
+      "camera": "pan_left",
+      "speaker": "Kak Nadia",
+      "speakerType": "npc",
+      "text": "Halo {player}! Akhirnya kamu mampir juga ke distrik kampus! Di sini kamu bisa ikut kuliah, praktikum lab bersama Prof. Darmawan, riset di perpustakaan, sampai gabung UKM seru bareng Alya!"
+    },
+    {
+      "id": "b4",
+      "image": "assets/stories/intro_kampus_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Suasananya beneran hidup dan asri banget! Dari mana aku paling semangat mulai perjalanan di Universitas Barox?",
+      "choices": [
+        {
+          "text": "\"Fokus kejar kuliah, praktikum & beasiswa prestasi bareng Prof. Darmawan!\"",
+          "effects": {
+            "stats": {
+              "kecerdasan": 3,
+              "finansial": 1
+            },
+            "affinity": {
+              "npc_prof_darmawan": 10,
+              "npc_kak_nadia": 10
+            }
+          },
+          "reply": {
+            "speaker": "Kak Nadia",
+            "text": "Keren banget targetmu! Pertahankan nilai dan rajin riset di perpustakaan ya—peluang beasiswa penuh terbuka lebar di sini!"
+          }
+        },
+        {
+          "text": "\"Kenalan luas, gabung UKM bareng Alya & aktif di kegiatan mahasiswa!\"",
+          "effects": {
+            "stats": {
+              "komunikasi": 3,
+              "kerjaTim": 2
+            },
+            "affinity": {
+              "npc_alya": 10,
+              "npc_pak_slamet": 10
+            }
+          },
+          "reply": {
+            "speaker": "Kak Nadia",
+            "text": "Mantap! Langsung mampir ke Student Center nanti, Alya dan teman-teman unik kampus pasti senang banget kenalan sama kamu!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "image": "assets/stories/intro_kampus_{gender}.webp",
+      "camera": "zoom_out_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Babak baru kehidupan akademis dan pertemanan dimulai hari ini di Universitas Barox."
+    }
+  ]
+}

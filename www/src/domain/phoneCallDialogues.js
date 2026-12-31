@@ -179,6 +179,30 @@ const PHONE_PROFILES = {
     replyHomeRest: () => 'Hai {player}! Aku udah balik ke kos buat istirahat & baca jurnal santai. Besok ketemu di kampus ya!',
     closePlayer: 'Siap Kak Nadia! Makasih banyak ya, semangat terus!',
     noAnswerSleep: 'Nggak diangkat... Sudah lewat jam 10 malam, Kak Nadia mungkin sudah tidur.'
+  },
+  npc_prof_darmawan: {
+    ask: 'Assalamualaikum Prof. Darmawan, mohon maaf mengganggu. Prof sedang berada di mana saat ini?',
+    replyAt: (place, act) => `Waalaikumsalam, {player}. Saya sedang di ${place}, sedang ${act.toLowerCase()}. Silakan datang jika ada yang ingin didiskusikan soal kuliah atau skripsi.`,
+    replySameMap: (place) => `Oh {player}, kebetulan saya juga sedang di ${place} sekarang. Silakan langsung hampiri saya ya.`,
+    replyHomeRest: () => 'Waalaikumsalam {player}, saya sedang beristirahat di rumah. Kita bimbingan lagi di kampus besok ya.',
+    closePlayer: 'Baik Prof, terima kasih banyak atas waktunya. Wassalamualaikum.',
+    noAnswerSleep: 'Tidak diangkat... Sudah lewat pukul 22:00, Prof. Darmawan pasti sedang beristirahat.'
+  },
+  npc_alya: {
+    ask: 'Halooo Alya! Kamu lagi di mana nih sekarang?',
+    replyAt: (place, act) => `Hai {player}!! Aku lagi di ${place} nih, lagi ${act.toLowerCase()}! Yuk nyusul ke sini biar seru!`,
+    replySameMap: (place) => `Loh {player}, aku kan lagi di ${place} juga! Cari aja rambut pink yang paling nyala, haha!`,
+    replyHomeRest: () => 'Hai {player}! Aku udah di kos nih lagi rebahan habis rapat UKM. Besok ngumpul lagi di Student Center ya!',
+    closePlayer: 'Sip Alya! Semangat terus ya, nanti aku samperin!',
+    noAnswerSleep: 'Tut... tut... Nggak diangkat nih. Kayaknya Alya udah tidur pulas habis sibuk seharian ngurus UKM.'
+  },
+  npc_pak_slamet: {
+    ask: 'Assalamualaikum Pak Slamet! Bapak lagi jaga di mana sekarang?',
+    replyAt: (place, act) => `Waalaikumsalam, {player}! Bapak selalu stand by di ${place}, lagi ${act.toLowerCase()}. Kampus aman terkendali!`,
+    replySameMap: (place) => `Wahaha {player}, Bapak ada di dekat gerbang ${place} ini! Sini mampir ngobrol sebentar!`,
+    replyHomeRest: () => 'Waalaikumsalam {player}, kebetulan Bapak sedang jeda sebentar. Nanti balik lagi ke pos gerbang!',
+    closePlayer: 'Siap Pak Slamet! Sehat selalu ya Pak, makasih banyak!',
+    noAnswerSleep: 'Nggak diangkat... Mungkin Pak Slamet lagi keliling cek kunci gedung atau istirahat sebentar di pos.'
   }
 };
 

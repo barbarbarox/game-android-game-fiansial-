@@ -24,6 +24,10 @@ export const MAP_LABELS = {
   gym: 'Gym Kebugaran',
   masjid: 'Masjid Kampung',
   kampus: 'Gedung Utama Universitas Barox',
+  kampus_perpus: 'Perpustakaan Pusat Universitas Barox',
+  kampus_kantin: 'Student Center & Kantin Kampus',
+  kampus_fakultas: 'Fakultas Sains & Teknologi',
+  kampus_auditorium: 'Auditorium Universitas Barox',
   kantor: 'Gedung Perkantoran',
   hunian_kos: 'Rumah Kos Pusat Kota',
   apartemen: 'Apartemen Studio'
@@ -139,6 +143,27 @@ export const NPC_SPAWN_META = {
     role: 'Asisten Dosen & Senior',
     assetId: 'npc_kak_nadia',
     dialogId: 'dia_nadia_kampus'
+  },
+  npc_prof_darmawan: {
+    id: 'npc_prof_darmawan',
+    name: 'Prof. Darmawan',
+    role: 'Dosen Pembimbing & Kajur',
+    assetId: 'npc_prof_darmawan',
+    dialogId: 'dia_prof_darmawan'
+  },
+  npc_alya: {
+    id: 'npc_alya',
+    name: 'Alya',
+    role: 'Ketua UKM Kampus',
+    assetId: 'npc_alya',
+    dialogId: 'dia_alya_kampus'
+  },
+  npc_pak_slamet: {
+    id: 'npc_pak_slamet',
+    name: 'Pak Slamet',
+    role: 'Satpam Universitas Barox',
+    assetId: 'npc_satpam_kampus',
+    dialogId: 'dia_pak_slamet'
   }
 };
 
@@ -253,6 +278,31 @@ export const NPC_SCHEDULES = {
     { days: 'weekday', start: h(18, 0), end: h(20, 0), mapId: 'kota_pusat', x: 24.8, y: 40.0, activity: 'Diskusi komunitas mahasiswa di Taman Danau & UMKM' },
     { days: 'weekend', start: h(8, 30), end: h(13, 0), mapId: 'kampus', x: 15.5, y: 6.0, activity: 'Menyiapkan materi riset & beasiswa di Universitas Barox' },
     { days: 'weekend', start: h(13, 0), end: h(16, 30), mapId: 'distrik_kampus', x: 54.5, y: 34.8, activity: 'Membaca & bersantai di tepi Sungai Berbatu Universitas Barox' }
+  ],
+
+  // ── 3 NPC Kanonis Baru Khusus Universitas Barox (Zero Overlap Guaranteed!) ──
+  npc_prof_darmawan: [
+    { days: 'weekday', start: h(7, 30), end: h(13, 0), mapId: 'kampus_fakultas', x: 16.0, y: 4.8, activity: 'Mengajar & mengawasi ujian di Fakultas Sains & Teknologi' },
+    { days: 'weekday', start: h(13, 0), end: h(16, 0), mapId: 'kampus_perpus', x: 12.0, y: 4.8, activity: 'Membimbing skripsi & meneliti jurnal di Perpustakaan Pusat' },
+    { days: 'weekday', start: h(16, 0), end: h(18, 30), mapId: 'kampus_auditorium', x: 12.0, y: 6.2, activity: 'Mempersiapkan seminar & prosesi akademik di Auditorium' },
+    { days: 'weekend', start: h(9, 0), end: h(13, 0), mapId: 'kampus_perpus', x: 12.0, y: 4.8, activity: 'Membaca referensi & menyusun kurikulum di Perpustakaan Pusat' },
+    { days: 'weekend', start: h(13, 0), end: h(16, 0), mapId: 'distrik_kampus', x: 52.4, y: 28.4, activity: 'Berjalan santai menikmati taman Plaza Akademik' }
+  ],
+
+  npc_alya: [
+    { days: 'weekday', start: h(7, 30), end: h(11, 30), mapId: 'kampus_kantin', x: 15.2, y: 5.8, activity: 'Mengurus pendaftaran 3 UKM & acara mahasiswa di Student Center' },
+    { days: 'weekday', start: h(11, 30), end: h(14, 30), mapId: 'kampus_perpus', x: 15.5, y: 11.4, activity: 'Belajar kelompok & menyusun artikel buletin di Perpustakaan Pusat' },
+    { days: 'weekday', start: h(14, 30), end: h(18, 0), mapId: 'distrik_kampus', x: 69.0, y: 34.8, activity: 'Santai sore & rapat santai UKM di tepi Sungai Berbatu' },
+    { days: 'weekday', start: h(18, 0), end: h(20, 0), mapId: 'kampus_kantin', x: 15.2, y: 5.8, activity: 'Membereskan perlengkapan Student Center sebelum pulang' },
+    { days: 'weekend', start: h(8, 30), end: h(14, 0), mapId: 'kampus_kantin', x: 15.2, y: 5.8, activity: 'Rapat akhir pekan & kegiatan seru UKM di Student Center' },
+    { days: 'weekend', start: h(14, 0), end: h(18, 0), mapId: 'kampus_auditorium', x: 12.0, y: 12.4, activity: 'Gladi resik acara seni & seminar mahasiswa di Auditorium' }
+  ],
+
+  npc_pak_slamet: [
+    { days: 'all', start: h(5, 0), end: h(14, 0), mapId: 'distrik_kampus', x: 43.4, y: 61.8, activity: 'Menjaga Pos Satpam & gerbang utama Universitas Barox' },
+    { days: 'all', start: h(14, 0), end: h(21, 0), mapId: 'distrik_kampus', x: 52.4, y: 61.8, activity: 'Mengatur keamanan gerbang & parkiran Universitas Barox' },
+    { days: 'all', start: h(21, 0), end: h(24, 0), mapId: 'distrik_kampus', x: 43.4, y: 61.8, activity: 'Ronda malam di Pos Satpam Universitas Barox' },
+    { days: 'all', start: h(0, 0), end: h(5, 0), mapId: 'distrik_kampus', x: 43.4, y: 61.8, activity: 'Berjaga dini hari di Pos Satpam Universitas Barox' }
   ]
 };
 

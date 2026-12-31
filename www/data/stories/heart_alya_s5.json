@@ -1,0 +1,93 @@
+{
+  "id": "heart_alya_s5",
+  "number": "Side-Story · Alya ♥5",
+  "title": "Di Balik Senyum Ceria Alya & Festival UKM",
+  "bgm": "story_warm",
+  "completionRewards": {
+    "stats": {
+      "komunikasi": 5,
+      "kerjaTim": 4
+    },
+    "affinity": {
+      "npc_alya": 25
+    },
+    "flag": {
+      "key": "alya_heart5_done",
+      "value": true
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "image": "assets/stories/intro_kampus_{gender}.webp",
+      "camera": "zoom_in_slow",
+      "speaker": "Alya",
+      "speakerType": "npc",
+      "text": "Huh… akhirnya dekorasi panggung festival selesai juga. Makasih banget udah nemenin aku dari siang, {player}. Jujur, tadi pagi aku sempat deg-degan karena dana sponsor mendadak dipangkas setengah."
+    },
+    {
+      "id": "b2",
+      "image": "assets/stories/intro_kampus_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Serius? Padahal dari tadi Alya kelihatan tenang banget di depan anak-anak UKM lain!"
+    },
+    {
+      "id": "b3",
+      "image": "assets/stories/intro_kampus_{gender}.webp",
+      "camera": "pan_left",
+      "speaker": "Alya",
+      "speakerType": "npc",
+      "text": "Aku nggak mau bikin semangat tim turun sebelum acara mulai. Apalagi rambut pink begini kan identik sama orang yang selalu ceria—kadang aku takut kalau kelihatan panik, semua ikut bingung."
+    },
+    {
+      "id": "b4",
+      "image": "assets/stories/intro_kampus_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Tapi pemimpin juga manusia kok. Kalau menghadapi situasi anggaran festival dipotong mendadak begini, menurutku cara terbaik adalah…",
+      "choices": [
+        {
+          "text": "Ajak semua anggota berembug jujur & pangkas dekorasi berlebihan demi acara inti yang solid",
+          "effects": {
+            "stats": {
+              "finansial": 3,
+              "komunikasi": 3
+            },
+            "affinity": {
+              "npc_alya": 20
+            }
+          },
+          "reply": {
+            "speaker": "Alya",
+            "text": "Bener juga! Ternyata keterbukaan itu bikin teman-teman malah makin semangat gotong royong dan kreatif cari solusi hemat!"
+          }
+        },
+        {
+          "text": "Kolaborasi dengan UKM lain & bagi beban panggung supaya semuanya tetap seru tanpa membebani satu orang",
+          "effects": {
+            "stats": {
+              "kerjaTim": 4,
+              "penampilan": 2
+            },
+            "affinity": {
+              "npc_alya": 20
+            }
+          },
+          "reply": {
+            "speaker": "Alya",
+            "text": "Ide jenius! Dengan menggabungkan panggung tiga UKM sekaligus, penonton malah jadi dua kali lebih ramai dan hemat biaya!"
+          }
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "image": "assets/stories/intro_kampus_{gender}.webp",
+      "camera": "zoom_out_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Alya tertawa lega menatap lampu panggung yang mulai menyala. Sejak hari ini, setiap kegiatan UKM di kampus terasa makin bersemangat berkat kolaborasi erat kalian (+1 Komunikasi)!"
+    }
+  ]
+}

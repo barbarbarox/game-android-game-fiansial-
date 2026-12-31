@@ -1,0 +1,173 @@
+{
+  "id": "dia_pak_slamet",
+  "npcId": "npc_pak_slamet",
+  "npcName": "Pak Slamet",
+  "portrait": "assets/portraits/portrait_pak_slamet.webp",
+  "contextNodes": [
+    {
+      "maps": ["distrik_kampus"],
+      "minAffinityStage": 5,
+      "nodeId": "start_close"
+    },
+    {
+      "maps": ["distrik_kampus", "kampus", "kota_pusat"],
+      "lifeStage": "post_sma",
+      "nodeId": "start"
+    }
+  ],
+  "timeGreetings": {
+    "pagi": "Selamat pagi, {player}! Semangat kuliahnya hari ini, parkiran masih lengang di sebelah kanan ya.",
+    "siang": "Siang, {player}! Terik banget ya hari ini, jangan lupa minum air putih biar nggak dehidrasi.",
+    "sore": "Sore, {player}! Hati-hati di jalan waktu pulang nanti, arus depan gerbang agak ramai.",
+    "malam": "Malam, {player}. Area kampus sudah mulai sepi—jangan pulang terlalu larut ya, Nak."
+  },
+  "variedChats": [
+    {
+      "text": "Setiap pagi melihat ratusan mahasiswa melangkah lewat gerbang Universitas Barox, Bapak selalu terharu. Rasanya kayak ikut menjaga masa depan banyak keluarga.",
+      "expression": "happy",
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Kalau parkir motor di kanopi barat, jangan lupa kunci stang ya. Kedisiplinan kecil kayak gitu yang bikin kita tenang sepanjang hari.",
+      "expression": "thinking",
+      "playerExpression": "happy"
+    },
+    {
+      "text": "Angsa-angsa di sungai kampus itu hafal jam istirahat Bapak. Tiap sore kalau saya lewat jembatan, pasti mereka langsung berenang mendekat.",
+      "expression": "proud",
+      "playerExpression": "happy"
+    }
+  ],
+  "nodes": {
+    "start": {
+      "id": "start",
+      "speaker": "npc",
+      "text": "Halo {player}! Selamat datang di gerbang Universitas Barox. Ada gedung kampus yang lagi kamu cari atau mau ngobrol santai dulu sama Bapak?",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "choices": [
+        { "text": "Gedung mana aja yang sudah bisa dikunjungi di kampus ini, Pak?", "next": "campus_guide", "effects": [{ "type": "add_affinity", "npcId": "npc_pak_slamet", "points": 4 }] },
+        { "text": "Tips jaga keamanan motor dan barang bawaan di parkiran, Pak?", "next": "safety_tips", "effects": [{ "type": "add_affinity", "npcId": "npc_pak_slamet", "points": 4 }] },
+        { "text": "Sudah berapa lama Bapak bertugas di Universitas Barox?", "next": "slamet_story", "effects": [{ "type": "add_affinity", "npcId": "npc_pak_slamet", "points": 5 }] },
+        { "text": "Permisi dulu ya Pak Slamet!", "next": "farewell" }
+      ]
+    },
+    "start_close": {
+      "id": "start_close",
+      "speaker": "npc",
+      "text": "Wih, {player}! Udah kayak keluarga sendiri aja sama Bapak di pos gerbang ini. Gimana kuliah dan tabunganmu minggu ini, lancar?",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "choices": [
+        { "text": "Alhamdulillah lancar Pak, Bapak sehat terus ya!", "next": "warm_reply", "effects": [{ "type": "add_affinity", "npcId": "npc_pak_slamet", "points": 6 }] },
+        { "text": "Apa pesan Bapak buat anak muda yang baru belajar mandiri?", "next": "life_advice", "effects": [{ "type": "add_affinity", "npcId": "npc_pak_slamet", "points": 5 }] },
+        { "text": "Bagaimana kabar angsa dan itik di sungai kampus, Pak?", "next": "river_birds", "effects": [{ "type": "add_affinity", "npcId": "npc_pak_slamet", "points": 4 }] },
+        { "text": "Saya masuk area kampus dulu ya, Pak!", "next": "farewell" }
+      ]
+    },
+    "campus_guide": {
+      "id": "campus_guide",
+      "speaker": "npc",
+      "text": "Di seberang utara sungai berbatu itu berjejer lima gedung utama: Gedung Rektorat di tengah, Fakultas Sains & Teknologi dan Perpustakaan Pusat di sisi kiri, lalu Student Center/Kantin serta Auditorium di sisi kanan.",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "next": "campus_guide_2"
+    },
+    "campus_guide_2": {
+      "id": "campus_guide_2",
+      "speaker": "npc",
+      "text": "Tinggal lewati jembatan batu yang melengkung di tengah taman. Kalau bingung lihat jadwal ujian, Prof. Darmawan sering di Fakultas atau Perpustakaan, sedangkan Alya rajin di Kantin!",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "next": null
+    },
+    "safety_tips": {
+      "id": "safety_tips",
+      "speaker": "npc",
+      "text": "Selalu parkir rapi di bawah kanopi, jangan tinggalkan barang berharga di jok motor, dan kunci ganda kalau mau tinggal kuliah sampai sore. Hal kecil seperti itu mencegah musibah besar.",
+      "expression": "thinking",
+      "playerExpression": "happy",
+      "next": null
+    },
+    "slamet_story": {
+      "id": "slamet_story",
+      "speaker": "npc",
+      "text": "Sudah hampir dua belas tahun, Nak. Mulai dari lapangan masih tanah merah sampai sekarang jadi kampus sebesar ini lengkap dengan taman sungai dan jembatan batunya.",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "next": "slamet_story_2"
+    },
+    "slamet_story_2": {
+      "id": "slamet_story_2",
+      "speaker": "npc",
+      "text": "Bapak nggak pernah merasa kerja jaga gerbang itu kecil. Kalau semua aman, mahasiswa tenang belajar—itu sudah jadi amal buat Bapak sekeluarga.",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "next": null
+    },
+    "warm_reply": {
+      "id": "warm_reply",
+      "speaker": "npc",
+      "text": "Syukurlah kalau begitu! Teruskan kebiasaan baikmu menyisihkan rezeki dan menghormati orang sekitar. Anak muda yang rendah hati pasti panjang langkahnya.",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "next": null
+    },
+    "life_advice": {
+      "id": "life_advice",
+      "speaker": "npc",
+      "text": "Pesan Bapak sederhana aja, {player}: jujur itu modal paling mahal, kesehatan itu aset pertama, dan rasa cukup bikin dompet sebesar apa pun terasa lapang.",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "next": null
+    },
+    "river_birds": {
+      "id": "river_birds",
+      "speaker": "npc",
+      "text": "Sehat-sehat semua! Pagi tadi malah ada anak itik yang belajar berenang beriringan di bawah jembatan timur. Senang lihat suasana kampus tetap asri dan hidup.",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "next": null
+    },
+    "farewell": {
+      "id": "farewell",
+      "speaker": "npc",
+      "text": "Siap, semangat terus ya {player}! Kalau butuh bantuan di area gerbang tinggal panggil Bapak.",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "next": null
+    },
+    "node_parking": {
+      "id": "node_parking",
+      "speaker": "npc",
+      "text": "Kanopi parkir sengaja dibuat luas supaya motor mahasiswa nggak kepanasan atau kehujanan pas lagi ujian seharian.",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "next": null
+    },
+    "node_evening": {
+      "id": "node_evening",
+      "speaker": "npc",
+      "text": "Menjelang maghrib lampu taman mulai menyala hangat—pemandangannya indah banget dari pos satpam.",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "next": null
+    },
+    "node_bus": {
+      "id": "node_bus",
+      "speaker": "npc",
+      "text": "Halte bus kampus tepat di sebelah kiri gerbang utama. Kalau mau balik ke Pusat Kota atau Kampung Halaman, cukup jalan sebentar ke sana.",
+      "expression": "happy",
+      "playerExpression": "happy",
+      "next": null
+    },
+    "node_respect": {
+      "id": "node_respect",
+      "speaker": "npc",
+      "text": "Sapaan kecil di pagi hari dari mahasiswa itu kadang jadi penghilang lelah paling ampuh buat petugas seperti Bapak.",
+      "expression": "proud",
+      "playerExpression": "happy",
+      "next": null
+    }
+  }
+}

@@ -16,6 +16,8 @@ import { openSmartphoneMenu, closeSmartphoneMenu, isSmartphoneOpen } from '../..
 import { openBusStopModal, closeBusStopModal } from '../../ui/busStopModal.js';
 import { createMasjidModal, closeMasjidModal } from '../../ui/masjidPanel.js';
 import { createWardrobeModal, closeWardrobeModal } from '../../ui/wardrobeModal.js';
+import { createAcademicsModal, closeAcademicsModal } from '../../ui/academicsModal.js';
+import { recordAcademicActivity, canAttendSeminar, recordSeminarAttended } from '../../domain/academics.js';
 import { createDecisionModal, closeDecisionModal, isDecisionModalOpen } from '../../ui/decisionDialog.js';
 import { showActivityMomentModal, closeActivityMomentModal, isActivityMomentOpen } from '../../ui/activityMomentModal.js';
 import { showMonthlyReportModal, closeMonthlyReportModal } from '../../ui/monthlyReportModal.js';
@@ -247,6 +249,13 @@ export class World extends Phaser.Scene {
           this._openSmartphone('misi');
         } else if (p === 'panduan') {
           this._openSmartphone('panduan');
+        } else if (['academics', 'ukm', 'exam', 'skripsi', 'wisuda'].includes(p)) {
+          const uiHost = document.getElementById('ui-container') || document.body;
+          const tab = p === 'academics' ? 'overview' : p;
+          createAcademicsModal(uiHost, store, {
+            initialTab: tab,
+            onFeedback: (msg, dur) => this.showPromptFeedback(msg, dur)
+          });
         }
       };
       document.addEventListener('lj:openPanel', this._onOpenPanelEvent);
@@ -987,7 +996,8 @@ export class World extends Phaser.Scene {
         spbu: { id: 'ch_intro_spbu', genders: ['m', 'f'] },
         toko_kosmetik: { id: 'ch_intro_kosmetik', genders: ['m', 'f'] },
         gym: { id: 'ch_intro_gym', genders: ['m', 'f'] },
-        game_center: { id: 'ch_intro_arcade', genders: ['m', 'f'] }
+        game_center: { id: 'ch_intro_arcade', genders: ['m', 'f'] },
+        distrik_kampus: { id: 'ch_intro_kampus', genders: ['m', 'f'] }
       };
       const introEntry = BUILDING_INTRO_STORY[mapId];
       const introChapterId = (introEntry && introEntry.genders.includes(gender)) ? introEntry.id : null;
@@ -1171,6 +1181,10 @@ export class World extends Phaser.Scene {
       const nadiaBonus = getCollegeBonusIntel(st.affinity);
       if (nadiaBonus > 0) mergedGains.kecerdasan = (mergedGains.kecerdasan || 0) + nadiaBonus;
     }
+    if (['praktikum_lab', 'riset_perpus'].includes(activityId)
+      && getNpcAffinity(st.affinity, 'npc_prof_darmawan').stage >= 5) {
+      mergedGains.kecerdasan = (mergedGains.kecerdasan || 0) + 1;
+    }
     if (['ikut_pelajaran', 'pelajaran_sekolah', 'baca_perpustakaan', 'baca_buku', 'baca_perpus'].includes(activityId)
       && getNpcAffinity(st.affinity, 'npc_rani').stage >= 5) {
       mergedGains.kecerdasan = (mergedGains.kecerdasan || 0) + 1;
@@ -1199,7 +1213,7 @@ export class World extends Phaser.Scene {
     }
 
     // Complete Mission M5 ("Latih Kemampuan di Sekolah / Gym / Masjid")
-    if (['ikut_pelajaran', 'pelajaran_sekolah', 'baca_perpustakaan', 'baca_buku', 'baca_perpus', 'gym_kardio', 'gym_beban', 'gym_coach', 'perawatan_kosmetik', 'main_game', 'doa_ketenangan', 'doa_masjid', 'kuliah_kelas'].includes(activityId)) {
+    if (['ikut_pelajaran', 'pelajaran_sekolah', 'baca_perpustakaan', 'baca_buku', 'baca_perpus', 'gym_kardio', 'gym_beban', 'gym_coach', 'perawatan_kosmetik', 'main_game', 'doa_ketenangan', 'doa_masjid', 'kuliah_kelas', 'praktikum_lab', 'riset_perpus'].includes(activityId)) {
       const m5 = (st.missions || []).find(m => m.id === 'M5');
       if (m5 && !m5.completed) {
         updates.missions = (st.missions || []).map(m => m.id === 'M5' ? { ...m, completed: true } : m);
@@ -2001,6 +2015,77 @@ export class World extends Phaser.Scene {
       return;
     }
 
+    // 2f-academics. v24.0 Universitas Barox Academics, UKM, Exam, Skripsi, Seminar & Wisuda Portals!
+    if (['open_academic_modal', 'open_ukm_panel', 'open_exam_panel', 'work_skripsi', 'trigger_wisuda'].includes(int.action)) {
+      const uiHost = document.getElementById('ui-container') || document.body;
+      const tabMap = {
+        open_academic_modal: 'overview',
+        open_ukm_panel: 'ukm',
+        open_exam_panel: 'exam',
+        work_skripsi: 'skripsi',
+        trigger_wisuda: 'wisuda'
+      };
+      createAcademicsModal(uiHost, store, {
+        initialTab: tabMap[int.action] || 'overview',
+        onFeedback: (msg, dur) => this.showPromptFeedback(msg, dur)
+      });
+      return;
+    }
+
+    if (int.action === 'attend_seminar') {
+      const st = store?.getState() || {};
+      const semCheck = canAttendSeminar(st.academics, st.clock || {});
+      if (!semCheck.ok) {
+        this.showPromptFeedback(semCheck.reason, 3600);
+        return;
+      }
+      showTimeSkip({
+        title: 'Seminar Tamu & Kuliah Umum Auditorium',
+        minutes: 90,
+        mode: 'study',
+        displayDurationMs: 1800,
+        onComplete: () => {
+          if (window.__LJ__) window.__LJ__.advanceTime(90, 'kuliah_kelas');
+          const latest = store.getState();
+          const rec = recordSeminarAttended(latest.academics, latest.clock || {}, latest.stats);
+          store.setState({ academics: rec.academics });
+          this._grantActivityStats('kuliah_kelas', { kecerdasan: 4, komunikasi: 4, finansial: 2 });
+          this.showPromptFeedback(`Seminar selesai! +${rec.sksGained} SKS ditambahkan ke Semester ${rec.academics.semester}.`, 4000);
+          audioManager.playSfx('success');
+        }
+      });
+      return;
+    }
+
+    if (int.action === 'work_asisten_lab') {
+      const st = store?.getState() || {};
+      const pay = 65000;
+      const eCheck = canPerformActivity(st.energy, 'kerja_sambilan', 120);
+      if (!eCheck.canPerform) {
+        this.showPromptFeedback(eCheck.reason, 3500);
+        return;
+      }
+      showTimeSkip({
+        title: 'Kerja Asisten Lab Fakultas Sains',
+        minutes: 120,
+        costText: `+Rp${pay.toLocaleString('id-ID')}`,
+        onComplete: () => {
+          if (window.__LJ__) window.__LJ__.advanceTime(120, 'kerja_sambilan');
+          const cur = store.getState();
+          const clk = cur.clock || { day: 1, month: 1, timeOfDay: 720 };
+          const salEntry = createSalaryEntry(clk.day, clk.month, pay, 'Honor Asisten Lab Universitas Barox', clk.timeOfDay, true);
+          const lRes = addEntry(cur.ledger, salEntry);
+          if (!lRes.error) {
+            store.setState({ ledger: lRes.ledger });
+            emit(DOMAIN_EVENTS.CASH_CHANGED, { cash: getCash(lRes.ledger) });
+            this._spawnFloatingBadge(`+Rp${pay.toLocaleString('id-ID')} Asisten Lab!`, '#FFD700');
+          }
+          this._grantActivityStats('sambilan_asisten', { kecerdasan: 4, komunikasi: 2, kerjaTim: 2 });
+        }
+      });
+      return;
+    }
+
     // 2g. Post-SMA Housing & Career Portal (inside Smartphone!)
     if (int.type === 'housing_manage' || int.type === 'career_manage' ||
       int.action === 'open_housing_panel' || int.action === 'open_career_panel') {
@@ -2261,10 +2346,12 @@ export class World extends Phaser.Scene {
               }
             });
           }
-          if (store && (int.activityId === 'kuliah_kelas' || int.activityId === 'kuliah_sesi')) {
+          if (store && ['kuliah_kelas', 'kuliah_sesi', 'praktikum_lab', 'riset_perpus'].includes(int.activityId)) {
             const cur = store.getState();
-            const nextCls = (cur.career?.classesAttended || 0) + 1;
-            const nextClsMonth = (cur.career?.classesThisMonth || 0) + 1;
+            const isClass = int.activityId === 'kuliah_kelas' || int.activityId === 'kuliah_sesi';
+            const nextCls = (cur.career?.classesAttended || 0) + (isClass ? 1 : 0);
+            const nextClsMonth = (cur.career?.classesThisMonth || 0) + (isClass ? 1 : 0);
+            const sksRes = recordAcademicActivity(cur.academics, int.activityId, cur.stats);
             const totalUnits = nextCls + (cur.career?.shiftsCompleted || 0);
             let nextMissions = cur.missions;
             if (totalUnits >= 6 && cur.missions?.some(m => m.id === 'M10' && !m.completed)) {
@@ -2272,8 +2359,15 @@ export class World extends Phaser.Scene {
             }
             store.setState({
               career: { ...(cur.career || {}), classesAttended: nextCls, classesThisMonth: nextClsMonth },
+              academics: sksRes.academics,
               missions: nextMissions
             });
+            if (sksRes.sksGained > 0) {
+              const readyHint = sksRes.uasJustReady
+                ? ' · UAS siap di Fakultas!'
+                : (sksRes.utsJustReady ? ' · UTS siap di Fakultas!' : '');
+              this._spawnFloatingBadge(`+${sksRes.sksGained} SKS (${sksRes.academics.sksCurrentSemester}/18)${readyHint}`, '#93C5FD');
+            }
             if (nextMissions !== cur.missions) emit(DOMAIN_EVENTS.MISSION_CHANGED, { missions: nextMissions });
           }
           if (store && int.activityId === 'claw_machine') {
@@ -2700,6 +2794,7 @@ export class World extends Phaser.Scene {
     closeSmartphoneMenu();
     closeMasjidModal();
     closeWardrobeModal();
+    closeAcademicsModal();
     this.scene.stop('World');
     this.scene.start('MainMenu');
   }

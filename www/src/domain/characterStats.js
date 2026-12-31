@@ -118,6 +118,9 @@ export const ACTIVITY_STAT_GAINS = {
   doa_ketenangan:     { finansial: 2 },
   // Post-SMA: Kuliah & Bekerja (stat tetap berkembang!)
   kuliah_kelas:       { kecerdasan: 5, komunikasi: 2, kerjaTim: 2 },
+  praktikum_lab:      { kecerdasan: 6, kerjaTim: 3 },
+  riset_perpus:       { kecerdasan: 5, finansial: 2 },
+  nongkrong_mahasiswa:{ komunikasi: 3, kerjaTim: 2 },
   kerja_operasional:  { kekuatan: 3, kerjaTim: 3, finansial: 1 },
   kerja_marketing:    { komunikasi: 4, penampilan: 3, kerjaTim: 2 },
   kerja_analis:       { kecerdasan: 4, finansial: 4 },

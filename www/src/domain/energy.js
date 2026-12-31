@@ -42,6 +42,9 @@ export const DEFAULT_ENERGY_CONFIG = {
     gym_coach: { percentPerHour: 24 },
     perawatan_kosmetik: { flatPercent: 4 },
     kuliah_kelas: { percentPerHour: 10 },
+    praktikum_lab: { percentPerHour: 11 },
+    riset_perpus: { percentPerHour: 6 },
+    nongkrong_mahasiswa: { percentPerHour: 3 },
     kerja_penuh: { percentPerHour: 9 },
     kerja_sambilan: { percentPerHour: 12 },
     doa_masjid: { flatPercent: 0 }
@@ -150,6 +153,9 @@ export function calculateActivityDrain(activityId, minutes, config = DEFAULT_ENE
   if (activityId === 'gym_coach') return Math.round((24 * minutes) / 60);
   if (activityId === 'perawatan_kosmetik') return 4;
   if (activityId === 'kuliah_kelas') return Math.round((10 * minutes) / 60);
+  if (activityId === 'praktikum_lab') return Math.round((11 * minutes) / 60);
+  if (activityId === 'riset_perpus') return Math.round((6 * minutes) / 60);
+  if (activityId === 'nongkrong_mahasiswa') return Math.round((3 * minutes) / 60);
   if (activityId === 'kerja_penuh') return Math.round((9 * minutes) / 60);
   if (activityId === 'kerja_sambilan') return Math.round((12 * minutes) / 60);
   if (activityId === 'doa_masjid') return 0;

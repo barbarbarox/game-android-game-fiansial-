@@ -16,7 +16,7 @@
 
 import { createNPCDialog, closeNPCDialog, isNPCDialogOpen } from '../ui/npcDialog.js';
 import { startDialogue, showPlayerMonologue, showQuickDialogue } from '../ui/dialogueBox.js';
-import { buildStreetGreeting } from '../domain/livingWorldDialogues.js';
+import { buildStreetGreeting, buildCampusPeerDialogue } from '../domain/livingWorldDialogues.js';
 
 const SLEEPING_PARENT_MONOLOGUES = {
   npc_ibu: [
@@ -486,6 +486,11 @@ export class NPCManager {
       npc_hendra: 'npc_pak_hendra',
       npc_kak_nadia: 'npc_kak_nadia',
       npc_nadia: 'npc_kak_nadia',
+      npc_prof_darmawan: 'npc_prof_darmawan',
+      npc_darmawan: 'npc_prof_darmawan',
+      npc_alya: 'npc_alya',
+      npc_pak_slamet: 'npc_satpam_kampus',
+      npc_slamet: 'npc_satpam_kampus',
     };
 
     const isLegacyMultiSheet = assetId === 'npc_sheet_family' || assetId === 'npc_sheet_friends' || assetId === 'npc_sheet_vendors';
@@ -1066,6 +1071,9 @@ export class NPCManager {
     if (id === 'npc_bu_ratna' || id === 'npc_ratna') return 'dia_ratna_kos';
     if (id === 'npc_pak_hendra' || id === 'npc_hendra') return 'dia_hendra_kantor';
     if (id === 'npc_kak_nadia' || id === 'npc_nadia') return 'dia_nadia_kampus';
+    if (id === 'npc_prof_darmawan' || id === 'npc_darmawan') return 'dia_prof_darmawan';
+    if (id === 'npc_alya') return 'dia_alya_kampus';
+    if (id === 'npc_pak_slamet' || id === 'npc_slamet') return 'dia_pak_slamet';
     return null;
   }
 
@@ -1097,6 +1105,31 @@ export class NPCManager {
         ...greeting,
         onClose: () => {
           npc.pausedForGreeting = false;
+          this.activeNpc = null;
+        }
+      });
+      return;
+    }
+
+    // 2b. v24.0 Interactive Peer Campus Students (colorful & hijab students — portraitless warm chat!)
+    if (npc?.def?.interactivePeer) {
+      if (npc?.body && !npc.seatedBench && this.scene?.tweens) {
+        const baseY = npc.y + (npc.idleState?.isChibi6 ? 3 : 4);
+        this.scene.tweens.killTweensOf(npc.body);
+        npc.body.y = baseY;
+        this.scene.tweens.add({
+          targets: npc.body,
+          y: baseY - 3,
+          duration: 100,
+          yoyo: true,
+          ease: 'Quad.easeOut',
+          onComplete: () => { if (npc.body) npc.body.y = baseY; },
+        });
+      }
+      const peerChat = buildCampusPeerDialogue(npc.def, this._greetingCursor++);
+      showQuickDialogue({
+        ...peerChat,
+        onClose: () => {
           this.activeNpc = null;
         }
       });

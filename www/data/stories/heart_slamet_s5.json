@@ -1,0 +1,93 @@
+{
+  "id": "heart_slamet_s5",
+  "number": "Side-Story · Pak Slamet ♥5",
+  "title": "Secangkir Kopi Sore di Pos Gerbang Pak Slamet",
+  "bgm": "story_warm",
+  "completionRewards": {
+    "stats": {
+      "komunikasi": 4,
+      "finansial": 4
+    },
+    "affinity": {
+      "npc_pak_slamet": 25
+    },
+    "flag": {
+      "key": "slamet_heart5_done",
+      "value": true
+    }
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "image": "assets/stories/intro_kampus_{gender}.webp",
+      "camera": "zoom_in_slow",
+      "speaker": "Pak Slamet",
+      "speakerType": "npc",
+      "text": "Sini duduk sebentar di pos gerbang, {player}. Kebetulan jam kuliah sudah mulai sepi dan Bapak baru bikin teh hangat."
+    },
+    {
+      "id": "b2",
+      "image": "assets/stories/intro_kampus_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Terima kasih banyak, Pak Slamet. Kok hari ini Bapak kelihatan senyum-senyum terus sejak pagi?"
+    },
+    {
+      "id": "b3",
+      "image": "assets/stories/intro_kampus_{gender}.webp",
+      "camera": "pan_left",
+      "speaker": "Pak Slamet",
+      "speakerType": "npc",
+      "text": "Pagi tadi Bapak dapat kabar baik—anak bungsu Bapak akhirnya resmi diwisuda minggu depan. Dua belas tahun Bapak jaga gerbang ini, menyisihkan uang receh demi receh setiap bulan tanpa pernah terlambat."
+    },
+    {
+      "id": "b4",
+      "image": "assets/stories/intro_kampus_{gender}.webp",
+      "speaker": "{player}",
+      "speakerType": "player",
+      "text": "Mendengar cerita perjuangan Pak Slamet selama belasan tahun ini rasanya benar-benar menyentuh. Apa respon paling tulusku?",
+      "choices": [
+        {
+          "text": "\"Selamat ya Pak! Konsistensi Bapak menyisihkan tabungan jadi inspirasi besar buat saya.\"",
+          "effects": {
+            "stats": {
+              "finansial": 3,
+              "komunikasi": 2
+            },
+            "affinity": {
+              "npc_pak_slamet": 20
+            }
+          },
+          "reply": {
+            "speaker": "Pak Slamet",
+            "text": "Terima kasih, {player}. Sedikit tapi rutin itu jauh lebih kuat daripada besar tapi sesaat. Jaga terus kebiasaan baikmu ya!"
+          }
+        },
+        {
+          "text": "\"Pengorbanan Bapak buat keluarga bikin saya makin menghargai kerja keras setiap orang.\"",
+          "effects": {
+            "stats": {
+              "komunikasi": 3,
+              "kerjaTim": 2
+            },
+            "affinity": {
+              "npc_pak_slamet": 20
+            }
+          },
+          "reply": {
+            "speaker": "Pak Slamet",
+            "text": "Wah, tutur katamu halus sekali, Nak. Semoga kelak kamu menjadi pemimpin yang selalu memanusiakan sesama."
+          }
+        }
+      ]
+    },
+    {
+      "id": "b5",
+      "image": "assets/stories/intro_kampus_{gender}.webp",
+      "camera": "zoom_out_slow",
+      "speaker": "Narator",
+      "speakerType": "narrator",
+      "text": "Aroma teh hangat dan tawa kecil di pos gerbang terasa menenangkan. Sosok Pak Slamet membuktikan bahwa setiap peran di Universitas Barox punya arti besar."
+    }
+  ]
+}

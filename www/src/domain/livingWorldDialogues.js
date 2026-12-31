@@ -111,6 +111,24 @@ const KNOWN_BENCH_LINES = {
       { speaker: 'player', text: 'Kak Nadia, boleh ikut duduk di sebelahnya?', playerExpression: 'happy', expression: 'happy' },
       { speaker: 'npc', text: 'Sini-sini, kosong kok! Enak banget ya duduk santai di luar sambil rehat pikiran.', expression: 'happy', playerExpression: 'happy' }
     ]
+  ],
+  npc_prof_darmawan: [
+    [
+      { speaker: 'player', text: 'Permisi Prof, bangku sebelahnya kosong ya?', playerExpression: 'happy', expression: 'happy' },
+      { speaker: 'npc', text: 'Silakan duduk, {player}. Angin taman sungai kampus sore ini cocok sekali buat menyegarkan pikiran.', expression: 'happy', playerExpression: 'happy' }
+    ]
+  ],
+  npc_alya: [
+    [
+      { speaker: 'player', text: 'Alya, kursi sebelahnya kosong kan? Ikut ngaso bentar dong!', playerExpression: 'happy', expression: 'happy' },
+      { speaker: 'npc', text: 'Kosong banget! Sini duduk, sekalian lihat-lihat ide mading UKM yuk!', expression: 'happy', playerExpression: 'happy' }
+    ]
+  ],
+  npc_pak_slamet: [
+    [
+      { speaker: 'player', text: 'Permisi Pak Slamet, ikut duduk sebentar di sebelah ya.', playerExpression: 'happy', expression: 'happy' },
+      { speaker: 'npc', text: 'Monggo, {player}! Bapak juga lagi rehat lima menit habis ngatur parkiran gerbang.', expression: 'happy', playerExpression: 'happy' }
+    ]
   ]
 };
 
@@ -198,6 +216,21 @@ export const STREET_GREETINGS = {
     [
       { speaker: 'npc', text: 'Assalamualaikum {player}, semoga harimu penuh berkah. Saya lanjut melangkah dulu ya.', expression: 'happy', playerExpression: 'happy' }
     ]
+  ],
+  npc_prof_darmawan: [
+    [
+      { speaker: 'npc', text: 'Halo {player}, saya mau ke ruang lab dulu untuk jadwal praktikum. Jaga terus semangat risetnya!', expression: 'proud', playerExpression: 'happy' }
+    ]
+  ],
+  npc_alya: [
+    [
+      { speaker: 'npc', text: 'Hai {player}! Aku lagi jalan bawa brosur UKM nih—nanti mampir ke Student Center ya!', expression: 'happy', playerExpression: 'happy' }
+    ]
+  ],
+  npc_pak_slamet: [
+    [
+      { speaker: 'npc', text: 'Pagi-sore gerbang harus tetap tertib! Bapak lanjut keliling area parkir dulu ya, {player}.', expression: 'happy', playerExpression: 'happy' }
+    ]
   ]
 };
 
@@ -214,5 +247,70 @@ export function buildStreetGreeting(npcId, npcName = 'Teman', seed = 0) {
     npcId,
     npcName,
     showNpcPortrait: true
+  };
+}
+
+/**
+ * v24.0 Interactive Peer Campus Student Dialogues (portraitless dialogue box only).
+ * Gives every diverse/colorful & hijab student at Universitas Barox a lively personality!
+ */
+const CAMPUS_PEER_LINES = {
+  clara: [
+    'Hai! Aku Clara dari jurusan Komunikasi Digital. Rambut pirangku asli keturunan nenek dari luar kota lho—kadang masih disangka cosplayer pas di kantin!',
+    'Eh, spot paling adem di kampus tuh jembatan taman sungai! Kalau lagi nunggu kelas berikutnya, aku suka baca sambil dengar gemericik air.'
+  ],
+  hana: [
+    'Halo, aku Hana—anak Informatika. Kalau lagi praktikum di lab, jangan lupa selalu simpan cadangan file risetmu sebelum listrik iseng berkedip.',
+    'Rambut perakku memang mencolok, tapi enak sih jadi gampang dicari teman sekelompok pas gedung kampus lagi ramai!'
+  ],
+  salsabila: [
+    'Assalamualaikum! Aku Salsabila dari Manajemen Keuangan. Tips kecil: begitu uang bulanan masuk, langsung pisahkan jatah makan & fotokopi ya.',
+    'Alhamdulillah suasana Perpustakaan Pusat terang dan tenang banget hari ini. Semangat ngejar SKS semester ini ya!'
+  ],
+  nisa: [
+    'Hai, kenalin aku Nisa! Aku aktif di kegiatan sosial kampus bareng Alya. Menurutku kuliah tuh bukan cuma soal nilai, tapi juga soal punya teman saling dukung.',
+    'Kalau capek habis ujian di Fakultas, mampir aja ke Student Center buat minum es teh dingin—ampuh banget balikin fokus!'
+  ],
+  rika: [
+    'Yo! Aku Rika, anggota UKM Olahraga! Jangan duduk di depan laptop terus dong, sesekali jogging sore muterin taman sungai biar badan enteng!',
+    'Pagi-pagi sebelum kelas dimulai, lapangan dekat jembatan tuh enak banget buat pemanasan ringan.'
+  ],
+  fajar: [
+    'Halo bro! Aku Fajar, semester tengah di Informatika. Kalau mau cepat naik IPK, gabung sesi praktikum sama riset perpus rutin—efeknya kerasa banget pas UTS!',
+    'Aku sengaja ngecat rambut biru navy biar semangat tiap lewat gerbang Universitas Barox, hehe.'
+  ],
+  laras: [
+    'Hai! Aku Laras, anak Ekonomi. Aku baru sadar kalau mencatat jajan harian di kantin bikin penghematan terasa nyata banget akhir bulan.',
+    'Auditoriumnya keren banget ya pas dipakai seminar tamu—suara speaker dan layarnya jelas dari baris belakang!'
+  ],
+  dimas: [
+    'Eh halo! Aku Dimas. Tadi lihat angsa di sungai nggak? Lucu banget kadang nongkrong di batu sambil berjemur.',
+    'Jembatan utama ini jadi rute favoritku dari parkiran ke Gedung Rektorat tiap pagi.'
+  ],
+  aisyah: [
+    'Assalamualaikum, aku Aisyah. Semoga kuliah dan segala urusanmu hari ini dimudahkan ya!',
+    'Kalau mau cari buku referensi buat tugas kelompok atau skripsi, rak tinggi di pojok Perpustakaan Pusat lengkap banget.'
+  ],
+  bimo: [
+    'Halo! Aku Bimo dari tim lab komputer. Server di sudut ruang praktikum itu berisik tapi jadi tulang punggung semua data riset mahasiswa.',
+    'Kalau butuh teman diskusi soal tugas UTS atau UAS, sapa aja kalau ketemu di kantin ya!'
+  ]
+};
+
+export function buildCampusPeerDialogue(peerDef = {}, seed = 0) {
+  const displayName = peerDef.displayName || 'Mahasiswa Barox';
+  const roleLabel = peerDef.role ? `${displayName} · ${peerDef.role}` : displayName;
+  const firstKey = String(displayName).toLowerCase().split(/\s+/)[0];
+  const pool = CAMPUS_PEER_LINES[firstKey] || [
+    'Hai {player}! Senang ketemu kamu di Universitas Barox. Tetap semangat belajar dan jaga kesehatan ya!',
+    'Cuaca kampus hari ini cerah banget! Sempatkan mampir ke Taman Sungai Berbatu kalau butuh istirahat sebentar.'
+  ];
+  const text = pool[Math.abs(Math.floor(seed)) % pool.length];
+  return {
+    lines: [
+      { speaker: 'npc', speakerName: roleLabel, text }
+    ],
+    npcName: roleLabel,
+    showNpcPortrait: false
   };
 }

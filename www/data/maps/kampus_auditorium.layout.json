@@ -1,0 +1,109 @@
+{
+  "version": 2,
+  "id": "kampus_auditorium",
+  "displayName": "Auditorium Universitas Barox",
+  "type": "interior",
+  "world": {
+    "widthTiles": 24,
+    "heightTiles": 18,
+    "tileSize": 32,
+    "spawns": {
+      "default": { "x": 12, "y": 15 },
+      "from_hub": { "x": 12, "y": 15 }
+    }
+  },
+  "floors": [
+    { "type": "lantai_auditorium", "x": 2, "y": 2, "w": 20, "h": 15 },
+    { "type": "lantai_karpet_merah", "x": 5, "y": 2, "w": 14, "h": 4 },
+    { "type": "lantai_karpet_merah", "x": 10.5, "y": 6, "w": 3, "h": 11 }
+  ],
+  "walls": [
+    { "x": 1, "y": 0, "w": 22, "h": 2, "role": "back_wall" },
+    { "x": 1, "y": 0, "w": 1, "h": 17 },
+    { "x": 22, "y": 0, "w": 1, "h": 17 },
+    { "x": 1, "y": 17, "w": 10, "h": 1 },
+    { "x": 13, "y": 17, "w": 10, "h": 1 }
+  ],
+  "doorways": [
+    { "id": "door_exit_auditorium", "type": "entrance", "orientation": "horizontal", "x": 11, "y": 17, "w": 2, "h": 1, "label": "Plaza" }
+  ],
+  "colliders": [
+    { "name": "batas_atas", "x": 0, "y": 0, "w": 24, "h": 2 },
+    { "name": "batas_kiri", "x": 0, "y": 0, "w": 2, "h": 18 },
+    { "name": "batas_kanan", "x": 22, "y": 0, "w": 2, "h": 18 },
+    { "name": "batas_bawah_kiri", "x": 0, "y": 17, "w": 11, "h": 1 },
+    { "name": "batas_bawah_kanan", "x": 13, "y": 17, "w": 11, "h": 1 }
+  ],
+  "furniture": [
+    { "id": "aud_banner_l", "assetId": "furn_spanduk_wisuda", "label": "Panji Universitas Barox Kiri", "class_": "wall_decor", "x": 4.4, "y": 0.12, "w": 2.2, "h": 2.4, "collidable": false },
+    { "id": "aud_screen", "assetId": "furn_layar_auditorium", "label": "Layar Utama Auditorium", "class_": "wall_decor", "x": 8.6, "y": 0.1, "w": 6.8, "h": 2.1, "collidable": false },
+    { "id": "aud_banner_r", "assetId": "furn_spanduk_wisuda", "label": "Panji Universitas Barox Kanan", "class_": "wall_decor", "x": 17.4, "y": 0.12, "w": 2.2, "h": 2.4, "collidable": false },
+    { "id": "aud_panggung", "assetId": "furn_panggung_auditorium", "label": "Podium Kehormatan & Wisuda", "x": 9.8, "y": 2.4, "w": 4.4, "h": 3.0, "collidable": true },
+    { "id": "aud_piala_l", "assetId": "furn_rak_piala", "label": "Galeri Prestasi Kampus 1", "x": 2.4, "y": 2.2, "w": 1.8, "h": 2.6, "collidable": true },
+    { "id": "aud_piala_r", "assetId": "furn_rak_piala", "label": "Galeri Prestasi Kampus 2", "x": 19.8, "y": 2.2, "w": 1.8, "h": 2.6, "collidable": true },
+    { "id": "aud_row_l1", "assetId": "furn_kursi_auditorium_row", "label": "Kursi Tamu Kiri Baris 1", "x": 3.6, "y": 7.6, "w": 5.4, "h": 2.0, "collidable": true },
+    { "id": "aud_row_r1", "assetId": "furn_kursi_auditorium_row", "label": "Kursi Tamu Kanan Baris 1", "x": 15.0, "y": 7.6, "w": 5.4, "h": 2.0, "collidable": true },
+    { "id": "aud_row_l2", "assetId": "furn_kursi_auditorium_row", "label": "Kursi Tamu Kiri Baris 2", "x": 3.6, "y": 10.6, "w": 5.4, "h": 2.0, "collidable": true },
+    { "id": "aud_row_r2", "assetId": "furn_kursi_auditorium_row", "label": "Kursi Tamu Kanan Baris 2", "x": 15.0, "y": 10.6, "w": 5.4, "h": 2.0, "collidable": true },
+    { "id": "aud_row_l3", "assetId": "furn_kursi_auditorium_row", "label": "Kursi Tamu Kiri Baris 3", "x": 3.6, "y": 13.4, "w": 5.4, "h": 2.0, "collidable": true },
+    { "id": "aud_row_r3", "assetId": "furn_kursi_auditorium_row", "label": "Kursi Tamu Kanan Baris 3", "x": 15.0, "y": 13.4, "w": 5.4, "h": 2.0, "collidable": true },
+    { "id": "aud_tanaman_1", "assetId": "furn_tanaman_kantor", "label": "Tanaman Panggung Kiri", "x": 6.4, "y": 2.8, "w": 1.2, "h": 1.9, "collidable": true },
+    { "id": "aud_tanaman_2", "assetId": "furn_tanaman_kantor", "label": "Tanaman Panggung Kanan", "x": 16.4, "y": 2.8, "w": 1.2, "h": 1.9, "collidable": true },
+    { "id": "aud_tanaman_3", "assetId": "furn_tanaman_kantor", "label": "Tanaman Pintu Kiri", "x": 2.2, "y": 14.8, "w": 1.2, "h": 1.9, "collidable": true },
+    { "id": "aud_tanaman_4", "assetId": "furn_tanaman_kantor", "label": "Tanaman Pintu Kanan", "x": 20.6, "y": 14.8, "w": 1.2, "h": 1.9, "collidable": true },
+    { "id": "aud_keset", "assetId": "furn_keset_dapur", "label": "Keset Auditorium", "class_": "floor_decal", "x": 11.0, "y": 15.8, "w": 2.0, "h": 1.0, "collidable": false }
+  ],
+  "interactables": [
+    {
+      "id": "int_auditorium_wisuda",
+      "type": "campus_wisuda",
+      "action": "trigger_wisuda",
+      "x": 9.8,
+      "y": 5.2,
+      "w": 4.4,
+      "h": 1.6,
+      "prompt": "Tekan [E] Panggung Prosesi Wisuda Sarjana Universitas Barox"
+    },
+    {
+      "id": "int_auditorium_seminar",
+      "type": "campus_seminar",
+      "action": "attend_seminar",
+      "x": 10.0,
+      "y": 9.6,
+      "w": 4.0,
+      "h": 2.0,
+      "prompt": "Tekan [E] Hadiri Seminar Tamu & Kuliah Umum (1×/Minggu · +4 🧠 +4 🗣️ +3 💰)"
+    },
+    {
+      "id": "int_exit_auditorium",
+      "type": "exit",
+      "targetMap": "distrik_kampus",
+      "targetSpawn": "from_auditorium",
+      "x": 11,
+      "y": 16,
+      "w": 2,
+      "h": 1,
+      "prompt": "Tekan [E] Keluar ke Plaza Universitas Barox"
+    }
+  ],
+  "npcs": [],
+  "interiorTheme": {
+    "brightInterior": true,
+    "voidColor": "#2C1F20",
+    "wallCrown": "#7E2E35",
+    "wallUpper": "#FCF6EB",
+    "wallStripe": "#C99A3B",
+    "wallLower": "#E8D5BA",
+    "wallBase": "#5D252A",
+    "wallSide": "#C9A582"
+  },
+  "indoorLights": [
+    { "x": 12.0, "y": 4.2, "radius": 280, "color": "#FFF6D4", "intensity": 0.20 },
+    { "x": 6.5, "y": 10.5, "radius": 220, "color": "#FFF7E2", "intensity": 0.14 },
+    { "x": 17.5, "y": 10.5, "radius": 220, "color": "#FFF7E2", "intensity": 0.14 }
+  ],
+  "floorDetails": [
+    { "kind": "text", "x": 12.0, "y": 6.8, "label": "PANGGUNG KEHORMATAN & WISUDA", "fontSize": 8, "color": "#7E2E35", "stroke": "#FFF6E8", "strokeThickness": 2 },
+    { "kind": "text", "x": 12.0, "y": 14.5, "label": "AUDITORIUM UNIVERSITAS BAROX", "fontSize": 8, "color": "#7E2E35", "stroke": "#FFF6E8", "strokeThickness": 2 }
+  ]
+}

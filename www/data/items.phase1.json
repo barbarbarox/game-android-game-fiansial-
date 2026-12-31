@@ -12,6 +12,7 @@
       "sellAt": [
         "game_center",
         "minimarket",
+        "kantin_kampus",
         "rumah"
       ],
       "category": "kebutuhan",
@@ -43,7 +44,8 @@
       "consumeMinutes": 10,
       "stackMax": 5,
       "sellAt": [
-        "minimarket"
+        "minimarket",
+        "kantin_kampus"
       ],
       "category": "kebutuhan",
       "iconAsset": "item_nasi_goreng",
@@ -73,7 +75,8 @@
       "consumeMinutes": 15,
       "stackMax": 5,
       "sellAt": [
-        "kantin"
+        "kantin",
+        "kantin_kampus"
       ],
       "category": "kebutuhan",
       "iconAsset": "item_nasi_kuning",
@@ -88,7 +91,8 @@
       "consumeMinutes": 15,
       "stackMax": 5,
       "sellAt": [
-        "kantin"
+        "kantin",
+        "kantin_kampus"
       ],
       "category": "kebutuhan",
       "iconAsset": "item_bakso",
@@ -103,7 +107,8 @@
       "consumeMinutes": 5,
       "stackMax": 5,
       "sellAt": [
-        "minimarket"
+        "minimarket",
+        "kantin_kampus"
       ],
       "category": "kebutuhan",
       "iconAsset": "item_roti_isi",
@@ -225,7 +230,8 @@
       "stackMax": 5,
       "sellAt": [
         "game_center",
-        "kantin"
+        "kantin",
+        "kantin_kampus"
       ],
       "category": "keinginan",
       "iconAsset": "item_es_teh",

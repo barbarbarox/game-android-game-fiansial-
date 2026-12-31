@@ -21,6 +21,10 @@
     "gym": { "file": "assets/audio/bgm_gym.mp3", "label": "Gym Kampung (Semangat Latihan)", "loop": true, "volume": 0.8 },
     "masjid": { "file": "assets/audio/bgm_masjid.mp3", "label": "Masjid Kampung (Teduh & Damai)", "loop": true, "volume": 0.78 },
     "kampus": { "file": "assets/audio/bgm_kampus.mp3", "label": "Universitas Barox", "loop": true, "volume": 0.8 },
+    "kampus_perpus": { "file": "assets/audio/bgm_kampus.mp3", "label": "Perpustakaan Pusat Universitas Barox", "loop": true, "volume": 0.7 },
+    "kampus_kantin": { "file": "assets/audio/bgm_minimarket.mp3", "label": "Student Center & Kantin Kampus", "loop": true, "volume": 0.76 },
+    "kampus_fakultas": { "file": "assets/audio/bgm_school.mp3", "label": "Fakultas Sains & Teknologi", "loop": true, "volume": 0.76 },
+    "kampus_auditorium": { "file": "assets/audio/bgm_story_warm.mp3", "label": "Auditorium Universitas Barox", "loop": true, "volume": 0.78 },
     "kantor": { "file": "assets/audio/bgm_kantor.mp3", "label": "Gedung Perkantoran Harmoni", "loop": true, "volume": 0.8 },
     "hunian_kos": { "file": "assets/audio/bgm_hunian.mp3", "label": "Kamar Kos Harmoni", "loop": true, "volume": 0.78 },
     "apartemen": { "file": "assets/audio/bgm_apartemen.mp3", "label": "Apartemen Studio Harmoni", "loop": true, "volume": 0.78 }
