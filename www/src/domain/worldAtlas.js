@@ -1,7 +1,7 @@
 /**
  * worldAtlas.js — Complete World Map Atlas & Building Directory (Life Journey v8.0).
- * Powers the Harmoni Maps app inside the HarmoniOS Smartphone, covering both
- * Kawasan Awal (`town_hub`) and Pusat Kota Harmoni (`kota_pusat`).
+ * Powers the Harmoni Maps app inside the HarmoniOS Smartphone, covering
+ * Kampung Halaman (`town_hub`), Pusat Kota (`kota_pusat`), and Universitas Barox (`distrik_kampus`).
  */
 
 export const WORLD_AREAS = {
@@ -156,7 +156,7 @@ export const WORLD_AREAS = {
     id: 'kota_pusat',
     name: 'Pusat Kota',
     subtitle: 'Metropolis Citampi · Mall Ling, PT Barox Jaya, Hotel, Bioskop, Ruko & Taman Danau UMKM',
-    busInfo: 'Halte Bus Pusat Kota menghubungkan ke Kampung Halaman serta Shuttle Universitas Harmoni.',
+    busInfo: 'Halte Bus Pusat Kota menghubungkan ke Kampung Halaman serta Distrik Kampus Universitas Barox.',
     widthTiles: 96,
     heightTiles: 60,
     roads: [
@@ -180,7 +180,7 @@ export const WORLD_AREAS = {
         x: 10.5, y: 29.8,
         hours: '24 Jam',
         access: 'Transit',
-        desc: 'Halte utama Pusat Kota di boulevard barat. Naik bus dari sini untuk kembali ke Kampung Halaman atau menuju Shuttle Universitas Harmoni.'
+        desc: 'Halte utama Pusat Kota di boulevard barat. Naik bus dari sini untuk kembali ke Kampung Halaman atau menuju Distrik Kampus Universitas Barox.'
       },
       {
         id: 'obj_dekor_mall',
@@ -244,7 +244,7 @@ export const WORLD_AREAS = {
       },
       {
         id: 'obj_dekor_bank',
-        name: 'Bank Kota Harmoni',
+        name: 'Bank Kota',
         short: 'Bank',
         category: 'Landmark Kota',
         color: '#475569',

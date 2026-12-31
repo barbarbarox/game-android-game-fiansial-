@@ -1129,7 +1129,7 @@ export class NPCManager {
     createNPCDialog(
       container,
       npc.def,
-      () => {},
+      () => { },
       () => {
         this.activeNpc = null;
       }

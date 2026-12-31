@@ -47,7 +47,7 @@
       "ifFlagEquals": { "key": "post_sma_ambition", "value": "kuliah" },
       "speaker": "Kak Nadia",
       "speakerType": "npc",
-      "text": "Ingat nggak waktu hari pertama turun dari bus kamu bilang mau ngejar prestasi di Universitas Harmoni? Lihat dirimu sekarang—nggak cuma ngomong, tapi beneran kamu jalani!"
+      "text": "Ingat nggak waktu hari pertama turun dari bus kamu bilang mau ngejar prestasi di Universitas Barox? Lihat dirimu sekarang—nggak cuma ngomong, tapi beneran kamu jalani!"
     },
     {
       "id": "b4_amb_kerja",

@@ -91,7 +91,7 @@ export const ACTIVITY_STAT_GAINS = {
   nonton_tv:          { finansial: 2 },
   ganti_baju:         { penampilan: 1 },
   mandi:              { penampilan: 1, kekuatan: 1 },
-  // Gym Harmoni
+  // Gym Kampung
   gym_kardio:         { kekuatan: 4 },
   gym_beban:          { kekuatan: 6 },
   gym_coach:          { kekuatan: 7, kerjaTim: 2 },

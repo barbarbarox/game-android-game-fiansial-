@@ -4396,6 +4396,7 @@ body.lj-story-active .tutorial-banner {
 
 /* Sleek Pastel Smartphone Launcher Button in Top-Right HUD */
 .hud-btn-phone {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -5482,7 +5483,113 @@ body.lj-story-active .tutorial-banner {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  border: 1.5px solid #ffffff;
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+}
+
+.lj-phone-app-badge.urgent {
+  background: linear-gradient(135deg, #ef4444, #dc2626);
+  animation: ljBadgePulse 1.8s ease-in-out infinite;
+}
+
+.lj-phone-app-badge.info {
+  background: linear-gradient(135deg, #10b981, #059669);
+}
+
+/* v21.0 HarmoniOS Home Layout + Frosted 4-App Bottom Dock */
+.lj-phone-home-shell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 274px;
+}
+
+.lj-phone-dock {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  padding: 6px 5px 5px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1.5px solid rgba(255, 255, 255, 0.92);
+  border-radius: 15px;
+  box-shadow: 0 4px 12px rgba(45, 36, 56, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+}
+
+.lj-phone-dock-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  padding: 3px 2px;
+  border: none;
+  border-radius: 11px;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.14s ease, background 0.14s ease;
+}
+
+.lj-phone-dock-tile:hover {
+  background: rgba(255, 255, 255, 0.88);
+  transform: translateY(-2px);
+}
+
+.lj-phone-dock-tile:active {
+  transform: scale(0.94);
+}
+
+.lj-phone-dock-tile .lj-phone-app-icon {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+}
+
+.lj-phone-dock-tile .lj-phone-app-label {
+  font-size: 8.2px;
+  font-weight: 800;
+  color: #362a44;
+}
+
+.lj-phone-dock-tile .lj-phone-app-badge {
+  top: -1px;
+  right: 2px;
+}
+
+/* v21.0 Live Red Notification Pill on Top-Right HUD Menu HP Button */
+.hud-phone-notif-badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f43f5e, #dc2626);
+  color: #ffffff;
+  font-family: var(--font-pixel-body), monospace;
+  font-size: 10px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #fff8e7;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+  z-index: 4;
+  animation: ljBadgePulse 1.8s ease-in-out infinite;
+}
+
+.hud-phone-notif-badge.hidden {
+  display: none !important;
+}
+
+@keyframes ljBadgePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.12); }
 }
 
 .lj-phone-alert-card {

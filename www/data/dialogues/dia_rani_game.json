@@ -84,7 +84,7 @@
       "id": "start_post_sma_kampus",
       "speaker": "npc",
       "skipTimeGreeting": true,
-      "text": "Hei {player}! Akhirnya kita benar-benar sampai di Universitas Harmoni juga! Tadi aku barusan begadang nyelesaiin makalah sambil minum kopi sachet, rasanya pengen tepar tapi puas banget.",
+      "text": "Hei {player}! Akhirnya kita benar-benar sampai di Universitas Barox juga! Tadi aku barusan begadang nyelesaiin makalah sambil minum kopi sachet, rasanya pengen tepar tapi puas banget.",
       "textVariants": [
         "Hai {player}! Ruang kuliah di sini jauh lebih luas daripada kelas SMA kita dulu ya. Kamu udah ambil kelas hari ini?",
         "Eh {player}! Antre tanda tangan dosen tadi panjang banget, untung buku catatanku nggak ketinggalan di kos."
@@ -181,7 +181,7 @@
           "effects": [{ "type": "add_affinity", "npcId": "npc_rani", "points": 8 }]
         },
         {
-          "text": "Habis lulus nanti kamu udah mantap mau ke Universitas Harmoni?",
+          "text": "Habis lulus nanti kamu udah mantap mau ke Universitas Barox?",
           "next": "future_dream"
         },
         {
@@ -270,7 +270,7 @@
       "id": "start_kota_pusat",
       "speaker": "npc",
       "skipTimeGreeting": true,
-      "text": "Hai {player}! Ikut naik bus ke Pusat Kota juga? Aku suka banget berdiri di depan gerbang Universitas Harmoni—rasanya mimpi kuliah jadi kelihatan makin nyata.",
+      "text": "Hai {player}! Ikut naik bus ke Pusat Kota juga? Aku suka banget berdiri di depan gerbang Universitas Barox—rasanya mimpi kuliah jadi kelihatan makin nyata.",
       "expression": "happy",
       "playerExpression": "happy",
       "choices": [
@@ -334,7 +334,7 @@
     "future_dream": {
       "id": "future_dream",
       "speaker": "npc",
-      "text": "Iya, aku pengen banget dapat beasiswa di Universitas Harmoni supaya nggak memberatkan orang tua. Kalau perlu ambil kerja sambilan sore juga aku siap.",
+      "text": "Iya, aku pengen banget dapat beasiswa di Universitas Barox supaya nggak memberatkan orang tua. Kalau perlu ambil kerja sambilan sore juga aku siap.",
       "next": null,
       "expression": "proud",
       "playerExpression": "happy"

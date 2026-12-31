@@ -66,8 +66,7 @@ export class Preload extends Phaser.Scene {
     this.load.image('bld_kantor', 'assets/buildings/bld_kantor.png');
     this.load.image('bld_hunian_kos', 'assets/buildings/bld_hunian_kos.png');
     this.load.image('bld_apartemen', 'assets/buildings/bld_apartemen.png');
-    // v10.5 Kampung Halaman (Kabupaten) Terrain, Buildings, PKL & Playground Assets
-    this.load.image('terrain_plate_kampung_v10', 'assets/terrain/terrain_plate_kampung_v10.png');
+    // v10.5 Kampung Halaman (Kabupaten) Buildings, PKL & Playground Assets (terrain plate lazy-loaded per district in MapManager v21.0!)
     this.load.image('bld_rumah_tetangga_1', 'assets/buildings/bld_rumah_tetangga_1.png');
     this.load.image('bld_rumah_tetangga_2', 'assets/buildings/bld_rumah_tetangga_2.png');
     this.load.image('bld_rumah_tetangga_3', 'assets/buildings/bld_rumah_tetangga_3.png');
@@ -100,25 +99,16 @@ export class Preload extends Phaser.Scene {
     this.load.image('prop_gawang_kiri', 'assets/props/prop_gawang_kiri.png');
     this.load.image('prop_gawang_kanan', 'assets/props/prop_gawang_kanan.png');
     // v8, v16 & v17.0 Metropolitan Downtown Landmarks, Orthographic Citampi Ruko/Houses, Lakeside UMKM & Parking Props
-    this.load.image('terrain_plate_kota_v16', 'assets/terrain/terrain_plate_kota_v16.png');
-    this.load.image('terrain_plate_kota_v17', 'assets/terrain/terrain_plate_kota_v17.png');
+    // (v21.0 VRAM optimization: removed 22 dead/unused legacy plates & superseded block sprites; active terrain plates lazy-loaded per district!)
     this.load.image('bld_kampus_perpus', 'assets/buildings/bld_kampus_perpus.png');
     this.load.image('bld_kampus_kantin', 'assets/buildings/bld_kampus_kantin.png');
-    this.load.image('bld_dekor_kafe', 'assets/buildings/bld_dekor_kafe.png');
     this.load.image('bld_dekor_bank', 'assets/buildings/bld_dekor_bank.png');
     this.load.image('bld_dekor_mall', 'assets/buildings/bld_dekor_mall.png');
     this.load.image('bld_dekor_menara', 'assets/buildings/bld_dekor_menara.png');
     this.load.image('bld_dekor_taman_air', 'assets/buildings/bld_dekor_taman_air.png');
     this.load.image('bld_dekor_bioskop', 'assets/buildings/bld_dekor_bioskop.png');
     this.load.image('bld_dekor_hotel', 'assets/buildings/bld_dekor_hotel.png');
-    this.load.image('bld_dekor_graha', 'assets/buildings/bld_dekor_graha.png');
-    this.load.image('bld_dekor_creative_hub', 'assets/buildings/bld_dekor_creative_hub.png');
-    this.load.image('bld_blok_ruko_kuliner', 'assets/buildings/bld_blok_ruko_kuliner.png');
-    this.load.image('bld_blok_ruko_niaga', 'assets/buildings/bld_blok_ruko_niaga.png');
-    this.load.image('bld_blok_ruko_heritage', 'assets/buildings/bld_blok_ruko_heritage.png');
-    this.load.image('bld_blok_ruko_warna', 'assets/buildings/bld_blok_ruko_warna.png');
     this.load.image('bld_blok_ruko_mahasiswa', 'assets/buildings/bld_blok_ruko_mahasiswa.png');
-    this.load.image('bld_blok_ruko_gaya_hidup', 'assets/buildings/bld_blok_ruko_gaya_hidup.png');
     // v17.1 19 Individual Orthographic Shophouses (each fades independently behind player!)
     for (const rk of [
       'bld_ruko_kopi', 'bld_ruko_bakery', 'bld_ruko_ramen', 'bld_ruko_resto',
@@ -139,14 +129,6 @@ export class Preload extends Phaser.Scene {
     this.load.image('bld_cluster_minimalis_2', 'assets/buildings/bld_cluster_minimalis_2.png');
     this.load.image('bld_cluster_warga_1', 'assets/buildings/bld_cluster_warga_1.png');
     this.load.image('bld_cluster_warga_2', 'assets/buildings/bld_cluster_warga_2.png');
-    this.load.image('bld_dekor_toko_buku', 'assets/buildings/bld_dekor_toko_buku.png');
-    this.load.image('bld_dekor_bakery', 'assets/buildings/bld_dekor_bakery.png');
-    this.load.image('bld_dekor_ramen', 'assets/buildings/bld_dekor_ramen.png');
-    this.load.image('bld_dekor_butik_kota', 'assets/buildings/bld_dekor_butik_kota.png');
-    this.load.image('bld_dekor_resto_kota', 'assets/buildings/bld_dekor_resto_kota.png');
-    this.load.image('bld_dekor_apotek', 'assets/buildings/bld_dekor_apotek.png');
-    this.load.image('bld_dekor_tech_mart', 'assets/buildings/bld_dekor_tech_mart.png');
-    this.load.image('bld_dekor_barber', 'assets/buildings/bld_dekor_barber.png');
     this.load.image('prop_tangga_trotoar', 'assets/props/prop_tangga_trotoar.png');
     this.load.image('prop_planter_kota', 'assets/props/prop_planter_kota.png');
     this.load.image('prop_lampu_lalu_lintas', 'assets/props/prop_lampu_lalu_lintas.png');
@@ -218,8 +200,8 @@ export class Preload extends Phaser.Scene {
     this.load.image('prop_tiang_bendera', 'assets/props/prop_tiang_bendera.png');
     this.load.image('prop_papan_sekolah', 'assets/props/prop_papan_sekolah.png');
     this.load.image('prop_pagar_sekolah', 'assets/props/prop_pagar_sekolah.png');
-    // v20.0 Distrik Kampus — Universitas Barox Terrain, Buildings, Gate, Stone Walls, Bridges & River Wildlife
-    this.load.image('terrain_plate_kampus_v20', 'assets/terrain/terrain_plate_kampus_v20.png');
+    // v20.0 Distrik Kampus — Universitas Barox Buildings, Gate, Stone Walls, Bridges & River Wildlife
+    // (terrain_plate_kampus_v20 is lazy-loaded on demand in MapManager v21.0 to save ~28 MB GPU VRAM!)
     this.load.image('bld_kampus_fakultas', 'assets/buildings/bld_kampus_fakultas.png');
     this.load.image('bld_kampus_auditorium', 'assets/buildings/bld_kampus_auditorium.png');
     this.load.image('prop_gerbang_unibarox', 'assets/props/prop_gerbang_unibarox.png');
@@ -429,7 +411,7 @@ export class Preload extends Phaser.Scene {
       ['furn_karpet_masuk_arcade', 'assets/furniture/game_center/furn_karpet_masuk_arcade.png'],
       ['furn_tanaman_arcade', 'assets/furniture/game_center/furn_tanaman_arcade.png'],
 
-      // v9.1 Gym Harmoni (Sunlit Modern Citampi x Stardew Studio — 20 Assets!)
+      // v9.1 Gym Kampung (Sunlit Modern Citampi x Stardew Studio — 20 Assets!)
       ['furn_treadmill', 'assets/furniture/gym/furn_treadmill.png'],
       ['furn_bench_press', 'assets/furniture/gym/furn_bench_press.png'],
       ['furn_rak_dumbbell', 'assets/furniture/gym/furn_rak_dumbbell.png'],
@@ -451,7 +433,7 @@ export class Preload extends Phaser.Scene {
       ['furn_timbangan_gym', 'assets/furniture/gym/furn_timbangan_gym.png'],
       ['furn_karpet_masuk_gym', 'assets/furniture/gym/furn_karpet_masuk_gym.png'],
 
-      // v7/v9.5 Masjid Al-Harmoni
+      // v7/v9.5 Masjid Kampung
       ['furn_karpet_sajadah', 'assets/furniture/masjid/furn_karpet_sajadah.png'],
       ['furn_mimbar', 'assets/furniture/masjid/furn_mimbar.png'],
       ['furn_rak_alquran', 'assets/furniture/masjid/furn_rak_alquran.png'],
@@ -573,16 +555,17 @@ export class Preload extends Phaser.Scene {
       this.load.spritesheet(`${nk}_act`, `assets/npcs/actions/${nk}_act.png`, npcChibiCfg);
     }
 
-    // v8 Dual-District Exterior Terrain Plates (loaded ONCE each -> saves ~12 MB VRAM!)
-    this.load.image('terrain_plate_hub_v8', 'assets/terrain/terrain_plate_hub_v8.png');
-    this.load.image('terrain_plate_kota_v8', 'assets/terrain/terrain_plate_kota_v8.png');
-
-    // Retrieve asset manifest loaded in Boot scene (skip audio & DOM-only portraits/legacy terrains from WebGL VRAM!)
+    // Retrieve asset manifest loaded in Boot scene (skip audio, DOM-only portraits & dead legacy terrains/props from WebGL VRAM!)
     const manifest = this.cache.json.get('assetManifest');
+    const skipLegacy = new Set([
+      'terrain_plate_hub', 'terrain_plate_hub_v7', 'terrain_plate_hub_v8',
+      'terrain_plate_kota_v8', 'terrain_plate_kota_v16', 'terrain_plate_v1',
+      'bld_game_center_v4', 'prop_bench', 'prop_bush', 'prop_trashcan'
+    ]);
     const assets = (manifest?.assets || []).filter((a) =>
       a.type !== 'audio' &&
       !String(a.id || '').startsWith('portrait_') &&
-      !['terrain_plate_hub', 'terrain_plate_hub_v7', 'terrain_plate_v1'].includes(a.id)
+      !skipLegacy.has(a.id)
     );
 
     // Queue ready assets for loading
@@ -592,10 +575,15 @@ export class Preload extends Phaser.Scene {
   create() {
     audioManager.init();
     const manifest = this.cache.json.get('assetManifest');
+    const skipLegacy = new Set([
+      'terrain_plate_hub', 'terrain_plate_hub_v7', 'terrain_plate_hub_v8',
+      'terrain_plate_kota_v8', 'terrain_plate_kota_v16', 'terrain_plate_v1',
+      'bld_game_center_v4', 'prop_bench', 'prop_bush', 'prop_trashcan'
+    ]);
     const assets = (manifest?.assets || []).filter((a) =>
       a.type !== 'audio' &&
       !String(a.id || '').startsWith('portrait_') &&
-      !['terrain_plate_hub', 'terrain_plate_hub_v7', 'terrain_plate_v1'].includes(a.id)
+      !skipLegacy.has(a.id)
     );
 
     // Create canvas textures for any placeholder assets

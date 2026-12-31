@@ -4,7 +4,7 @@
   "assets": [
     {
       "id": "terrain_plate_hub",
-      "file": "assets/terrain/terrain_plate_hub_v8.png",
+      "file": "assets/terrain/terrain_plate_hub_v8.webp",
       "type": "image",
       "status": "ready",
       "source": "v8-dual-district-46x32",
@@ -3277,7 +3277,7 @@
     },
     {
       "id": "terrain_plate_kota",
-      "file": "assets/terrain/terrain_plate_kota_v8.png",
+      "file": "assets/terrain/terrain_plate_kota_v8.webp",
       "type": "image",
       "status": "ready",
       "source": "v8-pixel-world-builder",

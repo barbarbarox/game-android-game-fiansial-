@@ -492,7 +492,7 @@
     },
     {
       "id": "obj_dekor_bank",
-      "label": "Bank Kota Harmoni",
+      "label": "Bank Kota",
       "assetId": "bld_dekor_bank",
       "decorative": true,
       "x": 48.0,
@@ -2014,6 +2014,83 @@
       "targetMap": "apartemen",
       "targetSpawn": "from_town",
       "postSmaOnly": true
+    },
+    {
+      "id": "info_umkm_kopi",
+      "type": "info_sign",
+      "label": "Booth UMKM Kopi Danau",
+      "prompt": "Tekan [E] Cek Booth Kopi UMKM",
+      "x": 8.4,
+      "y": 39.0,
+      "w": 2.6,
+      "h": 1.4,
+      "message": "Booth Kopi Danau UMKM: Aroma kopi robusta lokal diseduh manual sambil menikmati riak Danau Harmoni yang sejuk!"
+    },
+    {
+      "id": "info_umkm_kuliner",
+      "type": "info_sign",
+      "label": "Booth UMKM Kuliner",
+      "prompt": "Tekan [E] Cek Booth Kuliner UMKM",
+      "x": 13.8,
+      "y": 39.0,
+      "w": 2.6,
+      "h": 1.4,
+      "message": "Booth Kuliner UMKM: Jajanan kaki lima kreatif buatan pelaku usaha muda kota — inspirasi bagus buat usaha mandiri nanti!"
+    },
+    {
+      "id": "info_umkm_kriya",
+      "type": "info_sign",
+      "label": "Booth UMKM Kriya",
+      "prompt": "Tekan [E] Cek Booth Kriya UMKM",
+      "x": 19.2,
+      "y": 39.0,
+      "w": 2.6,
+      "h": 1.4,
+      "message": "Booth Kriya & Suvenir UMKM: Kerajinan tangan khas daerah yang laris setiap akhir pekan di tepi Danau."
+    },
+    {
+      "id": "info_bank_kota",
+      "type": "info_sign",
+      "label": "Bank Kota",
+      "prompt": "Tekan [E] Info Bank Kota",
+      "x": 46.5,
+      "y": 35.8,
+      "w": 3.0,
+      "h": 1.5,
+      "message": "Bank Kota: Layanan Deposito, Reksa Dana & Investasi bisa langsung kamu pantau real-time dari Menu HP -> Tabungan -> Investasi!"
+    },
+    {
+      "id": "info_mall_ling",
+      "type": "info_sign",
+      "label": "Mall Ling",
+      "prompt": "Tekan [E] Info Mall Ling",
+      "x": 14.5,
+      "y": 16.8,
+      "w": 3.2,
+      "h": 1.5,
+      "message": "Mall Ling: Pusat perbelanjaan modern 4 lantai — hati-hati diskon FOMO, ingat skala prioritas kebutuhan vs keinginan!"
+    },
+    {
+      "id": "info_bioskop_barox",
+      "type": "info_sign",
+      "label": "Bioskop Barox",
+      "prompt": "Tekan [E] Cek Jadwal Film Bioskop",
+      "x": 86.6,
+      "y": 47.6,
+      "w": 3.2,
+      "h": 1.5,
+      "message": "Bioskop Barox (NOW SHOWING): Poster film lokal & animasi terpampang terang — hiburan seru kalau pos hiburanmu masih aman!"
+    },
+    {
+      "id": "info_hotel_ytta",
+      "type": "info_sign",
+      "label": "Hotel YTTA",
+      "prompt": "Tekan [E] Info Hotel YTTA",
+      "x": 70.6,
+      "y": 47.6,
+      "w": 3.2,
+      "h": 1.5,
+      "message": "Hotel YTTA: Hotel butik berbintang di distrik tenggara Pusat Kota, sering menjadi lokasi konferensi bisnis."
     }
   ],
   "lights": [

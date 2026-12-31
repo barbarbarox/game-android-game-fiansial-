@@ -1,6 +1,6 @@
 /**
  * busStopModal.js — Halte Bus Trans-Harmoni Route Selector (Life Journey v8.0).
- * Connects Kawasan Awal (`town_hub`) and Pusat Kota Harmoni (`kota_pusat`).
+ * Connects Kampung Halaman (`town_hub`), Pusat Kota (`kota_pusat`), and Universitas Barox (`distrik_kampus`).
  * Clean pastel/modern transit card UI with zero pure emojis.
  */
 

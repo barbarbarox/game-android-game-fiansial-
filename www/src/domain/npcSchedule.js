@@ -234,7 +234,7 @@ export const NPC_SCHEDULES = {
     { days: 'all', start: h(4, 0), end: h(22, 0), mapId: 'masjid', x: 14, y: 4.2, activity: 'Membimbing & melayani jamaah Masjid' }
   ],
 
-  // ── 3 NPC Baru Pusat Kota Harmoni (Zero Overlap Guaranteed!) ──
+  // ── 3 NPC Baru Pusat Kota & Universitas Barox (Zero Overlap Guaranteed!) ──
   npc_bu_ratna: [
     { days: 'all', start: h(6, 0), end: h(13, 0), mapId: 'hunian_kos', x: 9.5, y: 6.2, activity: 'Mengecek kebersihan & buku sewa Rumah Kos' },
     { days: 'all', start: h(13, 0), end: h(15, 30), mapId: 'kota_pusat', x: 42.0, y: 52.8, activity: 'Jalan santai & cek fasilitas kawasan hunian Pusat Kota' },

@@ -409,7 +409,7 @@ export class AmbientLifeSystem {
       }
 
       const onScreen = rp.x >= scrollX - 48 && rp.x <= scrollX + camW + 48 &&
-                       rp.y >= scrollY - 48 && rp.y <= scrollY + camH + 48;
+        rp.y >= scrollY - 48 && rp.y <= scrollY + camH + 48;
       if (!onScreen) continue;
 
       const t = rp.age / rp.maxLife; // 0 -> 1
@@ -692,7 +692,7 @@ export class AmbientLifeSystem {
       const drawX = b.x;
       const drawY = b.y + bobY;
       const onScreen = drawX >= scrollX - 64 && drawX <= scrollX + camW + 64 &&
-                       drawY >= scrollY - 64 && drawY <= scrollY + camH + 64;
+        drawY >= scrollY - 64 && drawY <= scrollY + camH + 64;
       b.sprite.setVisible(onScreen);
       if (onScreen) {
         b.sprite.setPosition(drawX, drawY);
@@ -720,7 +720,7 @@ export class AmbientLifeSystem {
         continue;
       }
       const onScreen = rp.x >= scrollX - 48 && rp.x <= scrollX + camW + 48 &&
-                       rp.y >= scrollY - 48 && rp.y <= scrollY + camH + 48;
+        rp.y >= scrollY - 48 && rp.y <= scrollY + camH + 48;
       if (!onScreen) continue;
 
       const t = rp.age / rp.maxLife;

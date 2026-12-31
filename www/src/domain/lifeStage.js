@@ -57,7 +57,7 @@ export function getLifeStageLabel(lifeStage, careerState = null) {
     return 'Siswa Kelas 12 SMA';
   }
   if (ls.pathway === 'kuliah') {
-    return careerState?.partTimeJobId ? 'Mahasiswa & Pekerja Sambilan' : 'Mahasiswa Universitas Harmoni';
+    return careerState?.partTimeJobId ? 'Mahasiswa & Pekerja Sambilan' : 'Mahasiswa Universitas Barox';
   }
   if (ls.pathway === 'kerja') {
     return careerState?.jobTitle ? `Bekerja — ${careerState.jobTitle}` : 'Pekerja Muda (Pasca-SMA)';

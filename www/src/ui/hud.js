@@ -15,6 +15,7 @@ import { MAP_LABELS } from '../domain/npcSchedule.js';
 import { DAYS_OF_WEEK, getDayOfWeek, formatCalendarDate } from '../domain/clock.js';
 import { getWeatherForDate } from '../domain/weather.js';
 import { createSvgIcon } from './icons.js';
+import { computePhoneBadges } from './phoneApps/notificationBadges.js';
 
 function makeIcon(src, alt = '') {
   const img = document.createElement('img');
@@ -259,6 +260,9 @@ export function createHUD(
 
   phoneBtn.appendChild(miniPhoneIcon);
   phoneBtn.appendChild(phoneTextWrap);
+  const phoneNotifBadge = document.createElement('span');
+  phoneNotifBadge.className = 'hud-phone-notif-badge hidden';
+  phoneBtn.appendChild(phoneNotifBadge);
   if (onOpenSmartphone) {
     phoneBtn.addEventListener('click', () => onOpenSmartphone('home'));
   }
@@ -281,7 +285,7 @@ export function createHUD(
   const prevHud = {
     dayKey: '', timeStr: '', period: '', skyClass: '', iconName: '', arrowPx: NaN,
     cash: NaN, savings: NaN, gas: NaN, energyPct: NaN, mission: '', stage: '', weather: '', buff: '', mounted: null,
-    mapId: ''
+    mapId: '', phoneAlertKey: ''
   };
 
   function updateAreaBanner(mapId) {
@@ -450,6 +454,21 @@ export function createHUD(
         vehicleBtn.classList.remove('active');
         vehicleBtn.style.borderColor = '';
         vehicleBtn.style.backgroundColor = '';
+      }
+    }
+
+    // v21.0 Live Red Notification Badge on HUD Menu HP Button (dirty-checked!)
+    const pBadges = computePhoneBadges(state);
+    const alertKey = `${pBadges.hudAlertCount}|${pBadges.reasons[0] || ''}`;
+    if (prevHud.phoneAlertKey !== alertKey) {
+      prevHud.phoneAlertKey = alertKey;
+      if (pBadges.hudAlertCount > 0) {
+        phoneNotifBadge.textContent = pBadges.hudAlertCount > 9 ? '9+' : String(pBadges.hudAlertCount);
+        phoneNotifBadge.classList.remove('hidden');
+        phoneBtn.title = `Menu HP [M] · ${pBadges.hudAlertCount} Notifikasi: ${pBadges.reasons.join(' · ')}`;
+      } else {
+        phoneNotifBadge.classList.add('hidden');
+        phoneBtn.title = 'Buka Menu Smartphone HarmoniOS [M]';
       }
     }
   }

@@ -21,7 +21,7 @@
       "camera": "zoom_in_slow",
       "speaker": "Narator",
       "speakerType": "narrator",
-      "text": "Pagi pertama setelah resmi lulus SMA. Bus menurunkanmu di Pusat Kota—tempat Universitas Harmoni, Gedung Perkantoran, Rumah Kos, dan Apartemen Studio kini terbuka lebar untukmu."
+      "text": "Pagi pertama setelah resmi lulus SMA. Bus menurunkanmu di Pusat Kota—tempat Universitas Barox, Gedung Perkantoran, Rumah Kos, dan Apartemen Studio kini terbuka lebar untukmu."
     },
     {
       "id": "b2",
@@ -51,7 +51,7 @@
       "camera": "zoom_in_slow",
       "speaker": "Kak Nadia",
       "speakerType": "npc",
-      "text": "Halo {player}! Kalau kamu ambil jalur kuliah di Universitas Harmoni, mampir aja ngobrol sama aku ya—prestasi belajarmu dari SMA bisa banget meringankan biaya lewat beasiswa, dan kamu tetap bisa kerja sambilan!"
+      "text": "Halo {player}! Kalau kamu ambil jalur kuliah di Universitas Barox, mampir aja ngobrol sama aku ya—prestasi belajarmu dari SMA bisa banget meringankan biaya lewat beasiswa, dan kamu tetap bisa kerja sambilan!"
     },
     {
       "id": "b6",
@@ -68,7 +68,7 @@
       "text": "Terima kasih banyak semuanya! Fokus utamaku di Pusat Kota adalah...",
       "choices": [
         {
-          "text": "Mengejar Beasiswa & prestasi akademik di Universitas Harmoni!",
+          "text": "Mengejar Beasiswa & prestasi akademik di Universitas Barox!",
           "effects": {
             "stats": {
               "kecerdasan": 4,

@@ -46,15 +46,32 @@ def clean_and_copy():
 
     shutil.copytree(WEB_ROOT / "data", WWW / "data", ignore=ignore_dev_data)
 
-    # Copy assets excluding dev-only folders (_raw, _rejected) & unused legacy terrain files
+    # Copy assets excluding dev-only folders (_raw, _rejected), dead legacy terrains, & unreferenced buildings!
     UNUSED_TERRAIN = {
-        "terrain_plate_hub.png", "terrain_plate_hub_v7.png", "terrain_plate_v1.png",
+        "terrain_plate_hub.png", "terrain_plate_hub_v7.png", "terrain_plate_hub_v8.png",
+        "terrain_plate_kota_v8.png", "terrain_plate_kota_v16.png", "terrain_plate_v1.png",
         "guide_hub.png", "guide_masks", "swatches"
     }
+    UNUSED_BUILDINGS = {
+        "bld_game_center_v4.png",
+        "bld_dekor_creative_hub.png", "bld_dekor_graha.png", "bld_dekor_resto_kota.png",
+        "bld_dekor_butik_kota.png", "bld_dekor_toko_buku.png", "bld_dekor_barber.png",
+        "bld_dekor_kafe.png", "bld_dekor_tech_mart.png", "bld_dekor_ramen.png",
+        "bld_dekor_bakery.png", "bld_dekor_apotek.png",
+        "bld_blok_ruko_kuliner.png", "bld_blok_ruko_warna.png",
+        "bld_blok_ruko_heritage.png", "bld_blok_ruko_niaga.png",
+        "bld_blok_ruko_gaya_hidup.png"
+    }
+    UNUSED_PROPS = {"prop_bench.png", "prop_bush.png", "prop_trashcan.png"}
     def ignore_dev(cur_dir, names):
+        cur_name = Path(cur_dir).name
         ignored = [n for n in names if n in ("_raw", "_rejected", "__pycache__")]
-        if Path(cur_dir).name == "terrain":
+        if cur_name == "terrain":
             ignored.extend(n for n in names if n in UNUSED_TERRAIN)
+        elif cur_name == "buildings":
+            ignored.extend(n for n in names if n in UNUSED_BUILDINGS)
+        elif cur_name == "props":
+            ignored.extend(n for n in names if n in UNUSED_PROPS)
         return ignored
 
     shutil.copytree(WEB_ROOT / "assets", WWW / "assets", ignore=ignore_dev)
@@ -90,8 +107,21 @@ def optimize_stories_and_portraits():
             saved_bytes += (orig_size - new_size)
             converted += 1
 
-    # Update any remaining story/portrait/background .png refs to .webp inside www/ ONLY
-    pat_path = re.compile(r"(assets/(?:stories|portraits|backgrounds)/[^\"'`\s?]+)\.png\b")
+    # Also losslessly compress active exterior terrain plates (PNG -> Lossless WebP) inside www/ ONLY!
+    terrain_dir = WWW / "assets" / "terrain"
+    if terrain_dir.exists():
+        for png_path in terrain_dir.glob("terrain_plate_*.png"):
+            orig_size = png_path.stat().st_size
+            webp_path = png_path.with_suffix(".webp")
+            with Image.open(png_path) as im:
+                im.convert("RGB").save(webp_path, "WEBP", lossless=True, method=4)
+            new_size = webp_path.stat().st_size
+            png_path.unlink()
+            saved_bytes += (orig_size - new_size)
+            converted += 1
+
+    # Update any remaining story/portrait/background/terrain .png refs to .webp inside www/ ONLY
+    pat_path = re.compile(r"(assets/(?:stories|portraits|backgrounds|terrain)/[^\"'`\s?]+)\.png\b")
     pat_expr = re.compile(r"(_\$\{expr\})\.png\b")
     pat_fb = re.compile(r"replace\('_f\.png',\s*'_m\.png'\)")
     pat_inc = re.compile(r"includes\('_f\.png'\)")

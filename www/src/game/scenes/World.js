@@ -902,8 +902,8 @@ export class World extends Phaser.Scene {
       }
     }
 
-    // 1b. Complete Post-SMA Mission M8 upon arriving at Pusat Kota!
-    if (mapId === 'kota_pusat' && st.lifeStage?.stage === 'post_sma') {
+    // 1b. Complete Post-SMA Mission M8 upon arriving at Pusat Kota OR Universitas Barox!
+    if ((mapId === 'kota_pusat' || mapId === 'distrik_kampus') && st.lifeStage?.stage === 'post_sma') {
       const m8 = (st.missions || []).find(m => m.id === 'M8');
       if (m8 && !m8.completed) {
         const nextMissions = st.missions.map(m => m.id === 'M8' ? { ...m, completed: true } : m);
@@ -1330,9 +1330,9 @@ export class World extends Phaser.Scene {
       const updatedSchool = isPostSma
         ? (postState.school || {})
         : {
-            ...(postState.school || {}),
-            attendanceMissed: (postState.school?.attendanceMissed || 0) + 1
-          };
+          ...(postState.school || {}),
+          attendanceMissed: (postState.school?.attendanceMissed || 0) + 1
+        };
       const maxE = postState.energy?.max || 100;
       const wakeEnergy = Math.round(maxE * 0.5);
       const nextEnergyState = {
@@ -1825,7 +1825,7 @@ export class World extends Phaser.Scene {
       return;
     }
 
-    // 2d-2. Masjid Al-Harmoni Prayer & Blessing Modal
+    // 2d-2. Masjid Kampung Prayer & Blessing Modal
     if (int.type === 'masjid_prayer' || int.action === 'open_masjid_prayer') {
       createMasjidModal(uiContainer, store, (m) => this.showPromptFeedback(m, 4000));
       return;

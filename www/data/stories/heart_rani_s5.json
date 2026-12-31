@@ -30,7 +30,7 @@
       "image": "assets/stories/ch1_scene2_future_{gender}.webp",
       "speaker": "Rani",
       "speakerType": "npc",
-      "text": "Eh {player}... maaf ya aku agak berantakan hari ini. Semalam aku begadang sampai jam 2 karena takut banget nilai ujianku kurang buat dapat Beasiswa Penuh Universitas Harmoni..."
+      "text": "Eh {player}... maaf ya aku agak berantakan hari ini. Semalam aku begadang sampai jam 2 karena takut banget nilai ujianku kurang buat dapat Beasiswa Penuh Universitas Barox..."
     },
     {
       "id": "b3",
@@ -75,7 +75,7 @@
           },
           "reply": {
             "speaker": "Rani",
-            "text": "Iya ya! Punya rencana cadangan keuangan bikin aku nggak setakut tadi. Yuk kita belajar bareng dengan tenang — kita pasti bisa masuk Universitas Harmoni!"
+            "text": "Iya ya! Punya rencana cadangan keuangan bikin aku nggak setakut tadi. Yuk kita belajar bareng dengan tenang — kita pasti bisa masuk Universitas Barox!"
           }
         }
       ]

@@ -139,7 +139,7 @@ export function evaluateLifeEnding(state) {
     titles.push('Penabung Andal (Tabungan ≥ Rp1 Juta)');
   }
   if (college?.id === 'beasiswa_penuh') {
-    titles.push('Peraih Beasiswa Penuh Universitas Harmoni');
+    titles.push('Peraih Beasiswa Penuh Universitas Barox');
   }
   if (housing.currentHousingId === 'apartemen_studio') {
     titles.push('Penghuni Apartemen Studio Mandiri');

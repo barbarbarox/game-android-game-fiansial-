@@ -114,7 +114,7 @@
       "id": "start_kota",
       "speaker": "npc",
       "skipTimeGreeting": true,
-      "text": "Eh hai {player}! Aku Nadia dari Universitas Harmoni, barusan keluar beli map plastik buat berkas praktikum. Lagi jalan-jalan di Pusat Kota ya?",
+      "text": "Eh hai {player}! Aku Nadia dari Universitas Barox, barusan keluar beli map plastik buat berkas praktikum. Lagi jalan-jalan di Pusat Kota ya?",
       "expression": "happy",
       "playerExpression": "happy",
       "choices": [

@@ -2817,6 +2817,39 @@
       "w": 3.0,
       "h": 1.4,
       "message": "Auditorium Universitas Barox — Gedung megah untuk seminar nasional, pentas seni & wisuda (interior segera dibuka pada update berikutnya)."
+    },
+    {
+      "id": "info_pos_satpam",
+      "type": "info_sign",
+      "label": "Pos Satpam Universitas Barox",
+      "prompt": "Tekan [E] Sapa Pos Satpam",
+      "x": 38.2,
+      "y": 60.8,
+      "w": 3.2,
+      "h": 1.6,
+      "message": "Pak Slamet (Satpam): \"Selamat datang di Universitas Barox, Dek! Parkiran mobil di kiri, motor di kanan — jangan lupa kunci ganda helmnya ya!\""
+    },
+    {
+      "id": "info_tugu_unibarox",
+      "type": "info_sign",
+      "label": "Tugu Universitas Barox",
+      "prompt": "Tekan [E] Baca Prasasti Tugu",
+      "x": 46.2,
+      "y": 28.8,
+      "w": 3.6,
+      "h": 1.5,
+      "message": "Prasasti Tugu Universitas Barox: \"Ilmu yang Mandiri, Karakter yang Berintegritas — Melangkah Pasti Menuju Masa Depan.\""
+    },
+    {
+      "id": "info_mading_kampus",
+      "type": "info_sign",
+      "label": "Mading Informasi Kampus",
+      "prompt": "Tekan [E] Baca Mading Kampus",
+      "x": 41.2,
+      "y": 48.2,
+      "w": 2.8,
+      "h": 1.5,
+      "message": "Mading Universitas Barox: Info Beasiswa Prestasi (Gratis UKT), jadwal UKM mahasiswa & pengumuman seminar publik Auditorium!"
     }
   ],
   "nightLights": [

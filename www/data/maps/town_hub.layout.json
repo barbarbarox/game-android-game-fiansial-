@@ -1716,6 +1716,72 @@
       "w": 4.4,
       "h": 2.4,
       "prompt": "Tekan [E] Halte Bus Kampung Halaman (Ke Pusat Kota)"
+    },
+    {
+      "id": "info_warung_yanti",
+      "type": "info_sign",
+      "label": "Warung Mbak Yanti",
+      "prompt": "Tekan [E] Sapa Warung Mbak Yanti",
+      "x": 15.8,
+      "y": 10.6,
+      "w": 2.8,
+      "h": 1.4,
+      "message": "Warung Mbak Yanti: Aroma gorengan hangat & teh manis tercium dari etalase — langganan pelajar SMA sebelum masuk kelas!"
+    },
+    {
+      "id": "info_klinik_kampung",
+      "type": "info_sign",
+      "label": "Klinik Kampung",
+      "prompt": "Tekan [E] Info Klinik Kampung",
+      "x": 23.9,
+      "y": 10.6,
+      "w": 2.8,
+      "h": 1.4,
+      "message": "Klinik Kesehatan Kampung: \"Jaga energi & istirahat cukup ya! Layanan vitamin & cek kesehatan siap hadir di update mendatang.\""
+    },
+    {
+      "id": "info_laundry_kilat",
+      "type": "info_sign",
+      "label": "Laundry Kilat",
+      "prompt": "Tekan [E] Info Laundry Kilat",
+      "x": 46.0,
+      "y": 10.6,
+      "w": 2.8,
+      "h": 1.4,
+      "message": "Laundry Kilat Kampung: Wangi pelembut pakaian segar! Cuci-setrika kiloan andalan warga & anak kos."
+    },
+    {
+      "id": "info_bengkel_jaya",
+      "type": "info_sign",
+      "label": "Bengkel Motor Jaya",
+      "prompt": "Tekan [E] Info Bengkel Motor",
+      "x": 54.0,
+      "y": 27.6,
+      "w": 3.0,
+      "h": 1.5,
+      "message": "Bengkel Motor Jaya: \"Ban kurang angin atau mau servis hemat? Pastikan bensin aman di SPBU sebelah ya, Mas/Mbak!\""
+    },
+    {
+      "id": "info_pos_kamling",
+      "type": "info_sign",
+      "label": "Pos Kamling RT 01",
+      "prompt": "Tekan [E] Cek Papan Ronda",
+      "x": 2.2,
+      "y": 18.8,
+      "w": 2.6,
+      "h": 1.4,
+      "message": "Pos Kamling RT 01: Kentongan bambu & jadwal ronda malam Pak Anto terpampang rapi — Kampung Halaman aman terkendali."
+    },
+    {
+      "id": "info_pkl_alun",
+      "type": "info_sign",
+      "label": "Deretan PKL Alun-Alun",
+      "prompt": "Tekan [E] Lihat Jajanan PKL",
+      "x": 28.8,
+      "y": 16.5,
+      "w": 3.2,
+      "h": 1.5,
+      "message": "PKL Alun-Alun Kampung Halaman: Gerobak Es Krim, Bakso hangat & Angkringan sore — hati-hati jajan impulsif biar anggaran tetap aman!"
     }
   ],
   "colliders": [
